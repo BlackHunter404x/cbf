@@ -932,6 +932,55 @@ html[data-theme="dark"]{--mesh:linear-gradient(180deg,#081426,#0b1e3a 55%,#08142
 #snowCanvas{position:fixed;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
 @media print{#snowCanvas{display:none!important}}
 @media(prefers-reduced-motion:reduce){#snowCanvas{display:none!important}}
+
+/* ===== v87: neutral selectable themes, clear status, direct uploads ===== */
+html[data-theme="slate"]{--bg:#eef1f5;--text:#243044;--muted:#64748b;--line:rgba(71,85,105,.16);--glass:#ffffff;--glassStrong:#ffffff;--glassSoft:#f1f5f9;--glassBorder:rgba(71,85,105,.16);--mesh:linear-gradient(180deg,#f1f5f9,#e2e8f0 55%,#f8fafc)}
+html[data-theme="sand"]{--bg:#f5f1ea;--text:#3d362c;--muted:#7a6f5f;--line:rgba(120,100,70,.18);--glass:#fffdf8;--glassStrong:#fffdf8;--glassSoft:#f7f1e6;--glassBorder:rgba(120,100,70,.18);--mesh:linear-gradient(180deg,#faf6ee,#f0e7d8 55%,#faf6ee)}
+html[data-theme="sage"]{--bg:#eef4f0;--text:#26382e;--muted:#5f7466;--line:rgba(70,110,85,.18);--glass:#ffffff;--glassStrong:#ffffff;--glassSoft:#edf5ef;--glassBorder:rgba(70,110,85,.18);--mesh:linear-gradient(180deg,#f2f7f3,#e0ede3 55%,#f7faf7)}
+html[data-theme="lilac"]{--bg:#f2f0f7;--text:#352f4a;--muted:#6f6887;--line:rgba(105,90,150,.18);--glass:#ffffff;--glassStrong:#ffffff;--glassSoft:#f1eef8;--glassBorder:rgba(105,90,150,.18);--mesh:linear-gradient(180deg,#f5f3fa,#e7e2f2 55%,#faf9fc)}
+html[data-theme="graphite"]{--bg:#17181c;--text:#f2f3f5;--muted:#b6bac2;--line:rgba(255,255,255,.14);--glass:#22242a;--glassStrong:#292c33;--glassSoft:#1d1f24;--glassBorder:rgba(255,255,255,.14);--mesh:linear-gradient(180deg,#17181c,#1e2026 55%,#141519)}
+body{background:var(--mesh)}
+html[data-theme="slate"] header,html[data-theme="sand"] header,html[data-theme="sage"] header,html[data-theme="lilac"] header{background:rgba(255,255,255,.95)}
+html[data-theme="graphite"] header{background:rgba(23,24,28,.95)}
+html[data-theme="graphite"] .brand,html[data-theme="graphite"] .headProfile,html[data-theme="graphite"] .secTitle{color:#fff}
+html[data-theme="graphite"] .pillBtn,html[data-theme="graphite"] #burger{background:#292c33;color:#f2f3f5}
+html[data-theme="graphite"] .badge{background:#2e313a;color:#d7dae1}
+html[data-theme="graphite"] .btn.ghost{background:transparent;color:#ff9db0}
+html[data-theme="graphite"] .rowNav>a:hover,html[data-theme="graphite"] .rowMore>a:hover{background:#2e313a;color:#ff9db0}
+html[data-theme="slate"] .hero{background:linear-gradient(128deg,#334155,#475569 55%,#7d0a20)}
+html[data-theme="sand"] .hero{background:linear-gradient(128deg,#57534e,#78716c 55%,#8c0a20)}
+html[data-theme="sage"] .hero{background:linear-gradient(128deg,#36594a,#4d7a63 55%,#7d0a20)}
+html[data-theme="lilac"] .hero{background:linear-gradient(128deg,#4c4370,#6d5fa3 55%,#7d0a20)}
+html[data-theme="graphite"] .hero{background:linear-gradient(128deg,#101114,#26282f 55%,#7d0a20)}
+html[data-theme="slate"] footer{background:linear-gradient(180deg,#334155,#1e293b)}
+html[data-theme="sand"] footer{background:linear-gradient(180deg,#57534e,#292524)}
+html[data-theme="sage"] footer{background:linear-gradient(180deg,#36594a,#1d3329)}
+html[data-theme="lilac"] footer{background:linear-gradient(180deg,#4c4370,#2b2547)}
+html[data-theme="graphite"] footer{background:linear-gradient(180deg,#1d1f24,#0e0f12)}
+.themeWrap{position:relative}
+#themePanel{position:absolute;right:0;top:calc(100% + 10px);z-index:400;width:250px;padding:14px;border-radius:18px;background:var(--glassStrong);color:var(--text);border:1px solid var(--glassBorder);box-shadow:var(--shadowLg)}
+#themePanel[hidden]{display:none}
+#themePanel h4{margin:0 0 10px;font-size:1rem}
+.themeGrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.themeOpt{display:flex;align-items:center;gap:8px;padding:9px 10px;border-radius:12px;border:1.5px solid var(--line);background:var(--glassSoft);color:var(--text);font:inherit;font-weight:700;font-size:.9rem;cursor:pointer;text-align:left}
+.themeOpt .sw{width:22px;height:22px;border-radius:50%;flex:0 0 22px;border:1px solid rgba(0,0,0,.15)}
+.themeOpt.sel{border-color:#c8102e;box-shadow:0 0 0 2px rgba(200,16,46,.18)}
+.visStatus{display:flex;align-items:center;gap:12px;padding:16px;border-radius:16px;font-size:1.15rem;font-weight:900;margin:12px 0}
+.visStatus.public{background:#e6f6ee;color:#0b6b47;border:2px solid #12805c}
+.visStatus.private{background:#fdecec;color:#9c0d24;border:2px solid #c8102e}
+.visStatus .dot{width:16px;height:16px;border-radius:50%;flex:0 0 16px}
+.visStatus.public .dot{background:#12805c;box-shadow:0 0 0 5px rgba(18,128,92,.18)}
+.visStatus.private .dot{background:#c8102e;box-shadow:0 0 0 5px rgba(200,16,46,.16)}
+button[disabled].visCurrent{opacity:.55;cursor:not-allowed;transform:none!important}
+.photoThumbs{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}
+.photoThumbs figure{margin:0;position:relative}
+.photoThumbs img{width:92px;height:92px;object-fit:cover;border-radius:14px;border:1px solid var(--line)}
+.photoThumbs button{position:absolute;top:4px;right:4px;width:26px;height:26px;border-radius:50%;border:0;background:#c8102e;color:#fff;cursor:pointer;font-weight:900}
+.bcMaker{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+@media(max-width:860px){.bcMaker{grid-template-columns:1fr}}
+#bcPreview{width:100%;max-width:360px;height:auto;aspect-ratio:4/5;border-radius:20px;box-shadow:var(--shadowLg);background:#fff5f6}
+.schedBadge{background:#fff3cd!important;color:#7a5b00!important;border-color:#e5c15c!important}
+@media(max-width:768px){html[data-theme="slate"] body,html[data-theme="sand"] body,html[data-theme="sage"] body,html[data-theme="lilac"] body,html[data-theme="graphite"] body{background:var(--mesh)}}
 </style>
 </head>
 <body class="maintenance">
@@ -945,7 +994,7 @@ html[data-theme="dark"]{--mesh:linear-gradient(180deg,#081426,#0b1e3a 55%,#08142
 <a class="headProfile" id="headProfile" href="#/me"><span class="av" id="headAvatar">👤</span><span class="nm" id="headName"></span></a>
 <button class="pillBtn headLogoutBtn" id="headLogoutBtn" type="button" data-i18n="logout">লগআউট</button>
 <button class="pillBtn" id="langBtn" type="button" aria-label="Language">EN</button>
-<button class="pillBtn" id="themeBtn" type="button">🌙</button>
+<span class="themeWrap"><button class="pillBtn" id="themeBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="themePanel">🎨</button><span id="themePanel" hidden role="dialog" aria-label="Theme"><h4 data-i18n="themePick">থিম বেছে নিন</h4><span class="themeGrid" id="themeGrid"></span></span></span>
 <button id="burger" type="button" aria-label="Menu" aria-controls="mobileNav" aria-expanded="false">☰</button>
 </div>
 </div>
@@ -965,7 +1014,6 @@ html[data-theme="dark"]{--mesh:linear-gradient(180deg,#081426,#0b1e3a 55%,#08142
 <a href="#/bloodbanks" data-route="bloodbanks" data-i18n="navBloodBanks">ব্লাড ব্যাংক</a>
 <a href="#/bloodcard" data-route="bloodcard" data-i18n="navBloodCard">ব্লাড কার্ড</a>
 <a href="#/thalassemia" data-route="thalassemia" data-i18n="navThalassemia">থ্যালাসেমিয়া</a>
-<a href="#/volunteers" data-route="volunteers" data-i18n="navVolunteers">ভলান্টিয়ার</a>
 <a href="#/partners" data-route="partners" data-i18n="navPartners">সহযোগী সংগঠন</a>
 <a href="#/blog" data-route="blog" data-vis="showBlog" data-i18n="navBlog">ব্লগ</a>
 </div>
@@ -986,7 +1034,6 @@ html[data-theme="dark"]{--mesh:linear-gradient(180deg,#081426,#0b1e3a 55%,#08142
 <a href="#/bloodbanks" data-route="bloodbanks" data-i18n="navBloodBanks">ব্লাড ব্যাংক</a>
 <a href="#/bloodcard" data-route="bloodcard" data-i18n="navBloodCard">🪪 ব্লাড কার্ড</a>
 <a href="#/thalassemia" data-route="thalassemia" data-i18n="navThalassemia">থ্যালাসেমিয়া</a>
-<a href="#/volunteers" data-route="volunteers" data-i18n="navVolunteers">ভলান্টিয়ার</a>
 <a href="#/partners" data-route="partners" data-i18n="navPartners">সহযোগী সংগঠন</a>
 <a href="#/blog" data-route="blog" data-vis="showBlog" data-i18n="navBlog">ব্লগ</a>
 <a href="#/admin" data-route="admin" class="adminNav" style="display:none" data-i18n="adminH">অ্যাডমিন প্যানেল</a>
@@ -1327,7 +1374,23 @@ html[data-theme="dark"]{--mesh:linear-gradient(180deg,#081426,#0b1e3a 55%,#08142
 <div class="pageHead"><span class="kicker" data-i18n="navBloodCard">ব্লাড কার্ড</span>
 <h2 data-i18n="bloodCardH">CBF ব্লাড কার্ড</h2>
 <p class="sub" data-i18n="bloodCardSub">আপনার পরিচয়, রক্তের গ্রুপ ও ভলান্টিয়ার আইডি এক কার্ডে — জরুরি মুহূর্তে দ্রুত পরিচয় ও যোগাযোগের জন্য।</p></div>
-<div class="bloodCardMock"><div class="bcTop"><img src="logo.jpg" alt=""><div><b data-i18n="orgName">চট্টগ্রাম ব্লাড ফাউন্ডেশন</b><div class="small">CHATTOGRAM BLOOD FOUNDATION · CBF</div></div><div class="bcGroup" style="margin-left:auto">🩸</div></div>
+<div class="card" style="margin-bottom:20px"><h3>🪪 <span data-i18n="bcMakerT">নিজের ব্লাড কার্ড বানান</span></h3>
+<p class="muted" data-i18n="bcMakerSub">তথ্য বসান, পছন্দের থিম বেছে নিন — লাইভ প্রিভিউ দেখে PNG ডাউনলোড করুন। সবার জন্য খোলা।</p>
+<div class="bcMaker"><div>
+<div class="row"><div class="field"><label for="bcName" data-i18n="peName">নাম</label><input id="bcName" maxlength="80"></div>
+<div class="field"><label for="bcRole" data-i18n="peRole">পদবী</label><input id="bcRole" maxlength="80"></div>
+<div class="field"><label for="bcBlood" data-i18n="peBlood">রক্তের গ্রুপ</label><select id="bcBlood"><option value="">—</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option><option>O+</option><option>O-</option></select></div>
+<div class="field"><label for="bcPhone" data-i18n="pePhone">মোবাইল নম্বর</label><input id="bcPhone" inputmode="tel" maxlength="14"></div>
+<div class="field"><label for="bcArea" data-i18n="bcArea">এলাকা / থানা</label><input id="bcArea" maxlength="120"></div>
+<div class="field"><label for="bcLast" data-i18n="peLast">শেষ রক্তদানের তারিখ ও সাল</label><input id="bcLast" type="date"></div></div>
+<label for="bcPhotoFile" data-i18n="pePhoto">ছবি (পাসপোর্ট সাইজ)</label>
+<p class="row"><input type="file" id="bcPhotoFile" accept="image/*"></p>
+<p class="row"><button type="button" class="btn navy sm" id="bcDownload" data-i18n="pcDownload">⬇️ ফটোকার্ড ডাউনলোড (PNG)</button></p>
+</div><div class="pcPreviewWrap"><p style="margin:0;font-weight:900" data-i18n="pcDesign">🎨 ফটোকার্ডের ডিজাইন বেছে নিন</p>
+<div class="pcDesigns" id="bcDesigns"></div>
+<canvas id="bcPreview" width="540" height="675"></canvas>
+<p class="muted small" data-i18n="pcLive">লাইভ প্রিভিউ — তথ্য বদলালেই কার্ড বদলে যাবে</p></div></div></div>
+<div class="bloodCardMock" hidden><div class="bcTop"><img src="logo.jpg" alt=""><div><b data-i18n="orgName">চট্টগ্রাম ব্লাড ফাউন্ডেশন</b><div class="small">CHATTOGRAM BLOOD FOUNDATION · CBF</div></div><div class="bcGroup" style="margin-left:auto">🩸</div></div>
 <p style="margin:18px 0 4px" data-i18n="bloodCardMockName">আপনার নাম</p>
 <p class="small" style="margin:0;opacity:.92"><span data-i18n="pcBlood">রক্তের গ্রুপ</span> · <span data-i18n="volIdLbl">ভলান্টিয়ার আইডি</span> · CBF-২০০১</p>
 <p class="small" style="margin:14px 0 0;opacity:.92" data-i18n="slogan">রক্তদানে আমরা গর্বিত, মানবতায় আমরা ঐক্যবদ্ধ</p></div>
@@ -1358,9 +1421,9 @@ html[data-theme="dark"]{--mesh:linear-gradient(180deg,#081426,#0b1e3a 55%,#08142
 
 <!-- ============ VOLUNTEERS (v71) ============ -->
 <section class="page" id="page-volunteers"><div class="wrap">
-<div class="pageHead"><span class="kicker" data-i18n="navVolunteers">ভলান্টিয়ার</span>
-<h2 data-i18n="volH">আমাদের ভলান্টিয়ার</h2>
-<p class="sub" data-i18n="volSub">কমিটি ও যাচাইকৃত সদস্য/রক্তদাতারা — প্রোফাইলে চাপ দিলেই বিস্তারিত দেখা যাবে। নারী দাতার নম্বর প্রকাশ করা হয় না।</p></div>
+<div class="pageHead"><span class="kicker" data-i18n="navTeam">কমিটি</span>
+<h2 data-i18n="volCommitteeH">আমাদের কমিটি</h2>
+<p class="sub" data-i18n="volCommitteeSub">কমিটির সদস্যরা — প্রোফাইলে চাপ দিলেই বিস্তারিত দেখা যাবে।</p></div>
 <div id="volList" class="donorGrid"><div class="skel"></div><div class="skel"></div><div class="skel"></div></div>
 </div></section>
 
@@ -2030,6 +2093,10 @@ Object.assign(T.bn,{all:"সব",footLegal:"নীতি ও শর্ত",priva
 Object.assign(T.bn,{navMore:"আরও",navMenuShow:"মেনু দেখান",navMenuHide:"মেনু লুকান",navMyRequests:"আমার অনুরোধ",myReqH:"রক্তের অনুরোধ",myReqSub:"আপনার কাছে আসা অনুরোধ গ্রহণ/বাতিল করুন এবং নিজের পাঠানো অনুরোধের অবস্থা দেখুন",drTitle:"রক্তের অনুরোধ পাঠান",drName:"আপনার নাম",drPhone:"আপনার মোবাইল নম্বর",drHospital:"হাসপাতাল / জায়গা",drDate:"কবে লাগবে",drMsg:"বার্তা (ঐচ্ছিক)",drNote:"অনুরোধটি দাতা/কমিটি সদস্য ও স্টাফ দেখতে পাবেন। গ্রহণ করলে আপনার নম্বরে যোগাযোগ করা হবে।",drSend:"অনুরোধ পাঠান",drBtn:"🩸 অনুরোধ পাঠান",drLogin:"অনুরোধ পাঠাতে আগে লগইন করুন।",drNeed:"নাম, সঠিক মোবাইল নম্বর ও হাসপাতাল/জায়গা দিন।",drDone:"✅ অনুরোধ পাঠানো হয়েছে। দাতা গ্রহণ করলেই এখানে দেখতে পাবেন।",drFail:"অনুরোধ পাঠানো যায়নি। আবার চেষ্টা করুন।",drIncoming:"📥 আমার কাছে আসা অনুরোধ",drSent:"📤 আমার পাঠানো অনুরোধ",drNoneIn:"এখনো কোনো অনুরোধ আসেনি।",drNoneSent:"আপনি এখনো কোনো অনুরোধ পাঠাননি।",drAccept:"✅ গ্রহণ করুন",drDecline:"❌ বাতিল করুন",drCancelReq:"অনুরোধ বাতিল করুন",drPending:"অপেক্ষায়",drAccepted:"গ্রহণ করা হয়েছে",drDeclined:"বাতিল করা হয়েছে",drCancelled:"বাতিল",drExpired:"মেয়াদ শেষ",drTo:"যাঁকে পাঠানো হয়েছে",drFrom:"যিনি পাঠিয়েছেন",drAcceptedOk:"✅ অনুরোধ গ্রহণ করা হয়েছে।",drDeclinedOk:"অনুরোধ বাতিল করা হয়েছে।",drStaffNote:"স্টাফ হিসেবে সব অনুরোধ দেখতে পাচ্ছেন — দাতার সঙ্গে কথা বলে গ্রহণ/বাতিল করতে পারবেন।",tabDonorReqs:"🩸 দাতা অনুরোধ",mpTitle:"✍️ পোস্ট করুন",mpSub:"সদস্যের পোস্ট স্টাফ অনুমোদনের পর প্রকাশ হবে। স্টাফ সরাসরি ইভেন্ট/নোটিশ প্রকাশ করতে পারবেন।",mpLogin:"পোস্ট করতে আগে লগইন করুন।",mpNeed:"শিরোনাম ও ক্যাপশন/বিবরণ দিন।",mpDone:"✅ পোস্ট পাঠানো হয়েছে — স্টাফ অনুমোদনের পর প্রকাশ হবে।",mpDoneStaff:"✅ পোস্ট সরাসরি প্রকাশ হয়েছে।",mpFail:"পোস্ট পাঠানো যায়নি। আবার চেষ্টা করুন।",mpSubmit:"অনুমোদনের জন্য পাঠান",mpSubmitStaff:"সরাসরি প্রকাশ করুন",mpMine:"আমার পোস্ট",mpPending:"অনুমোদনের অপেক্ষায়",mpApproved:"প্রকাশিত",mpRejected:"বাতিল",mpApprove:"✅ অনুমোদন ও প্রকাশ",mpReject:"❌ বাতিল",mpPendingT:"সদস্যের পোস্ট — অনুমোদনের অপেক্ষায়",mpNone:"অনুমোদনের অপেক্ষায় কোনো সদস্য পোস্ট নেই।",mpAnnounce:"📢 Announce/Highlight করে প্রকাশ করুন",authorMember:"সদস্য",authorStaff:"স্টাফ",pcLive:"লাইভ প্রিভিউ — তথ্য বদলালেই কার্ড বদলে যাবে",peArea:"এলাকা",placeMismatch:"জেলা ও বিভাগ মিলছে না — ঠিক করে আবার চেষ্টা করুন।",mDivision:"বিভাগ (পাবলিক)",mDistrict:"জেলা (পাবলিক)",mUpazila:"উপজেলা / থানা (পাবলিক)",cancel:"বাতিল"});
 Object.assign(T.en,{all:"All",footLegal:"Policy & Terms",privacyTerms:"Privacy Policy & Terms",verifyMember:"Verify a Member",verifySub:"Scan the QR code on a member card or enter a volunteer ID (e.g. CBF-2001) to verify.",verifyBtn2:"Verify",verifyOk:"✅ Verified active member",verifyBad:"❌ This number was not found or the membership has been cancelled",verifyNeed:"Please enter a volunteer ID.",consentTerms:"I agree to the Privacy Policy and Terms",readTerms:"Read",needTerms:"Please tick that you agree to the Privacy Policy and Terms.",dupPhone:"A registration already exists with this phone number; please log in",fUrgency:"Urgency level",urgCritical:"🔴 Extremely urgent (within a few hours)",urgToday:"🟠 Within today",urgPlanned:"🔵 Scheduled / tomorrow",fAreaThana:"Thana / Area",allAreas:"All areas",phAreaThana:"e.g. Agrabad, Chawkbazar",fHospitalSearch:"Search hospital",phHospitalSearch:"Type a hospital name",reqGot:"✅ Blood received",reqExpired:"Expired",reqDoneT:"Completed / expired requests",closeGreen:"✅ Blood received / Close",viaCbfQ:"Was the blood arranged through our organisation?\n\nOK = Yes, through CBF\nCancel = No, another way",myUrgentT:"My Urgent Requests",nextDonate:"You can donate again on: {date} ({n} days left)",restProgress:"Rest progress: {done}/{total} days",memberCardT:"Digital Member Card",memberCardDl:"Download Member Card PNG",certDl2:"Download Certificate",joinedLbl:"Joined",helplineLbl:"Emergency helpline",donationCountLbl:"Total donations",reportT:"Report",reportReason:"Reason",repFake:"Fake or false request",repMoney:"Money demanded for blood",repWrongPhone:"Wrong or switched-off phone number",repMisconduct:"Misconduct",reportNote:"Short comment (optional)",reportDone:"✅ Report sent. Thank you.",reportFail:"Report could not be sent. Please try again.",tabLogs:"Activity Log",logActor:"Admin",logAction:"Action",logTarget:"Target",logDetail:"Detail",logTime:"Time",logNone:"No logs yet.",logSearchPh:"Search name / email / action",reportsT:"🚩 Reports",reportCount:"{n} reports",aboutHowT:"How We Work",aboutHow1:"The patient's family posts a request or searches the donor list.",aboutHow2:"Our team verifies the request and matches a ready, suitable donor.",aboutHow3:"The donor gives blood at the hospital; the request is then closed and records updated.",aboutHow4:"Every service is completely free — money for blood is strictly forbidden.",leadershipT:"Leadership",fSubject:"Subject",subBlood:"Blood needed",subMember:"Membership",subComplaint:"Complaint",subSuggestion:"Suggestion"});
 Object.assign(T.en,{navMore:"More",navMenuShow:"Show menu",navMenuHide:"Hide menu",navMyRequests:"My Requests",myReqH:"Blood Requests",myReqSub:"Accept or decline requests sent to you and see the status of requests you sent",drTitle:"Send a Blood Request",drName:"Your name",drPhone:"Your mobile number",drHospital:"Hospital / place",drDate:"When is it needed",drMsg:"Message (optional)",drNote:"The donor/committee member and staff will see this request. If accepted, you will be contacted on your number.",drSend:"Send Request",drBtn:"🩸 Send Request",drLogin:"Please log in first to send a request.",drNeed:"Please give your name, a valid mobile number and the hospital/place.",drDone:"✅ Request sent. You will see here when the donor accepts.",drFail:"Request could not be sent. Please try again.",drIncoming:"📥 Requests to Me",drSent:"📤 Requests I Sent",drNoneIn:"No requests have come to you yet.",drNoneSent:"You have not sent any request yet.",drAccept:"✅ Accept",drDecline:"❌ Decline",drCancelReq:"Cancel request",drPending:"Pending",drAccepted:"Accepted",drDeclined:"Declined",drCancelled:"Cancelled",drExpired:"Expired",drTo:"Sent to",drFrom:"Sent by",drAcceptedOk:"✅ Request accepted.",drDeclinedOk:"Request declined.",drStaffNote:"As staff you can see every request — talk to the donor, then accept or decline.",tabDonorReqs:"🩸 Donor Requests",mpTitle:"✍️ Make a Post",mpSub:"Member posts are published after staff approval. Staff can publish events/notices directly.",mpLogin:"Please log in first to post.",mpNeed:"Please give a title and caption/description.",mpDone:"✅ Post sent — it will be published after staff approval.",mpDoneStaff:"✅ Post published directly.",mpFail:"Post could not be sent. Please try again.",mpSubmit:"Send for Approval",mpSubmitStaff:"Publish Directly",mpMine:"My Posts",mpPending:"Awaiting approval",mpApproved:"Published",mpRejected:"Rejected",mpApprove:"✅ Approve & Publish",mpReject:"❌ Reject",mpPendingT:"Member Posts — Awaiting Approval",mpNone:"No member posts are awaiting approval.",mpAnnounce:"📢 Publish with Announce/Highlight",authorMember:"Member",authorStaff:"Staff",pcLive:"Live preview — the card updates as you type",peArea:"Area",placeMismatch:"District and division do not match — please fix and try again.",mDivision:"Division (public)",mDistrict:"District (public)",mUpazila:"Upazila / Thana (public)",cancel:"Cancel"});
+Object.assign(T.bn,{themePick:"থিম বেছে নিন",themeLight:"সাদা",themeDark:"ডার্ক নেভি",themeSlate:"ধূসর নীল",themeSand:"বালি",themeSage:"হালকা সবুজ",themeLilac:"হালকা বেগুনি",themeGraphite:"গ্রাফাইট",visNowPublic:"এখন ওয়েবসাইট পাবলিক আছে — সবাই দেখতে পারছেন",visNowPrivate:"এখন ওয়েবসাইট প্রাইভেট আছে — সাধারণ মানুষ দেখতে পারছেন না",visCurrent:"বর্তমান অবস্থা",evSchedule:"শিডিউল (পরে প্রকাশ, ঐচ্ছিক)",evScheduleHint:"ফাঁকা রাখলে এখনই প্রকাশ হবে। ভবিষ্যতের তারিখ-সময় দিলে ওই সময়ের আগে পোস্টটি সাধারণ মানুষ দেখতে পাবেন না।",evPhotoUpload:"ছবি সরাসরি আপলোড করুন (সর্বোচ্চ ৪টি)",evPhotoHint:"ফোন/কম্পিউটার থেকে ছবি বেছে নিন — লিংক লাগবে না। ছবি ছোট করে পোস্টের সঙ্গেই সংরক্ষণ হবে।",evPhotoTooBig:"ছবি অনেক বড় — ছোট ছবি দিন।",evScheduled:"⏰ শিডিউল করা",evAutoDate:"তারিখ অটো বসবে (যেদিন পোস্ট করবেন)",bcMakerT:"নিজের ব্লাড কার্ড বানান",bcMakerSub:"তথ্য বসান, পছন্দের থিম বেছে নিন — লাইভ প্রিভিউ দেখে PNG ডাউনলোড করুন। সবার জন্য খোলা।",bcArea:"এলাকা / থানা",volCommitteeH:"আমাদের কমিটি",volCommitteeSub:"কমিটির সদস্যরা — প্রোফাইলে চাপ দিলেই বিস্তারিত দেখা যাবে।",counterLoading:"লোড হচ্ছে…",counterFail:"সংখ্যা আনা যায়নি — ইন্টারনেট দেখুন"});
+Object.assign(T.en,{themePick:"Choose a theme",themeLight:"White",themeDark:"Dark Navy",themeSlate:"Slate",themeSand:"Sand",themeSage:"Sage",themeLilac:"Lilac",themeGraphite:"Graphite",visNowPublic:"The website is PUBLIC now — everyone can see it",visNowPrivate:"The website is PRIVATE now — the public cannot see it",visCurrent:"Current state",evSchedule:"Schedule (publish later, optional)",evScheduleHint:"Leave empty to publish now. With a future date-time, the public will not see this post before that time.",evPhotoUpload:"Upload photos directly (max 4)",evPhotoHint:"Pick photos from your phone/computer — no link needed. Photos are resized and saved with the post.",evPhotoTooBig:"Photo is too large — please use a smaller photo.",evScheduled:"⏰ Scheduled",evAutoDate:"Date is set automatically (the day you post)",bcMakerT:"Make your own blood card",bcMakerSub:"Fill in your details, pick a theme you like — check the live preview and download the PNG. Open to everyone.",bcArea:"Area / Thana",volCommitteeH:"Our Committee",volCommitteeSub:"Committee members — tap a profile for details.",counterLoading:"Loading…",counterFail:"Could not load the count — check your connection"});
+Object.assign(T.bn,{profName:"নাম",profProfession:"পেশা",profCommitteeStyle:"কমিটি স্টাইল / ব্যাজ",profId:"আইডি",profAddressFull:"ঠিকানা",mProfession:"পেশা (বাংলা, পাবলিক)",mProfessionEn:"পেশা (English, ঐচ্ছিক)",peProfession:"পেশা",badgeStyleCommittee:"লাল মুকুট ব্যাজ — কমিটি",badgeStyleMember:"লাল ব্যাজ — যাচাইকৃত সদস্য",badgeStyleBlue:"নীল ব্যাজ — যাচাইকৃত সদস্য",badgeStyleNone:"ব্যাজ নেই",profVisitorsAll:"সব প্রোফাইল ভিজিটর"});
+Object.assign(T.en,{profName:"Name",profProfession:"Profession",profCommitteeStyle:"Committee Style / Badge",profId:"ID",profAddressFull:"Address",mProfession:"Profession (Bangla, public)",mProfessionEn:"Profession (English, optional)",peProfession:"Profession",badgeStyleCommittee:"Red crown badge — Committee",badgeStyleMember:"Red badge — Verified member",badgeStyleBlue:"Blue badge — Verified member",badgeStyleNone:"No badge",profVisitorsAll:"All Profile Visitors"});
 const ROUTES=["home","me","donors","myrequests","urgent","join","about","team","profile","events","contact","bloodbanks","bloodcard","thalassemia","volunteers","partners","blog","privacy","verify","admin","maintenance"];
 /* v41+v55 MAINTENANCE / PRIVATE MODE: public visitors only see Coming Soon.
    Admin/mod (role) bypass after login so corrections can continue.
@@ -2092,11 +2159,20 @@ $("rowMore").addEventListener("click",e=>{if(e.target.closest("a")){$("rowMore")
 /* v81: burger (three lines) contains every option once; profile/login stays on top */
 
 /* ================= Theme & language ================= */
+/* v87: several neutral themes, selectable, remembered on this device */
+const SITE_THEMES=[["light","themeLight","linear-gradient(135deg,#ffffff,#e2e8f0)"],["slate","themeSlate","linear-gradient(135deg,#64748b,#334155)"],["sand","themeSand","linear-gradient(135deg,#e7dcc8,#a89a7d)"],["sage","themeSage","linear-gradient(135deg,#b7d3c0,#4d7a63)"],["lilac","themeLilac","linear-gradient(135deg,#d6cdee,#6d5fa3)"],["dark","themeDark","linear-gradient(135deg,#123a7d,#0a1428)"],["graphite","themeGraphite","linear-gradient(135deg,#3a3d45,#141519)"]];
 const savedTheme=localStorage.getItem("cbf-theme");
-if(savedTheme)document.documentElement.dataset.theme=savedTheme;
-const syncThemeBtn=()=>$("themeBtn").textContent=document.documentElement.dataset.theme==="dark"?"☀️":"🌙";
-syncThemeBtn();
-$("themeBtn").onclick=()=>{const th=document.documentElement.dataset.theme==="dark"?"light":"dark";document.documentElement.dataset.theme=th;localStorage.setItem("cbf-theme",th);syncThemeBtn()};
+if(SITE_THEMES.some(x=>x[0]===savedTheme))document.documentElement.dataset.theme=savedTheme;
+function renderThemePanel(){const g=$("themeGrid");if(!g)return;const cur=document.documentElement.dataset.theme||"light";
+ g.innerHTML=SITE_THEMES.map(([id,k,sw])=>`<button type="button" class="themeOpt${id===cur?" sel":""}" data-site-theme="${id}" aria-pressed="${id===cur}"><span class="sw" style="background:${sw}"></span>${t(k)}</button>`).join("");
+ g.querySelectorAll("[data-site-theme]").forEach(b=>b.onclick=()=>{document.documentElement.dataset.theme=b.dataset.siteTheme;
+  try{localStorage.setItem("cbf-theme",b.dataset.siteTheme)}catch(e){}renderThemePanel()})}
+renderThemePanel();
+$("themeBtn").onclick=e=>{e.stopPropagation();const p=$("themePanel");p.hidden=!p.hidden;
+ $("themeBtn").setAttribute("aria-expanded",String(!p.hidden));if(!p.hidden)renderThemePanel()};
+document.addEventListener("click",e=>{const p=$("themePanel");
+ if(p&&!p.hidden&&!e.target.closest(".themeWrap")){p.hidden=true;$("themeBtn").setAttribute("aria-expanded","false")}});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){$("themePanel").hidden=true}});
 $("yearNow").textContent=new Date().getFullYear();
 
 function fill(id,items,keepFirst){const el=$(id);const first=keepFirst?el.querySelector("option").outerHTML:"";
@@ -2131,8 +2207,8 @@ function applyLang(){
  document.querySelectorAll("[data-i18n-title]").forEach(el=>el.title=t(el.dataset.i18nTitle));
  document.querySelectorAll("[data-i18n-ph]").forEach(el=>el.placeholder=t(el.dataset.i18nPh));
  $("langBtn").textContent=lang==="bn"?"EN":"বাংলা";$("yearNow").textContent=num(new Date().getFullYear());
- buildDropdowns();renderSettings();renderStats(false);renderDonors();renderRequests();renderTeam();renderProfile();if(currentRoute==="me")renderMyProfile();renderEvents();renderBloodBanks();renderVolunteers();renderPartners();renderBlog();renderMemberPostForms();if(currentRoute==="privacy")renderLegal();if(currentRoute==="verify")renderVerify();if(currentRoute==="about")renderLeaders();if(currentRoute==="myrequests")renderMyRequests();setSideNav($("mobileNav").classList.contains("open"));
- if(role){startCounterListeners();buildAdminTabs()}
+ buildDropdowns();renderThemePanel();renderSettings();renderStats(false);renderDonors();renderRequests();renderTeam();renderProfile();if(currentRoute==="me")renderMyProfile();renderEvents();renderBloodBanks();renderVolunteers();renderBloodCard();renderPartners();renderBlog();renderMemberPostForms();if(currentRoute==="privacy")renderLegal();if(currentRoute==="verify")renderVerify();if(currentRoute==="about")renderLeaders();if(currentRoute==="myrequests")renderMyRequests();setSideNav($("mobileNav").classList.contains("open"));
+ if(role){initPresence();startCounterListeners();renderVisitorStats();buildAdminTabs()}
  try{renderAuthUI(currentUser)}catch(e){}
  route();
 }
@@ -2234,15 +2310,15 @@ let presenceMod=null,presenceDb=null,counterUnsubs=[];
 function renderVisitorStats(){
  const v=$("stVisitors"),o=$("stOnline");if(!v||!o)return;
  if(!role){v.textContent="—";o.textContent="—";return}
- if(statsCache.visitors!==undefined)v.textContent=num(statsCache.visitors);
- if(statsCache.online!==undefined)o.textContent=num(statsCache.online);
+ v.textContent=statsCache.visitors!==undefined?num(statsCache.visitors):t("counterLoading");
+ o.textContent=statsCache.online!==undefined?num(statsCache.online):t("counterLoading");
 }
 function startCounterListeners(){
  if(!role||!presenceMod||!presenceDb||counterUnsubs.length)return;
  const m=presenceMod,rtdb=presenceDb;
  counterUnsubs.push(
-  m.onValue(m.ref(rtdb,"onlineUsers"),snap=>{statsCache.online=snap.size||0;renderVisitorStats()}),
-  m.onValue(m.ref(rtdb,"visits/total"),snap=>{statsCache.visitors=snap.val()||0;renderVisitorStats()})
+  m.onValue(m.ref(rtdb,"onlineUsers"),snap=>{statsCache.online=snap.size||0;renderVisitorStats()},()=>{statsCache.online=t("counterFail");renderVisitorStats()}),
+  m.onValue(m.ref(rtdb,"visits/total"),snap=>{statsCache.visitors=snap.val()||0;renderVisitorStats()},()=>{statsCache.visitors=t("counterFail");renderVisitorStats()})
  );
 }
 function stopCounterListeners(){
@@ -2285,6 +2361,7 @@ async function initPresence(){
 
 /* ================= Verified badges ================= */
 const vBadge=(kind,size)=>{const gold=kind==="committee",blue=kind==="blue";const s=size||16;if(gold)return `<span class="vBadge gold" title="${t("committeeMember")}" role="img" aria-label="${t("committeeMember")}"><img src="badge-red.png" width="20" height="20" alt="" aria-hidden="true" loading="lazy"></span>`;if(!blue)return `<span class="vBadge" title="${t("verifiedMember")}" role="img" aria-label="${t("verifiedMember")}"><img src="badge-member.png" width="20" height="20" alt="" aria-hidden="true" loading="lazy"></span>`;return `<span class="vBadge blue" title="${t("verifiedMember")}" role="img" aria-label="${t("verifiedMember")}"><svg width="${s}" height="${s}" viewBox="0 0 24 24" aria-hidden="true"><path fill="#1d9bf0" stroke="#0f6fb8" stroke-width=".7" d="M12.00 0.70C13.07 0.70 14.09 1.80 15.20 2.16C16.31 2.52 17.78 2.23 18.64 2.86C19.50 3.48 19.69 4.97 20.37 5.92C21.06 6.86 22.42 7.49 22.75 8.51C23.08 9.52 22.35 10.84 22.35 12.00C22.35 13.16 23.08 14.48 22.75 15.49C22.42 16.51 21.06 17.14 20.37 18.08C19.69 19.03 19.50 20.52 18.64 21.14C17.78 21.77 16.31 21.48 15.20 21.84C14.09 22.20 13.07 23.30 12.00 23.30C10.93 23.30 9.91 22.20 8.80 21.84C7.69 21.48 6.22 21.77 5.36 21.14C4.50 20.52 4.31 19.03 3.63 18.08C2.94 17.14 1.58 16.51 1.25 15.49C0.92 14.48 1.65 13.16 1.65 12.00C1.65 10.84 0.92 9.52 1.25 8.51C1.58 7.49 2.94 6.86 3.63 5.92C4.31 4.97 4.50 3.48 5.36 2.86C6.22 2.23 7.69 2.52 8.80 2.16C9.91 1.80 10.93 0.70 12.00 0.70Z"/><path fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M7.6 12.4l2.9 2.9 5.9-6.1"/></svg></span>`};
+const badgeStyleLabel=b=>t(b==="none"?"badgeStyleNone":b==="member"?"badgeStyleMember":b==="blue"?"badgeStyleBlue":"badgeStyleCommittee");
 /* ================= Donors ================= */
 function restDays(d){return d&&d.gender==="f"?120:90}
 function donorReady(d){const total=restDays(d);if(!d.last)return{ready:true,left:0,total,done:total,next:""};
@@ -2320,27 +2397,28 @@ function renderDonors(){
  const qDigits=qRaw.replace(/\D/g,"");
  const qId=qRaw.replace(/[\s-]/g,"");
  const phoneOk=ph=>{if(!qDigits||qDigits.length<3)return false;const p=normPhone(ph||"");return !!p&&p.includes(qDigits.replace(/^880(?=1)/,"0"))};
- const qOk=(name,nameEn,phone,vid)=>{
+ const qOk=(name,nameEn,phone,vid,group)=>{
   if(!qRaw)return true;
   if(String(name||"").toLowerCase().includes(qRaw))return true;
   if(nameEn&&String(nameEn).toLowerCase().includes(qRaw))return true;
   if(vid&&String(vid).toLowerCase().replace(/[\s-]/g,"").includes(qId))return true;
   if(vid&&qDigits&&String(vid).replace(/\D/g,"")===qDigits)return true;
+  if(group&&qRaw.replace(/\s/g,"")===String(group).toLowerCase())return true;
   return phoneOk(phone)};
  const groupOk=grp=>!g||grp===g||(compat&&COMPAT[grp]&&COMPAT[grp].includes(g));
  const donors=allDonors.filter(x=>groupOk(x.group)&&placeMatches(x,v,d,u)
   &&(!stype||(stype==="blood"?!x.platelet:stype==="platelet"?!!x.platelet:plateletReady(x).ready))
   &&(!av||(av==="ready")===donorReady(x).ready)
-  &&qOk([x.name,placeSearchText(x)].filter(Boolean).join(" "),"",x.phone,x.volunteerId))
+  &&qOk([x.name,x.group,placeSearchText(x)].filter(Boolean).join(" "),"",x.phone,x.volunteerId,x.group))
   .sort((x,y)=>(((stype==="platelet"||stype==="plateletReady")?plateletReady(y).ready:donorReady(y).ready)-((stype==="platelet"||stype==="plateletReady")?plateletReady(x).ready:donorReady(x).ready))||String(x.name).localeCompare(String(y.name),"bn"));
  /* Committee in the same list (public docs only; private volunteer ID
     was stripped in loadTeam and is never searched or shown here).
     Every filter is optional and any combination works (AND): committee
     matches an area filter only when its public area text contains it. */
  const team=teamDisplayList(typeof allTeam!=="undefined"?allTeam:[])
-  .filter(m=>{if(av||stype)return false; /* readiness unknown for committee */
+  .filter(m=>{if(stype==="platelet"||stype==="plateletReady")return false;
    return placeMatches(m,v,d,u)&&groupOk(m.bloodGroup||"")
-    &&qOk([m.name,placeSearchText(m)].filter(Boolean).join(" "),m.nameEn,m.phone,"")})
+    &&qOk([m.name,m.role,m.bloodGroup,placeSearchText(m)].filter(Boolean).join(" "),m.nameEn,m.phone,"",m.bloodGroup)})
   ;
  const donorCard=x=>{
   const r=donorReady(x);const pr=plateletReady(x);
@@ -2598,7 +2676,7 @@ const TEAM_FALLBACK=[
 {id:"fb-arif",name:"আরিফ বিল্লাহ",nameEn:"Arif Billah",role:"সাধারণ সম্পাদক",roleEn:"General Secretary",phone:"01400433392",photo:"secretary.jpg",order:5,badge:"committee"},
 {id:"fb-shawon",name:"শাওন চৌধুরী রাসেল",nameEn:"Shawon Chowdhury Rasel",role:"সহ-সাধারণ সম্পাদক",roleEn:"Joint General Secretary",phone:"01830873472",photo:"shawon.jpg",order:6,badge:"committee"},
 {id:"fb-istiak",name:"ইশতিয়াক ইবনে ইলিয়াস",nameEn:"Istiak Ibn Elias",role:"সাংগঠনিক সম্পাদক",roleEn:"Organizational Secretary",phone:"01883636196",photo:"istiak.jpg",order:7,badge:"committee"},
-{id:"fb-alamin",name:"আল আমিন হাসান অনিক",nameEn:"Al Amin Hasan Anik",role:"সহ-সাংগঠনিক সম্পাদক",roleEn:"Assistant Organizational Secretary",phone:"01890249777",photo:"alamin.jpg",order:8,badge:"committee"},
+{id:"fb-alamin",name:"আল আমিন হাসান অনিক",nameEn:"Al Amin Hasan Anik",role:"সহ-সাংগঠনিক সম্পাদক",roleEn:"Assistant Organizational Secretary",phone:"01890249777",photo:"alamin.jpg",order:8,badge:"committee",bloodGroup:"O+",division:"চট্টগ্রাম",district:"চট্টগ্রাম",upazila:"বন্দর",area:"বন্দর, চট্টগ্রাম",areaEn:"Bandar, Chattogram",email:"alaminkhan46772@gmail.com",profession:"ওয়েব ডেভেলপার ও অ্যাপ ডেভেলপার",professionEn:"Web Developer & App Developer",cat:"কেন্দ্রীয় কার্যনির্বাহী কমিটি",catEn:"Central Executive Committee"},
 {id:"fb-imran",name:"ইমরান হোসেন নিশান",nameEn:"Imran Hossain Nishan",role:"অর্থ ও দপ্তর সম্পাদক",roleEn:"Finance & Office Secretary",phone:"01575700071",photo:"imran.jpg",order:9,badge:"committee"},
 {id:"fb-jannatul",name:"জান্নাতুল ফেরদৌস",nameEn:"Jannatul Ferdous",role:"রক্ত ব্যবস্থাপনা সম্পাদক",roleEn:"Blood Management Secretary",phone:"01878636169",photo:"jannatul.jpg",order:10,badge:"committee"},
 {id:"fb-sakib",name:"কাজী মোহাম্মদ শাকিব",nameEn:"Kazi Mohammad Sakib",role:"সহযোগী রক্ত ব্যবস্থাপনা সম্পাদক",roleEn:"Associate Blood Management Secretary",phone:"01958258112",photo:"sakib.jpg",order:11,badge:"committee"},
@@ -2629,7 +2707,7 @@ async function loadTeam(){
       broken card. */
    live.forEach(m=>{
     const f=TEAM_FALLBACK.find(x=>(m.phone&&x.phone===m.phone)||x.name===m.name||(m.nameEn&&x.nameEn===m.nameEn));
-    if(f)["name","nameEn","role","roleEn","phone","photo","badge","order"].forEach(k=>{if(!m[k]&&f[k])m[k]=f[k]});
+    if(f)["name","nameEn","role","roleEn","phone","photo","badge","order","bloodGroup","division","district","upazila","area","areaEn","email","profession","professionEn","cat","catEn"].forEach(k=>{if(!m[k]&&f[k])m[k]=f[k]});
    });
    allTeam=live;
   }
@@ -2696,9 +2774,9 @@ async function profileExtraHtml(type,id,ownerEmail,ownerPhone){
  let visitsHtml="",ratingHtml="";
  /* IP প্রোফাইলে নয় — Google Sheet-এর LoginIP ট্যাবে (সারি/তারিখ কলাম) */
  const canSeeVisits=isStaffRole()||(ownerEmail&&myEmail()===String(ownerEmail).toLowerCase());
- if(canSeeVisits){try{const sn=await getDocs(query(collection(db,"profileVisits"),where("targetId","==",String(id)),limit(50)));
-  const list=sn.docs.map(d=>d.data()).filter(v=>v.targetType===type).sort((a,b)=>(b.at||0)-(a.at||0)).slice(0,20);
-  visitsHtml=`<div class="card profDetails"><h3>${t("profVisits")} (${num(list.length)})</h3>`+
+ if(canSeeVisits){try{const sn=await getDocs(query(collection(db,"profileVisits"),where("targetId","==",String(id)),limit(500)));
+  const list=sn.docs.map(d=>d.data()).filter(v=>v.targetType===type).sort((a,b)=>(b.at||0)-(a.at||0));
+  visitsHtml=`<div class="card profDetails"><h3>👀 ${t("profVisitorsAll")} (${num(list.length)})</h3>`+
    (list.length?list.map(v=>`<div class="profRow"><b>${esc(v.viewerName||v.viewerEmail||t("profGuest"))}</b><span>${esc(v.viewerEmail||"")} · ${esc(new Date(v.at||0).toLocaleString())}</span></div>`).join("")
    :`<p class="muted">${t("profVisitsNone")}</p>`)+"</div>"}catch(e){}}
  try{const sn=await getDocs(query(collection(db,"profileRatings"),where("targetId","==",String(id)),limit(100)));
@@ -2750,6 +2828,7 @@ function profileEditHtml(p){
   <div class="row">
    <div class="field"><label for="peName">${t("peName")}</label><input id="peName" maxlength="80" value="${v("name")}"></div>
    <div class="field"><label for="peRole">${t("peRole")}</label><input id="peRole" maxlength="80" value="${v("role")}"></div>
+   <div class="field"><label for="peProfession">${t("peProfession")}</label><input id="peProfession" maxlength="120" value="${v("profession")}"></div>
    <div class="field"><label for="peBlood">${t("peBlood")}</label><select id="peBlood"><option value="">—</option>${GROUPS.map(g=>`<option ${g===(saved.blood||p.blood)?"selected":""}>${g}</option>`).join("")}</select></div>
    <div class="field"><label for="pePhone">${t("pePhone")}</label><input id="pePhone" inputmode="tel" maxlength="14" value="${v("phone")}"></div>
    <div class="field"><label for="peLast">${t("peLast")}</label><input id="peLast" type="date" value="${v("last")}"></div>
@@ -2856,7 +2935,7 @@ function bindProfileEdit(p){
  fillPlaceFields("peDivision","peDistrict","peUpazilaList",
   saved.division!==undefined?saved.division:(p.division||""),
   saved.district!==undefined?saved.district:(p.district||""));
- const read=()=>({name:val("peName").slice(0,80),role:val("peRole").slice(0,80),design:_pcDesign,zoom:+val("peZoom")||100,posY:+val("pePosY")||0,blood:GROUPS.includes(val("peBlood"))?val("peBlood"):"",
+ const read=()=>({name:val("peName").slice(0,80),role:val("peRole").slice(0,80),profession:val("peProfession").slice(0,120),design:_pcDesign,zoom:+val("peZoom")||100,posY:+val("pePosY")||0,blood:GROUPS.includes(val("peBlood"))?val("peBlood"):"",
   phone:normPhone(val("pePhone")),division:val("peDivision"),district:val("peDistrict"),
   upazila:val("peUpazila").slice(0,80),area:val("peArea").slice(0,120),last:val("peLast")});
  let pcTimer=null;
@@ -2866,7 +2945,7 @@ function bindProfileEdit(p){
    const [logo,photo]=await Promise.all([pcLoadImg("logo.jpg"),pcLoadImg(_pePhotoRemoved?"":(_pePhotoData||p.photo||""))]);
    if($("pcPreview")===cv)drawPhotoCard(cv,d,logo,photo)},90)};
  tg.onclick=()=>{form.hidden=!form.hidden;if(!form.hidden){preview();$("peName").focus()}};
- ["peName","peRole","peBlood","pePhone","peLast","peDivision","peDistrict","peUpazila","peArea","peZoom","pePosY"].forEach(id=>{
+ ["peName","peRole","peProfession","peBlood","pePhone","peLast","peDivision","peDistrict","peUpazila","peArea","peZoom","pePosY"].forEach(id=>{
   const el=$(id);if(el){el.addEventListener("input",preview);el.addEventListener("change",preview)}});
  const file=$("pePhotoFile");
  if(file)file.onchange=()=>{const f=file.files&&file.files[0];if(!f)return;
@@ -2888,6 +2967,7 @@ function bindProfileEdit(p){
    if(lang==="en")upd.areaEn=d.area;else upd.area=d.area;
    if(d.name){if(lang==="en")upd.nameEn=d.name;else upd.name=d.name}
    if(d.role){if(lang==="en")upd.roleEn=d.role;else upd.role=d.role}
+   if(lang==="en")upd.professionEn=d.profession;else upd.profession=d.profession;
    try{await updateDoc(doc(db,"committee",p.id),upd);toast(t("peSavedStaff"));loadTeam();return true}
    catch(e){toast(t("peSavedLocal"));return true}
   }
@@ -2928,6 +3008,58 @@ function wrapCanvasText(x,text,cx,y,maxW,lineH,maxLines){
  return y;
 }
 
+/* ===== v87: blood card maker on the Blood Card page — themes are
+   visible/selectable for everyone; staff/super-admin get their own
+   committee info prefilled (Al Amin: O+, Chattogram, Bandar). ===== */
+let _bcDesign="classic",_bcPhotoData="";
+function renderBloodCard(){
+ const box=$("bcDesigns");if(!box)return;
+ const saved=(()=>{try{return JSON.parse(localStorage.getItem("cbf-bc")||"{}")}catch(e){return{}}})();
+ _bcDesign=pcDesignById(saved.design||_bcDesign).id;
+ const em=myEmail();
+ let me=(typeof allTeam!=="undefined"?allTeam:[]).find(x=>em&&String(x.email||"").toLowerCase()===em);
+ if(!me&&isSuper)me=(typeof allTeam!=="undefined"?allTeam:[]).find(x=>x.phone==="01890249777");
+ const pre=me?{name:loc(me,"name"),role:loc(me,"role"),blood:me.bloodGroup||"",phone:me.phone||"",
+   area:profilePlace(me),last:me.lastDonation||"",photo:me.photo||""}:null;
+ const setIf=(id,v)=>{const el=$(id);if(el&&v&&!el.dataset.touched)el.value=v};
+ if(pre){setIf("bcName",pre.name);setIf("bcRole",pre.role);setIf("bcBlood",pre.blood);
+  setIf("bcPhone",pre.phone);setIf("bcArea",pre.area);setIf("bcLast",pre.last)}
+ else{setIf("bcName",saved.name);setIf("bcRole",saved.role);setIf("bcBlood",saved.blood);
+  setIf("bcPhone",saved.phone);setIf("bcArea",saved.area);setIf("bcLast",saved.last)}
+ box.innerHTML=PC_DESIGNS.map(d=>`<button type="button" class="pcDesign${d.id===_bcDesign?" sel":""}" data-bc-design="${d.id}" aria-pressed="${d.id===_bcDesign}"><span class="sw" style="background:linear-gradient(135deg,${d.header} 0 45%,${d.accent} 45% 60%,${d.bg2} 60%)"></span>${lang==="en"?d.en:d.bn}</button>`).join("");
+ const read=()=>({name:val("bcName").slice(0,80),role:val("bcRole").slice(0,80),
+  blood:GROUPS.includes(val("bcBlood"))?val("bcBlood"):"",phone:normPhone(val("bcPhone")),
+  address:val("bcArea").slice(0,120),area:val("bcArea").slice(0,120),last:val("bcLast"),
+  design:_bcDesign,zoom:100,posY:0,photo:_bcPhotoData||(pre?pre.photo:"")});
+ let timer=null;
+ const preview=()=>{clearTimeout(timer);timer=setTimeout(async()=>{
+   const cv=$("bcPreview");if(!cv)return;const d=read();
+   try{localStorage.setItem("cbf-bc",JSON.stringify({...d,photo:""}))}catch(e){}
+   const [logo,photo]=await Promise.all([pcLoadImg("logo.jpg"),pcLoadImg(d.photo||"")]);
+   if($("bcPreview")===cv)drawPhotoCard(cv,d,logo,photo)},80)};
+ box.querySelectorAll("[data-bc-design]").forEach(b=>b.onclick=()=>{
+  _bcDesign=b.dataset.bcDesign;
+  box.querySelectorAll("[data-bc-design]").forEach(o=>{const on=o.dataset.bcDesign===_bcDesign;
+   o.classList.toggle("sel",on);o.setAttribute("aria-pressed",String(on))});
+  preview()});
+ ["bcName","bcRole","bcBlood","bcPhone","bcArea","bcLast"].forEach(id=>{
+  const el=$(id);if(el&&!el.dataset.bcBound){el.dataset.bcBound="1";
+   el.addEventListener("input",()=>{el.dataset.touched="1";preview()});
+   el.addEventListener("change",()=>{el.dataset.touched="1";preview()})}});
+ const file=$("bcPhotoFile");
+ if(file&&!file.dataset.bcBound){file.dataset.bcBound="1";
+  file.onchange=async()=>{const f=file.files&&file.files[0];if(!f)return;
+   try{_bcPhotoData=await compressPhoto(f)}catch(e){
+    const r=new FileReader();r.onload=()=>{_bcPhotoData=String(r.result||"");preview()};
+    r.readAsDataURL(f);return}
+   preview()}}
+ const dl=$("bcDownload");
+ if(dl)dl.onclick=async()=>{const d=read();
+  if(d.phone&&!isBdMobile(d.phone)){toast(t("phoneBad"),true);return}
+  try{await makePhotoCard(d)}catch(e){toast(t("pcFail"),true)}};
+ preview();
+}
+
 /* ===== v79: profile stories & posts with like/comment =====
    Published posts (events) by this person — matched by author email
    or author name — shown on their Facebook-style profile. Like and
@@ -2937,7 +3069,7 @@ function wrapCanvasText(x,text,cx,y,maxW,lineH,maxLines){
 function profilePostsHtml(names,email){
  const em=String(email||"").trim().toLowerCase();
  const ns=(names||[]).map(x=>String(x||"").trim()).filter(Boolean);
- const mine=(typeof allEvents!=="undefined"?allEvents:[])
+ const mine=visibleEvents()
   .filter(e=>(em&&String(e.authorEmail||"").trim().toLowerCase()===em)||ns.includes(String(e.authorName||"").trim()))
   .sort((a,b)=>String(b.date||"").localeCompare(String(a.date||""))||(((b.createdAt&&b.createdAt.seconds)||0)-((a.createdAt&&a.createdAt.seconds)||0)))
   .slice(0,20);
@@ -2964,12 +3096,18 @@ function renderMyProfile(){
  const photo=(m&&m.photo)||(d&&d.photo)||gPhoto;
  const roleTxt=m?loc(m,"role"):isStaffRole()?t("myRoleStaff"):t("memberLbl");
  const rows=[];const row=(k,v)=>{if(v)rows.push(`<div class="profRow"><b>${t(k)}</b><span>${v}</span></div>`)};
- if(m){row("profRole",esc(loc(m,"role")));row("profBlood",GROUPS.includes(m.bloodGroup)?esc(m.bloodGroup):"");
+ row("profName",esc(name));
+ if(m){row("profProfession",esc(loc(m,"profession")));row("profRole",esc(loc(m,"role")));
+  row("profCommitteeStyle",esc(badgeStyleLabel(m.badge))+(m.badge!=="none"?vBadge(m.badge==="member"?"member":m.badge==="blue"?"blue":"committee",16):""));
+  row("profBlood",GROUPS.includes(m.bloodGroup)?esc(m.bloodGroup):"");
+  row("profAddressFull",esc(profilePlace(m)));
   row("fDivision",esc(place(m.division||divisionForDistrict(m.district)||"")));row("fDistrict",esc(place(m.district||"")));
   row("fUpazila",esc(m.upazila||""));row("peArea",esc(loc(m,"area")));
   row("lastDonationLbl",m.lastDonation?esc(fmtDate(m.lastDonation)):"");
   if(isBdMobile(normPhone(m.phone||"")))row("profPhone",esc(num(normPhone(m.phone))))}
- if(d){row("volIdLbl",d.volunteerId?`<b>🪪 ${esc(num(d.volunteerId))}</b>`:"");row("profBlood",esc(d.group||""));
+ if(d){row("profId",d.volunteerId?`<b>🪪 ${esc(num(d.volunteerId))}</b>`:"");
+  row("profCommitteeStyle",esc(badgeStyleLabel(d.badge))+(d.badge!=="none"?vBadge((d.badge==="committee"||d.badge==="gold")?"committee":d.badge==="blue"?"blue":"member",16):""));
+  row("profBlood",esc(d.group||""));row("profAddressFull",esc(profilePlace(d)));
   row("fDivision",esc(place(d.division||divisionForDistrict(d.district)||"")));row("fDistrict",esc(place(d.district||"")));
   row("fUpazila",esc(d.upazila||""));row("peArea",esc(d.area||""));
   row("lastDonationLbl",d.last?esc(fmtDate(d.last)):t("neverDonated"))}
@@ -2981,14 +3119,16 @@ function renderMyProfile(){
   ${!m&&!d?`<p class="muted">${t("myNotLinked")}</p>`:""}
  </div>
  ${rows.length?`<div class="card profDetails"><h3>${t("myIdentityT")}</h3>${rows.join("")}${d?restHtml(d):m&&m.lastDonation?restHtml({last:m.lastDonation,gender:"m"}):""}</div>`:""}
- ${(m||d)?memberCardHtml(m,d):""}
+ ${(m||d)?memberCardHtml(m,d):""}<div id="meExtra"></div>
  ${profilePostsHtml([name,m&&m.name,m&&m.nameEn].filter(Boolean),em)}
- ${m?profileEditHtml({type:"committee",id:m.id,name:loc(m,"name"),blood:m.bloodGroup||"",division:m.division||divisionForDistrict(m.district),district:m.district||"",upazila:m.upazila||"",area:loc(m,"area"),phone:isBdMobile(normPhone(m.phone||""))?normPhone(m.phone):"",last:m.lastDonation||"",photo:m.photo||"",role:loc(m,"role")}):d?profileEditHtml({type:"volunteer",id:d.id,name:d.name,blood:d.group||"",division:d.division||divisionForDistrict(d.district),district:d.district||"",upazila:d.upazila||"",area:d.area||"",phone:(d.phone&&d.gender!=="f"&&!d.hide)?normPhone(d.phone):"",last:d.last||"",photo:d.photo||"",role:t("memberLbl")}):""}`;
+ ${m?profileEditHtml({type:"committee",id:m.id,name:loc(m,"name"),blood:m.bloodGroup||"",division:m.division||divisionForDistrict(m.district),district:m.district||"",upazila:m.upazila||"",area:loc(m,"area"),phone:isBdMobile(normPhone(m.phone||""))?normPhone(m.phone):"",last:m.lastDonation||"",photo:m.photo||"",role:loc(m,"role"),profession:loc(m,"profession")}):d?profileEditHtml({type:"volunteer",id:d.id,name:d.name,blood:d.group||"",division:d.division||divisionForDistrict(d.district),district:d.district||"",upazila:d.upazila||"",area:d.area||"",phone:(d.phone&&d.gender!=="f"&&!d.hide)?normPhone(d.phone):"",last:d.last||"",photo:d.photo||"",role:t("memberLbl"),profession:d.profession||""}):""}`;
  if(m)bindProfileEdit({type:"committee",id:m.id,photo:m.photo||""});
  if(d)bindProfileEdit({type:"volunteer",id:d.id,photo:d.photo||""});
  const mc=$("memberCardDl");if(mc)mc.onclick=()=>downloadMemberCard(m,d).catch(()=>toast(t("pcFail"),true));
  const ct=$("memberCertDl");if(ct)ct.onclick=()=>downloadMemberCert(m,d).catch(()=>toast(t("pcFail"),true));
  renderMemberPostForms();refreshSocial();if(!_socialLoaded)loadPostSocial();
+ if(m||d)profileExtraHtml(m?"committee":"volunteer",(m||d).id,em,(m||d).phone||"").then(h=>{
+  const ex=$("meExtra");if(ex&&h){ex.innerHTML=h;bindProfileRating(m?"committee":"volunteer",(m||d).id)}});
  document.title=name+" — "+t("orgName")+" (CBF)"}
 function renderProfile(){
  const box=$("profileBox");if(!box)return;
@@ -3001,7 +3141,12 @@ function renderProfile(){
   const r=donorReady(d);
   const area=profilePlace(d);
   const rows=[];const row=(k,v)=>{if(v)rows.push(`<div class="profRow"><b>${t(k)}</b><span>${v}</span></div>`)};
-  row("volIdLbl",d.volunteerId?`<b>🪪 ${esc(num(d.volunteerId))}</b>`:"");
+  row("profName",esc(d.name));
+  row("profProfession",esc(d.profession||d.occupation||""));
+  row("profId",d.volunteerId?`<b>🪪 ${esc(num(d.volunteerId))}</b>`:"");
+  row("profCommitteeStyle",esc(badgeStyleLabel(d.badge))+(d.badge!=="none"?vBadge((d.badge==="committee"||d.badge==="gold")?"committee":d.badge==="blue"?"blue":"member",16):""));
+  row("profAddressFull",esc(profilePlace(d)));
+  row("profEmail",d.email?esc(d.email):"");
   row("profBlood",esc(d.group||""));
   row("fDivision",esc(place(d.division||divisionForDistrict(d.district)||"")));
   row("fDistrict",esc(place(d.district||"")));row("fUpazila",esc(d.upazila||""));row("peArea",esc(d.area||""));
@@ -3020,7 +3165,7 @@ function renderProfile(){
   </div>
   ${rows.length?`<div class="card profDetails"><h3>${t("profDetails")}</h3>${rows.join("")}${restHtml(d)}</div>`:""}
   ${profilePostsHtml([d.name],d.email||"")}
-  ${profileEditHtml({type:"volunteer",id:d.id,name:d.name,blood:d.group||"",division:d.division||divisionForDistrict(d.district),district:d.district||"",upazila:d.upazila||"",area:d.area||"",phone:(d.phone&&d.gender!=="f"&&!d.hide)?normPhone(d.phone):"",last:d.last||"",photo:d.photo||"",role:t("memberLbl")})}`;
+  ${profileEditHtml({type:"volunteer",id:d.id,name:d.name,blood:d.group||"",division:d.division||divisionForDistrict(d.district),district:d.district||"",upazila:d.upazila||"",area:d.area||"",phone:(d.phone&&d.gender!=="f"&&!d.hide)?normPhone(d.phone):"",last:d.last||"",photo:d.photo||"",role:t("memberLbl"),profession:d.profession||""})}`;
   bindProfileEdit({type:"volunteer",id:d.id,photo:d.photo||""});bindDonorRequestButtons(box);bindReportButtons(box);renderMemberPostForms();refreshSocial();if(!_socialLoaded)loadPostSocial();
   document.title=d.name+" — "+t("orgName")+" (CBF)";
   logProfileVisit("volunteer",d.id,d.name,d.email||"");
@@ -3038,8 +3183,13 @@ function renderProfile(){
  const bio=loc(m,"bio");
  const rows=[];
  const row=(k,v)=>{if(v)rows.push(`<div class="profRow"><b>${t(k)}</b><span>${v}</span></div>`)};
+ row("profName",esc(loc(m,"name")));
+ row("profProfession",esc(loc(m,"profession")));
  row("profRole",esc(loc(m,"role")));
  row("profCat",esc(loc(m,"cat")));
+ row("profCommitteeStyle",esc(badgeStyleLabel(m.badge))+(m.badge!=="none"?vBadge(m.badge==="member"?"member":m.badge==="blue"?"blue":"committee",16):""));
+ if(isStaffRole())rows.push(`<div class="profRow"><b>${t("profId")}</b><span id="profIdVal">…</span></div>`);
+ row("profAddressFull",esc(profilePlace(m)));
  row("tenure",m.tenure?esc(num(m.tenure)):"");
  row("profBlood",GROUPS.includes(m.bloodGroup)?esc(m.bloodGroup):"");
  row("fDivision",esc(place(m.division||divisionForDistrict(m.district)||"")));
@@ -3058,9 +3208,11 @@ function renderProfile(){
  </div>
  ${rows.length?`<div class="card profDetails"><h3>${t("profDetails")}</h3>${rows.join("")}</div>`:""}
  ${profilePostsHtml([m.name,m.nameEn],m.email||"")}
- ${profileEditHtml({type:"committee",id:m.id,name:loc(m,"name"),blood:m.bloodGroup||"",division:m.division||divisionForDistrict(m.district),district:m.district||"",upazila:m.upazila||"",area:loc(m,"area"),phone:phOk?ph:"",last:m.lastDonation||"",photo:m.photo||"",role:loc(m,"role")})}`;
+ ${profileEditHtml({type:"committee",id:m.id,name:loc(m,"name"),blood:m.bloodGroup||"",division:m.division||divisionForDistrict(m.district),district:m.district||"",upazila:m.upazila||"",area:loc(m,"area"),phone:phOk?ph:"",last:m.lastDonation||"",photo:m.photo||"",role:loc(m,"role"),profession:loc(m,"profession")})}`;
  bindProfileEdit({type:"committee",id:m.id,photo:m.photo||""});bindDonorRequestButtons(box);bindReportButtons(box);renderMemberPostForms();refreshSocial();if(!_socialLoaded)loadPostSocial();
  document.title=loc(m,"name")+" — "+t("orgName")+" (CBF)";
+ if(isStaffRole())getDoc(doc(db,"committeePrivate",m.id)).then(sn=>{
+   const el=$("profIdVal");if(el)el.innerHTML=sn.exists()&&sn.data().volunteerId?`<b>🪪 ${esc(num(sn.data().volunteerId))}</b>`:"—"}).catch(()=>{});
  logProfileVisit("committee",m.id,loc(m,"name"),m.email||"");
  profileExtraHtml("committee",m.id,m.email||"",m.phone||"").then(h=>{if(h&&currentProfileId===m.id){box.insertAdjacentHTML("beforeend",h);bindProfileRating("committee",m.id)}});
  const sb=$("profShare");if(sb)sb.onclick=()=>shareText(loc(m,"name")+" — "+loc(m,"role")+" — "+t("orgName"),"#/profile/"+encodeURIComponent(m.id));
@@ -3255,7 +3407,7 @@ const noticeFingerprint=()=>noticeKeyOf((S.notice||"")+"|"+(S.noticeEn||"")+"|"+
 function safeNoticeLink(v){const str=String(v||"").trim();
  if(/^#\/(home|donors|urgent|join|about|team|events|contact|bloodbanks)$/.test(str))return str;
  try{const u=new URL(str);return u.protocol==="https:"?u.href:""}catch(e){return ""}}
-function announcedEvents(){return allEvents.filter(e=>e.announce===true)
+function announcedEvents(){return visibleEvents().filter(e=>e.announce===true&&!isScheduled(e))
  .sort((a,b)=>(((b.createdAt&&b.createdAt.seconds)||0)-((a.createdAt&&a.createdAt.seconds)||0))||String(b.date||"").localeCompare(String(a.date||"")))}
 function bannerData(){
  const notice=lang==="en"?(S.noticeEn||S.notice||""):(S.notice||"");
@@ -3556,6 +3708,43 @@ async function refreshDonorRequestBadge(){
  link.textContent=t("navMyRequests")+(n?" ("+num(n)+")":"");
 }
 
+/* v87: direct photo upload (resized in browser, saved with post),
+   auto post date, optional schedule. No place / image-link fields. */
+const _postPhotos={};
+const localDateStr=(d=new Date())=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const isScheduled=e=>Number(e&&e.publishAt)>Date.now();
+const visibleEvents=()=>allEvents.filter(e=>isStaffRole()||!isScheduled(e));
+function compressPhoto(file){return new Promise((res,rej)=>{
+ const url=URL.createObjectURL(file),im=new Image();
+ im.onload=()=>{URL.revokeObjectURL(url);
+  let max=900,q=.72,out="";
+  for(let i=0;i<6;i++){const sc=Math.min(1,max/Math.max(im.width,im.height));
+   const cv=document.createElement("canvas");
+   cv.width=Math.max(1,Math.round(im.width*sc));cv.height=Math.max(1,Math.round(im.height*sc));
+   cv.getContext("2d").drawImage(im,0,0,cv.width,cv.height);
+   out=cv.toDataURL("image/jpeg",q);
+   if(out.length<230000)break;max=Math.round(max*.75);q=Math.max(.45,q-.09)}
+  out.length<320000?res(out):rej(new Error("too-big"))};
+ im.onerror=()=>{URL.revokeObjectURL(url);rej(new Error("bad-image"))};
+ im.src=url})}
+function bindPhotoUpload(inputId,thumbsId,key){
+ const inp=$(inputId),box=$(thumbsId);if(!inp||!box)return;
+ _postPhotos[key]=_postPhotos[key]||[];
+ const draw=()=>{box.innerHTML=_postPhotos[key].map((src,i)=>
+  `<figure><img src="${esc(src)}" alt=""><button type="button" data-rm-photo="${i}" aria-label="Remove">✕</button></figure>`).join("");
+  box.querySelectorAll("[data-rm-photo]").forEach(b=>b.onclick=()=>{
+   _postPhotos[key].splice(+b.dataset.rmPhoto,1);draw()})};
+ draw();
+ inp.onchange=async()=>{const files=[...(inp.files||[])].slice(0,4-_postPhotos[key].length);
+  for(const f of files){if(!/^image\//.test(f.type))continue;
+   try{_postPhotos[key].push(await compressPhoto(f))}
+   catch(e){toast(t("evPhotoTooBig"),true)}}
+  inp.value="";draw()}}
+const photoUploadHtml=(prefix)=>`<label for="${prefix}Photo">${t("evPhotoUpload")}</label>
+ <input id="${prefix}Photo" type="file" accept="image/*" multiple>
+ <div class="photoThumbs" id="${prefix}Thumbs"></div>
+ <p class="muted small">${t("evPhotoHint")}</p>`;
+
 /* ===== v75: Member posts with staff approval =====
    Logged-in members submit to memberPosts (pending). Staff approve in
    Admin > Events, which copies the post into events (author name +
@@ -3572,11 +3761,11 @@ function memberPostFormHtml(prefix){
   <div class="field"><label for="${prefix}Title">${t("evTitle")}</label><input id="${prefix}Title" maxlength="200"></div>
   <div class="field"><label for="${prefix}Cat">${t("evCategory")}</label>
    <select id="${prefix}Cat">${cats.map(([c,k])=>`<option value="${c}"${c==="story"?" selected":""}>${t(k)}</option>`).join("")}</select></div>
-  <div class="field"><label for="${prefix}Date">${t("evDate")}</label><input id="${prefix}Date" type="date" value="${new Date().toISOString().slice(0,10)}"></div>
-  <div class="field"><label for="${prefix}Place">${t("evPlace")}</label><input id="${prefix}Place" maxlength="200"></div>
+  <div class="field"><label for="${prefix}Sched">${t("evSchedule")}</label><input id="${prefix}Sched" type="datetime-local">
+  <small class="muted">${t("evAutoDate")}. ${t("evScheduleHint")}</small></div>
  </div>
  <label for="${prefix}Desc">${t("evDesc")}</label><textarea id="${prefix}Desc" maxlength="5000"></textarea>
- <label for="${prefix}Img">${t("evImage")}</label><textarea id="${prefix}Img" rows="2" placeholder="https://…"></textarea>
+ ${photoUploadHtml(prefix)}
  <p style="margin-top:12px"><button type="button" class="btn sm" id="${prefix}Submit">${isStaffRole()?t("mpSubmitStaff"):t("mpSubmit")}</button></p>
  <div id="${prefix}Mine"></div></div>`;
 }
@@ -3597,18 +3786,19 @@ function renderMemberPostForms(){
   box.innerHTML=memberPostFormHtml(prefix);
   box.querySelectorAll("[data-mp-login]").forEach(b=>b.onclick=openLogin);
   const btn=$(prefix+"Submit");if(!btn)return;
+  bindPhotoUpload(prefix+"Photo",prefix+"Thumbs",prefix);
   renderMyMemberPosts(prefix);
   btn.onclick=async()=>{
    const title=val(prefix+"Title").slice(0,200),desc=val(prefix+"Desc").slice(0,5000);
    if(!title||!desc){toast(t("mpNeed"),true);return}
-   const rawLines=val(prefix+"Img").split(/[\n,]+/).map(x=>x.trim()).filter(Boolean);
-   const images=[...new Set(rawLines.map(safeImg).filter(Boolean))].slice(0,10);
-   if(rawLines.length&&!images.length){toast(t("evImageBad"),true);return}
+   const images=(_postPhotos[prefix]||[]).slice(0,4);
+   const schedVal=val(prefix+"Sched");
+   const publishAt=schedVal?new Date(schedVal).getTime():0;
    if(!rateOk("memberPost")){toast(t("tooMany"),true);return}
    if(await isBanned("email",myEmail())||await ipBanned()){toast(t("banBlocked"),true);return}
    btn.disabled=true;
-   const base={title,titleEn:"",date:val(prefix+"Date"),place:val(prefix+"Place").slice(0,200),
-    type:"",category:val(prefix+"Cat")||"news",image:images[0]||"",images,desc,descEn:""};
+   const base={title,titleEn:"",date:publishAt?localDateStr(new Date(publishAt)):localDateStr(),place:"",
+    type:"",category:val(prefix+"Cat")||"news",image:"",images,desc,descEn:"",publishAt:publishAt||0};
    try{
     if(isStaffRole()){
      await addDoc(collection(db,"events"),{...base,announce:base.category==="notice",
@@ -3622,7 +3812,8 @@ function renderMemberPostForms(){
       status:"pending",at:Date.now(),createdAt:serverTimestamp()});
      toast(t("mpDone"));renderMyMemberPosts(prefix);
     }
-    $(prefix+"Title").value="";$(prefix+"Desc").value="";$(prefix+"Img").value="";
+    $(prefix+"Title").value="";$(prefix+"Desc").value="";$(prefix+"Sched").value="";
+    _postPhotos[prefix]=[];const th=$(prefix+"Thumbs");if(th)th.innerHTML="";
    }catch(e){toast(t("mpFail"),true)}
    btn.disabled=false;
   };
@@ -3642,11 +3833,11 @@ function eventImages(e){
 const captionHtml=str=>esc(str).replace(/(^|\s)#([^\s#]{1,60})/g,'$1<span class="hashTag">#$2</span>');
 function renderEvents(){
  const today=new Date().toISOString().slice(0,10);
- const list=allEvents.filter(e=>eventFilter==="all"||(eventFilter==="upcoming"?(e.date||"")>=today:(e.date||"")<today))
+ const list=visibleEvents().filter(e=>eventFilter==="all"||(eventFilter==="upcoming"?(e.date||"")>=today:(e.date||"")<today))
   .sort((a,b)=>String(b.date||"").localeCompare(String(a.date||""))||(((b.createdAt&&b.createdAt.seconds)||0)-((a.createdAt&&a.createdAt.seconds)||0)));
  $("eventList").innerHTML=list.length?list.map(e=>{
   const imgs=eventImages(e),title=loc(e,"title"),cap=loc(e,"desc");
-  const meta=[fmtDate(e.date),e.place,e.type].filter(Boolean).join(" · ");
+  const meta=[fmtDate(e.date)].filter(Boolean).join(" · ");
   const gallery=imgs.length?`<div class="fbGallery n${Math.min(imgs.length,4)}">${imgs.map((src,i)=>
    `<a href="${esc(src)}" target="_blank" rel="noopener" aria-label="${esc(title)}"><img src="${esc(src)}" alt="${esc(title)}" loading="lazy" decoding="async">${i===3&&imgs.length>4?`<span class="morePhotos">+${num(imgs.length-4)}</span>`:""}</a>`).join("")}</div>`:"";
   return `<article class="card fbPost">
@@ -3655,6 +3846,7 @@ function renderEvents(){
     <small>${esc(meta)}${meta?" · ":""}🌐</small></div>
     <span class="badge ${(e.date||"")>=today?"green":"grey"}">${(e.date||"")>=today?t("evUpcoming"):t("evDone")}</span>
     ${e.announce===true?`<span class="badge red">📢 ${t("evAnnounced")}</span>`:""}
+    ${isScheduled(e)?`<span class="badge schedBadge">${t("evScheduled")} · ${esc(new Date(e.publishAt).toLocaleString())}</span>`:""}
     <span class="badge">${esc(catLabel(postCategory(e)))}</span></div>
    ${title?`<h3 class="fbTitle">${esc(title)}</h3>`:""}
    ${cap?`<p class="fbCaption">${captionHtml(cap)}</p>`:""}
@@ -3721,7 +3913,7 @@ function renderPartners(){const box=$("partnerList");if(!box)return;
 function blogPostCard(e){
  const imgs=eventImages(e);
  return `<article class="card fbPost"><div class="fbHead"><img class="fbAvatar" src="logo.jpg" alt="" loading="lazy" decoding="async">
-  <div class="fbWho">${authorLineHtml(e)}<small>${esc([fmtDate(e.date),e.place].filter(Boolean).join(" · "))}</small></div>
+  <div class="fbWho">${authorLineHtml(e)}<small>${esc(fmtDate(e.date))}</small></div>
   <span class="badge red">${esc(catLabel(postCategory(e)))}</span>
   ${e.announce===true?`<span class="badge red">📢 ${t("evAnnounced")}</span>`:""}</div>
   ${loc(e,"title")?`<h3 class="fbTitle">${esc(loc(e,"title"))}</h3>`:""}
@@ -3741,7 +3933,7 @@ function renderBlog(){
   catsBox.querySelectorAll("[data-blog-cat-btn]").forEach(b=>b.onclick=()=>{blogCat=b.dataset.blogCatBtn;renderBlog()})}
  document.querySelectorAll("#blogStatic [data-blog-cat]").forEach(card=>{
   card.style.display=(blogCat==="all"||card.dataset.blogCat===blogCat)?"":"none"});
- const sorted=(typeof allEvents!=="undefined"?allEvents:[]).slice()
+ const sorted=visibleEvents().slice()
   .sort((a,b)=>String(b.date||"").localeCompare(String(a.date||""))||(((b.createdAt&&b.createdAt.seconds)||0)-((a.createdAt&&a.createdAt.seconds)||0)));
  /* posts tab: only posts, newest first (stories included as posts) */
  const list=sorted.slice(0,20);
@@ -4302,6 +4494,8 @@ async function adminTab(k){
    <div class="field"><label>${t("mRoleEn")}</label><input id="mre" placeholder="${t("mRoleEnPh")}"></div>
    <div class="field"><label>${t("mCat")}</label><input id="mc" placeholder="${t("mCatPh")}"></div>
    <div class="field"><label>${t("mCatEn")}</label><input id="mce" placeholder="${t("mCatEnPh")}"></div>
+   <div class="field"><label>${t("mProfession")}</label><input id="mprof" maxlength="120"></div>
+   <div class="field"><label>${t("mProfessionEn")}</label><input id="mprofEn" maxlength="120"></div>
    <div class="field"><label>${t("mOrder")}</label><input id="mo" type="number" value="99"></div>
    <div class="field"><label>${t("mTenure")}</label><input id="mt" placeholder="${num("2026")}–${num("2027")}"></div>
    <div class="field"><label>${t("mPhoto")}</label><input id="mp" placeholder="https://…"></div>
@@ -4325,7 +4519,7 @@ async function adminTab(k){
      <span style="float:right"><a class="btn ghost sm" href="#/profile/${esc(encodeURIComponent(m.id))}">👤 ${t("profView")}</a> <button type="button" class="btn ghost sm" data-medit="${esc(m.id)}">${t("mEdit")}</button> <button type="button" class="btn ghost sm" data-mdel="${esc(m.id)}">${t("del")}</button></span></div>`).join(""):`<div class="empty" style="margin-top:14px">${t("noMembers")}</div>`));
   let mEditId=null;
   fillPlaceFields("mdivision","mdistrict","mupazilaList","","");
-  const mClear=()=>{mEditId=null;["mn","mne","mr","mre","mc","mce","mt","mp","mph","mvid","mupazila","marea","mareaEn","memail","mfb","mbio","mbioEn","mlast"].forEach(id=>$(id).value="");$("mo").value=99;$("mb").value="committee";$("mblood").value="";
+  const mClear=()=>{mEditId=null;["mn","mne","mr","mre","mc","mce","mprof","mprofEn","mt","mp","mph","mvid","mupazila","marea","mareaEn","memail","mfb","mbio","mbioEn","mlast"].forEach(id=>$(id).value="");$("mo").value=99;$("mb").value="committee";$("mblood").value="";
    fillPlaceFields("mdivision","mdistrict","mupazilaList","","");
    $("mFormTitle").textContent=t("addMember");$("madd").textContent=t("add");$("mCancel").style.display="none"};
   $("mCancel").onclick=mClear;
@@ -4334,7 +4528,7 @@ async function adminTab(k){
    const memail=val("memail").trim();if(memail&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(memail)){toast(t("emailBad"),true);return}
    const mfb=val("mfb").trim();if(mfb&&!fbUrl(mfb,"")){toast(t("profFbBad"),true);return}
    if(val("mdistrict")&&val("mdivision")&&divisionForDistrict(val("mdistrict"))!==val("mdivision")){toast(t("placeMismatch"),true);return}
-   const data={name:val("mn"),nameEn:val("mne"),role:val("mr"),roleEn:val("mre"),cat:val("mc"),catEn:val("mce"),order:+val("mo")||99,tenure:val("mt"),photo:val("mp"),phone:mph,badge:val("mb")||"committee",
+   const data={name:val("mn"),nameEn:val("mne"),role:val("mr"),roleEn:val("mre"),cat:val("mc"),catEn:val("mce"),profession:val("mprof").slice(0,120),professionEn:val("mprofEn").slice(0,120),order:+val("mo")||99,tenure:val("mt"),photo:val("mp"),phone:mph,badge:val("mb")||"committee",
     bloodGroup:GROUPS.includes(val("mblood"))?val("mblood"):"",
     division:val("mdivision")||divisionForDistrict(val("mdistrict")),district:val("mdistrict"),
     upazila:val("mupazila").slice(0,80),area:val("marea").slice(0,120),areaEn:val("mareaEn").slice(0,120),
@@ -4346,7 +4540,7 @@ async function adminTab(k){
    toast(t("saved"));logAdmin(mEditId?"team-edit":"team-add",data.name,data.role);adminTab("team");loadTeam()};
   $("adminBody").querySelectorAll("[data-medit]").forEach(b=>b.onclick=()=>{const x=list.find(y=>y.id===b.dataset.medit);if(!x)return;
    mEditId=x.id;$("mn").value=x.name||"";$("mne").value=x.nameEn||"";$("mr").value=x.role||"";$("mre").value=x.roleEn||"";
-   $("mc").value=x.cat||"";$("mce").value=x.catEn||"";$("mo").value=x.order??99;$("mt").value=x.tenure||"";
+   $("mc").value=x.cat||"";$("mce").value=x.catEn||"";$("mprof").value=x.profession||"";$("mprofEn").value=x.professionEn||"";$("mo").value=x.order??99;$("mt").value=x.tenure||"";
    $("mp").value=x.photo||"";$("mph").value=x.phone||"";$("mvid").value=x.volunteerId||"";
    $("mblood").value=GROUPS.includes(x.bloodGroup)?x.bloodGroup:"";
    fillPlaceFields("mdivision","mdistrict","mupazilaList",x.division||"",x.district||"");
@@ -4359,9 +4553,9 @@ async function adminTab(k){
  if(k==="set"){
   const fields=[["about","setAbout"],["address","setAddress"],["hotline","setHotline"],["email","setEmail"],["notice","setNotice"],["noticeEn","setNoticeEn"],["whatsapp","setWhatsapp"],["messenger","setMessenger"],["fbPage","setFbPage"],["fbGroup","setFbGroup"],["womenContact","setWomen"],["helpDesk","setHelpDesk"],["partners","setPartners"],["ambulance","setAmbulance"],["baselineDonations","setBaseline"]];
   body(`<div class="card" style="margin-bottom:16px"><h3>🌐 ${t("siteVis")}</h3><p class="muted small">${t("siteVisSub")}</p>
-   <p><span class="badge ${MAINTENANCE?"red":"green"}" id="visBadge">${MAINTENANCE?t("sitePrivate"):t("sitePublic")}</span></p>
-   <p class="row"><button type="button" class="btn green sm" id="visPublic">🌐 ${t("siteMakePublic")}</button>
-   <button type="button" class="btn sm" id="visPrivate">🔒 ${t("siteMakePrivate")}</button></p></div>`
+   <div class="visStatus ${MAINTENANCE?"private":"public"}" id="visStatus" role="status"><span class="dot"></span><span id="visBadge">${MAINTENANCE?t("visNowPrivate"):t("visNowPublic")}</span></div>
+   <p class="row"><button type="button" class="btn green sm${MAINTENANCE?"":" visCurrent"}" id="visPublic" ${MAINTENANCE?"":"disabled"}>🌐 ${t("siteMakePublic")}${MAINTENANCE?"":" ✓ "+t("visCurrent")}</button>
+   <button type="button" class="btn sm${MAINTENANCE?" visCurrent":""}" id="visPrivate" ${MAINTENANCE?"disabled":""}>🔒 ${t("siteMakePrivate")}${MAINTENANCE?" ✓ "+t("visCurrent"):""}</button></p></div>`
    +`<div class="card" style="margin-bottom:16px"><h3>${t("visShopBlogT")}</h3><p class="muted small">${t("visShopBlogSub")}</p>
    <p><span class="badge ${pageVisible("showBlog")?"green":"amber"}">${pageVisible("showBlog")?t("blogShown"):t("blogHidden")}</span></p>
    <p class="row"><button type="button" class="btn ${pageVisible("showBlog")?"ghost":"green"} sm" id="visBlogToggle">${pageVisible("showBlog")?t("hideBlogBtn"):t("showBlogBtn")}</button></p></div>`
@@ -4371,8 +4565,7 @@ async function adminTab(k){
    if(priv&&!confirm(t("sitePrivateConfirm")))return;
    await setDoc(doc(db,"settings","site"),{maintenance:priv},{merge:true});
    await loadSettings();
-   const vb=$("visBadge");if(vb){vb.className="badge "+(MAINTENANCE?"red":"green");vb.textContent=MAINTENANCE?t("sitePrivate"):t("sitePublic")}
-   toast(t("siteVisSaved"));logAdmin("site-visibility","settings/site",priv?"private":"public")};
+   toast((MAINTENANCE?t("visNowPrivate"):t("visNowPublic")));logAdmin("site-visibility","settings/site",priv?"private":"public");adminTab("set")};
   const togglePage=async key=>{const o={};o[key]=!pageVisible(key);
    await setDoc(doc(db,"settings","site"),o,{merge:true});await loadSettings();
    toast(t("visSaved"));logAdmin("page-visibility",key,String(o[key]));adminTab("set")};
@@ -4460,7 +4653,7 @@ async function adminTab(k){
    +(pendPosts.length?pendPosts.map(x=>{const imgs=eventImages(x);return `<div class="card" style="margin-top:12px">
      ${imgs.length?`<img src="${esc(imgs[0])}" alt="" loading="lazy" style="width:56px;height:56px;object-fit:cover;border-radius:14px;vertical-align:middle;margin-right:10px">`:""}
      <b>${esc(x.title||"")}</b>${vBadge("member",16)} <span class="badge">${esc(catLabel(postCategory(x)))}</span>
-     <div class="muted small">${esc(x.authorName||"")} · ${esc(x.authorEmail||"")} · ${esc(fmtDate(x.date))}${x.place?" · "+esc(x.place):""}</div>
+     <div class="muted small">${esc(x.authorName||"")} · ${esc(x.authorEmail||"")} · ${esc(fmtDate(x.date))}${Number(x.publishAt)>Date.now()?" · "+t("evScheduled"):""}</div>
      <p style="white-space:pre-line">${esc(String(x.desc||"").slice(0,600))}</p>
      <label class="evAnnounceField"><input type="checkbox" data-mp-announce="${esc(x.id)}"><span><b>${t("mpAnnounce")}</b></span></label>
      <p class="row" style="margin-top:10px"><button type="button" class="btn green sm" data-mp-approve="${esc(x.id)}">${t("mpApprove")}</button>
@@ -4481,12 +4674,11 @@ async function adminTab(k){
    +`<div class="card" style="margin-top:16px"><h3>${t("newEvent")}</h3><div class="row">
    <div class="field"><label>${t("evTitle")}</label><input id="et"></div>
    <div class="field"><label>${t("evTitleEn")}</label><input id="ete"></div>
-   <div class="field"><label>${t("evDate")}</label><input id="ed" type="date"></div>
-   <div class="field"><label>${t("evPlace")}</label><input id="ep"></div>
-   <div class="field"><label>${t("evType")}</label><input id="ey" placeholder="${t("evTypePh")}"></div>
+   <div class="field"><label>${t("evSchedule")}</label><input id="esched" type="datetime-local">
+   <small class="muted">${t("evAutoDate")}. ${t("evScheduleHint")}</small></div>
    <div class="field"><label>${t("evCategory")}</label><select id="ecat">${BLOG_CATS.filter(x=>x[0]!=="all").map(([c,k])=>`<option value="${c}"${c==="event"?" selected":""}>${t(k)}</option>`).join("")}</select>
    <small class="muted">${t("evCategoryHint")}</small></div></div>
-   <label>${t("evImage")}</label><textarea id="ei" rows="3" placeholder="https://…&#10;https://…"></textarea>
+   ${photoUploadHtml("adm")}
    <label>${t("evDesc")}</label><textarea id="ex"></textarea>
    <label>${t("evDescEn")}</label><textarea id="exe"></textarea>
    <label class="evAnnounceField"><input type="checkbox" id="eann"><span><b>${t("evAnnounce")}</b><br><small class="muted">${t("evAnnounceHint")}</small></span></label>
@@ -4494,29 +4686,30 @@ async function adminTab(k){
    +sn.docs.map(d=>{const e=d.data();const imgs=eventImages(e);return `<div class="card" style="margin-top:12px">
      ${imgs.length?`<img src="${esc(imgs[0])}" alt="" loading="lazy" style="width:56px;height:56px;object-fit:cover;border-radius:14px;vertical-align:middle;margin-right:10px">`:""}
      <b>${esc(loc(e,"title"))}</b> <span class="badge">${esc(catLabel(postCategory(e)))}</span> ${e.announce===true?`<span class="badge red">📢 ${t("evAnnounced")}</span>`:""}
-     <span class="muted small">${esc(fmtDate(e.date))} · ${esc(e.place||"")}${imgs.length?" · "+t("evPhotoCount",{n:num(imgs.length)}):""}</span>
+     <span class="muted small">${esc(fmtDate(e.date))}${isScheduled(e)?" · "+t("evScheduled")+" "+esc(new Date(e.publishAt).toLocaleString()):""}${imgs.length?" · "+t("evPhotoCount",{n:num(imgs.length)}):""}</span>
      <button type="button" class="btn ghost sm" data-edel="${esc(d.id)}" style="float:right">${t("del")}</button></div>`}).join(""));
+  bindPhotoUpload("admPhoto","admThumbs","adm");
   $("noticeSave")&&($("noticeSave").onclick=async()=>{
    await setDoc(doc(db,"settings","site"),{notice:val("noticeEdit").slice(0,500),noticeEn:val("noticeEditEn").slice(0,500),
     noticeStyle:val("noticeStyle"),noticeLink:val("noticeLink").slice(0,300),noticeUpdatedAt:Date.now()},{merge:true});
    await loadSettings();toast(t("noticeSaved"));logAdmin("notice-save","settings/site",val("noticeEdit").slice(0,120))});
   $("eadd").onclick=async()=>{if(!val("et")){toast(t("needTitle"),true);return}
-   const rawLines=val("ei").split(/[\n,]+/).map(x=>x.trim()).filter(Boolean);
-   const images=[...new Set(rawLines.map(safeImg).filter(Boolean))].slice(0,10);
-   if(rawLines.length&&!images.length){toast(t("evImageBad"),true);return}
-   await addDoc(collection(db,"events"),{title:val("et").slice(0,200),titleEn:val("ete").slice(0,200),date:val("ed"),
-    place:val("ep").slice(0,200),type:val("ey").slice(0,80),category:val("ecat")||"event",image:images[0]||"",images,
+   const images=(_postPhotos.adm||[]).slice(0,4);
+   const publishAt=val("esched")?new Date(val("esched")).getTime():0;
+   await addDoc(collection(db,"events"),{title:val("et").slice(0,200),titleEn:val("ete").slice(0,200),
+    date:publishAt?localDateStr(new Date(publishAt)):localDateStr(),
+    place:"",type:"",category:val("ecat")||"event",image:"",images,publishAt:publishAt||0,
     desc:val("ex").slice(0,5000),descEn:val("exe").slice(0,5000),announce:$("eann").checked===true,
     authorName:(socialName()||myEmail()).slice(0,120),authorEmail:myEmail().slice(0,120),
     authorBadge:"committee",status:"approved",createdAt:serverTimestamp()});
-   logAdmin("event-add",val("et"),val("ecat"));adminTab("events");loadEvents()};
+   _postPhotos.adm=[];logAdmin("event-add",val("et"),val("ecat"));adminTab("events");loadEvents()};
   $("adminBody").querySelectorAll("[data-edel]").forEach(b=>b.onclick=async()=>{if(confirm(t("confirmDelete"))){await deleteDoc(doc(db,"events",b.dataset.edel));logAdmin("event-delete",b.dataset.edel,"");adminTab("events");loadEvents()}});
   $("adminBody").querySelectorAll("[data-mp-approve]").forEach(b=>b.onclick=async()=>{
    const x=pendPosts.find(y=>y.id===b.dataset.mpApprove);if(!x)return;b.disabled=true;
    const ann=document.querySelector(`[data-mp-announce="${CSS.escape(x.id)}"]`);
    try{await addDoc(collection(db,"events"),{title:String(x.title||"").slice(0,200),titleEn:"",
-     date:x.date||"",place:String(x.place||"").slice(0,200),type:"",
-     category:postCategory(x),image:eventImages(x)[0]||"",images:eventImages(x),
+     date:Number(x.publishAt)>Date.now()?localDateStr(new Date(Number(x.publishAt))):localDateStr(),place:"",type:"",
+     category:postCategory(x),image:"",images:eventImages(x),publishAt:Number(x.publishAt)||0,
      desc:String(x.desc||"").slice(0,5000),descEn:"",announce:!!(ann&&ann.checked),
      authorName:String(x.authorName||"").slice(0,120),authorEmail:String(x.authorEmail||"").slice(0,120),
      authorBadge:"member",status:"approved",createdAt:serverTimestamp()});
@@ -4776,25 +4969,33 @@ applyLang();
   document.body.appendChild(cv);
   var ctx=cv.getContext("2d");if(!ctx)return;
   var W=0,H=0,flakes=[],raf=0,last=0;
-  function count(){var n=Math.round(innerWidth/18);n=Math.max(24,Math.min(72,n));return lite?Math.min(30,n):n}
-  function make(init){return{x:Math.random()*W,y:init?Math.random()*H:-6,r:.8+Math.random()*1.9,
-    s:.25+Math.random()*.65,ph:Math.random()*6.283,sw:.3+Math.random()*.7,a:.35+Math.random()*.45}}
+  function count(){var n=Math.round(innerWidth/8);n=Math.max(70,Math.min(170,n));return lite?Math.min(80,n):n}
+  function make(init){return{x:Math.random()*W,y:init?Math.random()*H:-10,r:1.8+Math.random()*3.4,
+    s:.35+Math.random()*.85,ph:Math.random()*6.283,sw:.3+Math.random()*.8,a:.55+Math.random()*.45,
+    rot:Math.random()*6.283,vr:(Math.random()-.5)*.02}}
   function resize(){W=cv.width=innerWidth;H=cv.height=innerHeight;
     var n=count();while(flakes.length<n)flakes.push(make(true));flakes.length=n}
   function frame(ts){
     raf=requestAnimationFrame(frame);
     if(ts-last<33)return;last=ts;
     ctx.clearRect(0,0,W,H);
-    var dark=document.documentElement.getAttribute("data-theme")==="dark";
+    var th=document.documentElement.getAttribute("data-theme");var dark=(th==="dark"||th==="graphite");
     for(var i=0;i<flakes.length;i++){var f=flakes[i];
       f.y+=f.s;f.ph+=.012;f.x+=Math.sin(f.ph)*f.sw*.35;
       if(f.y>H+6){flakes[i]=make(false);continue}
       if(f.x<-6)f.x=W+6;else if(f.x>W+6)f.x=-6;
-      ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,6.283);
-      ctx.fillStyle=dark?("rgba(255,255,255,"+f.a+")"):("rgba(140,178,222,"+f.a+")");
-      ctx.fill();
-      if(f.r>2){ctx.beginPath();ctx.arc(f.x,f.y,f.r*.45,0,6.283);
-        ctx.fillStyle="rgba(255,255,255,"+(f.a*.9)+")";ctx.fill()}
+      /* star / snowflake: six arms + bright centre, slowly turning */
+      f.rot+=f.vr;
+      var col=dark?("rgba(255,255,255,"+f.a+")"):("rgba(110,160,220,"+f.a+")");
+      ctx.strokeStyle=col;ctx.lineWidth=Math.max(1,f.r*.32);ctx.lineCap="round";
+      ctx.beginPath();
+      for(var k=0;k<6;k++){var ang=f.rot+k*1.0472;
+        ctx.moveTo(f.x,f.y);
+        ctx.lineTo(f.x+Math.cos(ang)*f.r*1.7,f.y+Math.sin(ang)*f.r*1.7)}
+      ctx.stroke();
+      ctx.beginPath();ctx.arc(f.x,f.y,f.r*.55,0,6.283);
+      ctx.fillStyle=dark?("rgba(255,255,255,"+Math.min(1,f.a+.15)+")"):("rgba(255,255,255,"+f.a+")");
+      ctx.fill()
     }
   }
   resize();

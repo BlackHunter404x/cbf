@@ -195,15 +195,17 @@ service cloud.firestore {
     match /events/{id} {
       // সদস্যের অনুমোদিত পোস্টে লেখকের নাম + সদস্য ব্যাজ থাকে (v75);
       // status থাকলে শুধু approved পোস্টই সবার জন্য।
-      allow read: if !('status' in resource.data)
-                  || resource.data.status == 'approved' || isStaff();
+      allow read: if isStaff()
+                  || ((!('status' in resource.data)
+                       || resource.data.status == 'approved')
+                      && resource.data.get('publishAt', 0) <= request.time.toMillis());
       allow delete: if isStaff();
       allow create, update: if isStaff()
                     && request.resource.data.keys().hasOnly(
                          ['title', 'titleEn', 'date', 'place', 'type', 'category',
                           'image', 'images', 'desc', 'descEn', 'announce',
                           'authorName', 'authorEmail', 'authorBadge', 'status',
-                          'createdAt'])
+                          'publishAt', 'createdAt'])
                     && request.resource.data.title is string
                     && request.resource.data.title.size() >= 1
                     && request.resource.data.title.size() <= 200
@@ -238,7 +240,9 @@ service cloud.firestore {
                     && request.resource.data.get('authorBadge', 'member')
                        in ['member', 'committee']
                     && request.resource.data.get('status', 'approved')
-                       in ['approved', 'pending', 'rejected'];
+                       in ['approved', 'pending', 'rejected']
+                    && request.resource.data.get('publishAt', 0) is int
+                    && request.resource.data.get('publishAt', 0) >= 0;
     }
     // ব্লাড ব্যাংক ডিরেক্টরি: পড়া সবার জন্য, লেখা শুধু স্টাফ
     match /bloodbanks/{id} {
@@ -467,6 +471,8 @@ service cloud.firestore {
                     && request.resource.data.viewerEmail.size() <= 120
                     && request.resource.data.viewerName is string
                     && request.resource.data.viewerName.size() <= 120
+                    && request.resource.data.get('publishAt', 0) is int
+                    && request.resource.data.get('publishAt', 0) >= 0
                     && request.resource.data.at is int;
       allow read: if isStaff()
                   || (signedIn() && resource.data.targetEmail != ''
@@ -657,7 +663,7 @@ service cloud.firestore {
                          ['title', 'titleEn', 'date', 'place', 'type',
                           'category', 'image', 'images', 'desc', 'descEn',
                           'announce', 'uid', 'authorName', 'authorEmail',
-                          'authorBadge', 'status', 'at', 'createdAt'])
+                          'authorBadge', 'status', 'publishAt', 'at', 'createdAt'])
                     && request.resource.data.title is string
                     && request.resource.data.title.size() >= 1
                     && request.resource.data.title.size() <= 200

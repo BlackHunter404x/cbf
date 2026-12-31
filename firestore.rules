@@ -305,6 +305,12 @@ service cloud.firestore {
                         || request.resource.data.showShop is bool)
                     && (!('showBlog' in request.resource.data)
                         || request.resource.data.showBlog is bool)
+                    // অ্যাডমিনের বেছে দেওয়া থিম — সব ভিজিটর এটাই দেখবেন,
+                    // ব্যবহারকারী নিজে বদলাতে পারবেন না (v89)
+                    && (!('siteTheme' in request.resource.data)
+                        || request.resource.data.siteTheme
+                           in ['crimson', 'ocean', 'emerald',
+                               'sunset', 'midnight'])
                     && (!('noticeUpdatedAt' in request.resource.data)
                         || request.resource.data.noticeUpdatedAt is int);
       // স্টাফ (মডারেটরসহ) সরাসরি নোটিশ দিতে পারবেন — শুধু নোটিশ

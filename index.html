@@ -751,6 +751,12 @@ body.maintenance .mobileNav{display:none!important}
 @media(max-width:640px){.fbCover{height:118px;margin:0 -14px}.profileCard .avatar{margin-top:-60px}}
 .peGrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,340px);gap:20px;align-items:start}
 .pcPreviewWrap{text-align:center}
+.pcDesigns{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:8px 0 12px}
+.pcDesign{border:2px solid var(--glassBorder);background:var(--glass);border-radius:14px;padding:6px 4px;cursor:pointer;font:inherit;font-size:11px;font-weight:800;color:inherit;line-height:1.25}
+.pcDesign .sw{display:block;height:34px;border-radius:9px;margin-bottom:5px;border:1px solid rgba(0,0,0,.12)}
+.pcDesign.sel{border-color:#d81f36;box-shadow:0 0 0 2px rgba(216,31,54,.35)}
+.pcDesign:focus-visible{outline:3px solid #d81f36;outline-offset:2px}
+input[type=range]{width:100%;accent-color:#d81f36}
 #pcPreview{width:100%;max-width:340px;height:auto;aspect-ratio:4/5;border-radius:20px;box-shadow:0 18px 42px rgba(168,14,46,.28);background:#fff5f6}
 .reqStatus{font-weight:900}
 .authorLine{display:inline-flex;align-items:center;gap:5px;flex-wrap:wrap}
@@ -1730,8 +1736,8 @@ Object.assign(T.bn,{profIpT:"🔒 লগইন IP (শুধু অ্যাড�
 Object.assign(T.en,{helpDeskT:"Help Desk",helpDeskSub:"Call or WhatsApp the responsible people directly for help",setHelpDesk:"Help desk (one per line: Name | Role | Mobile number)",helpDeskSoon:"Help desk contacts will be added soon.",profVisits:"👀 Profile Visits",profVisitsNone:"Nobody has viewed this profile yet.",profGuest:"Guest",tabVisits:"👀 Profile Visits",visitsTitle:"Who viewed whose profile",profRating:"⭐ Ratings & Feedback",profRateNone:"No ratings yet.",profRateStars:"Your rating (1-5 stars)",profRateFeedback:"Feedback (how was it during donation)",profRateSubmit:"Send Rating",profRateLogin:"Please log in as a member to rate.",profRateDone:"✅ Thank you! Your rating was added to the profile.",profRateNeed:"Please give stars and feedback.",sheetTitle:"📊 Google Sheet (Member Details)",sheetSub:"Name, address, phone and ID details are kept in this Sheet. Login IP is in this Sheet's LoginIP tab — one row per user, IP in separate date columns. IP is not shown on profiles. Admins/moderators with Sheet access can open it directly.",sheetOpen:"Open Google Sheet"});
 Object.assign(T.en,{adminFindT:"🔍 Find Member (Admin)",adminFindSub:"Find in three ways — blood group, volunteer ID or phone number. Any one is enough; you do not need to fill all. Searches committee and all members/donors (including pending).",adminFindGroup:"🩸 Blood Group",adminFindGroupAny:"All groups",adminFindId:"🪪 Volunteer ID",adminFindIdPh:"e.g. CBF-2001 or 2001",adminFindPhone:"📱 Phone Number",adminFindPhonePh:"e.g. 01XXXXXXXXX",adminFindBtn:"🔍 Find",adminFindClear:"Clear",adminFindNeed:"Enter any one: blood group, ID or phone number.",adminFindNone:"Nobody found with this information.",adminFindCount:"{n} found",adminFindSearching:"Searching…",adminFindFail:"Search failed — please try again.",adminFindCommittee:"Committee",adminFindMember:"Member/Donor",adminFindPending:"Pending verification",adminFindVerified:"Verified",adminIpOnly:"🔒 Login IP is in the Google Sheet LoginIP tab — one row per user, IP in date columns. No IP on profiles.",adminIpSheet:"Open Sheet to see IP"});
 Object.assign(T.en,{profIpT:"🔒 Login IP (admin/moderator only)",profIpNone:"No IP yet — this person has not logged in yet, or the profile email/phone did not match. The IP will appear here after their next login.",profIpLast:"Last login",profIpMethod:"Login method",profIpBan:"🚫 Ban this IP",profIpBanConfirm:"Ban this IP? Registration/requests from this IP will be blocked.",profIpBanned:"✅ IP banned."});
-Object.assign(T.bn,{profEditBtn:"✏️ প্রোফাইল এডিট",photoCardBtn:"🖼️ ফটোকার্ড বানান",profEditT:"✏️ প্রোফাইল এডিট ও ফটোকার্ড",profEditSub:"নাম, ছবি, রক্তের গ্রুপ, বিভাগ, জেলা, উপজেলা, এলাকা, মোবাইল নম্বর ও শেষ রক্তদানের তারিখ ঠিক করুন — ফটোকার্ডের লাইভ প্রিভিউ পাশেই বদলাতে থাকবে।",peName:"নাম",pePhoto:"ছবি (পাসপোর্ট সাইজ)",pePhotoUpload:"ছবি আপলোড করুন",peBlood:"রক্তের গ্রুপ",peAddress:"বর্তমান ঠিকানা",pePhone:"মোবাইল নম্বর",peLast:"শেষ রক্তদানের তারিখ ও সাল",peSave:"💾 সংরক্ষণ করুন",peSavedLocal:"✅ এই ডিভাইসে সংরক্ষণ হয়েছে। ফটোকার্ডে এই তথ্যই যাবে।",peSavedStaff:"✅ প্রোফাইল আপডেট হয়েছে।",pePhotoLocal:"আপলোড করা ছবি শুধু ফটোকার্ডে যাবে, ওয়েবসাইটে আপলোড হবে না।",pcDownload:"⬇️ ফটোকার্ড ডাউনলোড (PNG)",pcFail:"ফটোকার্ড বানানো যায়নি — আবার চেষ্টা করুন।",pcBlood:"রক্তের গ্রুপ",mLast:"শেষ রক্তদানের তারিখ (পাবলিক প্রোফাইলে দেখাবে, ঐচ্ছিক)"});
-Object.assign(T.en,{profEditBtn:"✏️ Edit Profile",photoCardBtn:"🖼️ Make Photo Card",profEditT:"✏️ Edit Profile & Photo Card",profEditSub:"Fix your name, photo, blood group, division, district, upazila, area, mobile number and last donation date — the photo-card live preview updates beside the form.",peName:"Name",pePhoto:"Photo (passport size)",pePhotoUpload:"Upload photo",peBlood:"Blood Group",peAddress:"Present Address",pePhone:"Mobile Number",peLast:"Last donation date & year",peSave:"💾 Save",peSavedLocal:"✅ Saved on this device. The photo card will use this information.",peSavedStaff:"✅ Profile updated.",pePhotoLocal:"An uploaded photo goes only into the photo card; it is not uploaded to the website.",pcDownload:"⬇️ Download Photo Card (PNG)",pcFail:"Could not make the photo card — please try again.",pcBlood:"Blood Group",mLast:"Last donation date (shown on public profile, optional)"});
+Object.assign(T.bn,{profEditBtn:"✏️ প্রোফাইল এডিট",photoCardBtn:"🖼️ ফটোকার্ড বানান",profEditT:"✏️ প্রোফাইল এডিট ও ফটোকার্ড",profEditSub:"নাম, ছবি, রক্তের গ্রুপ, বিভাগ, জেলা, উপজেলা, এলাকা, মোবাইল নম্বর ও শেষ রক্তদানের তারিখ ঠিক করুন — ফটোকার্ডের লাইভ প্রিভিউ পাশেই বদলাতে থাকবে।",peName:"নাম",pePhoto:"ছবি (পাসপোর্ট সাইজ)",pePhotoUpload:"ছবি আপলোড করুন",peBlood:"রক্তের গ্রুপ",peAddress:"বর্তমান ঠিকানা",pePhone:"মোবাইল নম্বর",peLast:"শেষ রক্তদানের তারিখ ও সাল",peSave:"💾 সংরক্ষণ করুন",peSavedLocal:"✅ এই ডিভাইসে সংরক্ষণ হয়েছে। ফটোকার্ডে এই তথ্যই যাবে।",peSavedStaff:"✅ প্রোফাইল আপডেট হয়েছে।",pePhotoLocal:"আপলোড করা ছবি শুধু ফটোকার্ডে যাবে, ওয়েবসাইটে আপলোড হবে না।",pcDownload:"⬇️ ফটোকার্ড ডাউনলোড (PNG)",pcFail:"ফটোকার্ড বানানো যায়নি — আবার চেষ্টা করুন।",pcBlood:"রক্তের গ্রুপ",pcDesign:"🎨 ফটোকার্ডের ডিজাইন বেছে নিন",pcZoom:"ছবি জুম",pcPosY:"ছবি ওপর-নিচে",peRole:"পদবী",pePhotoRemove:"ছবি সরান",mLast:"শেষ রক্তদানের তারিখ (পাবলিক প্রোফাইলে দেখাবে, ঐচ্ছিক)"});
+Object.assign(T.en,{profEditBtn:"✏️ Edit Profile",photoCardBtn:"🖼️ Make Photo Card",profEditT:"✏️ Edit Profile & Photo Card",profEditSub:"Fix your name, photo, blood group, division, district, upazila, area, mobile number and last donation date — the photo-card live preview updates beside the form.",peName:"Name",pePhoto:"Photo (passport size)",pePhotoUpload:"Upload photo",peBlood:"Blood Group",peAddress:"Present Address",pePhone:"Mobile Number",peLast:"Last donation date & year",peSave:"💾 Save",peSavedLocal:"✅ Saved on this device. The photo card will use this information.",peSavedStaff:"✅ Profile updated.",pePhotoLocal:"An uploaded photo goes only into the photo card; it is not uploaded to the website.",pcDownload:"⬇️ Download Photo Card (PNG)",pcFail:"Could not make the photo card — please try again.",pcBlood:"Blood Group",pcDesign:"🎨 Choose a photo-card design",pcZoom:"Photo zoom",pcPosY:"Photo up / down",peRole:"Designation",pePhotoRemove:"Remove photo",mLast:"Last donation date (shown on public profile, optional)"});
 Object.assign(T.bn,{navBloodCard:"ব্লাড কার্ড",navThalassemia:"থ্যালাসেমিয়া",navVolunteers:"ভলান্টিয়ার",navPartners:"সহযোগী সংগঠন",navBlog:"ব্লগ",navShop:"শপ",homeSearchT:"এখান থেকেই রক্তদাতা খুঁজুন",homeSearchSub:"রক্তের গ্রুপ, বিভাগ, জেলা বা উপজেলা — যেকোনো একটা বেছে খুঁজলেই মিলে যাওয়া সবাইকে দেখাবে।",qaBloodCard:"নিজের ডিজিটাল ব্লাড কার্ড ও ফটোকার্ড বানিয়ে শেয়ার করুন",qaThalassemia:"থ্যালাসেমিয়া রোগীর নিয়মিত রক্তের প্রয়োজনে পাশে দাঁড়ান",qaVolunteers:"কমিটি ও যাচাইকৃত ভলান্টিয়ারদের প্রোফাইল দেখুন",qaPartners:"আমাদের সহযোগী সংগঠনগুলোর তালিকা",qaBlog:"রক্তদান ও স্বাস্থ্য সচেতনতামূলক লেখা",qaShop:"CBF-এর স্মারক পণ্য — প্রচারণা ও সহায়তায়",bloodCardH:"CBF ব্লাড কার্ড",bloodCardSub:"আপনার পরিচয়, রক্তের গ্রুপ ও ভলান্টিয়ার আইডি এক কার্ডে — জরুরি মুহূর্তে দ্রুত পরিচয় ও যোগাযোগের জন্য।",bloodCardMockName:"আপনার নাম",bloodCardHowT:"কীভাবে পাবেন?",bloodCardHow:"রক্তদাতা হিসেবে নিবন্ধন করুন। যাচাই ও অনুমোদনের পর আপনার অটো ভলান্টিয়ার আইডি (CBF-২০০১ থেকে) তৈরি হবে এবং প্রোফাইল থেকে ফটোকার্ড/ব্লাড কার্ড বানিয়ে ডাউনলোড ও শেয়ার করতে পারবেন।",bloodCardWhyT:"কেন রাখবেন?",bloodCardWhy1:"জরুরি মুহূর্তে নিজের রক্তের গ্রুপ দ্রুত জানানো যায়",bloodCardWhy2:"ভলান্টিয়ার আইডি দিয়ে সহজে খুঁজে পাওয়া যায়",bloodCardWhy3:"ফটোকার্ড শেয়ার করলে রক্তদানে অন্যরাও উৎসাহিত হন",thalH:"থ্যালাসেমিয়া ও নিয়মিত রক্তদান",thalSub:"থ্যালাসেমিয়া রোগীদের নিয়মিত বিরতিতে রক্ত লাগে — একজন নিয়মিত দাতাই হতে পারেন তাঁদের জীবনের ভরসা।",thalWhatT:"থ্যালাসেমিয়া কী?",thalWhat:"থ্যালাসেমিয়া একটি বংশগত রক্তের রোগ, যেখানে শরীরে স্বাভাবিক হিমোগ্লোবিন ঠিকমতো তৈরি হয় না। গুরুতর ক্ষেত্রে রোগীকে নিয়মিত বিরতিতে রক্ত নিতে হয়। বিয়ের আগে থ্যালাসেমিয়া পরীক্ষা (ক্যারিয়ার স্ক্রিনিং) করলে ঝুঁকি আগেই জানা যায়।",thalHelpT:"আপনি কীভাবে সাহায্য করবেন?",thalHelp1:"নিয়মিত রক্তদাতা হিসেবে নিবন্ধন করুন",thalHelp2:"১২০ দিন পরপর রক্ত দিয়ে একজন রোগীর পাশে থাকুন",thalHelp3:"পরিবার ও বন্ধুদের থ্যালাসেমিয়া পরীক্ষায় উৎসাহিত করুন",thalNote:"এটি সচেতনতামূলক তথ্য মাত্র, চিকিৎসা পরামর্শ নয়। রোগীর চিকিৎসা ও রক্ত দেওয়ার সিদ্ধান্ত অবশ্যই চিকিৎসকের পরামর্শ অনুযায়ী নিন।",volH:"আমাদের ভলান্টিয়ার",volSub:"কমিটি ও যাচাইকৃত সদস্য/রক্তদাতারা — প্রোফাইলে চাপ দিলেই বিস্তারিত দেখা যাবে। নারী দাতার নম্বর প্রকাশ করা হয় না।",volEmpty:"ভলান্টিয়ার তালিকা শীঘ্রই আসছে।",partnersH:"সহযোগী সংগঠন",partnersSub:"রক্তদান ও মানবিক সেবায় যেসব সংগঠন আমাদের পাশে আছে",partnersEmpty:"সহযোগী সংগঠনের তালিকা শীঘ্রই যোগ হবে।",partnersJoinT:"সহযোগী হতে চান?",partnersJoin:"আপনার সংগঠন CBF-এর সঙ্গে যুক্ত হয়ে রক্তদান কার্যক্রমে সহযোগিতা করতে চাইলে সাহায্য পেজ থেকে যোগাযোগ করুন।",blogH:"ব্লগ ও সচেতনতা",blogSub:"রক্তদান, প্লেটলেট, থ্যালাসেমিয়া ও স্বাস্থ্য সচেতনতামূলক লেখা",blogCatDonation:"রক্তদান",blogCatFraud:"সতর্কতা",blog1T:"নিয়মিত রক্তদান কেন জরুরি?",blog1:"এক ব্যাগ রক্ত একাধিক রোগীর কাজে লাগতে পারে। সুস্থ মানুষ ১২০ দিন পরপর নিরাপদে রক্ত দিতে পারেন — নিয়মিত দাতা থাকলেই জরুরি মুহূর্তে রক্ত পাওয়া সহজ হয়।",blog2T:"বিয়ের আগে থ্যালাসেমিয়া পরীক্ষা",blog2:"দুজন ক্যারিয়ারের সন্তানের থ্যালাসেমিয়া হওয়ার ঝুঁকি থাকে। বিয়ের আগে সহজ রক্ত পরীক্ষায় ক্যারিয়ার কিনা জানা যায় — সচেতনতাই প্রতিরোধ।",blog3T:"প্লেটলেট দান সম্পর্কে জানুন",blog3:"ডেঙ্গু ও ক্যান্সার চিকিৎসায় প্লেটলেট লাগতে পারে। বয়স ১৮+, ওজন ৬০ কেজি+ ও স্পষ্ট ভেইন থাকলে নিবন্ধনের সময় প্লেটলেট দাতা হিসেবেও নাম দিতে পারবেন।",blog4T:"রক্তের জন্য টাকা দেবেন না",blog4:"রক্ত কেনাবেচা অপরাধ। কেউ রক্তের বিনিময়ে টাকা চাইলে দেবেন না — সংগঠনের হেল্পলাইন বা সাহায্য পেজে জানান।",readMore:"আরও পড়ুন",blogPostsT:"সাম্প্রতিক পোস্ট",blogEmpty:"এখনো কোনো পোস্ট নেই — ইভেন্ট পেজে নতুন পোস্ট এলে এখানেও দেখাবে।",shopH:"CBF শপ",shopSub:"স্মারক পণ্য কিনলে সংগঠনের প্রচারণা ও মানবিক কার্যক্রমে সহায়তা হয়",shop1T:"সিলিকন রিস্টব্যান্ড",shop1:"CBF লোগোসহ রিস্টব্যান্ড — রক্তদানের বার্তা ছড়িয়ে দিন।",shop2T:"ক্যাপ",shop2:"CBF লোগোসহ ক্যাপ — ক্যাম্পেইন ও ইভেন্টের জন্য।",shop3T:"মগ",shop3:"CBF স্লোগানসহ মগ — নিজের জন্য বা উপহার হিসেবে।",shopSoon:"দাম শীঘ্রই জানানো হবে",shopOrder:"অর্ডারের জন্য যোগাযোগ",setPartners:"সহযোগী সংগঠন (প্রতি লাইনে: সংগঠনের নাম | এলাকা | মোবাইল নম্বর)",shopNote:"রক্ত কখনো বিক্রি হয় না — শপে শুধু স্মারক পণ্য। অর্ডার ও পেমেন্টের বিস্তারিত সাহায্য পেজ থেকে জানুন।"});
 Object.assign(T.en,{navBloodCard:"Blood Card",navThalassemia:"Thalassemia",navVolunteers:"Volunteers",navPartners:"Partner Organisations",navBlog:"Blog",navShop:"Shop",homeSearchT:"Find a donor right here",homeSearchSub:"Pick any one — blood group, division, district or upazila — and everyone matching will show.",qaBloodCard:"Make and share your digital blood card and photo card",qaThalassemia:"Stand beside thalassemia patients who need regular blood",qaVolunteers:"See committee and verified volunteer profiles",qaPartners:"Our partner organisations",qaBlog:"Blood donation and health awareness writing",qaShop:"CBF souvenir products — for promotion and support",bloodCardH:"CBF Blood Card",bloodCardSub:"Your identity, blood group and volunteer ID on one card — for quick identification and contact in an emergency.",bloodCardMockName:"Your Name",bloodCardHowT:"How do you get it?",bloodCardHow:"Register as a blood donor. After verification and approval your automatic volunteer ID (from CBF-2001) is created, and from your profile you can make, download and share your photo card / blood card.",bloodCardWhyT:"Why keep it?",bloodCardWhy1:"Your blood group can be shared quickly in an emergency",bloodCardWhy2:"You can be found easily by volunteer ID",bloodCardWhy3:"Sharing your photo card encourages others to donate",thalH:"Thalassemia & Regular Donation",thalSub:"Thalassemia patients need blood at regular intervals — one regular donor can be their lifeline.",thalWhatT:"What is thalassemia?",thalWhat:"Thalassemia is an inherited blood disorder where normal haemoglobin is not made properly. In severe cases the patient needs regular blood transfusions. A thalassemia carrier screening test before marriage reveals the risk early.",thalHelpT:"How can you help?",thalHelp1:"Register as a regular blood donor",thalHelp2:"Donate every 120 days and stand beside one patient",thalHelp3:"Encourage family and friends to take the thalassemia test",thalNote:"This is awareness information only, not medical advice. Treatment and transfusion decisions must follow a doctor's advice.",volH:"Our Volunteers",volSub:"Committee and verified members/donors — tap a profile for details. Women's numbers are never published.",volEmpty:"The volunteer list is coming soon.",partnersH:"Partner Organisations",partnersSub:"Organisations standing with us in blood donation and humanitarian service",partnersEmpty:"The partner list will be added soon.",partnersJoinT:"Want to partner with us?",partnersJoin:"If your organisation wants to work with CBF on blood donation, contact us from the Help page.",blogH:"Blog & Awareness",blogSub:"Writing on blood donation, platelets, thalassemia and health awareness",blogCatDonation:"Blood Donation",blogCatFraud:"Warning",blog1T:"Why regular donation matters",blog1:"One bag of blood can help more than one patient. A healthy person can safely donate every 120 days — with regular donors ready, blood is easier to find in an emergency.",blog2T:"Thalassemia test before marriage",blog2:"If both parents are carriers, their child may have thalassemia. A simple blood test before marriage shows carrier status — awareness is prevention.",blog3T:"About platelet donation",blog3:"Platelets may be needed in dengue and cancer treatment. If you are 18+, weigh 60 kg+ and have visible veins, you can also register as a platelet donor.",blog4T:"Never pay for blood",blog4:"Buying and selling blood is a crime. If anyone asks for money for blood, do not pay — inform the organisation helpline or the Help page.",readMore:"Read more",blogPostsT:"Recent Posts",blogEmpty:"No posts yet — new posts on the Events page will also appear here.",shopH:"CBF Shop",shopSub:"Buying souvenir products supports the organisation's promotion and humanitarian work",shop1T:"Silicone Wristband",shop1:"Wristband with the CBF logo — spread the donation message.",shop2T:"Cap",shop2:"Cap with the CBF logo — for campaigns and events.",shop3T:"Mug",shop3:"Mug with the CBF slogan — for yourself or as a gift.",shopSoon:"Price to be announced soon",shopOrder:"Contact to order",setPartners:"Partner organisations (one per line: Organisation name | Area | Mobile number)",shopNote:"Blood is never sold — the shop only has souvenir products. Ask on the Help page for order and payment details."});
 Object.assign(T.bn,{blogStoriesT:"💬 গল্প ও অভিজ্ঞতা",blogStoriesSub:"রক্তদাতা, রোগী ও ভলান্টিয়ারদের গল্প আর বাস্তব অভিজ্ঞতা সবার আগে",blogCatsT:"ক্যাটাগরি",catAll:"সব",catStory:"গল্প",catExperience:"অভিজ্ঞতা",catCampaign:"ক্যাম্পেইন",catNews:"খবর",catDonorFind:"রক্তদাতা খোঁজা",catEvent:"ইভেন্ট",catNotice:"নোটিশ",blogStoriesEmpty:"এখনো গল্প/অভিজ্ঞতার পোস্ট নেই — অ্যাডমিন প্যানেল থেকে ক্যাটাগরি ‘গল্প’ বা ‘অভিজ্ঞতা’ দিয়ে পোস্ট করলেই এখানে সবার আগে দেখাবে।",blogCatEmpty:"এই ক্যাটাগরিতে এখনো কোনো পোস্ট নেই।",blogCampaignT:"রক্তদান ক্যাম্পেইন",blogCampaign:"আমাদের রক্তদান ক্যাম্পেইন, সভা ও মানবিক কার্যক্রমের খবর ইভেন্ট পেজে পোস্ট আকারে দেওয়া হয় — ছবি, ক্যাপশনসহ।",blogNewsT:"সংগঠনের খবর ও নোটিশ",blogNews:"জরুরি নোটিশ ও ঘোষণা Announce করা হলে উপরে ব্যানারে দেখাবে এবং নোটিফিকেশন চালু থাকলে জানানো হবে।",blogDonorFindT:"দ্রুত রক্তদাতা খুঁজুন",blogDonorFind:"রক্তের গ্রুপ, বিভাগ, জেলা বা উপজেলা — যেকোনো একটা বেছে খুঁজলেই মিলে যাওয়া সদস্য ও রক্তদাতাদের প্রোফাইল দেখাবে।",blogBloodCardT:"নিজের ব্লাড কার্ড বানান",blogBloodCard:"নিবন্ধন ও যাচাইয়ের পর অটো ভলান্টিয়ার আইডিসহ প্রোফাইল থেকে ফটোকার্ড/ব্লাড কার্ড ডাউনলোড করে শেয়ার করুন।",blogStoryShareT:"আপনার গল্প শেয়ার করুন",blogStoryShare:"রক্ত দিয়ে বা রক্ত পেয়ে আপনার অভিজ্ঞতা সংগঠনকে জানান — যাচাইয়ের পর গল্প ও অভিজ্ঞতা অংশে প্রকাশ করা হবে।",blogExpT:"প্রথম রক্তদানের অভিজ্ঞতা",blogExp:"প্রথমবার রক্ত দেওয়ার আগে পানি খান, হালকা খাবার খান ও বিশ্রাম নিন। ভয় পাওয়ার কিছু নেই — কয়েক মিনিটেই শেষ, আর আপনার এক ব্যাগ রক্ত বাঁচাতে পারে একটি জীবন।",likeLbl:"লাইক",likedLbl:"লাইক দিয়েছেন",commentLbl:"কমেন্ট",commentsT:"কমেন্ট",commentPh:"কমেন্ট লিখুন…",commentSend:"পাঠান",commentNone:"এখনো কোনো কমেন্ট নেই। প্রথম কমেন্টটি করুন।",commentLogin:"লাইক ও কমেন্ট করতে লগইন করুন।",commentNeed:"কমেন্ট লিখুন।",commentDone:"কমেন্ট প্রকাশ হয়েছে।",commentFail:"কমেন্ট পাঠানো যায়নি। আবার চেষ্টা করুন।",likeFail:"লাইক দেওয়া যায়নি। আবার চেষ্টা করুন।",memberLbl:"সদস্য",evCategory:"ক্যাটাগরি",evCategoryHint:"গল্প/অভিজ্ঞতা বেছে নিলে পোস্টটি ব্লগের সবার উপরে ‘গল্প ও অভিজ্ঞতা’ অংশে দেখাবে।"});
@@ -2399,6 +2405,17 @@ function bindProfileRating(type,id){
    preview updates live as any field changes. Staff editing a committee
    profile saves to Firestore; anyone else's edits stay on this device
    and feed the photo card. Uploaded photos are never uploaded. */
+const PC_DESIGNS=[
+ {id:"classic",bn:"লাল ক্লাসিক",en:"Red Classic",bg1:"#fff5f6",bg2:"#ffe3e8",header:"#a80e2e",header2:"#d81f36",accent:"#d81f36",deep:"#7a0a20",text:"#333333",shape:"round"},
+ {id:"navy",bn:"নেভি সোনালি",en:"Navy Gold",bg1:"#0a2450",bg2:"#123a7d",header:"#081a3a",header2:"#123a7d",accent:"#e8b64c",deep:"#ffffff",text:"#eaf1ff",shape:"circle"},
+ {id:"dark",bn:"ডার্ক প্রিমিয়াম",en:"Dark Premium",bg1:"#141414",bg2:"#2b0d13",header:"#000000",header2:"#3d0a16",accent:"#e01e37",deep:"#ffffff",text:"#f3e9ea",shape:"arch"},
+ {id:"green",bn:"সবুজ সাদা",en:"Green White",bg1:"#f2fbf5",bg2:"#d9f2e2",header:"#006a4e",header2:"#00966a",accent:"#d81f36",deep:"#04503a",text:"#26332c",shape:"round"},
+ {id:"purple",bn:"বেগুনি গোলাপি",en:"Purple Pink",bg1:"#2a1052",bg2:"#7b1e5e",header:"#1d0a3d",header2:"#5b1a78",accent:"#ff5c8a",deep:"#ffffff",text:"#f7eaf4",shape:"circle"},
+ {id:"teal",bn:"টিল নীল",en:"Teal Blue",bg1:"#eefbfb",bg2:"#d3f0f2",header:"#045a63",header2:"#0a8a96",accent:"#e01e37",deep:"#043f46",text:"#22383b",shape:"arch"},
+ {id:"maroon",bn:"মেরুন ক্রিম",en:"Maroon Cream",bg1:"#fdf6ec",bg2:"#f3e2c7",header:"#5e1224",header2:"#8a1c34",accent:"#b8860b",deep:"#5e1224",text:"#3d2c22",shape:"round"},
+ {id:"white",bn:"সাদা মিনিমাল",en:"White Minimal",bg1:"#ffffff",bg2:"#f4f4f6",header:"#ffffff",header2:"#f4f4f6",accent:"#d81f36",deep:"#16161a",text:"#3c3c44",shape:"circle",headerText:"#a80e2e"}
+];
+function pcDesignById(id){return PC_DESIGNS.find(d=>d.id===id)||PC_DESIGNS[0]}
 function profileEditHtml(p){
  const saved=(()=>{try{return JSON.parse(localStorage.getItem("cbf-pe-"+p.type+"-"+p.id)||"{}")}catch(e){return{}}})();
  const v=k=>esc(saved[k]!==undefined?saved[k]:(p[k]||""));
@@ -2410,6 +2427,7 @@ function profileEditHtml(p){
  <div id="peForm" hidden><div class="peGrid"><div>
   <div class="row">
    <div class="field"><label for="peName">${t("peName")}</label><input id="peName" maxlength="80" value="${v("name")}"></div>
+   <div class="field"><label for="peRole">${t("peRole")}</label><input id="peRole" maxlength="80" value="${v("role")}"></div>
    <div class="field"><label for="peBlood">${t("peBlood")}</label><select id="peBlood"><option value="">—</option>${GROUPS.map(g=>`<option ${g===(saved.blood||p.blood)?"selected":""}>${g}</option>`).join("")}</select></div>
    <div class="field"><label for="pePhone">${t("pePhone")}</label><input id="pePhone" inputmode="tel" maxlength="14" value="${v("phone")}"></div>
    <div class="field"><label for="peLast">${t("peLast")}</label><input id="peLast" type="date" value="${v("last")}"></div>
@@ -2421,15 +2439,20 @@ function profileEditHtml(p){
   <label for="pePhotoFile">${t("pePhoto")}</label>
   <p class="row" style="align-items:center">${p.photo?`<img id="pePreview" class="avatar" style="width:80px;height:100px" src="${esc(safeImg(p.photo))}" alt="">`:`<img id="pePreview" class="avatar" style="width:80px;height:100px;display:none" alt="">`}
   <input type="file" id="pePhotoFile" accept="image/*" aria-label="${t("pePhotoUpload")}"></p>
+  <p class="row"><button type="button" class="btn ghost sm" id="pePhotoRemove">${t("pePhotoRemove")}</button></p>
+  <div class="row"><div class="field"><label for="peZoom">${t("pcZoom")}</label><input type="range" id="peZoom" min="100" max="220" step="5" value="${esc(saved.zoom||100)}"></div>
+  <div class="field"><label for="pePosY">${t("pcPosY")}</label><input type="range" id="pePosY" min="0" max="100" step="5" value="${esc(saved.posY!==undefined?saved.posY:0)}"></div></div>
   <p class="muted small">${t("pePhotoLocal")}</p>
   <p class="row"><button type="button" class="btn sm" id="peSave">${t("peSave")}</button>
   <button type="button" class="btn navy sm" id="pcDownload">${t("pcDownload")}</button></p>
  </div>
- <div class="pcPreviewWrap"><canvas id="pcPreview" width="540" height="675" aria-label="${t("pcLive")}"></canvas>
+ <div class="pcPreviewWrap"><p style="margin:0;font-weight:900">${t("pcDesign")}</p>
+ <div class="pcDesigns" id="pcDesigns">${PC_DESIGNS.map(d=>`<button type="button" class="pcDesign" data-pc-design="${d.id}" aria-pressed="false"><span class="sw" style="background:linear-gradient(135deg,${d.header} 0 45%,${d.accent} 45% 60%,${d.bg2} 60%)"></span>${lang==="en"?d.en:d.bn}</button>`).join("")}</div>
+ <canvas id="pcPreview" width="540" height="675" aria-label="${t("pcLive")}"></canvas>
  <p class="muted small">${t("pcLive")}</p></div>
  </div></div></div>`;
 }
-let _pePhotoData="",_pcImgCache={};
+let _pePhotoData="",_pePhotoRemoved=false,_pcDesign="classic",_pcImgCache={};
 function pcLoadImg(src){if(!src)return Promise.resolve(null);
  if(_pcImgCache[src])return _pcImgCache[src];
  _pcImgCache[src]=new Promise(res=>{const im=new Image();
@@ -2438,67 +2461,99 @@ function pcLoadImg(src){if(!src)return Promise.resolve(null);
  return _pcImgCache[src]}
 function drawPhotoCard(cv,d,logo,photo){
  const x=cv.getContext("2d"),W=cv.width,H=cv.height,k=W/1080;
+ const D=pcDesignById(d.design);
  x.save();x.scale(k,k);
- const g=x.createLinearGradient(0,0,0,1350);g.addColorStop(0,"#fff5f6");g.addColorStop(1,"#ffe3e8");
+ const g=x.createLinearGradient(0,0,1080,1350);g.addColorStop(0,D.bg1);g.addColorStop(1,D.bg2);
  x.fillStyle=g;x.fillRect(0,0,1080,1350);
- x.fillStyle="#a80e2e";x.fillRect(0,0,1080,210);
- x.strokeStyle="#d81f36";x.lineWidth=14;x.strokeRect(18,18,1044,1314);
+ /* decorative soft circles */
+ x.globalAlpha=.14;x.fillStyle=D.accent;
+ x.beginPath();x.arc(985,300,210,0,Math.PI*2);x.fill();
+ x.beginPath();x.arc(60,1120,170,0,Math.PI*2);x.fill();
+ x.globalAlpha=1;
+ const hg=x.createLinearGradient(0,0,1080,210);hg.addColorStop(0,D.header);hg.addColorStop(1,D.header2);
+ x.fillStyle=hg;x.fillRect(0,0,1080,210);
+ x.fillStyle=D.accent;x.fillRect(0,210,1080,10);
+ x.strokeStyle=D.accent;x.lineWidth=14;x.strokeRect(18,18,1044,1314);
+ x.strokeStyle=D.id==="white"?"rgba(168,14,46,.25)":"rgba(255,255,255,.35)";x.lineWidth=3;x.strokeRect(42,42,996,1266);
  x.textAlign="center";
  if(logo){x.save();x.beginPath();x.arc(540,92,62,0,Math.PI*2);x.clip();
-  x.drawImage(logo,478,30,124,124);x.restore()}
- x.fillStyle="#fff";x.font="bold 44px 'Noto Sans Bengali','Hind Siliguri',sans-serif";
+  x.drawImage(logo,478,30,124,124);x.restore();
+  x.strokeStyle=D.accent;x.lineWidth=5;x.beginPath();x.arc(540,92,62,0,Math.PI*2);x.stroke()}
+ x.fillStyle=D.headerText||"#fff";x.font="bold 44px 'Noto Sans Bengali','Hind Siliguri',sans-serif";
  x.fillText(t("orgName")+" (CBF)",540,192);
- const px=300,py=245,pw=480,ph=600;
- x.save();x.beginPath();
- if(x.roundRect)x.roundRect(px,py,pw,ph,36);else x.rect(px,py,pw,ph);
- x.clip();x.fillStyle="#fdeef1";x.fillRect(px,py,pw,ph);
- if(photo){const sc=Math.max(pw/photo.width,ph/photo.height);
+ /* photo: passport 4:5, shape per design, zoom + vertical position */
+ const circle=D.shape==="circle";
+ const pw=circle?520:480,ph=circle?520:600,px=540-pw/2,py=circle?265:245;
+ const photoPath=()=>{x.beginPath();
+  if(circle)x.arc(540,py+ph/2,pw/2,0,Math.PI*2);
+  else if(D.shape==="arch"){x.moveTo(px,py+ph);x.lineTo(px,py+pw/2);
+   x.arc(540,py+pw/2,pw/2,Math.PI,0);x.lineTo(px+pw,py+ph);x.closePath()}
+  else if(x.roundRect)x.roundRect(px,py,pw,ph,36);else x.rect(px,py,pw,ph)};
+ x.save();photoPath();x.clip();x.fillStyle=D.bg1;x.fillRect(px,py,pw,ph);
+ if(photo){const zoom=Math.max(1,Math.min(2.2,(+d.zoom||100)/100));
+  const sc=Math.max(pw/photo.width,ph/photo.height)*zoom;
   const w=photo.width*sc,h=photo.height*sc;
-  x.drawImage(photo,px+(pw-w)/2,py,w,h);
- }else{x.font="220px sans-serif";x.fillText("🩸",540,py+390)}
+  const posY=Math.max(0,Math.min(100,+d.posY||0))/100;
+  x.drawImage(photo,px+(pw-w)/2,py+(ph-h)*posY,w,h);
+ }else{x.font="220px sans-serif";x.fillText("🩸",540,py+ph/2+80)}
  x.restore();
- x.strokeStyle="#d81f36";x.lineWidth=8;x.beginPath();
- if(x.roundRect)x.roundRect(px,py,pw,ph,36);else x.rect(px,py,pw,ph);x.stroke();
- let y=925;
- x.fillStyle="#7a0a20";x.font="bold 58px 'Noto Sans Bengali','Hind Siliguri',sans-serif";
+ x.strokeStyle=D.accent;x.lineWidth=8;photoPath();x.stroke();
+ let y=circle?875:925;
+ x.fillStyle=D.deep;x.font="bold 58px 'Noto Sans Bengali','Hind Siliguri',sans-serif";
  y=wrapCanvasText(x,d.name||"—",540,y,960,66,2);
- if(d.blood){x.fillStyle="#d81f36";const label="🩸 "+t("pcBlood")+": "+d.blood;
+ if(d.role){x.fillStyle=D.accent;x.font="bold 40px 'Noto Sans Bengali','Hind Siliguri',sans-serif";
+  y=wrapCanvasText(x,d.role,540,y+2,940,50,1)}
+ if(d.blood){x.fillStyle=D.accent;const label="🩸 "+t("pcBlood")+": "+d.blood;
   x.font="bold 46px 'Noto Sans Bengali','Hind Siliguri',sans-serif";
   const w=x.measureText(label).width+70;
   x.beginPath();if(x.roundRect)x.roundRect(540-w/2,y-52,w,74,37);else x.rect(540-w/2,y-52,w,74);x.fill();
   x.fillStyle="#fff";x.fillText(label,540,y);y+=58}
- x.fillStyle="#333";x.font="38px 'Noto Sans Bengali','Hind Siliguri',sans-serif";
+ x.fillStyle=D.text;x.font="38px 'Noto Sans Bengali','Hind Siliguri',sans-serif";
  const addr=d.address||profilePlace(d);
  if(addr)y=wrapCanvasText(x,"📍 "+addr,540,y+18,940,48,2);
  if(d.phone){x.fillText("📱 "+num(d.phone),540,y+18);y+=58}
  if(d.last){x.fillText(t("lastDonationLbl")+": "+fmtDate(d.last),540,y+18);y+=58}
- x.fillStyle="#a80e2e";x.font="bold 36px 'Noto Sans Bengali','Hind Siliguri',sans-serif";
+ x.fillStyle=D.accent;x.font="bold 36px 'Noto Sans Bengali','Hind Siliguri',sans-serif";
  x.fillText(t("slogan"),540,1288);
  x.restore();
 }
 function bindProfileEdit(p){
  const tg=$("peToggle"),form=$("peForm");if(!tg||!form)return;
- _pePhotoData="";
+ _pePhotoData="";_pePhotoRemoved=false;
  const saved=(()=>{try{return JSON.parse(localStorage.getItem("cbf-pe-"+p.type+"-"+p.id)||"{}")}catch(e){return{}}})();
+ _pcDesign=pcDesignById(saved.design||(()=>{try{return localStorage.getItem("cbf-pc-design")}catch(e){return""}})()).id;
+ document.querySelectorAll("[data-pc-design]").forEach(b=>{
+  const on=b.dataset.pcDesign===_pcDesign;
+  b.classList.toggle("sel",on);b.setAttribute("aria-pressed",on?"true":"false");
+  b.onclick=()=>{_pcDesign=b.dataset.pcDesign;
+   try{localStorage.setItem("cbf-pc-design",_pcDesign)}catch(e){}
+   document.querySelectorAll("[data-pc-design]").forEach(o=>{
+    const oo=o.dataset.pcDesign===_pcDesign;
+    o.classList.toggle("sel",oo);o.setAttribute("aria-pressed",oo?"true":"false")});
+   preview()}});
  fillPlaceFields("peDivision","peDistrict","peUpazilaList",
   saved.division!==undefined?saved.division:(p.division||""),
   saved.district!==undefined?saved.district:(p.district||""));
- const read=()=>({name:val("peName").slice(0,80),blood:GROUPS.includes(val("peBlood"))?val("peBlood"):"",
+ const read=()=>({name:val("peName").slice(0,80),role:val("peRole").slice(0,80),design:_pcDesign,zoom:+val("peZoom")||100,posY:+val("pePosY")||0,blood:GROUPS.includes(val("peBlood"))?val("peBlood"):"",
   phone:normPhone(val("pePhone")),division:val("peDivision"),district:val("peDistrict"),
   upazila:val("peUpazila").slice(0,80),area:val("peArea").slice(0,120),last:val("peLast")});
  let pcTimer=null;
  const preview=()=>{clearTimeout(pcTimer);pcTimer=setTimeout(async()=>{
    const cv=$("pcPreview");if(!cv)return;
    const d=read();d.address=profilePlace(d);
-   const [logo,photo]=await Promise.all([pcLoadImg("logo.jpg"),pcLoadImg(_pePhotoData||p.photo||"")]);
+   const [logo,photo]=await Promise.all([pcLoadImg("logo.jpg"),pcLoadImg(_pePhotoRemoved?"":(_pePhotoData||p.photo||""))]);
    if($("pcPreview")===cv)drawPhotoCard(cv,d,logo,photo)},90)};
  tg.onclick=()=>{form.hidden=!form.hidden;if(!form.hidden){preview();$("peName").focus()}};
- ["peName","peBlood","pePhone","peLast","peDivision","peDistrict","peUpazila","peArea"].forEach(id=>{
+ ["peName","peRole","peBlood","pePhone","peLast","peDivision","peDistrict","peUpazila","peArea","peZoom","pePosY"].forEach(id=>{
   const el=$(id);if(el){el.addEventListener("input",preview);el.addEventListener("change",preview)}});
  const file=$("pePhotoFile");
  if(file)file.onchange=()=>{const f=file.files&&file.files[0];if(!f)return;
-  const r=new FileReader();r.onload=()=>{_pePhotoData=String(r.result||"");
+  const r=new FileReader();r.onload=()=>{_pePhotoRemoved=false;_pePhotoData=String(r.result||"");
    const im=$("pePreview");if(im){im.src=_pePhotoData;im.style.display=""}preview()};r.readAsDataURL(f)};
+ const rm=$("pePhotoRemove");
+ if(rm)rm.onclick=()=>{_pePhotoRemoved=true;_pePhotoData="";
+  const im=$("pePreview");if(im)im.style.display="none";
+  const fi=$("pePhotoFile");if(fi)fi.value="";preview()};
  const save=async()=>{
   const d=read();
   if(d.phone&&!isBdMobile(d.phone)){toast(t("phoneBad"),true);return false}
@@ -2510,6 +2565,7 @@ function bindProfileEdit(p){
     division:d.division,district:d.district,upazila:d.upazila};
    if(lang==="en")upd.areaEn=d.area;else upd.area=d.area;
    if(d.name){if(lang==="en")upd.nameEn=d.name;else upd.name=d.name}
+   if(d.role){if(lang==="en")upd.roleEn=d.role;else upd.role=d.role}
    try{await updateDoc(doc(db,"committee",p.id),upd);toast(t("peSavedStaff"));loadTeam();return true}
    catch(e){toast(t("peSavedLocal"));return true}
   }
@@ -2519,7 +2575,7 @@ function bindProfileEdit(p){
  const make=async()=>{if(form.hidden){form.hidden=false;preview()}
   const d=read();
   if(d.phone&&!isBdMobile(d.phone)){toast(t("phoneBad"),true);return}
-  try{await makePhotoCard({...p,...d,address:profilePlace(d),photo:_pePhotoData||p.photo||""})}
+  try{await makePhotoCard({...p,...d,address:profilePlace(d),photo:_pePhotoRemoved?"":(_pePhotoData||p.photo||"")})}
   catch(e){toast(t("pcFail"),true)}};
  $("pcMake").onclick=make;
  $("pcDownload").onclick=make;
@@ -2578,7 +2634,7 @@ function renderProfile(){
    <div class="bbActions" style="justify-content:center"><button type="button" class="btn sm" data-donor-request="volunteer:${esc(d.id)}">${t("drBtn")}</button><button type="button" class="btn ghost sm" id="profShare">🔗 ${t("profShare")}</button></div>
   </div>
   ${rows.length?`<div class="card profDetails"><h3>${t("profDetails")}</h3>${rows.join("")}</div>`:""}
-  ${profileEditHtml({type:"volunteer",id:d.id,name:d.name,blood:d.group||"",division:d.division||divisionForDistrict(d.district),district:d.district||"",upazila:d.upazila||"",area:d.area||"",phone:(d.phone&&d.gender!=="f"&&!d.hide)?normPhone(d.phone):"",last:d.last||"",photo:d.photo||""})}`;
+  ${profileEditHtml({type:"volunteer",id:d.id,name:d.name,blood:d.group||"",division:d.division||divisionForDistrict(d.district),district:d.district||"",upazila:d.upazila||"",area:d.area||"",phone:(d.phone&&d.gender!=="f"&&!d.hide)?normPhone(d.phone):"",last:d.last||"",photo:d.photo||"",role:t("memberLbl")})}`;
   bindProfileEdit({type:"volunteer",id:d.id,photo:d.photo||""});bindDonorRequestButtons(box);
   document.title=d.name+" — "+t("orgName")+" (CBF)";
   logProfileVisit("volunteer",d.id,d.name,d.email||"");
@@ -2615,7 +2671,7 @@ function renderProfile(){
   <div class="bbActions" style="justify-content:center">${phOk?`<a class="btn green sm" target="_blank" rel="noopener" href="https://wa.me/${esc(wa)}">🟢 ${t("waConnect")}</a><a class="btn sm" href="tel:${esc(ph)}">📞 ${t("bbCall")}</a>`:""}<button type="button" class="btn sm" data-donor-request="committee:${esc(m.id)}">${t("drBtn")}</button><button type="button" class="btn ghost sm" id="profShare">🔗 ${t("profShare")}</button></div>
  </div>
  ${rows.length?`<div class="card profDetails"><h3>${t("profDetails")}</h3>${rows.join("")}</div>`:""}
- ${profileEditHtml({type:"committee",id:m.id,name:loc(m,"name"),blood:m.bloodGroup||"",division:m.division||divisionForDistrict(m.district),district:m.district||"",upazila:m.upazila||"",area:loc(m,"area"),phone:phOk?ph:"",last:m.lastDonation||"",photo:m.photo||""})}`;
+ ${profileEditHtml({type:"committee",id:m.id,name:loc(m,"name"),blood:m.bloodGroup||"",division:m.division||divisionForDistrict(m.district),district:m.district||"",upazila:m.upazila||"",area:loc(m,"area"),phone:phOk?ph:"",last:m.lastDonation||"",photo:m.photo||"",role:loc(m,"role")})}`;
  bindProfileEdit({type:"committee",id:m.id,photo:m.photo||""});bindDonorRequestButtons(box);
  document.title=loc(m,"name")+" — "+t("orgName")+" (CBF)";
  logProfileVisit("committee",m.id,loc(m,"name"),m.email||"");

@@ -368,7 +368,27 @@ footer{background:linear-gradient(180deg,#0a2450,#060f28)}
  html{scroll-behavior:auto}
  body::before{animation:none}
 }
-@media print{header,footer,.fab,.tabs,.mobileNav,#toastBox,button{display:none!important}body{background:#fff}body::before{display:none}.page{display:none!important}.page.active{display:block!important;animation:none}.card,.stat{backdrop-filter:none;-webkit-backdrop-filter:none;background:#fff}}
+/* ---------- Member login modal (Google + Phone OTP) ---------- */
+#loginModal{position:fixed;inset:0;z-index:300;display:grid;place-items:center;padding:16px;
+background:rgba(40,4,14,.48);backdrop-filter:blur(8px) saturate(150%);-webkit-backdrop-filter:blur(8px) saturate(150%)}
+#loginModal[hidden]{display:none}
+.loginCard{position:relative;width:min(430px,100%);max-height:92vh;overflow:auto;border-radius:30px;corner-shape:squircle;
+padding:26px 24px 22px;color:var(--text);background:var(--glassStrong);border:1px solid var(--glassBorder);
+box-shadow:var(--specular),var(--shadowLg);backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur);
+animation:windowIn .45s var(--spring) both}
+.loginCard h3{margin:0 34px 4px 0;font-size:1.35rem}
+.loginCard .sub{margin:0;color:var(--muted);font-size:.95rem}
+.loginClose{position:absolute;top:14px;right:14px;width:36px;height:36px;border-radius:50%;cursor:pointer;
+border:1px solid var(--glassBorder);background:var(--glassSoft);color:var(--text);font-size:1.05rem;line-height:1}
+.loginClose:hover{color:var(--red)}
+.loginCard .tabs{margin:16px 0 6px}
+.loginCard .tabs button{flex:1}
+.loginPane{padding-top:8px}
+.loginPane .btn{width:100%;justify-content:center;margin-top:14px}
+.loginPane .btn.ghost{margin-top:10px}
+.loginNote{color:var(--muted);font-size:.9rem;margin:12px 0 0;text-align:center}
+#loginOtp{letter-spacing:6px;text-align:center;font-size:1.25rem;font-weight:700}
+@media print{header,footer,.fab,.tabs,.mobileNav,#toastBox,#loginModal,button{display:none!important}body{background:#fff}body::before{display:none}.page{display:none!important}.page.active{display:block!important;animation:none}.card,.stat{backdrop-filter:none;-webkit-backdrop-filter:none;background:#fff}}
 .vBadge{display:inline-block;vertical-align:-2px;margin-left:5px;line-height:0}.vBadge svg{display:block;filter:drop-shadow(0 1px 2px rgba(29,155,240,.45))}.hero .vBadge{vertical-align:-3px}.vBadge.gold svg{filter:drop-shadow(0 1px 2px rgba(217,164,32,.55))}.vBadge{cursor:help}
 
 /* ===== v9: donor grid, filters, address blocks, share, polish ===== */
@@ -765,12 +785,42 @@ html[data-theme="dark"] .formSec{color:#ff9db0}
 <div class="footBottom">© <span id="yearNow"></span> <span data-i18n="orgName">চট্টগ্রাম ব্লাড ফাউন্ডেশন</span> (CBF) · <span data-i18n="slogan">রক্তদানে আমরা গর্বিত, মানবতায় আমরা ঐক্যবদ্ধ</span></div>
 </div></footer>
 <div class="fab"><a id="fw" target="_blank" rel="noopener" aria-label="WhatsApp">WA</a><a id="fm" target="_blank" rel="noopener" aria-label="Messenger">M</a></div>
+<div id="loginModal" hidden>
+<div class="loginCard" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+<button class="loginClose" id="loginClose" type="button" aria-label="Close">✕</button>
+<h3 id="loginTitle" data-i18n="memberLogin">সদস্য লগইন</h3>
+<p class="sub" data-i18n="loginSub">Google অথবা ফোন নম্বর দিয়ে অ্যাকাউন্ট খুলুন / লগইন করুন</p>
+<div class="tabs" role="tablist">
+<button type="button" id="tabGoogleBtn" class="on" data-i18n="tabGoogle">Google</button>
+<button type="button" id="tabPhoneBtn" data-i18n="tabPhone">ফোন নম্বর</button>
+</div>
+<div class="loginPane" id="paneGoogle">
+<button class="btn white" id="googleLoginBtn" type="button"><span aria-hidden="true" style="font-weight:800;color:#4285f4">G</span> <span data-i18n="googleLogin">Google দিয়ে অ্যাকাউন্ট খুলুন / লগইন</span></button>
+<p class="loginNote" data-i18n="googleNote">আপনার Gmail দিয়ে এক ক্লিকেই হয়ে যাবে — আলাদা পাসওয়ার্ড লাগবে না।</p>
+</div>
+<div class="loginPane" id="panePhone" hidden>
+<div class="field"><label for="loginPhone" data-i18n="fPhone">ফোন নম্বর</label>
+<input id="loginPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="01XXXXXXXXX"></div>
+<div id="phoneRecaptcha"></div>
+<button class="btn" id="sendOtpBtn" type="button" data-i18n="sendOtp">OTP কোড পাঠান</button>
+<div id="otpBox" hidden>
+<div class="field"><label for="loginOtp" data-i18n="otpLbl">SMS-এ পাওয়া ৬ সংখ্যার কোড</label>
+<input id="loginOtp" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" data-i18n-ph="otpPh" placeholder="৬ সংখ্যার কোড"></div>
+<button class="btn green" id="verifyOtpBtn" type="button" data-i18n="verifyOtp">কোড দিয়ে লগইন করুন</button>
+<button class="btn ghost sm" id="resendOtpBtn" type="button" data-i18n="resendOtp">আবার কোড পাঠান</button>
+<button class="btn ghost sm" id="changeNumBtn" type="button" data-i18n="changeNumber">নম্বর বদলান</button>
+</div>
+<p class="loginNote" data-i18n="phoneLoginNote">আপনার মোবাইলে SMS-এ ৬ সংখ্যার কোড যাবে। কোড কারো সঙ্গে শেয়ার করবেন না।</p>
+</div>
+<p class="msg" id="loginMsg" aria-live="polite"></p>
+</div>
+</div>
 <div id="toastBox" aria-live="polite"></div>
 
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import {getFirestore,collection,doc,getDoc,getDocs,setDoc,addDoc,updateDoc,deleteDoc,query,where,serverTimestamp,getCountFromServer,increment} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-import {getAuth,GoogleAuthProvider,signInWithPopup,signOut,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import {getAuth,GoogleAuthProvider,signInWithPopup,signOut,onAuthStateChanged,RecaptchaVerifier,signInWithPhoneNumber} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
 const firebaseConfig={apiKey:"AIzaSyCqzjTSNZeTxgC43deO05vzD0oQzSYdsjU",authDomain:"ctg-blood-foundation.firebaseapp.com",projectId:"ctg-blood-foundation",storageBucket:"ctg-blood-foundation.firebasestorage.app",messagingSenderId:"584263330070",appId:"1:584263330070:web:61de89d12ead8006eb4837",databaseURL:"https://ctg-blood-foundation-default-rtdb.asia-southeast1.firebasedatabase.app"};
 const ADMIN="alaminkhan46772@gmail.com";
@@ -969,6 +1019,8 @@ certTitle:"Blood Donation Certificate of Appreciation",certLine:"With heartfelt 
 
 Object.assign(T.bn,{fVillage:"গ্রাম / এলাকা",phVillage:"গ্রাম বা এলাকার নাম",fAvail:"প্রস্তুতি",availAll:"সবাই",availReady:"শুধু প্রস্তুত (১২০ দিন পার)",availResting:"শুধু বিশ্রামে",compatLbl:"মিলিয়ে যাওয়া গ্রুপও দেখান (যারা এই গ্রুপকে রক্ত দিতে পারবেন)",clearFilters:"ফিল্টার মুছুন",personalInfo:"ব্যক্তিগত তথ্য",presentAddr:"বর্তমান ঠিকানা",permanentAddr:"স্থায়ী ঠিকানা",sameAddr:"স্থায়ী ঠিকানা বর্তমান ঠিকানার মতোই",fFullLine:"পূর্ণ ঠিকানা (বাসা/হোল্ডিং, রোড, পোস্ট অফিসসহ)",fDob:"জন্মতারিখ",fOccupation:"পেশা (ঐচ্ছিক)",emergencyInfo:"জরুরি যোগাযোগ (ঐচ্ছিক)",emName:"জরুরি যোগাযোগের নাম",emPhone:"জরুরি যোগাযোগের ফোন",share:"শেয়ার করুন",copyLink:"লিংক কপি",copied:"কপি হয়েছে",waShare:"WhatsApp-এ শেয়ার",lastDonationLbl:"শেষ রক্তদান",neverDonated:"আগে রক্ত দেননি / তারিখ দেওয়া নেই",regNeedAll:"নাম, ফোন, NID এবং বর্তমান ও স্থায়ী ঠিকানার সব ঘর পূরণ করুন।",phoneBad:"সঠিক ১১ সংখ্যার ফোন নম্বর দিন (01 দিয়ে শুরু)।",dobLbl:"জন্মতারিখ",occupationLbl:"পেশা",emergencyLbl:"জরুরি যোগাযোগ",urgentShareText:"জরুরি রক্ত প্রয়োজন: {group}, {bags} ব্যাগ, {hospital}। যোগাযোগ: {contact} — CBF",donorShareText:"রক্তদাতা: {name} ({group}), {area} — CBF-এর মাধ্যমে যোগাযোগ করুন"});
 Object.assign(T.en,{fVillage:"Village / Area",phVillage:"Village or area name",fAvail:"Availability",availAll:"Everyone",availReady:"Only ready (120 days passed)",availResting:"Only resting",compatLbl:"Also show compatible groups (who can donate to this group)",clearFilters:"Clear filters",personalInfo:"Personal Information",presentAddr:"Present Address",permanentAddr:"Permanent Address",sameAddr:"Permanent address is the same as present address",fFullLine:"Full address (house/holding, road, post office)",fDob:"Date of Birth",fOccupation:"Occupation (optional)",emergencyInfo:"Emergency Contact (optional)",emName:"Emergency contact name",emPhone:"Emergency contact phone",share:"Share",copyLink:"Copy link",copied:"Copied",waShare:"Share on WhatsApp",lastDonationLbl:"Last donation",neverDonated:"No previous donation / date not given",regNeedAll:"Please fill name, phone, NID and every field of both present and permanent address.",phoneBad:"Please enter a valid 11-digit phone number (starting with 01).",dobLbl:"Date of birth",occupationLbl:"Occupation",emergencyLbl:"Emergency contact",urgentShareText:"Urgent blood needed: {group}, {bags} bag(s), {hospital}. Contact: {contact} — CBF",donorShareText:"Blood donor: {name} ({group}), {area} — contact via CBF"});
+Object.assign(T.bn,{loginSub:"Google অথবা ফোন নম্বর দিয়ে অ্যাকাউন্ট খুলুন / লগইন করুন",tabGoogle:"Google",tabPhone:"ফোন নম্বর",googleLogin:"Google দিয়ে অ্যাকাউন্ট খুলুন / লগইন",googleNote:"আপনার Gmail দিয়ে এক ক্লিকেই হয়ে যাবে — আলাদা পাসওয়ার্ড লাগবে না।",phoneLoginNote:"আপনার মোবাইলে SMS-এ ৬ সংখ্যার কোড যাবে। কোড কারো সঙ্গে শেয়ার করবেন না।",sendOtp:"OTP কোড পাঠান",sendingOtp:"কোড পাঠানো হচ্ছে…",otpLbl:"SMS-এ পাওয়া ৬ সংখ্যার কোড",otpPh:"৬ সংখ্যার কোড",verifyOtp:"কোড দিয়ে লগইন করুন",verifying:"যাচাই হচ্ছে…",otpSent:"✅ {phone} নম্বরে কোড পাঠানো হয়েছে। SMS দেখে কোডটি বসান।",otpBad:"কোডটি সঠিক নয়। আবার দেখে বসান।",otpExpired:"কোডের মেয়াদ শেষ। আবার কোড পাঠান।",resendOtp:"আবার কোড পাঠান",resendWait:"আবার পাঠানো যাবে {n} সেকেন্ড পর",changeNumber:"নম্বর বদলান",phoneQuota:"আজকের SMS সীমা শেষ হয়ে গেছে। পরে আবার চেষ্টা করুন অথবা Google দিয়ে লগইন করুন।",phoneNotEnabled:"ফোন লগইন এখনো চালু হয়নি। Google দিয়ে লগইন করুন।",tooMany:"অনেকবার চেষ্টা হয়েছে। কিছুক্ষণ অপেক্ষা করে আবার চেষ্টা করুন।",captchaFail:"নিরাপত্তা যাচাই হয়নি। পেজটি রিফ্রেশ করে আবার চেষ্টা করুন।",netFail:"ইন্টারনেট সংযোগ পাওয়া যাচ্ছে না। আবার চেষ্টা করুন।",loginOk:"✅ লগইন হয়েছে। স্বাগতম!"});
+Object.assign(T.en,{loginSub:"Create an account / log in with Google or your phone number",tabGoogle:"Google",tabPhone:"Phone Number",googleLogin:"Create account / log in with Google",googleNote:"One click with your Gmail — no separate password needed.",phoneLoginNote:"A 6-digit code will be sent by SMS to your mobile. Never share the code with anyone.",sendOtp:"Send OTP Code",sendingOtp:"Sending code…",otpLbl:"6-digit code from the SMS",otpPh:"6-digit code",verifyOtp:"Log in with Code",verifying:"Verifying…",otpSent:"✅ Code sent to {phone}. Please enter the code from the SMS.",otpBad:"That code is not correct. Please check and try again.",otpExpired:"The code has expired. Please send a new code.",resendOtp:"Resend Code",resendWait:"You can resend in {n} seconds",changeNumber:"Change Number",phoneQuota:"Today's SMS limit is reached. Please try later or log in with Google.",phoneNotEnabled:"Phone login is not enabled yet. Please log in with Google.",tooMany:"Too many attempts. Please wait a while and try again.",captchaFail:"Security check failed. Please refresh the page and try again.",netFail:"No internet connection. Please try again.",loginOk:"✅ Logged in. Welcome!"});
 let lang=localStorage.getItem("cbf-lang")==="en"?"en":"bn";
 const t=(k,v)=>{let s=(T[lang]&&T[lang][k])||T.bn[k]||k;if(v)for(const x in v)s=s.replaceAll("{"+x+"}",v[x]);return s};
 const num=n=>{if(n===null||n===undefined||n==="—")return "—";const s=String(n);return lang==="bn"?s.replace(/\d/g,d=>"০১২৩৪৫৬৭৮৯"[d]):s};
@@ -1325,7 +1377,97 @@ $("idPrint").onclick=()=>window.print();
 
 /* ================= Admin panel ================= */
 let isSuper=false,justLoggedIn=false;
-$("loginBtn").onclick=()=>{justLoggedIn=true;signInWithPopup(auth,new GoogleAuthProvider()).catch(()=>{justLoggedIn=false;toast(t("loginFail"),true)})};
+/* ===== Member account: Google sign-in + Phone OTP =====
+   NOTE: Phone OTP চালু করতে Firebase Console > Authentication > Sign-in method >
+   "Phone" provider Enable করতে হবে (project: ctg-blood-foundation), এবং
+   Authentication > Settings > Authorized domains-এ সাইটের ডোমেইন থাকতে হবে।
+   Admin/mod access শুধু Gmail-ভিত্তিকই থাকবে — ফোন লগইনে কখনো admin হবে না। */
+let confirmationResult=null,phoneVerifier=null,resendTimer=null;
+const loginMsg=m=>{$("loginMsg").textContent=m||""};
+function openLogin(){$("loginModal").hidden=false;loginMsg("");$("tabGoogleBtn").focus()}
+function closeLogin(){$("loginModal").hidden=true;loginMsg("")}
+function loginTab(phone){
+ $("tabGoogleBtn").classList.toggle("on",!phone);$("tabPhoneBtn").classList.toggle("on",phone);
+ $("paneGoogle").hidden=phone;$("panePhone").hidden=!phone;loginMsg("");
+ if(phone)setTimeout(()=>$("loginPhone").focus(),60);
+}
+$("loginBtn").onclick=openLogin;
+$("loginClose").onclick=closeLogin;
+$("loginModal").addEventListener("click",e=>{if(e.target===$("loginModal"))closeLogin()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("loginModal").hidden)closeLogin()});
+$("tabGoogleBtn").onclick=()=>loginTab(false);
+$("tabPhoneBtn").onclick=()=>loginTab(true);
+$("googleLoginBtn").onclick=async()=>{
+ justLoggedIn=true;$("googleLoginBtn").disabled=true;
+ try{await signInWithPopup(auth,new GoogleAuthProvider());closeLogin()}
+ catch(e){justLoggedIn=false;loginMsg(t("loginFail"));toast(t("loginFail"),true)}
+ $("googleLoginBtn").disabled=false;
+};
+function phoneErr(e){
+ const c=(e&&e.code)||"";
+ if(c==="auth/invalid-phone-number"||c==="auth/missing-phone-number")return t("phoneBad");
+ if(c==="auth/too-many-requests")return t("tooMany");
+ if(c==="auth/quota-exceeded")return t("phoneQuota");
+ if(c==="auth/operation-not-allowed")return t("phoneNotEnabled");
+ if(c==="auth/captcha-check-failed"||c==="auth/missing-app-credential"||c==="auth/invalid-app-credential")return t("captchaFail");
+ if(c==="auth/network-request-failed")return t("netFail");
+ if(c==="auth/invalid-verification-code"||c==="auth/missing-verification-code")return t("otpBad");
+ if(c==="auth/code-expired"||c==="auth/session-expired")return t("otpExpired");
+ return t("loginFail");
+}
+function resetVerifier(){
+ try{if(phoneVerifier)phoneVerifier.clear()}catch(e){}
+ phoneVerifier=null;$("phoneRecaptcha").innerHTML="";
+}
+function bdPhone(){
+ let v=enDigits(val("loginPhone")).replace(/[\s\-()]/g,"");
+ if(v.startsWith("+880"))v="0"+v.slice(4);
+ else if(v.startsWith("880"))v="0"+v.slice(3);
+ return /^01\d{9}$/.test(v)?v:"";
+}
+async function sendOtp(){
+ const phone=bdPhone();
+ if(!phone){loginMsg(t("phoneBad"));toast(t("phoneBad"),true);$("loginPhone").focus();return}
+ const btn=$("sendOtpBtn"),rb=$("resendOtpBtn");
+ btn.disabled=true;rb.disabled=true;btn.textContent=t("sendingOtp");loginMsg("");
+ try{
+  if(!phoneVerifier)phoneVerifier=new RecaptchaVerifier(auth,"phoneRecaptcha",{size:"invisible",
+   "expired-callback":()=>resetVerifier()});
+  auth.languageCode=lang==="bn"?"bn":"en";
+  confirmationResult=await signInWithPhoneNumber(auth,"+880"+phone.slice(1),phoneVerifier);
+  $("otpBox").hidden=false;btn.style.display="none";
+  loginMsg(t("otpSent",{phone:num(phone)}));toast(t("otpSent",{phone:num(phone)}));
+  $("loginOtp").value="";$("loginOtp").focus();
+  let left=60;rb.disabled=true;rb.textContent=t("resendWait",{n:num(left)});
+  clearInterval(resendTimer);
+  resendTimer=setInterval(()=>{left--;
+   if(left<=0){clearInterval(resendTimer);rb.disabled=false;rb.textContent=t("resendOtp")}
+   else rb.textContent=t("resendWait",{n:num(left)})},1000);
+ }catch(e){
+  resetVerifier();confirmationResult=null;
+  loginMsg(phoneErr(e));toast(phoneErr(e),true);rb.disabled=false;rb.textContent=t("resendOtp");
+ }
+ btn.disabled=false;btn.textContent=t("sendOtp");
+}
+$("sendOtpBtn").onclick=sendOtp;
+$("resendOtpBtn").onclick=sendOtp;
+$("changeNumBtn").onclick=()=>{
+ confirmationResult=null;$("otpBox").hidden=true;$("sendOtpBtn").style.display="";
+ clearInterval(resendTimer);$("resendOtpBtn").disabled=false;$("resendOtpBtn").textContent=t("resendOtp");
+ loginMsg("");$("loginPhone").focus();
+};
+$("verifyOtpBtn").onclick=async()=>{
+ const code=enDigits(val("loginOtp")).replace(/\D/g,"");
+ if(!/^\d{6}$/.test(code)||!confirmationResult){loginMsg(t("otpBad"));toast(t("otpBad"),true);return}
+ const btn=$("verifyOtpBtn");btn.disabled=true;btn.textContent=t("verifying");justLoggedIn=true;
+ try{
+  await confirmationResult.confirm(code);
+  confirmationResult=null;closeLogin();toast(t("loginOk"));
+ }catch(e){justLoggedIn=false;loginMsg(phoneErr(e));toast(phoneErr(e),true)}
+ btn.disabled=false;btn.textContent=t("verifyOtp");
+};
+$("loginOtp").addEventListener("keydown",e=>{if(e.key==="Enter")$("verifyOtpBtn").click()});
+$("loginPhone").addEventListener("keydown",e=>{if(e.key==="Enter")sendOtp()});
 $("logoutBtn").onclick=()=>signOut(auth);
 onAuthStateChanged(auth,async u=>{
  currentUser=u;role=null;isSuper=false;
@@ -1335,10 +1477,11 @@ onAuthStateChanged(auth,async u=>{
  }
  $("loginBtn").style.display=u?"none":"inline-block";
  $("logoutBtn").style.display=u?"inline-block":"none";
- const wf=$("whoFoot");wf.style.display=u?"inline":"none";wf.textContent=u?u.email:"";
+ const wf=$("whoFoot");wf.style.display=u?"inline":"none";wf.textContent=u?(u.email||num(u.phoneNumber||"")):"";
+ if(u&&u.phoneNumber&&$("dashPhone")&&!$("dashPhone").value)$("dashPhone").value=u.phoneNumber.replace(/^\+880/,"0");
  document.querySelectorAll(".adminNav").forEach(a=>a.style.display=role?"":"none");
  if(role)buildAdminTabs();
- if(justLoggedIn&&u){justLoggedIn=false;if(role){toast(t("welcomeBack"));location.hash="#/admin"}}
+ if(justLoggedIn&&u){justLoggedIn=false;if(role){toast(t("welcomeBack"));location.hash="#/admin"}else if(u.phoneNumber){location.hash="#/member"}}
  route();
 });
 function buildAdminTabs(){

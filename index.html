@@ -508,6 +508,7 @@ footer{background:linear-gradient(180deg,#0a2450,#060f28)}
 <div class="field"><label for="uc"><span data-i18n="fContact">যোগাযোগের নম্বর</span> *</label><input id="uc" type="tel" placeholder="01XXXXXXXXX"></div>
 </div>
 <p class="small muted" data-i18n="secretNote">জমা দিলে একটি ৬ সংখ্যার গোপন কোড পাবেন। রক্ত পেয়ে গেলে ওই কোড দিয়ে নিজের আবেদন বন্ধ করতে পারবেন — কোডটি যত্নে রাখুন, কাউকে দেবেন না।</p>
+<input id="hp-req" name="website-req" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;top:-9999px;width:1px;height:1px;opacity:0"><div id="cap-req" style="margin:12px 0"></div>
 <button class="btn" id="reqSubmit" type="button" data-i18n="submitReq">আবেদন জমা দিন</button>
 <p class="msg" id="reqMsg" role="status"></p>
 </div>
@@ -538,6 +539,7 @@ footer{background:linear-gradient(180deg,#0a2450,#060f28)}
 <p class="muted small">🔒 <span data-i18n="nidHint">ঠিকানা ও NID/জন্মনিবন্ধন শুধু যাচাইয়ের জন্য — কখনো প্রকাশ হবে না। যাচাই শেষে অনুমোদন পেলে আপনার নামের পাশে নীল verified badge দেখাবে।</span></p>
 <label class="check"><input type="checkbox" id="rh"> <span data-i18n="hidePhone">আমার ফোন নম্বর গোপন রাখুন</span></label>
 <label class="check"><input type="checkbox" id="rc"> <span><span data-i18n="consent">আমি রক্তদাতা হিসেবে তালিকায় নাম দিতে সম্মত</span> *</span></label>
+<input id="hp-reg" name="website-reg" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;top:-9999px;width:1px;height:1px;opacity:0"><div id="cap-reg" style="margin:12px 0"></div>
 <p style="margin-top:20px"><button class="btn" id="regSubmit" type="button">🩸 <span data-i18n="register">নিবন্ধন করুন</span></button></p>
 <p class="msg" id="regMsg" role="status"></p>
 </div>
@@ -624,6 +626,7 @@ footer{background:linear-gradient(180deg,#0a2450,#060f28)}
 </div>
 <label for="cm"><span data-i18n="message">বার্তা</span> *</label>
 <textarea id="cm" data-i18n-ph="phMessage" placeholder="আপনার প্রশ্ন, মতামত বা অভিযোগ লিখুন"></textarea>
+<input id="hp-cmp" name="website-cmp" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;top:-9999px;width:1px;height:1px;opacity:0"><div id="cap-cmp" style="margin:12px 0"></div>
 <p style="margin-top:16px"><button class="btn" id="complaintSubmit" type="button" data-i18n="send">পাঠান</button></p>
 <p class="msg" id="complaintMsg" role="status"></p>
 </div>
@@ -709,6 +712,26 @@ import {getAuth,GoogleAuthProvider,signInWithPopup,signOut,onAuthStateChanged} f
 
 const firebaseConfig={apiKey:"AIzaSyCqzjTSNZeTxgC43deO05vzD0oQzSYdsjU",authDomain:"ctg-blood-foundation.firebaseapp.com",projectId:"ctg-blood-foundation",storageBucket:"ctg-blood-foundation.firebasestorage.app",messagingSenderId:"584263330070",appId:"1:584263330070:web:61de89d12ead8006eb4837",databaseURL:"https://ctg-blood-foundation-default-rtdb.asia-southeast1.firebasedatabase.app"};
 const ADMIN="alaminkhan46772@gmail.com";
+
+/* ===== Security: bot guard + reCAPTCHA (fill site key to enable) ===== */
+const RECAPTCHA_SITE_KEY="6LcmmVUuAAAAAJdzemC75QtOz0HCPuN9dTXDxD0f"; /* Google reCAPTCHA v2 site key বসালে "আমি রোবট নই" চালু হবে */
+const _formStart=Date.now();
+const safeImg=u=>/^(https:\/\/|data:image\/(png|jpe?g|gif|webp);)/i.test(String(u||""))?String(u):"";
+const _capWidgets={};
+function botBlocked(hpId){const hp=$(hpId);return (hp&&hp.value)||(Date.now()-_formStart<3000)}
+function captchaOk(k){if(!RECAPTCHA_SITE_KEY)return true;try{return !!grecaptcha.getResponse(_capWidgets[k])}catch(e){return false}}
+function guardForm(hpId,capKey,msgId){
+ if(botBlocked(hpId)){$(msgId).textContent=t("waitTry");toast(t("waitTry"),true);return false}
+ if(!captchaOk(capKey)){$(msgId).textContent=t("captchaNeed");toast(t("captchaNeed"),true);return false}
+ return true;
+}
+if(RECAPTCHA_SITE_KEY){
+ const sc=document.createElement("script");
+ sc.src="https://www.google.com/recaptcha/api.js?render=explicit&hl="+(document.documentElement.lang==="en"?"en":"bn");
+ sc.async=true;sc.defer=true;
+ sc.onload=()=>{["req","reg","cmp"].forEach(k=>{const el=$("cap-"+k);if(el)_capWidgets[k]=grecaptcha.render(el,{sitekey:RECAPTCHA_SITE_KEY})})};
+ document.head.appendChild(sc);
+}
 const app=initializeApp(firebaseConfig),db=getFirestore(app),auth=getAuth(app);
 
 const $=id=>document.getElementById(id);
@@ -743,7 +766,7 @@ submitReq:"আবেদন জমা দিন",reqNeedFields:"হাসপা�
 joinH:"রক্তদাতা হিসেবে নিবন্ধন",joinSub:"যাচাইয়ের পর আপনার নাম তালিকায় আসবে। নারী দাতার নম্বর কখনো প্রকাশ হবে না।",
 fName:"পূর্ণ নাম",fPhone:"ফোন নম্বর",fGender:"লিঙ্গ",male:"পুরুষ",female:"নারী",fLast:"শেষ রক্তদানের তারিখ",
 hidePhone:"আমার ফোন নম্বর গোপন রাখুন",consent:"আমি রক্তদাতা হিসেবে তালিকায় নাম দিতে সম্মত",register:"নিবন্ধন করুন",
-regNeedFields:"নাম ও ফোন নম্বর অবশ্যই দিন।",regNeedConsent:"সম্মতির ঘরে টিক দিন।",regDone:"✅ ধন্যবাদ! যাচাইয়ের পর আপনার নাম তালিকায় আসবে।",regFail:"জমা হয়নি, আবার চেষ্টা করুন।",
+regNeedFields:"নাম ও ফোন নম্বর অবশ্যই দিন।",regNeedConsent:"সম্মতির ঘরে টিক দিন।",regDone:"✅ ধন্যবাদ! যাচাইয়ের পর আপনার নাম তালিকায় আসবে।",regFail:"জমা হয়নি, আবার চেষ্টা করুন।",waitTry:"একটু অপেক্ষা করে আবার চেষ্টা করুন।",captchaNeed:"আগে \"আমি রোবট নই\" ঘরে টিক দিন।",
 privacyT:"আপনার গোপনীয়তা",privacy:"নারী দাতাদের নম্বর কখনোই প্রকাশ করা হয় না। পুরুষ দাতারাও চাইলে নম্বর গোপন রাখতে পারেন — সেক্ষেত্রে সংগঠনের মাধ্যমে যোগাযোগ করা হবে।",
 restRuleT:"১২০ দিনের বিশ্রাম",restRule:"প্রতি রক্তদানের পর কমপক্ষে ১২০ দিন বিশ্রাম নিতে হয়। আপনার শেষ রক্তদানের তারিখ দিলে সিস্টেম নিজে থেকেই প্রস্তুত/বিশ্রামের অবস্থা দেখাবে।",
 aboutH:"আমাদের সম্পর্কে",aboutIntroT:"পরিচিতি ও লক্ষ্য",
@@ -807,7 +830,7 @@ submitReq:"Submit Request",reqNeedFields:"Hospital and contact number are requir
 joinH:"Register as a Blood Donor",joinSub:"Your name will appear in the list after verification. Female donors' numbers are never published.",
 fName:"Full Name",fPhone:"Phone Number",fGender:"Gender",male:"Male",female:"Female",fLast:"Last Donation Date",
 hidePhone:"Keep my phone number hidden",consent:"I agree to be listed as a blood donor",register:"Register",
-regNeedFields:"Name, phone, address and NID/birth registration number are required.",regNeedConsent:"Please tick the consent box.",regDone:"✅ Thank you! Your name will appear in the list after verification.",regFail:"Registration failed, please try again.",
+regNeedFields:"Name, phone, address and NID/birth registration number are required.",regNeedConsent:"Please tick the consent box.",regDone:"✅ Thank you! Your name will appear in the list after verification.",regFail:"Registration failed, please try again.",waitTry:"Please wait a moment and try again.",captchaNeed:"Please tick the \"I am not a robot\" box first.",
 privacyT:"Your Privacy",privacy:"Female donors' numbers are never published. Male donors may also keep their number hidden — contact will then go through the organisation.",
 restRuleT:"120-Day Rest",restRule:"A minimum 120-day rest is required after each donation. Give your last donation date and the system will show your ready/resting status automatically.",
 aboutH:"About Us",aboutIntroT:"Introduction & Goals",
@@ -1042,6 +1065,7 @@ function renderRequests(){
  });
 }
 $("reqSubmit").onclick=async()=>{
+ if(!guardForm("hp-req","req","reqMsg"))return;
  if(!val("uh")||!val("uc")){$("reqMsg").textContent=t("reqNeedFields");toast(t("reqNeedFields"),true);return}
  $("reqSubmit").disabled=true;
  try{
@@ -1057,6 +1081,7 @@ $("reqSubmit").onclick=async()=>{
 
 /* ================= Registration ================= */
 $("regSubmit").onclick=async()=>{
+ if(!guardForm("hp-reg","reg","regMsg"))return;
  if(!val("rn")||!val("rp")||!val("ra")||!val("rni")){$("regMsg").textContent=t("regNeedFields");toast(t("regNeedFields"),true);return}
  if(!$("rc").checked){$("regMsg").textContent=t("regNeedConsent");toast(t("regNeedConsent"),true);return}
  $("regSubmit").disabled=true;
@@ -1080,7 +1105,7 @@ function renderTeam(){
  $("teamList").innerHTML=list.length?list.map(m=>{
   const women=/নারী|women/i.test(m.role||"");
   return `<div class="card hover ${women?"hl":""}" style="text-align:center">
-  ${m.photo?`<img class="avatar" src="${esc(m.photo)}" alt="${esc(m.name)}" loading="lazy">`:`<div class="avatar" style="display:grid;place-items:center;font-size:2.2rem">🩸</div>`}
+  ${m.photo?`<img class="avatar" src="${esc(safeImg(m.photo))}" alt="${esc(m.name)}" loading="lazy">`:`<div class="avatar" style="display:grid;place-items:center;font-size:2.2rem">🩸</div>`}
   <h3>${esc(m.name)}${m.badge==="none"?"":vBadge(m.badge==="member"?"member":"committee",18)}</h3><p><span class="badge ${women?"red":""}">${esc(m.role||"")}</span></p>
   <p class="muted small">${esc(m.cat||"")}${m.tenure?" · "+t("tenure")+": "+esc(num(m.tenure)):""}</p>
   ${women&&S.womenContact?`<p class="small">${t("womenContactLbl")}: ${esc(S.womenContact)}</p>`:""}</div>`;
@@ -1097,7 +1122,7 @@ function renderEvents(){
  const list=allEvents.filter(e=>eventFilter==="all"||(eventFilter==="upcoming"?(e.date||"")>=today:(e.date||"")<today))
   .sort((a,b)=>String(b.date||"").localeCompare(String(a.date||"")));
  $("eventList").innerHTML=list.length?list.map(e=>`<div class="card hover">
-  ${e.image?`<img class="ph" src="${esc(e.image)}" alt="${esc(e.title)}" loading="lazy">`:`<div class="ph" style="display:grid;place-items:center;font-size:3rem;background:linear-gradient(135deg,var(--redSoft),#e4ecfd)">🩸</div>`}
+  ${e.image?`<img class="ph" src="${esc(safeImg(e.image))}" alt="${esc(e.title)}" loading="lazy">`:`<div class="ph" style="display:grid;place-items:center;font-size:3rem;background:linear-gradient(135deg,var(--redSoft),#e4ecfd)">🩸</div>`}
   <h3 style="margin-top:14px">${esc(e.title)}</h3>
   <p><span class="badge ${(e.date||"")>=today?"green":"grey"}">${(e.date||"")>=today?t("evUpcoming"):t("evDone")}</span>
   <span class="muted small">📅 ${esc(fmtDate(e.date))}${e.place?" · 📍 "+esc(e.place):""}</span></p>
@@ -1108,6 +1133,7 @@ $("eventTabs").querySelectorAll("button").forEach(b=>b.onclick=()=>{eventFilter=
 
 /* ================= Complaint ================= */
 $("complaintSubmit").onclick=async()=>{
+ if(!guardForm("hp-cmp","cmp","complaintMsg"))return;
  if(!val("cm")){$("complaintMsg").textContent=t("msgNeed");toast(t("msgNeed"),true);return}
  $("complaintSubmit").disabled=true;
  try{await addDoc(collection(db,"complaints"),{name:val("cn"),phone:val("cp"),message:val("cm"),resolved:false,createdAt:serverTimestamp()});

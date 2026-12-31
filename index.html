@@ -9,7 +9,7 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <!-- CSP also in _headers for Netlify; meta copy protects GitHub Pages hosting.
      'unsafe-inline' is unavoidable in this single-file app; keep allowlist tight. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://apis.google.com https://www.gstatic.com https://cdn.jsdelivr.net https://www.google.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' blob:; manifest-src 'self'; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://www.google.com https://www.gstatic.com https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebasedatabase.app wss://*.firebasedatabase.app https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; frame-src https://www.google.com https://accounts.google.com https://ctg-blood-foundation.firebaseapp.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://apis.google.com https://www.gstatic.com https://cdn.jsdelivr.net https://www.google.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' blob:; manifest-src 'self'; connect-src 'self' https://api.ipify.org https://script.google.com https://script.googleusercontent.com https://www.google.com https://www.gstatic.com https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebasedatabase.app wss://*.firebasedatabase.app https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; frame-src https://www.google.com https://accounts.google.com https://ctg-blood-foundation.firebaseapp.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta property="og:title" content="চট্টগ্রাম ব্লাড ফাউন্ডেশন (CBF)">
 <meta property="og:image" content="logo.jpg">
 <meta property="og:description" content="রক্তদাতা খুঁজুন, জরুরি রক্তের আবেদন করুন, রক্তদাতা হিসেবে নিবন্ধন করুন।">
@@ -951,7 +951,7 @@ nav.mainNav a{flex:0 1 auto;overflow:hidden;text-overflow:ellipsis}
 <div class="slogan" data-i18n="slogan">রক্তদানে আমরা গর্বিত, মানবতায় আমরা ঐক্যবদ্ধ</div>
 <div class="maintTitle" data-i18n="maintTitle">শীঘ্রই আসছে</div>
 <p data-i18n="maintSub">ওয়েবসাইটের কাজ চলছে। খুব শীঘ্রই আমরা নতুনভাবে আসছি, ইনশাআল্লাহ।</p>
-<button class="btn" id="maintLoginBtn" type="button">🔐 <span data-i18n="maintAdmin">অ্যাডমিন লগইন</span></button>
+<button class="btn" id="maintLoginBtn" type="button">🔐 <span data-i18n="memberLogin">সদস্য লগইন</span></button>
 </div>
 </div></section>
 </main>
@@ -1157,6 +1157,20 @@ function sheetBackup(sheet,row){
    body:JSON.stringify({sheet,row:[new Date().toISOString(),...row]})}).catch(()=>{});
  }catch(e){}
 }
+/* Login IP log: Google Sheet only (never Firestore, never shown on site).
+   Apps Script: handle action:"loginlog" (or generic sheet/row) -> LoginLog tab. */
+let loginLogSentFor="";
+async function logLoginToSheet(email,method){
+ const em=String(email||"").trim().toLowerCase();if(!em)return;
+ const key=em+"|"+method;if(loginLogSentFor===key)return;loginLogSentFor=key;
+ let ip="";
+ try{const r=await fetch("https://api.ipify.org?format=json",{cache:"no-store"});
+  if(r.ok){const j=await r.json();ip=String((j&&j.ip)||"").slice(0,64)}}catch(e){}
+ const time=new Date().toISOString(),ua=String(navigator.userAgent||"").slice(0,300);
+ try{fetch(SHEET_WEBHOOK,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain"},
+  body:JSON.stringify({action:"loginlog",sheet:"LoginLog",email:em,ip,time,ua,method:method||"",
+   row:[time,em,ip,ua,method||""]})}).catch(()=>{})}catch(e){}
+}
 const GROUPS=["A+","A-","B+","B-","AB+","AB-","O+","O-"];
 const COMPAT={"O-":GROUPS,"O+":["O+","A+","B+","AB+"],"A-":["A-","A+","AB-","AB+"],"A+":["A+","AB+"],"B-":["B-","B+","AB-","AB+"],"B+":["B+","AB+"],"AB-":["AB-","AB+"],"AB+":["AB+"]};
 const enDigits=s=>String(s||"").replace(/[০-৯]/g,d=>"০১২৩৪৫৬৭৮৯".indexOf(d));
@@ -1213,7 +1227,7 @@ donorCount:"মোট {n} জন দাতা পাওয়া গেছে",r
 urgentH:"জরুরি রক্তের আবেদন",urgentSub:"চলমান আবেদনগুলো নিচে আছে। নতুন আবেদন জমা দিলে অ্যাডমিন যাচাই করে অনুমোদন দিলে বোর্ডে আসবে।",
 bagsNeeded:"{n} ব্যাগ রক্ত প্রয়োজন",ongoing:"চলমান / জরুরি",ward:"ওয়ার্ড",deadline:"সময়সীমা",callNow:"কল করুন",
 closeHint:"রক্ত পেয়ে গেছেন? আবেদনকারীর গোপন কোড দিয়ে বন্ধ করুন:",codePh:"গোপন কোড",closeReq:"আবেদন বন্ধ করুন",
-noRequests:"এই মুহূর্তে কোনো চলমান আবেদন নেই। আলহামদুলিল্লাহ।",badCode:"সঠিক গোপন কোড দিন",closedOk:"ধন্যবাদ! আবেদন বন্ধ হয়েছে।",codeMismatch:"কোড মেলেনি। আবার চেষ্টা করুন।",
+noRequests:"এই মুহূর্তে কোনো চলমান আবেদন নেই। আলহামদুলিল্লাহ।",badCode:"সঠিক গোপন কোড দিন",closedOk:"ধন্যবাদ! রক্ত পাওয়ার তথ্য পাঠানো হয়েছে। যাচাইয়ের পর সফল রক্তদানের হিসাবে যোগ হবে।",codeMismatch:"কোড মেলেনি। আবার চেষ্টা করুন।",
 newReq:"নতুন আবেদন করুন",fBags:"কত ব্যাগ লাগবে",fDeadline:"কখন লাগবে (সময়সীমা)",fHospital:"হাসপাতাল",phHospital:"হাসপাতালের নাম, এলাকা",fWard:"ওয়ার্ড / বেড",phWard:"ওয়ার্ড, বেড নম্বর",fContact:"যোগাযোগের নম্বর",
 secretNote:"জমা দিলে একটি ৬ সংখ্যার গোপন কোড পাবেন। রক্ত পেয়ে গেলে ওই কোড দিয়ে নিজের আবেদন বন্ধ করতে পারবেন — কোডটি যত্নে রাখুন, কাউকে দেবেন না।",
 submitReq:"আবেদন জমা দিন",reqNeedFields:"হাসপাতাল ও যোগাযোগের নম্বর অবশ্যই দিন।",reqDone:"✅ আবেদন জমা হয়েছে। আপনার গোপন কোড: {code} — এটি লিখে রাখুন। অ্যাডমিন অনুমোদন দিলে আবেদন বোর্ডে আসবে।",reqFail:"জমা হয়নি, আবার চেষ্টা করুন।",
@@ -1249,7 +1263,7 @@ adminH:"অ্যাডমিন প্যানেল",memberLogin:"সদস�
 superAdmin:"সুপার অ্যাডমিন",moderator:"মডারেটর",loginFail:"লগইন হয়নি",loading:"লোড হচ্ছে…",loadFail:"তথ্য আনা যায়নি। ইন্টারনেট বা ডেটাবেসের অনুমতি (Rules) যাচাই করুন।",
 tabDonors:"দাতা যাচাই",tabReqs:"আবেদন",tabTeam:"কমিটি",tabSet:"সেটিংস",tabMods:"মডারেটর",tabReport:"রিপোর্ট",tabEvents:"ইভেন্ট ও নোটিশ",tabComplaints:"প্রশ্ন/অভিযোগ",
 femaleHidden:"নারী — নম্বর প্রকাশ হবে না",phoneHidden:"নম্বর গোপন",phone:"ফোন",lastDonation:"শেষ রক্তদান",approve:"অনুমোদন দিন",reject:"বাতিল করুন",noPendingDonors:"যাচাইয়ের অপেক্ষায় কোনো দাতা নেই।",confirmReject:"বাতিল করবেন?",
-pendingReqs:"অনুমোদনের অপেক্ষায়",liveReqs:"চলমান আবেদন",noPendingReqs:"কোনো আবেদন অপেক্ষায় নেই।",noLiveReqs:"কোনো চলমান আবেদন নেই।",approveShort:"অনুমোদন",del:"মুছুন",doneBtn:"✅ রক্ত পাওয়া গেছে / সম্পন্ন",cancelBtn:"বাতিল",
+verifyReqs:"রক্ত পাওয়ার যাচাই বাকি",noVerifyReqs:"যাচাই বাকি কোনো আবেদন নেই।",verifyBtn:"✅ যাচাই করে হিসাবে যোগ করুন",reopenBtn:"আবার চালু করুন",confirmReopen:"আবেদনটি আবার চালু করবেন? হিসাবে যোগ হবে না।",pendingReqs:"অনুমোদনের অপেক্ষায়",liveReqs:"চলমান আবেদন",noPendingReqs:"কোনো আবেদন অপেক্ষায় নেই।",noLiveReqs:"কোনো চলমান আবেদন নেই।",approveShort:"অনুমোদন",del:"মুছুন",doneBtn:"✅ রক্ত পাওয়া গেছে / সম্পন্ন",cancelBtn:"বাতিল",
 contactLbl:"যোগাযোগ",confirmDelete:"মুছবেন?",confirmCancel:"আবেদন বাতিল করবেন?",doneAlert:"সম্পন্ন হয়েছে। সফল রক্তদানের হিসাবে যোগ হয়েছে।",
 addMember:"নতুন সদস্য যোগ করুন",mName:"নাম (বাংলা)",mNameEn:"নাম (English, ঐচ্ছিক)",mNameEnPh:"e.g. Robiul Hossain Raihan",mRole:"পদবি (বাংলা)",mRoleEn:"পদবি (English, ঐচ্ছিক)",mRoleEnPh:"e.g. President",mRolePh:"যেমন: সভাপতি",mCat:"বিভাগ/ক্যাটাগরি (বাংলা)",mCatEn:"বিভাগ (English, ঐচ্ছিক)",mCatEnPh:"e.g. Executive Committee",mCatPh:"যেমন: কার্যনির্বাহী কমিটি",mOrder:"ক্রম (ছোট = আগে)",mTenure:"মেয়াদ",mPhoto:"ছবির লিংক",add:"যোগ করুন",orderLbl:"ক্রম",noMembers:"কমিটিতে এখনো কেউ নেই।",needName:"নাম দিন",
 save:"সংরক্ষণ করুন",saved:"সংরক্ষিত হয়েছে",
@@ -1259,8 +1273,8 @@ noticeT:"জরুরি নোটিশ",noticeLbl:"হোমপেজের �
 newEvent:"নতুন ইভেন্ট",evTitle:"শিরোনাম (বাংলা)",evTitleEn:"শিরোনাম (English, ঐচ্ছিক)",evDate:"তারিখ",evPlace:"স্থান",evType:"ধরন",evTypePh:"ক্যাম্পেইন / সভা",evImage:"ছবির লিংক",evDesc:"বিবরণ",evPublish:"ইভেন্ট প্রকাশ করুন",needTitle:"শিরোনাম দিন",
 anonymous:"নামহীন",resolved:"সমাধান হয়েছে",unresolved:"বাকি আছে",markResolved:"সমাধান হয়েছে",noComplaints:"কোনো প্রশ্ন বা অভিযোগ আসেনি।",
 manualEntry:"ম্যানুয়াল সফল রক্তদান এন্ট্রি",manualNote:"ওয়েবসাইটের বাইরে (ফেসবুক/ফোনে) হওয়া রক্তদান এখানে যোগ করুন।",date:"তারিখ",areaHospital:"এলাকা / হাসপাতাল",donorName:"দাতার নাম",addToCount:"হিসাবে যোগ করুন",added:"যোগ হয়েছে",
-weekly:"সাপ্তাহিক",monthly:"মাসিক",yearly:"বাৎসরিক",reportMaking:"রিপোর্ট তৈরি হচ্ছে…",certT:"ডিজিটাল সার্টিফিকেট",certDownload:"সার্টিফিকেট PNG ডাউনলোড",
-last7:"গত ৭ দিন",lastMonth:"গত ১ মাস",lastYear:"গত ১ বছর",totalReqs:"মোট আবেদন ({label})",successfulDonations:"সফল রক্তদান",newDonors:"নতুন দাতা নিবন্ধন",byGroup:"রক্তের গ্রুপ অনুযায়ী সফল রক্তদান",csvDownload:"CSV ডাউনলোড",printPdf:"প্রিন্ট / PDF",
+monthly:"মাসিক",yearly:"বাৎসরিক",manualMonthly:"ম্যানুয়াল মাসিক মোট যোগ",manualMonthlyNote:"কোনো মাসে মোট কতটি সফল রক্তদান হয়েছে তা একসঙ্গে যোগ করুন (যেমন আগের মাসের রিপোর্ট)। মাসিক ও বাৎসরিক রিপোর্টে যোগ হবে।",monthLbl:"মাস",countLbl:"সংখ্যা",addMonthly:"মাসিক মোট যোগ করুন",needMonthCount:"সঠিক মাস ও সংখ্যা (১–১০০০০) দিন। ভবিষ্যতের মাস দেওয়া যাবে না।",reportMaking:"রিপোর্ট তৈরি হচ্ছে…",certT:"ডিজিটাল সার্টিফিকেট",certDownload:"সার্টিফিকেট PNG ডাউনলোড",
+lastMonth:"এই মাস",lastYear:"এই বছর",totalReqs:"মোট আবেদন ({label})",successfulDonations:"সফল রক্তদান",newDonors:"নতুন দাতা নিবন্ধন",byGroup:"রক্তের গ্রুপ অনুযায়ী সফল রক্তদান",csvDownload:"CSV ডাউনলোড",printPdf:"প্রিন্ট / PDF",
 csvDate:"তারিখ",csvGroup:"রক্তের গ্রুপ",csvArea:"এলাকা/হাসপাতাল",csvDonor:"দাতার নাম",csvSource:"উৎস",
 certTitle:"রক্তদান প্রশংসাপত্র",certLine:"মানবতার সেবায় স্বেচ্ছায় রক্তদানের জন্য আন্তরিক কৃতজ্ঞতা জানানো হচ্ছে",certGroup:"রক্তের গ্রুপ",certDate:"রক্তদানের তারিখ",certCode:"যাচাই কোড",certDefault:"রক্তদাতা"},
 en:{verifiedMember:"Verified Member",committeeMember:"Committee Member",fAddress:"Full Address",fNid:"NID / Birth Registration No.",nidHint:"Address and NID/birth registration are only for verification — never published. Once approved, a red verified badge will appear beside your name.",addressLbl:"Address",nidLbl:"NID/Birth Reg.",privateInfo:"Verification info (staff only)",badgeType:"Badge Type",badgeCommittee:"Red (Crown) — Committee Member",badgeMember:"Red — General Verified Member",badgeBlue:"Blue — Verified Member",badgeNone:"No badge",orgName:"Chattogram Blood Foundation",slogan:"Proud to donate blood, united in humanity",orgMeta:"Non-political & non-profit organisation · Founded 13 August 2024",warning:"Never pay anyone for blood. Buying and selling blood is a crime.",
@@ -1278,7 +1292,7 @@ donorCount:"{n} donor(s) found",ready:"🟢 Ready to donate",resting:"🟡 Resti
 urgentH:"Urgent Blood Requests",urgentSub:"Ongoing requests are listed below. New requests appear on the board after admin verification and approval.",
 bagsNeeded:"{n} bag(s) of blood needed",ongoing:"Ongoing / Urgent",ward:"Ward",deadline:"Deadline",callNow:"Call",
 closeHint:"Got the blood? Close the request with the requester's secret code:",codePh:"Secret code",closeReq:"Close Request",
-noRequests:"No ongoing requests right now. Alhamdulillah.",badCode:"Please enter the correct secret code",closedOk:"Thank you! The request is closed.",codeMismatch:"Code did not match. Please try again.",
+noRequests:"No ongoing requests right now. Alhamdulillah.",badCode:"Please enter the correct secret code",closedOk:"Thank you! Blood-received report sent. It will be added to the successful donation count after verification.",codeMismatch:"Code did not match. Please try again.",
 newReq:"Post a New Request",fBags:"Bags Needed",fDeadline:"When Needed (Deadline)",fHospital:"Hospital",phHospital:"Hospital name, area",fWard:"Ward / Bed",phWard:"Ward, bed number",fContact:"Contact Number",
 secretNote:"You will receive a 6-digit secret code after submitting. Use it to close your request once you get blood — keep it safe and do not share it.",
 submitReq:"Submit Request",reqNeedFields:"Hospital and contact number are required.",reqDone:"✅ Request submitted. Your secret code: {code} — write it down. It will appear on the board after admin approval.",reqFail:"Submission failed, please try again.",
@@ -1314,7 +1328,7 @@ adminH:"Admin Panel",memberLogin:"Member Login",adminRole:"Admin",modRoleLbl:"Ro
 superAdmin:"Super Admin",moderator:"Moderator",loginFail:"Login failed",loading:"Loading…",loadFail:"Could not load data. Please check your internet or database rules.",
 tabDonors:"Donor Verification",tabReqs:"Requests",tabTeam:"Committee",tabSet:"Settings",tabMods:"Moderators",tabReport:"Reports",tabEvents:"Events & Notice",tabComplaints:"Questions/Complaints",
 femaleHidden:"Female — number will not be published",phoneHidden:"Number hidden",phone:"Phone",lastDonation:"Last donation",approve:"Approve",reject:"Reject",noPendingDonors:"No donors awaiting verification.",confirmReject:"Reject this donor?",
-pendingReqs:"Awaiting Approval",liveReqs:"Ongoing Requests",noPendingReqs:"No requests awaiting approval.",noLiveReqs:"No ongoing requests.",approveShort:"Approve",del:"Delete",doneBtn:"✅ Blood Received / Completed",cancelBtn:"Cancel",
+verifyReqs:"Blood Received — Awaiting Verification",noVerifyReqs:"No requests awaiting verification.",verifyBtn:"✅ Verify & Add to Count",reopenBtn:"Reopen",confirmReopen:"Reopen this request? It will not be added to the count.",pendingReqs:"Awaiting Approval",liveReqs:"Ongoing Requests",noPendingReqs:"No requests awaiting approval.",noLiveReqs:"No ongoing requests.",approveShort:"Approve",del:"Delete",doneBtn:"✅ Blood Received / Completed",cancelBtn:"Cancel",
 contactLbl:"Contact",confirmDelete:"Delete this?",confirmCancel:"Cancel this request?",doneAlert:"Completed. Added to the successful donation count.",
 addMember:"Add New Member",mName:"Name (Bangla)",mNameEn:"Name (English, optional)",mNameEnPh:"e.g. Robiul Hossain Raihan",mRole:"Role (Bangla)",mRoleEn:"Role (English, optional)",mRoleEnPh:"e.g. President",mRolePh:"e.g. President",mCat:"Category (Bangla)",mCatEn:"Category (English, optional)",mCatEnPh:"e.g. Executive Committee",mCatPh:"e.g. Executive Committee",mOrder:"Order (smaller = first)",mTenure:"Tenure",mPhoto:"Photo Link",add:"Add",orderLbl:"Order",noMembers:"No committee members yet.",needName:"Please enter a name",
 save:"Save",saved:"Saved",
@@ -1324,8 +1338,8 @@ noticeT:"Urgent Notice",noticeLbl:"Homepage notice (blank = off)",noticeSave:"Sa
 newEvent:"New Event",evTitle:"Title (Bangla)",evTitleEn:"Title (English, optional)",evDate:"Date",evPlace:"Place",evType:"Type",evTypePh:"Campaign / Meeting",evImage:"Image Link",evDesc:"Description",evPublish:"Publish Event",needTitle:"Please enter a title",
 anonymous:"Anonymous",resolved:"Resolved",unresolved:"Pending",markResolved:"Mark Resolved",noComplaints:"No questions or complaints yet.",
 manualEntry:"Manual Successful Donation Entry",manualNote:"Add donations that happened outside the website (Facebook/phone) here.",date:"Date",areaHospital:"Area / Hospital",donorName:"Donor Name",addToCount:"Add to Count",added:"Added",
-weekly:"Weekly",monthly:"Monthly",yearly:"Yearly",reportMaking:"Preparing report…",certT:"Digital Certificate",certDownload:"Download Certificate PNG",
-last7:"Last 7 days",lastMonth:"Last 1 month",lastYear:"Last 1 year",totalReqs:"Total Requests ({label})",successfulDonations:"Successful Donations",newDonors:"New Donor Registrations",byGroup:"Successful Donations by Blood Group",csvDownload:"Download CSV",printPdf:"Print / PDF",
+monthly:"Monthly",yearly:"Yearly",manualMonthly:"Manual Monthly Total",manualMonthlyNote:"Add a whole month\u0027s successful-donation total at once (e.g. a previous month\u0027s report). It counts in monthly and yearly reports.",monthLbl:"Month",countLbl:"Count",addMonthly:"Add Monthly Total",needMonthCount:"Enter a valid month and count (1–10000). Future months are not allowed.",reportMaking:"Preparing report…",certT:"Digital Certificate",certDownload:"Download Certificate PNG",
+lastMonth:"This Month",lastYear:"This Year",totalReqs:"Total Requests ({label})",successfulDonations:"Successful Donations",newDonors:"New Donor Registrations",byGroup:"Successful Donations by Blood Group",csvDownload:"Download CSV",printPdf:"Print / PDF",
 csvDate:"Date",csvGroup:"Blood Group",csvArea:"Area/Hospital",csvDonor:"Donor Name",csvSource:"Source",
 certTitle:"Blood Donation Certificate of Appreciation",certLine:"With heartfelt gratitude for voluntarily donating blood in the service of humanity",certGroup:"Blood Group",certDate:"Donation Date",certCode:"Verification Code",certDefault:"Blood Donor"}
 };
@@ -1351,8 +1365,8 @@ Object.assign(T.en,{navBloodBanks:"Blood Banks",qaBloodBanks:"Blood banks and ot
 Object.assign(T.bn,{mPhone:"ফোন / WhatsApp নম্বর (ঐচ্ছিক)",waConnect:"WhatsApp-এ যোগাযোগ",mEdit:"সম্পাদনা",mCancelEdit:"বাতিল"});
 Object.assign(T.bn,{urgentBloodKicker:"🚨 জরুরি রক্ত প্রয়োজন?",urgentBloodName:"জান্নাতুল ফেরদৌস",urgentBloodRole:"রক্ত ব্যবস্থাপনা সম্পাদক",urgentBloodSub:"জরুরি প্রয়োজনে সরাসরি কল বা WhatsApp করুন — সহজে পৌঁছানোর জন্য নম্বরটি এখানে দেওয়া হলো।",urgentBloodPhone:"০১৮৭৮-৬৩৬১৬৯"});
 Object.assign(T.en,{mPhone:"Phone / WhatsApp Number (optional)",waConnect:"Chat on WhatsApp",mEdit:"Edit",mCancelEdit:"Cancel"});
-Object.assign(T.bn,{maintTitle:"শীঘ্রই আসছে",maintSub:"ওয়েবসাইটের কাজ চলছে। খুব শীঘ্রই আমরা নতুনভাবে আসছি, ইনশাআল্লাহ।",maintAdmin:"অ্যাডমিন লগইন"});
-Object.assign(T.en,{maintTitle:"Coming Soon",maintSub:"Our website is under maintenance. We will be back very soon, In Sha Allah.",maintAdmin:"Admin Login"});
+Object.assign(T.bn,{maintTitle:"শীঘ্রই আসছে",maintSub:"ওয়েবসাইটের কাজ চলছে। খুব শীঘ্রই আমরা নতুনভাবে আসছি, ইনশাআল্লাহ।",maintNote:"সদস্য লগইন করুন"});
+Object.assign(T.en,{maintTitle:"Coming Soon",maintSub:"Our website is under maintenance. We will be back very soon, In Sha Allah.",maintNote:"Please log in as a member"});
 Object.assign(T.en,{urgentBloodKicker:"🚨 Urgent Blood Needed?",urgentBloodName:"Jannatul Ferdous",urgentBloodRole:"Blood Management Secretary",urgentBloodSub:"For urgent blood, call or WhatsApp directly — her number is highlighted here so anyone can reach her easily.",urgentBloodPhone:"01878-636169"});
 let lang=localStorage.getItem("cbf-lang")==="en"?"en":"bn";
 const t=(k,v)=>{let s=(T[lang]&&T[lang][k])||T.bn[k]||k;if(v)for(const x in v)s=s.replaceAll("{"+x+"}",v[x]);return s};
@@ -1635,7 +1649,7 @@ function renderRequests(){
   if(!/^\d{6,8}$/.test(code)){toast(t("badCode"),true);return}
   if(!rateOk("close")){toast(t("tooMany"),true);return}
   b.disabled=true;
-  try{await updateDoc(doc(db,"requests",b.dataset.close),{closed:true,status:"completed",closeCode:code});
+  try{await updateDoc(doc(db,"requests",b.dataset.close),{closed:true,status:"awaiting-verification",closeCode:code});
    /* scrub code from the public request doc (needs updated rules; ignored on old rules) */
    updateDoc(doc(db,"requests",b.dataset.close),{closeCode:deleteField()}).catch(()=>{});
    toast(t("closedOk"));loadRequests();openRate(b.dataset.close,code)}
@@ -2039,7 +2053,7 @@ onAuthStateChanged(auth,async u=>{
  if(u&&u.phoneNumber&&$("dashPhone")&&!$("dashPhone").value)$("dashPhone").value=u.phoneNumber.replace(/^\+880/,"0");
  document.querySelectorAll(".adminNav").forEach(a=>a.style.display=role?"":"none");
  if(role)buildAdminTabs();
- if(justLoggedIn&&u){justLoggedIn=false;if(role){toast(t("welcomeBack"));location.hash="#/admin"}else{location.hash="#/member"}}
+ if(justLoggedIn&&u){justLoggedIn=false;logLoginToSheet(u.email||storedMemberEmail(),u.isAnonymous?"email-otp":"google");if(role){toast(t("welcomeBack"));location.hash="#/admin"}else{location.hash="#/member"}}
  route();
 });
 function buildAdminTabs(){
@@ -2178,19 +2192,28 @@ async function adminTab(k){
  if(k==="reqs"){
   const pend=await getDocs(query(collection(db,"requests"),where("approved","==",false)));
   const live=await getDocs(query(collection(db,"requests"),where("approved","==",true),where("closed","==",false)));
+  /* requester reported blood received -> staff verify before counting.
+     Also surface legacy self-closed (completed) with no donation record. */
+  const verifyDocs=[];
+  try{const vs=await getDocs(query(collection(db,"requests"),where("status","==","awaiting-verification"),limit(100)));
+   vs.docs.forEach(d=>verifyDocs.push({id:d.id,...d.data()}));
+   const legacy=await getDocs(query(collection(db,"requests"),where("status","==","completed"),limit(50)));
+   for(const d of legacy.docs){try{const dn=await getDoc(doc(db,"donations",d.id));
+    if(!dn.exists())verifyDocs.push({id:d.id,...d.data()})}catch(e){}}}catch(e){}
   const card=(r,actions)=>`<div class="card" style="margin-bottom:12px"><b><span class="badge red">${esc(r.group)}</span> ${t("bagsNeeded",{n:num(r.bags||1)})}</b>
    <div class="muted">🏥 ${esc(r.hospital||"")}${r.ward?" · "+esc(r.ward):""} · ${t("contactLbl")}: ${esc(num(r.contact||""))}${r.deadline?" · "+t("deadline")+": "+esc(fmtDate(r.deadline)):""}</div>
    <p class="row" style="margin-top:12px">${actions}</p></div>`;
   body(`<h3>${t("pendingReqs")}</h3>`+(pend.empty?`<div class="empty">${t("noPendingReqs")}</div>`
     :pend.docs.map(d=>card({id:d.id,...d.data()},`<button type="button" class="btn green sm" data-rok="${esc(d.id)}">${t("approveShort")}</button><button type="button" class="btn ghost sm" data-rdel="${esc(d.id)}">${t("del")}</button>`)).join(""))
+   +`<h3 style="margin-top:26px">${t("verifyReqs")}</h3>`+(verifyDocs.length?verifyDocs.map(r=>card(r,`<button type="button" class="btn green sm" data-verify="${esc(r.id)}">${t("verifyBtn")}</button><button type="button" class="btn ghost sm" data-reopen="${esc(r.id)}">${t("reopenBtn")}</button>`)).join(""):`<div class="empty">${t("noVerifyReqs")}</div>`)
    +`<h3 style="margin-top:26px">${t("liveReqs")}</h3>`+(live.empty?`<div class="empty">${t("noLiveReqs")}</div>`
     :live.docs.map(d=>card({id:d.id,...d.data()},`<button type="button" class="btn green sm" data-done="${esc(d.id)}">${t("doneBtn")}</button><button type="button" class="btn ghost sm" data-cancel="${esc(d.id)}">${t("cancelBtn")}</button>`)).join("")));
   const refresh=()=>{adminTab("reqs");loadRequests()};
   $("adminBody").querySelectorAll("[data-rok]").forEach(b=>b.onclick=async()=>{await updateDoc(doc(db,"requests",b.dataset.rok),{approved:true,status:"open"});refresh()});
   $("adminBody").querySelectorAll("[data-rdel]").forEach(b=>b.onclick=async()=>{if(confirm(t("confirmDelete"))){await deleteDoc(doc(db,"requests",b.dataset.rdel));refresh()}});
   $("adminBody").querySelectorAll("[data-cancel]").forEach(b=>b.onclick=async()=>{if(confirm(t("confirmCancel"))){await updateDoc(doc(db,"requests",b.dataset.cancel),{closed:true,status:"cancelled"});refresh()}});
-  $("adminBody").querySelectorAll("[data-done]").forEach(b=>b.onclick=async()=>{
-   const id=b.dataset.done;const snap=await getDoc(doc(db,"requests",id));const r=snap.exists()?snap.data():{};
+  const countRequest=async id=>{
+   const snap=await getDoc(doc(db,"requests",id));const r=snap.exists()?snap.data():{};
    /* requestId-কে ডকুমেন্ট আইডি ধরায় একই আবেদন দুইবার গোনা হবে না */
    const ref=doc(db,"donations",id);const existing=await getDoc(ref);
    if(!existing.exists()){
@@ -2199,7 +2222,11 @@ async function adminTab(k){
    }
    await updateDoc(doc(db,"requests",id),{closed:true,status:"completed",got:r.bags||1});
    toast(t("doneAlert"));refresh();loadStats();
-  });
+  };
+  $("adminBody").querySelectorAll("[data-done]").forEach(b=>b.onclick=()=>countRequest(b.dataset.done));
+  $("adminBody").querySelectorAll("[data-verify]").forEach(b=>b.onclick=()=>countRequest(b.dataset.verify));
+  $("adminBody").querySelectorAll("[data-reopen]").forEach(b=>b.onclick=async()=>{
+   if(confirm(t("confirmReopen"))){await updateDoc(doc(db,"requests",b.dataset.reopen),{closed:false,status:"open"});refresh()}});
  }
  if(k==="team"){
   const sn=await getDocs(collection(db,"committee"));
@@ -2363,11 +2390,17 @@ async function renderReport(){
  <div class="field"><label>${t("fGroup")}</label><select id="mg">${GROUPS.map(g=>`<option>${g}</option>`).join("")}</select></div>
  <div class="field"><label>${t("areaHospital")}</label><input id="ma"></div>
  <div class="field"><label>${t("donorName")}</label><input id="mn2"></div></div>
- <p style="margin-top:14px"><button type="button" class="btn sm" id="maddDonation">${t("addToCount")}</button></p></div>
+ <p style="margin-top:14px"><button type="button" class="btn sm" id="maddDonation">${t("addToCount")}</button></p>
+ <h3 style="margin-top:22px">${t("manualMonthly")}</h3>
+ <p class="muted small">${t("manualMonthlyNote")}</p><div class="row">
+ <div class="field"><label>${t("monthLbl")}</label><input id="mmMonth" type="month"></div>
+ <div class="field"><label>${t("countLbl")}</label><input id="mmCount" type="number" min="1" max="10000" step="1" inputmode="numeric"></div>
+ <div class="field"><label>${t("fGroup")}</label><select id="mmGroup"><option value="">${t("allGroups")}</option>${GROUPS.map(g=>`<option>${g}</option>`).join("")}</select></div></div>
+ <p style="margin-top:14px"><button type="button" class="btn sm" id="maddMonthly">${t("addMonthly")}</button></p></div>
  <div class="tabs" id="periodTabs">
- <button type="button" data-p="week">${t("weekly")}</button>
  <button type="button" data-p="month">${t("monthly")}</button>
- <button type="button" data-p="year">${t("yearly")}</button></div>
+ <button type="button" data-p="year">${t("yearly")}</button>
+ <input id="reportMonth" type="month" aria-label="${t("monthLbl")}" style="margin-inline-start:8px"></div>
  <div id="reportOut"><div class="skel"></div></div>
  <div class="card" style="margin-top:18px"><h3>${t("certT")}</h3><div class="row">
  <div class="field"><label>${t("donorName")}</label><input id="certName"></div>
@@ -2379,7 +2412,21 @@ async function renderReport(){
   await setDoc(doc(db,"stats","summary"),{totalDonations:increment(1)},{merge:true});
   toast(t("added"));reportCache=null;loadStats();drawReport();
  };
+ const nowLocal=new Date(),curMonth=nowLocal.getFullYear()+"-"+String(nowLocal.getMonth()+1).padStart(2,"0");
+ $("mmMonth").value=curMonth;$("mmMonth").max=curMonth;$("reportMonth").value=curMonth;
+ $("maddMonthly").onclick=async()=>{
+  const month=val("mmMonth"),count=parseInt(val("mmCount"),10);
+  if(!/^\d{4}-\d{2}$/.test(month)||month>curMonth||!(count>=1&&count<=10000)){toast(t("needMonthCount"),true);return}
+  $("maddMonthly").disabled=true;
+  try{
+   await addDoc(collection(db,"donations"),{date:month+"-01",month,count,group:val("mmGroup"),area:"",donorName:"",source:"manual-monthly",by:currentUser.email||storedMemberEmail(),createdAt:serverTimestamp()});
+   await setDoc(doc(db,"stats","summary"),{totalDonations:increment(count)},{merge:true});
+   toast(t("added"));reportCache=null;reportPeriod="month";$("reportMonth").value=month;loadStats();drawReport();
+  }catch(e){toast(t("loadFail"),true)}
+  $("maddMonthly").disabled=false;
+ };
  $("periodTabs").querySelectorAll("button").forEach(b=>b.onclick=()=>{reportPeriod=b.dataset.p;drawReport()});
+ $("reportMonth").onchange=drawReport;
  $("certMake").onclick=makeCertificate;
  drawReport();
 }
@@ -2390,19 +2437,21 @@ async function drawReport(){
   const grab=async name=>{try{const sn=await getDocs(collection(db,name));return sn.docs.map(d=>({id:d.id,...d.data()}))}catch(e){return[]}};
   reportCache={donations:await grab("donations"),requests:await grab("requests"),donors:await grab("donors")};
  }
- const now=new Date();const start=new Date(now);
- if(reportPeriod==="week")start.setDate(now.getDate()-7);
- if(reportPeriod==="month")start.setMonth(now.getMonth()-1);
- if(reportPeriod==="year")start.setFullYear(now.getFullYear()-1);
- const inRange=v=>{const d=toDate(v);return d&&d>=start&&d<=now};
+ if(reportPeriod!=="year")reportPeriod="month";
+ const sel=($("reportMonth")&&$("reportMonth").value)||"";
+ const [selY,selM]=/^\d{4}-\d{2}$/.test(sel)?sel.split("-").map(Number):[new Date().getFullYear(),new Date().getMonth()+1];
+ const start=reportPeriod==="year"?new Date(selY,0,1):new Date(selY,selM-1,1);
+ const end=reportPeriod==="year"?new Date(selY+1,0,1):new Date(selY,selM,1);
+ const inRange=v=>{const d=toDate(v);return d&&d>=start&&d<end};
  const don=reportCache.donations.filter(d=>inRange(d.date||d.createdAt));
+ const donCount=don.reduce((sum,d)=>sum+(parseInt(d.count,10)||1),0);
  const req=reportCache.requests.filter(r=>inRange(r.createdAt));
  const newDonors=reportCache.donors.filter(d=>inRange(d.createdAt));
- const byGroup={};GROUPS.forEach(g=>byGroup[g]=0);don.forEach(d=>{if(byGroup[d.group]!==undefined)byGroup[d.group]++});
- const label={week:t("last7"),month:t("lastMonth"),year:t("lastYear")}[reportPeriod];
+ const byGroup={};GROUPS.forEach(g=>byGroup[g]=0);don.forEach(d=>{if(byGroup[d.group]!==undefined)byGroup[d.group]+=(parseInt(d.count,10)||1)});
+ const label=reportPeriod==="year"?num(selY):num(start.toLocaleDateString(lang==="bn"?"bn-BD":"en-GB",{month:"long",year:"numeric"}));
  $("reportOut").innerHTML=`<div class="stats" style="grid-template-columns:repeat(3,1fr)">
   <div class="stat"><b>${num(req.length)}</b><span>${t("totalReqs",{label})}</span></div>
-  <div class="stat"><b>${num(don.length)}</b><span>${t("successfulDonations")}</span></div>
+  <div class="stat"><b>${num(donCount)}</b><span>${t("successfulDonations")}</span></div>
   <div class="stat"><b>${num(newDonors.length)}</b><span>${t("newDonors")}</span></div></div>
   <p style="margin-top:18px"><b>${t("byGroup")}</b></p>
   <canvas class="chart" id="chart" width="680" height="300"></canvas>
@@ -2420,8 +2469,8 @@ async function drawReport(){
   ctx.fillText(g,i*bw+bw/2,cv.height-16);
   ctx.fillText(num(byGroup[g]),i*bw+bw/2,cv.height-48-h);});
  $("csvBtn").onclick=()=>{
-  const rows=[[t("csvDate"),t("csvGroup"),t("csvArea"),t("csvDonor"),t("csvSource")],
-   ...don.map(d=>[d.date||"",d.group||"",d.area||"",d.donorName||"",d.source||""])];
+  const rows=[[t("csvDate"),t("csvGroup"),t("csvArea"),t("csvDonor"),t("csvSource"),t("countLbl")],
+   ...don.map(d=>[d.date||"",d.group||"",d.area||"",d.donorName||"",d.source||"",parseInt(d.count,10)||1])];
   const csv="﻿"+rows.map(r=>r.map(c=>{let v=String(c??"");if(/^[=+\-@\t\r]/.test(v))v="'"+v;return `"${v.replace(/"/g,'""')}"`}).join(",")).join("\n");
   const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));
   a.download=`cbf-report-${reportPeriod}.csv`;a.click();URL.revokeObjectURL(a.href);

@@ -799,7 +799,6 @@ input[type=range]{width:100%;accent-color:#d81f36}
 <a href="#/volunteers" data-route="volunteers" data-i18n="navVolunteers">ভলান্টিয়ার</a>
 <a href="#/partners" data-route="partners" data-i18n="navPartners">সহযোগী সংগঠন</a>
 <a href="#/blog" data-route="blog" data-vis="showBlog" data-i18n="navBlog">ব্লগ</a>
-<a href="#/shop" data-route="shop" data-vis="showShop" style="display:none" data-i18n="navShop">শপ</a>
 </nav>
 <nav class="mobileNav" id="mobileNav">
 <button class="mobileLoginBtn" id="mobileLoginBtn" type="button"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="currentColor"/><path d="M4 20c1.2-3.4 4.2-5 8-5s6.8 1.6 8 5" fill="currentColor"/></svg><span data-i18n="memberLogin">সদস্য লগইন</span></button>
@@ -820,7 +819,6 @@ input[type=range]{width:100%;accent-color:#d81f36}
 <a href="#/volunteers" data-route="volunteers" data-i18n="navVolunteers">ভলান্টিয়ার</a>
 <a href="#/partners" data-route="partners" data-i18n="navPartners">সহযোগী সংগঠন</a>
 <a href="#/blog" data-route="blog" data-vis="showBlog" data-i18n="navBlog">ব্লগ</a>
-<a href="#/shop" data-route="shop" data-vis="showShop" style="display:none" data-i18n="navShop">শপ</a>
 <a href="#/admin" data-route="admin" class="adminNav" style="display:none" data-i18n="adminH">অ্যাডমিন প্যানেল</a>
 </nav>
 <div id="noticeBanner" class="noticeBanner highlight" hidden role="status" aria-live="polite"><div class="nbInner">
@@ -891,7 +889,6 @@ input[type=range]{width:100%;accent-color:#d81f36}
 <a class="card hover qa" href="#/volunteers"><div class="ic">🤝</div><h3 data-i18n="navVolunteers">ভলান্টিয়ার</h3><p class="muted" data-i18n="qaVolunteers">কমিটি ও যাচাইকৃত ভলান্টিয়ারদের প্রোফাইল দেখুন</p></a>
 <a class="card hover qa" href="#/partners"><div class="ic">🏢</div><h3 data-i18n="navPartners">সহযোগী সংগঠন</h3><p class="muted" data-i18n="qaPartners">আমাদের সহযোগী সংগঠনগুলোর তালিকা</p></a>
 <a class="card hover qa" href="#/blog" data-vis="showBlog" style="display:none"><div class="ic">📰</div><h3 data-i18n="navBlog">ব্লগ</h3><p class="muted" data-i18n="qaBlog">রক্তদান ও স্বাস্থ্য সচেতনতামূলক লেখা</p></a>
-<a class="card hover qa" href="#/shop" data-vis="showShop" style="display:none"><div class="ic">🛍️</div><h3 data-i18n="navShop">শপ</h3><p class="muted" data-i18n="qaShop">CBF-এর স্মারক পণ্য — প্রচারণা ও সহায়তায়</p></a>
 </div>
 
 <h2 class="secTitle" data-i18n="howTitle">কীভাবে কাজ করে?</h2>
@@ -1215,6 +1212,15 @@ input[type=range]{width:100%;accent-color:#d81f36}
 <div class="pageHead"><span class="kicker" data-i18n="navBlog">ব্লগ</span>
 <h2 data-i18n="blogH">ব্লগ ও সচেতনতা</h2>
 <p class="sub" data-i18n="blogSub">রক্তদান, প্লেটলেট, থ্যালাসেমিয়া ও স্বাস্থ্য সচেতনতামূলক লেখা</p></div>
+<div class="blogCats" id="blogViewTabs" role="tablist">
+<button type="button" data-blog-view="posts" class="on" data-i18n="blogTabPosts">📰 পোস্ট</button>
+<button type="button" data-blog-view="cats" data-i18n="blogTabCats">🗂️ ক্যাটাগরি</button></div>
+<div id="blogPostsView">
+<div id="memberPostBoxBlog"></div>
+<h3 class="secTitle" data-i18n="blogPostsT">সাম্প্রতিক পোস্ট</h3>
+<div id="blogList" class="eventFeed"></div>
+</div>
+<div id="blogCatView" hidden>
 <h3 class="secTitle" data-i18n="blogStoriesT">💬 গল্প ও অভিজ্ঞতা</h3>
 <p class="muted" data-i18n="blogStoriesSub">রক্তদাতা, রোগী ও ভলান্টিয়ারদের গল্প আর বাস্তব অভিজ্ঞতা সবার আগে</p>
 <div id="blogStories" class="eventFeed"></div>
@@ -1232,22 +1238,9 @@ input[type=range]{width:100%;accent-color:#d81f36}
 <div class="card hover" data-blog-cat="story"><span class="badge red" data-i18n="catStory">গল্প</span><h3 data-i18n="blogStoryShareT">আপনার গল্প শেয়ার করুন</h3><p class="muted" data-i18n="blogStoryShare">রক্ত দিয়ে বা রক্ত পেয়ে আপনার অভিজ্ঞতা সংগঠনকে জানান — যাচাইয়ের পর গল্প ও অভিজ্ঞতা অংশে প্রকাশ করা হবে।</p><p><a class="btn ghost sm" href="#/contact" data-i18n="navContact">সাহায্য</a></p><div data-post-social="blog-story-share"></div></div>
 <div class="card hover" data-blog-cat="experience"><span class="badge red" data-i18n="catExperience">অভিজ্ঞতা</span><h3 data-i18n="blogExpT">প্রথম রক্তদানের অভিজ্ঞতা</h3><p class="muted" data-i18n="blogExp">প্রথমবার রক্ত দেওয়ার আগে পানি খান, হালকা খাবার খান ও বিশ্রাম নিন। ভয় পাওয়ার কিছু নেই — কয়েক মিনিটেই শেষ, আর আপনার এক ব্যাগ রক্ত বাঁচাতে পারে একটি জীবন।</p><div data-post-social="blog-experience"></div></div>
 </div>
-<div id="memberPostBoxBlog"></div>
-<h3 class="secTitle" data-i18n="blogPostsT">সাম্প্রতিক পোস্ট</h3>
-<div id="blogList" class="eventFeed"></div>
-</div></section>
-
-<!-- ============ SHOP (v71) ============ -->
-<section class="page" id="page-shop"><div class="wrap">
-<div class="pageHead"><span class="kicker" data-i18n="navShop">শপ</span>
-<h2 data-i18n="shopH">CBF শপ</h2>
-<p class="sub" data-i18n="shopSub">স্মারক পণ্য কিনলে সংগঠনের প্রচারণা ও মানবিক কার্যক্রমে সহায়তা হয়</p></div>
-<div class="grid" id="shopGrid">
-<div class="card hover" style="text-align:center"><div style="font-size:3rem">⌚</div><h3 data-i18n="shop1T">সিলিকন রিস্টব্যান্ড</h3><p class="muted" data-i18n="shop1">CBF লোগোসহ রিস্টব্যান্ড — রক্তদানের বার্তা ছড়িয়ে দিন।</p><p class="shopPrice" data-i18n="shopSoon">দাম শীঘ্রই জানানো হবে</p><a class="btn sm" href="#/contact" data-i18n="shopOrder">অর্ডারের জন্য যোগাযোগ</a></div>
-<div class="card hover" style="text-align:center"><div style="font-size:3rem">🧢</div><h3 data-i18n="shop2T">ক্যাপ</h3><p class="muted" data-i18n="shop2">CBF লোগোসহ ক্যাপ — ক্যাম্পেইন ও ইভেন্টের জন্য।</p><p class="shopPrice" data-i18n="shopSoon">দাম শীঘ্রই জানানো হবে</p><a class="btn sm" href="#/contact" data-i18n="shopOrder">অর্ডারের জন্য যোগাযোগ</a></div>
-<div class="card hover" style="text-align:center"><div style="font-size:3rem">☕</div><h3 data-i18n="shop3T">মগ</h3><p class="muted" data-i18n="shop3">CBF স্লোগানসহ মগ — নিজের জন্য বা উপহার হিসেবে।</p><p class="shopPrice" data-i18n="shopSoon">দাম শীঘ্রই জানানো হবে</p><a class="btn sm" href="#/contact" data-i18n="shopOrder">অর্ডারের জন্য যোগাযোগ</a></div>
+<h3 class="secTitle" data-i18n="blogCatPostsT">ক্যাটাগরির পোস্ট</h3>
+<div id="blogCatList" class="eventFeed"></div>
 </div>
-<p class="muted small" style="margin-top:18px">⚠️ <span data-i18n="shopNote">রক্ত কখনো বিক্রি হয় না — শপে শুধু স্মারক পণ্য। অর্ডার ও পেমেন্টের বিস্তারিত সাহায্য পেজ থেকে জানুন।</span></p>
 </div></section>
 
 <!-- ============ ADMIN ============ -->
@@ -1306,7 +1299,6 @@ input[type=range]{width:100%;accent-color:#d81f36}
 <a href="#/bloodbanks" data-i18n="navBloodBanks">ব্লাড ব্যাংক</a>
 <a href="#/bloodcard" data-i18n="navBloodCard">ব্লাড কার্ড</a>
 <a href="#/thalassemia" data-i18n="navThalassemia">থ্যালাসেমিয়া</a>
-<a href="#/shop" data-vis="showShop" style="display:none" data-i18n="navShop">শপ</a>
 </div>
 <div><h4 data-i18n="footOrg">সংগঠন</h4>
 <a href="#/about" data-i18n="navAbout">সংগঠন</a>
@@ -1764,10 +1756,10 @@ Object.assign(T.bn,{profEditBtn:"✏️ প্রোফাইল এডিট",p
 Object.assign(T.en,{profEditBtn:"✏️ Edit Profile",photoCardBtn:"🖼️ Make Photo Card",profEditT:"✏️ Edit Profile & Photo Card",profEditSub:"Fix your name, photo, blood group, division, district, upazila, area, mobile number and last donation date — the photo-card live preview updates beside the form.",peName:"Name",pePhoto:"Photo (passport size)",pePhotoUpload:"Upload photo",peBlood:"Blood Group",peAddress:"Present Address",pePhone:"Mobile Number",peLast:"Last donation date & year",peSave:"💾 Save",peSavedLocal:"✅ Saved on this device. The photo card will use this information.",peSavedStaff:"✅ Profile updated.",pePhotoLocal:"An uploaded photo goes only into the photo card; it is not uploaded to the website.",pcDownload:"⬇️ Download Photo Card (PNG)",pcFail:"Could not make the photo card — please try again.",pcBlood:"Blood Group",pcDesign:"🎨 Choose a photo-card design",pcZoom:"Photo zoom",pcPosY:"Photo up / down",peRole:"Designation",pePhotoRemove:"Remove photo",mLast:"Last donation date (shown on public profile, optional)"});
 Object.assign(T.bn,{navBloodCard:"ব্লাড কার্ড",navThalassemia:"থ্যালাসেমিয়া",navVolunteers:"ভলান্টিয়ার",navPartners:"সহযোগী সংগঠন",navBlog:"ব্লগ",navShop:"শপ",homeSearchT:"এখান থেকেই রক্তদাতা খুঁজুন",homeSearchSub:"রক্তের গ্রুপ, বিভাগ, জেলা বা উপজেলা — যেকোনো একটা বেছে খুঁজলেই মিলে যাওয়া সবাইকে দেখাবে।",qaBloodCard:"নিজের ডিজিটাল ব্লাড কার্ড ও ফটোকার্ড বানিয়ে শেয়ার করুন",qaThalassemia:"থ্যালাসেমিয়া রোগীর নিয়মিত রক্তের প্রয়োজনে পাশে দাঁড়ান",qaVolunteers:"কমিটি ও যাচাইকৃত ভলান্টিয়ারদের প্রোফাইল দেখুন",qaPartners:"আমাদের সহযোগী সংগঠনগুলোর তালিকা",qaBlog:"রক্তদান ও স্বাস্থ্য সচেতনতামূলক লেখা",qaShop:"CBF-এর স্মারক পণ্য — প্রচারণা ও সহায়তায়",bloodCardH:"CBF ব্লাড কার্ড",bloodCardSub:"আপনার পরিচয়, রক্তের গ্রুপ ও ভলান্টিয়ার আইডি এক কার্ডে — জরুরি মুহূর্তে দ্রুত পরিচয় ও যোগাযোগের জন্য।",bloodCardMockName:"আপনার নাম",bloodCardHowT:"কীভাবে পাবেন?",bloodCardHow:"রক্তদাতা হিসেবে নিবন্ধন করুন। যাচাই ও অনুমোদনের পর আপনার অটো ভলান্টিয়ার আইডি (CBF-২০০১ থেকে) তৈরি হবে এবং প্রোফাইল থেকে ফটোকার্ড/ব্লাড কার্ড বানিয়ে ডাউনলোড ও শেয়ার করতে পারবেন।",bloodCardWhyT:"কেন রাখবেন?",bloodCardWhy1:"জরুরি মুহূর্তে নিজের রক্তের গ্রুপ দ্রুত জানানো যায়",bloodCardWhy2:"ভলান্টিয়ার আইডি দিয়ে সহজে খুঁজে পাওয়া যায়",bloodCardWhy3:"ফটোকার্ড শেয়ার করলে রক্তদানে অন্যরাও উৎসাহিত হন",thalH:"থ্যালাসেমিয়া ও নিয়মিত রক্তদান",thalSub:"থ্যালাসেমিয়া রোগীদের নিয়মিত বিরতিতে রক্ত লাগে — একজন নিয়মিত দাতাই হতে পারেন তাঁদের জীবনের ভরসা।",thalWhatT:"থ্যালাসেমিয়া কী?",thalWhat:"থ্যালাসেমিয়া একটি বংশগত রক্তের রোগ, যেখানে শরীরে স্বাভাবিক হিমোগ্লোবিন ঠিকমতো তৈরি হয় না। গুরুতর ক্ষেত্রে রোগীকে নিয়মিত বিরতিতে রক্ত নিতে হয়। বিয়ের আগে থ্যালাসেমিয়া পরীক্ষা (ক্যারিয়ার স্ক্রিনিং) করলে ঝুঁকি আগেই জানা যায়।",thalHelpT:"আপনি কীভাবে সাহায্য করবেন?",thalHelp1:"নিয়মিত রক্তদাতা হিসেবে নিবন্ধন করুন",thalHelp2:"১২০ দিন পরপর রক্ত দিয়ে একজন রোগীর পাশে থাকুন",thalHelp3:"পরিবার ও বন্ধুদের থ্যালাসেমিয়া পরীক্ষায় উৎসাহিত করুন",thalNote:"এটি সচেতনতামূলক তথ্য মাত্র, চিকিৎসা পরামর্শ নয়। রোগীর চিকিৎসা ও রক্ত দেওয়ার সিদ্ধান্ত অবশ্যই চিকিৎসকের পরামর্শ অনুযায়ী নিন।",volH:"আমাদের ভলান্টিয়ার",volSub:"কমিটি ও যাচাইকৃত সদস্য/রক্তদাতারা — প্রোফাইলে চাপ দিলেই বিস্তারিত দেখা যাবে। নারী দাতার নম্বর প্রকাশ করা হয় না।",volEmpty:"ভলান্টিয়ার তালিকা শীঘ্রই আসছে।",partnersH:"সহযোগী সংগঠন",partnersSub:"রক্তদান ও মানবিক সেবায় যেসব সংগঠন আমাদের পাশে আছে",partnersEmpty:"সহযোগী সংগঠনের তালিকা শীঘ্রই যোগ হবে।",partnersJoinT:"সহযোগী হতে চান?",partnersJoin:"আপনার সংগঠন CBF-এর সঙ্গে যুক্ত হয়ে রক্তদান কার্যক্রমে সহযোগিতা করতে চাইলে সাহায্য পেজ থেকে যোগাযোগ করুন।",blogH:"ব্লগ ও সচেতনতা",blogSub:"রক্তদান, প্লেটলেট, থ্যালাসেমিয়া ও স্বাস্থ্য সচেতনতামূলক লেখা",blogCatDonation:"রক্তদান",blogCatFraud:"সতর্কতা",blog1T:"নিয়মিত রক্তদান কেন জরুরি?",blog1:"এক ব্যাগ রক্ত একাধিক রোগীর কাজে লাগতে পারে। সুস্থ মানুষ ১২০ দিন পরপর নিরাপদে রক্ত দিতে পারেন — নিয়মিত দাতা থাকলেই জরুরি মুহূর্তে রক্ত পাওয়া সহজ হয়।",blog2T:"বিয়ের আগে থ্যালাসেমিয়া পরীক্ষা",blog2:"দুজন ক্যারিয়ারের সন্তানের থ্যালাসেমিয়া হওয়ার ঝুঁকি থাকে। বিয়ের আগে সহজ রক্ত পরীক্ষায় ক্যারিয়ার কিনা জানা যায় — সচেতনতাই প্রতিরোধ।",blog3T:"প্লেটলেট দান সম্পর্কে জানুন",blog3:"ডেঙ্গু ও ক্যান্সার চিকিৎসায় প্লেটলেট লাগতে পারে। বয়স ১৮+, ওজন ৬০ কেজি+ ও স্পষ্ট ভেইন থাকলে নিবন্ধনের সময় প্লেটলেট দাতা হিসেবেও নাম দিতে পারবেন।",blog4T:"রক্তের জন্য টাকা দেবেন না",blog4:"রক্ত কেনাবেচা অপরাধ। কেউ রক্তের বিনিময়ে টাকা চাইলে দেবেন না — সংগঠনের হেল্পলাইন বা সাহায্য পেজে জানান।",readMore:"আরও পড়ুন",blogPostsT:"সাম্প্রতিক পোস্ট",blogEmpty:"এখনো কোনো পোস্ট নেই — ইভেন্ট পেজে নতুন পোস্ট এলে এখানেও দেখাবে।",shopH:"CBF শপ",shopSub:"স্মারক পণ্য কিনলে সংগঠনের প্রচারণা ও মানবিক কার্যক্রমে সহায়তা হয়",shop1T:"সিলিকন রিস্টব্যান্ড",shop1:"CBF লোগোসহ রিস্টব্যান্ড — রক্তদানের বার্তা ছড়িয়ে দিন।",shop2T:"ক্যাপ",shop2:"CBF লোগোসহ ক্যাপ — ক্যাম্পেইন ও ইভেন্টের জন্য।",shop3T:"মগ",shop3:"CBF স্লোগানসহ মগ — নিজের জন্য বা উপহার হিসেবে।",shopSoon:"দাম শীঘ্রই জানানো হবে",shopOrder:"অর্ডারের জন্য যোগাযোগ",setPartners:"সহযোগী সংগঠন (প্রতি লাইনে: সংগঠনের নাম | এলাকা | মোবাইল নম্বর)",shopNote:"রক্ত কখনো বিক্রি হয় না — শপে শুধু স্মারক পণ্য। অর্ডার ও পেমেন্টের বিস্তারিত সাহায্য পেজ থেকে জানুন।"});
 Object.assign(T.en,{navBloodCard:"Blood Card",navThalassemia:"Thalassemia",navVolunteers:"Volunteers",navPartners:"Partner Organisations",navBlog:"Blog",navShop:"Shop",homeSearchT:"Find a donor right here",homeSearchSub:"Pick any one — blood group, division, district or upazila — and everyone matching will show.",qaBloodCard:"Make and share your digital blood card and photo card",qaThalassemia:"Stand beside thalassemia patients who need regular blood",qaVolunteers:"See committee and verified volunteer profiles",qaPartners:"Our partner organisations",qaBlog:"Blood donation and health awareness writing",qaShop:"CBF souvenir products — for promotion and support",bloodCardH:"CBF Blood Card",bloodCardSub:"Your identity, blood group and volunteer ID on one card — for quick identification and contact in an emergency.",bloodCardMockName:"Your Name",bloodCardHowT:"How do you get it?",bloodCardHow:"Register as a blood donor. After verification and approval your automatic volunteer ID (from CBF-2001) is created, and from your profile you can make, download and share your photo card / blood card.",bloodCardWhyT:"Why keep it?",bloodCardWhy1:"Your blood group can be shared quickly in an emergency",bloodCardWhy2:"You can be found easily by volunteer ID",bloodCardWhy3:"Sharing your photo card encourages others to donate",thalH:"Thalassemia & Regular Donation",thalSub:"Thalassemia patients need blood at regular intervals — one regular donor can be their lifeline.",thalWhatT:"What is thalassemia?",thalWhat:"Thalassemia is an inherited blood disorder where normal haemoglobin is not made properly. In severe cases the patient needs regular blood transfusions. A thalassemia carrier screening test before marriage reveals the risk early.",thalHelpT:"How can you help?",thalHelp1:"Register as a regular blood donor",thalHelp2:"Donate every 120 days and stand beside one patient",thalHelp3:"Encourage family and friends to take the thalassemia test",thalNote:"This is awareness information only, not medical advice. Treatment and transfusion decisions must follow a doctor's advice.",volH:"Our Volunteers",volSub:"Committee and verified members/donors — tap a profile for details. Women's numbers are never published.",volEmpty:"The volunteer list is coming soon.",partnersH:"Partner Organisations",partnersSub:"Organisations standing with us in blood donation and humanitarian service",partnersEmpty:"The partner list will be added soon.",partnersJoinT:"Want to partner with us?",partnersJoin:"If your organisation wants to work with CBF on blood donation, contact us from the Help page.",blogH:"Blog & Awareness",blogSub:"Writing on blood donation, platelets, thalassemia and health awareness",blogCatDonation:"Blood Donation",blogCatFraud:"Warning",blog1T:"Why regular donation matters",blog1:"One bag of blood can help more than one patient. A healthy person can safely donate every 120 days — with regular donors ready, blood is easier to find in an emergency.",blog2T:"Thalassemia test before marriage",blog2:"If both parents are carriers, their child may have thalassemia. A simple blood test before marriage shows carrier status — awareness is prevention.",blog3T:"About platelet donation",blog3:"Platelets may be needed in dengue and cancer treatment. If you are 18+, weigh 60 kg+ and have visible veins, you can also register as a platelet donor.",blog4T:"Never pay for blood",blog4:"Buying and selling blood is a crime. If anyone asks for money for blood, do not pay — inform the organisation helpline or the Help page.",readMore:"Read more",blogPostsT:"Recent Posts",blogEmpty:"No posts yet — new posts on the Events page will also appear here.",shopH:"CBF Shop",shopSub:"Buying souvenir products supports the organisation's promotion and humanitarian work",shop1T:"Silicone Wristband",shop1:"Wristband with the CBF logo — spread the donation message.",shop2T:"Cap",shop2:"Cap with the CBF logo — for campaigns and events.",shop3T:"Mug",shop3:"Mug with the CBF slogan — for yourself or as a gift.",shopSoon:"Price to be announced soon",shopOrder:"Contact to order",setPartners:"Partner organisations (one per line: Organisation name | Area | Mobile number)",shopNote:"Blood is never sold — the shop only has souvenir products. Ask on the Help page for order and payment details."});
-Object.assign(T.bn,{blogStoriesT:"💬 গল্প ও অভিজ্ঞতা",blogStoriesSub:"রক্তদাতা, রোগী ও ভলান্টিয়ারদের গল্প আর বাস্তব অভিজ্ঞতা সবার আগে",blogCatsT:"ক্যাটাগরি",catAll:"সব",catStory:"গল্প",catExperience:"অভিজ্ঞতা",catCampaign:"ক্যাম্পেইন",catNews:"খবর",catDonorFind:"রক্তদাতা খোঁজা",catEvent:"ইভেন্ট",catNotice:"নোটিশ",blogStoriesEmpty:"এখনো গল্প/অভিজ্ঞতার পোস্ট নেই — অ্যাডমিন প্যানেল থেকে ক্যাটাগরি ‘গল্প’ বা ‘অভিজ্ঞতা’ দিয়ে পোস্ট করলেই এখানে সবার আগে দেখাবে।",blogCatEmpty:"এই ক্যাটাগরিতে এখনো কোনো পোস্ট নেই।",blogCampaignT:"রক্তদান ক্যাম্পেইন",blogCampaign:"আমাদের রক্তদান ক্যাম্পেইন, সভা ও মানবিক কার্যক্রমের খবর ইভেন্ট পেজে পোস্ট আকারে দেওয়া হয় — ছবি, ক্যাপশনসহ।",blogNewsT:"সংগঠনের খবর ও নোটিশ",blogNews:"জরুরি নোটিশ ও ঘোষণা Announce করা হলে উপরে ব্যানারে দেখাবে এবং নোটিফিকেশন চালু থাকলে জানানো হবে।",blogDonorFindT:"দ্রুত রক্তদাতা খুঁজুন",blogDonorFind:"রক্তের গ্রুপ, বিভাগ, জেলা বা উপজেলা — যেকোনো একটা বেছে খুঁজলেই মিলে যাওয়া সদস্য ও রক্তদাতাদের প্রোফাইল দেখাবে।",blogBloodCardT:"নিজের ব্লাড কার্ড বানান",blogBloodCard:"নিবন্ধন ও যাচাইয়ের পর অটো ভলান্টিয়ার আইডিসহ প্রোফাইল থেকে ফটোকার্ড/ব্লাড কার্ড ডাউনলোড করে শেয়ার করুন।",blogStoryShareT:"আপনার গল্প শেয়ার করুন",blogStoryShare:"রক্ত দিয়ে বা রক্ত পেয়ে আপনার অভিজ্ঞতা সংগঠনকে জানান — যাচাইয়ের পর গল্প ও অভিজ্ঞতা অংশে প্রকাশ করা হবে।",blogExpT:"প্রথম রক্তদানের অভিজ্ঞতা",blogExp:"প্রথমবার রক্ত দেওয়ার আগে পানি খান, হালকা খাবার খান ও বিশ্রাম নিন। ভয় পাওয়ার কিছু নেই — কয়েক মিনিটেই শেষ, আর আপনার এক ব্যাগ রক্ত বাঁচাতে পারে একটি জীবন।",likeLbl:"লাইক",likedLbl:"লাইক দিয়েছেন",commentLbl:"কমেন্ট",commentsT:"কমেন্ট",commentPh:"কমেন্ট লিখুন…",commentSend:"পাঠান",commentNone:"এখনো কোনো কমেন্ট নেই। প্রথম কমেন্টটি করুন।",commentLogin:"লাইক ও কমেন্ট করতে লগইন করুন।",commentNeed:"কমেন্ট লিখুন।",commentDone:"কমেন্ট প্রকাশ হয়েছে।",commentFail:"কমেন্ট পাঠানো যায়নি। আবার চেষ্টা করুন।",likeFail:"লাইক দেওয়া যায়নি। আবার চেষ্টা করুন।",memberLbl:"সদস্য",evCategory:"ক্যাটাগরি",evCategoryHint:"গল্প/অভিজ্ঞতা বেছে নিলে পোস্টটি ব্লগের সবার উপরে ‘গল্প ও অভিজ্ঞতা’ অংশে দেখাবে।"});
-Object.assign(T.en,{blogStoriesT:"💬 Stories & Experience",blogStoriesSub:"Stories and real experiences of donors, patients and volunteers — first",blogCatsT:"Categories",catAll:"All",catStory:"Story",catExperience:"Experience",catCampaign:"Campaign",catNews:"News",catDonorFind:"Find a Donor",catEvent:"Event",catNotice:"Notice",blogStoriesEmpty:"No story/experience posts yet — post from the admin panel with category ‘Story’ or ‘Experience’ and it will appear here first.",blogCatEmpty:"No posts in this category yet.",blogCampaignT:"Blood Donation Campaigns",blogCampaign:"Our campaigns, meetings and humanitarian work are posted on the Events page with photos and captions.",blogNewsT:"Organisation News & Notices",blogNews:"Urgent notices announced with Announce appear in the top banner and notify users who turned notifications on.",blogDonorFindT:"Find a donor quickly",blogDonorFind:"Pick any one — blood group, division, district or upazila — and matching members and donors will show with profiles.",blogBloodCardT:"Make your blood card",blogBloodCard:"After registration and verification, download and share your photo card / blood card with your automatic volunteer ID from your profile.",blogStoryShareT:"Share your story",blogStoryShare:"Tell the organisation about giving or receiving blood — after verification it will be published in Stories & Experience.",blogExpT:"First donation experience",blogExp:"Before your first donation, drink water, eat lightly and rest. There is nothing to fear — it takes a few minutes, and one bag of your blood can save a life.",likeLbl:"Like",likedLbl:"Liked",commentLbl:"Comment",commentsT:"Comments",commentPh:"Write a comment…",commentSend:"Post",commentNone:"No comments yet. Be the first to comment.",commentLogin:"Log in to like and comment.",commentNeed:"Please write a comment.",commentDone:"Comment posted.",commentFail:"Comment could not be posted. Please try again.",likeFail:"Like could not be saved. Please try again.",memberLbl:"Member",evCategory:"Category",evCategoryHint:"Choose Story/Experience and the post will appear at the very top of the blog in ‘Stories & Experience’."});
-Object.assign(T.bn,{visShopBlogT:"🙈 শপ ও ব্লগ দেখানো / লুকানো",visShopBlogSub:"শপ সাধারণ মানুষের কাছে লুকানো আছে; ব্লগ সবার জন্য চালু আছে। অ্যাডমিন/মডারেটর প্রিভিউ দেখতে ও আপলোড করতে পারবেন। তৈরি হলে এখান থেকে চালু করলেই সবার জন্য দেখাবে। ব্লগ পোস্ট আপলোড: ইভেন্ট ট্যাব থেকে ক্যাটাগরি বেছে পোস্ট করুন। শপ পণ্য আপলোড: শপ ট্যাব থেকে যোগ করুন।",shopShown:"🛍️ শপ — সবার জন্য চালু",shopHidden:"🙈 শপ — লুকানো (শুধু স্টাফ প্রিভিউ)",blogShown:"📰 ব্লগ — সবার জন্য চালু",blogHidden:"🙈 ব্লগ — লুকানো (শুধু স্টাফ প্রিভিউ)",showShopBtn:"শপ চালু করুন",hideShopBtn:"শপ লুকান",showBlogBtn:"ব্লগ চালু করুন",hideBlogBtn:"ব্লগ লুকান",visSaved:"✅ অবস্থা বদলে গেছে",tabShop:"🛍️ শপ আপলোড",shopUploadT:"শপ পণ্য আপলোড",shopUploadSub:"পণ্য যোগ করলেই শপ পেজে দেখাবে (শপ চালু থাকলে সবার জন্য, লুকানো থাকলে শুধু স্টাফ প্রিভিউতে)। ছবির https লিংক দিন।",shopName:"পণ্যের নাম",shopNameEn:"পণ্যের নাম (English, ঐচ্ছিক)",shopPriceLbl:"দাম (যেমন: ৳১৫০)",shopDesc:"বিবরণ",shopDescEn:"বিবরণ (English, ঐচ্ছিক)",shopImage:"ছবির লিংক (https://…)",shopAdd:"পণ্য যোগ করুন",shopNeedName:"পণ্যের নাম দিন।",shopAdded:"✅ পণ্য যোগ হয়েছে।",shopEmptyAdmin:"এখনো কোনো পণ্য আপলোড করা হয়নি — ডিফল্ট ৩টি পণ্য দেখাচ্ছে।"});
-Object.assign(T.en,{visShopBlogT:"🙈 Show / Hide Shop & Blog",visShopBlogSub:"Shop is hidden from the public; Blog is on for everyone. Admins/moderators can preview and upload. Turn them on here when ready and everyone will see them. Blog upload: post from the Events tab with a category. Shop upload: add products from the Shop tab.",shopShown:"🛍️ Shop — on for everyone",shopHidden:"🙈 Shop — hidden (staff preview only)",blogShown:"📰 Blog — on for everyone",blogHidden:"🙈 Blog — hidden (staff preview only)",showShopBtn:"Turn Shop On",hideShopBtn:"Hide Shop",showBlogBtn:"Turn Blog On",hideBlogBtn:"Hide Blog",visSaved:"✅ Visibility updated",tabShop:"🛍️ Shop Upload",shopUploadT:"Upload Shop Product",shopUploadSub:"Added products appear on the Shop page (for everyone when Shop is on, staff preview only while hidden). Give an https image link.",shopName:"Product name",shopNameEn:"Product name (English, optional)",shopPriceLbl:"Price (e.g. ৳150)",shopDesc:"Description",shopDescEn:"Description (English, optional)",shopImage:"Image link (https://…)",shopAdd:"Add Product",shopNeedName:"Please give the product name.",shopAdded:"✅ Product added.",shopEmptyAdmin:"No products uploaded yet — the default 3 products are showing."});
+Object.assign(T.bn,{blogStoriesT:"💬 গল্প ও অভিজ্ঞতা",blogStoriesSub:"রক্তদাতা, রোগী ও ভলান্টিয়ারদের গল্প আর বাস্তব অভিজ্ঞতা সবার আগে",blogCatsT:"ক্যাটাগরি",blogTabPosts:"📰 পোস্ট",blogTabCats:"🗂️ ক্যাটাগরি",blogCatPostsT:"ক্যাটাগরির পোস্ট",profPostsT:"📝 গল্প ও পোস্ট",profPostsEmpty:"এখনো কোনো গল্প/পোস্ট নেই।",catAll:"সব",catStory:"গল্প",catExperience:"অভিজ্ঞতা",catCampaign:"ক্যাম্পেইন",catNews:"খবর",catDonorFind:"রক্তদাতা খোঁজা",catEvent:"ইভেন্ট",catNotice:"নোটিশ",blogStoriesEmpty:"এখনো গল্প/অভিজ্ঞতার পোস্ট নেই — অ্যাডমিন প্যানেল থেকে ক্যাটাগরি ‘গল্প’ বা ‘অভিজ্ঞতা’ দিয়ে পোস্ট করলেই এখানে সবার আগে দেখাবে।",blogCatEmpty:"এই ক্যাটাগরিতে এখনো কোনো পোস্ট নেই।",blogCampaignT:"রক্তদান ক্যাম্পেইন",blogCampaign:"আমাদের রক্তদান ক্যাম্পেইন, সভা ও মানবিক কার্যক্রমের খবর ইভেন্ট পেজে পোস্ট আকারে দেওয়া হয় — ছবি, ক্যাপশনসহ।",blogNewsT:"সংগঠনের খবর ও নোটিশ",blogNews:"জরুরি নোটিশ ও ঘোষণা Announce করা হলে উপরে ব্যানারে দেখাবে এবং নোটিফিকেশন চালু থাকলে জানানো হবে।",blogDonorFindT:"দ্রুত রক্তদাতা খুঁজুন",blogDonorFind:"রক্তের গ্রুপ, বিভাগ, জেলা বা উপজেলা — যেকোনো একটা বেছে খুঁজলেই মিলে যাওয়া সদস্য ও রক্তদাতাদের প্রোফাইল দেখাবে।",blogBloodCardT:"নিজের ব্লাড কার্ড বানান",blogBloodCard:"নিবন্ধন ও যাচাইয়ের পর অটো ভলান্টিয়ার আইডিসহ প্রোফাইল থেকে ফটোকার্ড/ব্লাড কার্ড ডাউনলোড করে শেয়ার করুন।",blogStoryShareT:"আপনার গল্প শেয়ার করুন",blogStoryShare:"রক্ত দিয়ে বা রক্ত পেয়ে আপনার অভিজ্ঞতা সংগঠনকে জানান — যাচাইয়ের পর গল্প ও অভিজ্ঞতা অংশে প্রকাশ করা হবে।",blogExpT:"প্রথম রক্তদানের অভিজ্ঞতা",blogExp:"প্রথমবার রক্ত দেওয়ার আগে পানি খান, হালকা খাবার খান ও বিশ্রাম নিন। ভয় পাওয়ার কিছু নেই — কয়েক মিনিটেই শেষ, আর আপনার এক ব্যাগ রক্ত বাঁচাতে পারে একটি জীবন।",likeLbl:"লাইক",likedLbl:"লাইক দিয়েছেন",commentLbl:"কমেন্ট",commentsT:"কমেন্ট",commentPh:"কমেন্ট লিখুন…",commentSend:"পাঠান",commentNone:"এখনো কোনো কমেন্ট নেই। প্রথম কমেন্টটি করুন।",commentLogin:"লাইক ও কমেন্ট করতে লগইন করুন।",commentNeed:"কমেন্ট লিখুন।",commentDone:"কমেন্ট প্রকাশ হয়েছে।",commentFail:"কমেন্ট পাঠানো যায়নি। আবার চেষ্টা করুন।",likeFail:"লাইক দেওয়া যায়নি। আবার চেষ্টা করুন।",memberLbl:"সদস্য",evCategory:"ক্যাটাগরি",evCategoryHint:"গল্প/অভিজ্ঞতা বেছে নিলে পোস্টটি ব্লগের সবার উপরে ‘গল্প ও অভিজ্ঞতা’ অংশে দেখাবে।"});
+Object.assign(T.en,{blogStoriesT:"💬 Stories & Experience",blogStoriesSub:"Stories and real experiences of donors, patients and volunteers — first",blogCatsT:"Categories",blogTabPosts:"📰 Posts",blogTabCats:"🗂️ Categories",blogCatPostsT:"Posts in Category",profPostsT:"📝 Stories & Posts",profPostsEmpty:"No stories/posts yet.",catAll:"All",catStory:"Story",catExperience:"Experience",catCampaign:"Campaign",catNews:"News",catDonorFind:"Find a Donor",catEvent:"Event",catNotice:"Notice",blogStoriesEmpty:"No story/experience posts yet — post from the admin panel with category ‘Story’ or ‘Experience’ and it will appear here first.",blogCatEmpty:"No posts in this category yet.",blogCampaignT:"Blood Donation Campaigns",blogCampaign:"Our campaigns, meetings and humanitarian work are posted on the Events page with photos and captions.",blogNewsT:"Organisation News & Notices",blogNews:"Urgent notices announced with Announce appear in the top banner and notify users who turned notifications on.",blogDonorFindT:"Find a donor quickly",blogDonorFind:"Pick any one — blood group, division, district or upazila — and matching members and donors will show with profiles.",blogBloodCardT:"Make your blood card",blogBloodCard:"After registration and verification, download and share your photo card / blood card with your automatic volunteer ID from your profile.",blogStoryShareT:"Share your story",blogStoryShare:"Tell the organisation about giving or receiving blood — after verification it will be published in Stories & Experience.",blogExpT:"First donation experience",blogExp:"Before your first donation, drink water, eat lightly and rest. There is nothing to fear — it takes a few minutes, and one bag of your blood can save a life.",likeLbl:"Like",likedLbl:"Liked",commentLbl:"Comment",commentsT:"Comments",commentPh:"Write a comment…",commentSend:"Post",commentNone:"No comments yet. Be the first to comment.",commentLogin:"Log in to like and comment.",commentNeed:"Please write a comment.",commentDone:"Comment posted.",commentFail:"Comment could not be posted. Please try again.",likeFail:"Like could not be saved. Please try again.",memberLbl:"Member",evCategory:"Category",evCategoryHint:"Choose Story/Experience and the post will appear at the very top of the blog in ‘Stories & Experience’."});
+Object.assign(T.bn,{visShopBlogT:"🙈 ব্লগ দেখানো / লুকানো",visShopBlogSub:"ব্লগ সবার জন্য চালু আছে। অ্যাডমিন/মডারেটর প্রিভিউ দেখতে ও আপলোড করতে পারবেন। ব্লগ পোস্ট আপলোড: ইভেন্ট ট্যাব থেকে ক্যাটাগরি বেছে পোস্ট করুন।",shopShown:"🛍️ শপ — সবার জন্য চালু",shopHidden:"🙈 শপ — লুকানো (শুধু স্টাফ প্রিভিউ)",blogShown:"📰 ব্লগ — সবার জন্য চালু",blogHidden:"🙈 ব্লগ — লুকানো (শুধু স্টাফ প্রিভিউ)",showShopBtn:"শপ চালু করুন",hideShopBtn:"শপ লুকান",showBlogBtn:"ব্লগ চালু করুন",hideBlogBtn:"ব্লগ লুকান",visSaved:"✅ অবস্থা বদলে গেছে",tabShop:"🛍️ শপ আপলোড",shopUploadT:"শপ পণ্য আপলোড",shopUploadSub:"পণ্য যোগ করলেই শপ পেজে দেখাবে (শপ চালু থাকলে সবার জন্য, লুকানো থাকলে শুধু স্টাফ প্রিভিউতে)। ছবির https লিংক দিন।",shopName:"পণ্যের নাম",shopNameEn:"পণ্যের নাম (English, ঐচ্ছিক)",shopPriceLbl:"দাম (যেমন: ৳১৫০)",shopDesc:"বিবরণ",shopDescEn:"বিবরণ (English, ঐচ্ছিক)",shopImage:"ছবির লিংক (https://…)",shopAdd:"পণ্য যোগ করুন",shopNeedName:"পণ্যের নাম দিন।",shopAdded:"✅ পণ্য যোগ হয়েছে।",shopEmptyAdmin:"এখনো কোনো পণ্য আপলোড করা হয়নি — ডিফল্ট ৩টি পণ্য দেখাচ্ছে।"});
+Object.assign(T.en,{visShopBlogT:"🙈 Show / Hide Blog",visShopBlogSub:"Blog is on for everyone. Admins/moderators can preview and upload. Blog upload: post from the Events tab with a category.",shopShown:"🛍️ Shop — on for everyone",shopHidden:"🙈 Shop — hidden (staff preview only)",blogShown:"📰 Blog — on for everyone",blogHidden:"🙈 Blog — hidden (staff preview only)",showShopBtn:"Turn Shop On",hideShopBtn:"Hide Shop",showBlogBtn:"Turn Blog On",hideBlogBtn:"Hide Blog",visSaved:"✅ Visibility updated",tabShop:"🛍️ Shop Upload",shopUploadT:"Upload Shop Product",shopUploadSub:"Added products appear on the Shop page (for everyone when Shop is on, staff preview only while hidden). Give an https image link.",shopName:"Product name",shopNameEn:"Product name (English, optional)",shopPriceLbl:"Price (e.g. ৳150)",shopDesc:"Description",shopDescEn:"Description (English, optional)",shopImage:"Image link (https://…)",shopAdd:"Add Product",shopNeedName:"Please give the product name.",shopAdded:"✅ Product added.",shopEmptyAdmin:"No products uploaded yet — the default 3 products are showing."});
 let lang=localStorage.getItem("cbf-lang")==="en"?"en":"bn";
 const t=(k,v)=>{let s=(T[lang]&&T[lang][k])||T.bn[k]||k;if(v)for(const x in v)s=s.replaceAll("{"+x+"}",v[x]);return s};
 const loc=(o,f)=>lang==="en"?((o&&o[f+"En"])||(o&&o[f])||""):((o&&o[f])||"");
@@ -1850,7 +1842,7 @@ function toast(msg,err){const d=document.createElement("div");d.className="toast
 /* ================= Router ================= */
 Object.assign(T.bn,{navMenuShow:"মেনু দেখান",navMenuHide:"মেনু লুকান",navMyRequests:"আমার অনুরোধ",myReqH:"রক্তের অনুরোধ",myReqSub:"আপনার কাছে আসা অনুরোধ গ্রহণ/বাতিল করুন এবং নিজের পাঠানো অনুরোধের অবস্থা দেখুন",drTitle:"রক্তের অনুরোধ পাঠান",drName:"আপনার নাম",drPhone:"আপনার মোবাইল নম্বর",drHospital:"হাসপাতাল / জায়গা",drDate:"কবে লাগবে",drMsg:"বার্তা (ঐচ্ছিক)",drNote:"অনুরোধটি দাতা/কমিটি সদস্য ও স্টাফ দেখতে পাবেন। গ্রহণ করলে আপনার নম্বরে যোগাযোগ করা হবে।",drSend:"অনুরোধ পাঠান",drBtn:"🩸 অনুরোধ পাঠান",drLogin:"অনুরোধ পাঠাতে আগে লগইন করুন।",drNeed:"নাম, সঠিক মোবাইল নম্বর ও হাসপাতাল/জায়গা দিন।",drDone:"✅ অনুরোধ পাঠানো হয়েছে। দাতা গ্রহণ করলেই এখানে দেখতে পাবেন।",drFail:"অনুরোধ পাঠানো যায়নি। আবার চেষ্টা করুন।",drIncoming:"📥 আমার কাছে আসা অনুরোধ",drSent:"📤 আমার পাঠানো অনুরোধ",drNoneIn:"এখনো কোনো অনুরোধ আসেনি।",drNoneSent:"আপনি এখনো কোনো অনুরোধ পাঠাননি।",drAccept:"✅ গ্রহণ করুন",drDecline:"❌ বাতিল করুন",drCancelReq:"অনুরোধ বাতিল করুন",drPending:"অপেক্ষায়",drAccepted:"গ্রহণ করা হয়েছে",drDeclined:"বাতিল করা হয়েছে",drCancelled:"বাতিল",drExpired:"মেয়াদ শেষ",drTo:"যাঁকে পাঠানো হয়েছে",drFrom:"যিনি পাঠিয়েছেন",drAcceptedOk:"✅ অনুরোধ গ্রহণ করা হয়েছে।",drDeclinedOk:"অনুরোধ বাতিল করা হয়েছে।",drStaffNote:"স্টাফ হিসেবে সব অনুরোধ দেখতে পাচ্ছেন — দাতার সঙ্গে কথা বলে গ্রহণ/বাতিল করতে পারবেন।",tabDonorReqs:"🩸 দাতা অনুরোধ",mpTitle:"✍️ পোস্ট করুন",mpSub:"সদস্যের পোস্ট স্টাফ অনুমোদনের পর প্রকাশ হবে। স্টাফ সরাসরি ইভেন্ট/নোটিশ প্রকাশ করতে পারবেন।",mpLogin:"পোস্ট করতে আগে লগইন করুন।",mpNeed:"শিরোনাম ও ক্যাপশন/বিবরণ দিন।",mpDone:"✅ পোস্ট পাঠানো হয়েছে — স্টাফ অনুমোদনের পর প্রকাশ হবে।",mpDoneStaff:"✅ পোস্ট সরাসরি প্রকাশ হয়েছে।",mpFail:"পোস্ট পাঠানো যায়নি। আবার চেষ্টা করুন।",mpSubmit:"অনুমোদনের জন্য পাঠান",mpSubmitStaff:"সরাসরি প্রকাশ করুন",mpMine:"আমার পোস্ট",mpPending:"অনুমোদনের অপেক্ষায়",mpApproved:"প্রকাশিত",mpRejected:"বাতিল",mpApprove:"✅ অনুমোদন ও প্রকাশ",mpReject:"❌ বাতিল",mpPendingT:"সদস্যের পোস্ট — অনুমোদনের অপেক্ষায়",mpNone:"অনুমোদনের অপেক্ষায় কোনো সদস্য পোস্ট নেই।",mpAnnounce:"📢 Announce/Highlight করে প্রকাশ করুন",authorMember:"সদস্য",authorStaff:"স্টাফ",pcLive:"লাইভ প্রিভিউ — তথ্য বদলালেই কার্ড বদলে যাবে",peArea:"এলাকা",placeMismatch:"জেলা ও বিভাগ মিলছে না — ঠিক করে আবার চেষ্টা করুন।",mDivision:"বিভাগ (পাবলিক)",mDistrict:"জেলা (পাবলিক)",mUpazila:"উপজেলা / থানা (পাবলিক)",cancel:"বাতিল"});
 Object.assign(T.en,{navMenuShow:"Show menu",navMenuHide:"Hide menu",navMyRequests:"My Requests",myReqH:"Blood Requests",myReqSub:"Accept or decline requests sent to you and see the status of requests you sent",drTitle:"Send a Blood Request",drName:"Your name",drPhone:"Your mobile number",drHospital:"Hospital / place",drDate:"When is it needed",drMsg:"Message (optional)",drNote:"The donor/committee member and staff will see this request. If accepted, you will be contacted on your number.",drSend:"Send Request",drBtn:"🩸 Send Request",drLogin:"Please log in first to send a request.",drNeed:"Please give your name, a valid mobile number and the hospital/place.",drDone:"✅ Request sent. You will see here when the donor accepts.",drFail:"Request could not be sent. Please try again.",drIncoming:"📥 Requests to Me",drSent:"📤 Requests I Sent",drNoneIn:"No requests have come to you yet.",drNoneSent:"You have not sent any request yet.",drAccept:"✅ Accept",drDecline:"❌ Decline",drCancelReq:"Cancel request",drPending:"Pending",drAccepted:"Accepted",drDeclined:"Declined",drCancelled:"Cancelled",drExpired:"Expired",drTo:"Sent to",drFrom:"Sent by",drAcceptedOk:"✅ Request accepted.",drDeclinedOk:"Request declined.",drStaffNote:"As staff you can see every request — talk to the donor, then accept or decline.",tabDonorReqs:"🩸 Donor Requests",mpTitle:"✍️ Make a Post",mpSub:"Member posts are published after staff approval. Staff can publish events/notices directly.",mpLogin:"Please log in first to post.",mpNeed:"Please give a title and caption/description.",mpDone:"✅ Post sent — it will be published after staff approval.",mpDoneStaff:"✅ Post published directly.",mpFail:"Post could not be sent. Please try again.",mpSubmit:"Send for Approval",mpSubmitStaff:"Publish Directly",mpMine:"My Posts",mpPending:"Awaiting approval",mpApproved:"Published",mpRejected:"Rejected",mpApprove:"✅ Approve & Publish",mpReject:"❌ Reject",mpPendingT:"Member Posts — Awaiting Approval",mpNone:"No member posts are awaiting approval.",mpAnnounce:"📢 Publish with Announce/Highlight",authorMember:"Member",authorStaff:"Staff",pcLive:"Live preview — the card updates as you type",peArea:"Area",placeMismatch:"District and division do not match — please fix and try again.",mDivision:"Division (public)",mDistrict:"District (public)",mUpazila:"Upazila / Thana (public)",cancel:"Cancel"});
-const ROUTES=["home","donors","myrequests","urgent","join","about","team","profile","events","contact","bloodbanks","bloodcard","thalassemia","volunteers","partners","blog","shop","admin","maintenance"];
+const ROUTES=["home","donors","myrequests","urgent","join","about","team","profile","events","contact","bloodbanks","bloodcard","thalassemia","volunteers","partners","blog","admin","maintenance"];
 /* v41+v55 MAINTENANCE / PRIVATE MODE: public visitors only see Coming Soon.
    Admin/mod (role) bypass after login so corrections can continue.
    Controlled from Admin Panel > Settings (Firestore settings/site
@@ -1864,7 +1856,6 @@ const isStaffRole=()=>role==="admin"||role==="mod";
    Admin turns them on from Admin Panel > Settings. */
 const pageVisible=k=>k==="showBlog"?(S.showBlog!==false||isStaffRole()):(S[k]===true||isStaffRole()); /* v75: blog visible by default */
 function applyPageVisibility(){document.querySelectorAll("[data-vis]").forEach(el=>{el.style.display=pageVisible(el.dataset.vis)?"":"none"})}
-let allShopItems=[];
 let currentRoute="home",adminCurrentTab="donors",currentProfileId="";
 function route(){
  const parts=(location.hash||"").replace(/^#\/?/,"").split("?")[0].split("/");
@@ -1877,7 +1868,7 @@ function route(){
  if(MAINTENANCE&&!isStaffRole())r="maintenance";
  else if(r==="maintenance")r="home";
  if(r==="admin"&&!isStaffRole())r="home";
- if((r==="shop"&&!pageVisible("showShop"))||(r==="blog"&&!pageVisible("showBlog")))r="home";
+ if(r==="shop"||(r==="blog"&&!pageVisible("showBlog")))r="home"; /* v79: shop removed */
  applyPageVisibility();
  document.body.classList.toggle("maintenance",MAINTENANCE&&!isStaffRole());
  try{renderNoticeBanner()}catch(e){}
@@ -1890,9 +1881,8 @@ function route(){
  if(r==="volunteers")renderVolunteers();
  if(r==="partners")renderPartners();
  if(r==="blog")renderBlog();
- if(r==="shop")renderShop();
  window.scrollTo({top:0,behavior:"instant"});
- document.title=t("orgName")+" (CBF) — "+t({home:"navHome",donors:"navDonors",urgent:"navUrgent",join:"navJoin",about:"navAbout",team:"navTeam",profile:"navTeam",events:"navEvents",contact:"navContact",myrequests:"navMyRequests",bloodbanks:"navBloodBanks",bloodcard:"navBloodCard",thalassemia:"navThalassemia",volunteers:"navVolunteers",partners:"navPartners",blog:"navBlog",shop:"navShop",admin:"adminH",maintenance:"maintTitle"}[r]);
+ document.title=t("orgName")+" (CBF) — "+t({home:"navHome",donors:"navDonors",urgent:"navUrgent",join:"navJoin",about:"navAbout",team:"navTeam",profile:"navTeam",events:"navEvents",contact:"navContact",myrequests:"navMyRequests",bloodbanks:"navBloodBanks",bloodcard:"navBloodCard",thalassemia:"navThalassemia",volunteers:"navVolunteers",partners:"navPartners",blog:"navBlog",admin:"adminH",maintenance:"maintTitle"}[r]);
 }
 window.addEventListener("hashchange",route);
 function setSideNav(open){const nav=$("mobileNav"),btn=$("burger");if(!nav||!btn)return;
@@ -1944,7 +1934,7 @@ function applyLang(){
  document.querySelectorAll("[data-i18n-title]").forEach(el=>el.title=t(el.dataset.i18nTitle));
  document.querySelectorAll("[data-i18n-ph]").forEach(el=>el.placeholder=t(el.dataset.i18nPh));
  $("langBtn").textContent=lang==="bn"?"EN":"বাংলা";$("yearNow").textContent=num(new Date().getFullYear());
- buildDropdowns();renderSettings();renderStats(false);renderDonors();renderRequests();renderTeam();renderProfile();renderEvents();renderBloodBanks();renderVolunteers();renderPartners();renderBlog();renderShop();renderMemberPostForms();if(currentRoute==="myrequests")renderMyRequests();setSideNav($("mobileNav").classList.contains("open"));
+ buildDropdowns();renderSettings();renderStats(false);renderDonors();renderRequests();renderTeam();renderProfile();renderEvents();renderBloodBanks();renderVolunteers();renderPartners();renderBlog();renderMemberPostForms();if(currentRoute==="myrequests")renderMyRequests();setSideNav($("mobileNav").classList.contains("open"));
  if(role){startCounterListeners();buildAdminTabs()}
  try{renderAuthUI(currentUser)}catch(e){}
  route();
@@ -1959,7 +1949,7 @@ async function loadSettings(){
   try{localStorage.setItem("cbf-maintenance",MAINTENANCE?"1":"0")}catch(e){}
  }catch(e){S={} /* settings unreachable: keep last-known visibility */}
  renderSettings();
- if(prevMaint!==MAINTENANCE||/#\/(shop|blog)/.test(location.hash||""))route();
+ if(prevMaint!==MAINTENANCE||/#\/blog/.test(location.hash||""))route();
 }
 function renderSettings(){
  applyPageVisibility();
@@ -2631,6 +2621,26 @@ function wrapCanvasText(x,text,cx,y,maxW,lineH,maxLines){
  if(line&&lines<maxLines){x.fillText(line,cx,y);y+=lineH}
  return y;
 }
+
+/* ===== v79: profile stories & posts with like/comment =====
+   Published posts (events) by this person — matched by author email
+   or author name — shown on their Facebook-style profile. Like and
+   comment reuse the same postSocial system as Blog/Events, so counts
+   stay in sync everywhere. Composer shows only to the profile owner
+   (matching login email) or staff; member posts still need approval. */
+function profilePostsHtml(names,email){
+ const em=String(email||"").trim().toLowerCase();
+ const ns=(names||[]).map(x=>String(x||"").trim()).filter(Boolean);
+ const mine=(typeof allEvents!=="undefined"?allEvents:[])
+  .filter(e=>(em&&String(e.authorEmail||"").trim().toLowerCase()===em)||ns.includes(String(e.authorName||"").trim()))
+  .sort((a,b)=>String(b.date||"").localeCompare(String(a.date||""))||(((b.createdAt&&b.createdAt.seconds)||0)-((a.createdAt&&a.createdAt.seconds)||0)))
+  .slice(0,20);
+ const canPost=!!currentUser&&(isStaffRole()||(em&&myEmail()===em));
+ return (canPost?'<div id="memberPostBoxProfile"></div>':"")
+  +`<h3 class="secTitle">${t("profPostsT")}</h3><div class="eventFeed">`
+  +(mine.length?mine.map(blogPostCard).join("")
+    :`<div class="empty"><span class="ic">📝</span>${t("profPostsEmpty")}</div>`)
+  +"</div>"}
 function renderProfile(){
  const box=$("profileBox");if(!box)return;
  /* সাধারণ ভলান্টিয়ার/সদস্যের পাবলিক প্রোফাইল (#/volunteer/<id>):
@@ -2660,8 +2670,9 @@ function renderProfile(){
    <div class="bbActions" style="justify-content:center"><button type="button" class="btn sm" data-donor-request="volunteer:${esc(d.id)}">${t("drBtn")}</button><button type="button" class="btn ghost sm" id="profShare">🔗 ${t("profShare")}</button></div>
   </div>
   ${rows.length?`<div class="card profDetails"><h3>${t("profDetails")}</h3>${rows.join("")}</div>`:""}
+  ${profilePostsHtml([d.name],d.email||"")}
   ${profileEditHtml({type:"volunteer",id:d.id,name:d.name,blood:d.group||"",division:d.division||divisionForDistrict(d.district),district:d.district||"",upazila:d.upazila||"",area:d.area||"",phone:(d.phone&&d.gender!=="f"&&!d.hide)?normPhone(d.phone):"",last:d.last||"",photo:d.photo||"",role:t("memberLbl")})}`;
-  bindProfileEdit({type:"volunteer",id:d.id,photo:d.photo||""});bindDonorRequestButtons(box);
+  bindProfileEdit({type:"volunteer",id:d.id,photo:d.photo||""});bindDonorRequestButtons(box);renderMemberPostForms();refreshSocial();if(!_socialLoaded)loadPostSocial();
   document.title=d.name+" — "+t("orgName")+" (CBF)";
   logProfileVisit("volunteer",d.id,d.name,d.email||"");
   profileExtraHtml("volunteer",d.id,d.email||"",d.phone||"").then(h=>{if(h&&currentProfileId==="vol:"+d.id){box.insertAdjacentHTML("beforeend",h);bindProfileRating("volunteer",d.id)}});
@@ -2697,8 +2708,9 @@ function renderProfile(){
   <div class="bbActions" style="justify-content:center">${phOk?`<a class="btn green sm" target="_blank" rel="noopener" href="https://wa.me/${esc(wa)}">🟢 ${t("waConnect")}</a><a class="btn sm" href="tel:${esc(ph)}">📞 ${t("bbCall")}</a>`:""}<button type="button" class="btn sm" data-donor-request="committee:${esc(m.id)}">${t("drBtn")}</button><button type="button" class="btn ghost sm" id="profShare">🔗 ${t("profShare")}</button></div>
  </div>
  ${rows.length?`<div class="card profDetails"><h3>${t("profDetails")}</h3>${rows.join("")}</div>`:""}
+ ${profilePostsHtml([m.name,m.nameEn],m.email||"")}
  ${profileEditHtml({type:"committee",id:m.id,name:loc(m,"name"),blood:m.bloodGroup||"",division:m.division||divisionForDistrict(m.district),district:m.district||"",upazila:m.upazila||"",area:loc(m,"area"),phone:phOk?ph:"",last:m.lastDonation||"",photo:m.photo||"",role:loc(m,"role")})}`;
- bindProfileEdit({type:"committee",id:m.id,photo:m.photo||""});bindDonorRequestButtons(box);
+ bindProfileEdit({type:"committee",id:m.id,photo:m.photo||""});bindDonorRequestButtons(box);renderMemberPostForms();refreshSocial();if(!_socialLoaded)loadPostSocial();
  document.title=loc(m,"name")+" — "+t("orgName")+" (CBF)";
  logProfileVisit("committee",m.id,loc(m,"name"),m.email||"");
  profileExtraHtml("committee",m.id,m.email||"",m.phone||"").then(h=>{if(h&&currentProfileId===m.id){box.insertAdjacentHTML("beforeend",h);bindProfileRating("committee",m.id)}});
@@ -2796,7 +2808,7 @@ updateNotifyButtons();startNotifyPoll();
    Same event post in Blog and Events shares likes/comments.
    Login required to like/comment; own comment or staff can delete. */
 const BLOG_CATS=[["all","catAll"],["story","catStory"],["experience","catExperience"],["campaign","catCampaign"],["news","catNews"],["donorfind","catDonorFind"],["bloodcard","navBloodCard"],["donation","blogCatDonation"],["platelet","typePlatelet"],["thalassemia","navThalassemia"],["warning","blogCatFraud"],["event","catEvent"],["notice","catNotice"]];
-let blogCat="all";
+let blogCat="all";let blogView="posts"; /* v79: blog opens on posts only; stories/categories behind the Category option */
 function postCategory(e){
  const c=String((e&&e.category)||"").toLowerCase();
  if(BLOG_CATS.some(x=>x[0]===c&&c!=="all"))return c;
@@ -3056,7 +3068,7 @@ async function renderMyMemberPosts(prefix){
  }catch(e){box.innerHTML=""}
 }
 function renderMemberPostForms(){
- [["memberPostBoxEvents","mpE"],["memberPostBoxBlog","mpB"]].forEach(([boxId,prefix])=>{
+ [["memberPostBoxEvents","mpE"],["memberPostBoxBlog","mpB"],["memberPostBoxProfile","mpP"]].forEach(([boxId,prefix])=>{
   const box=$(boxId);if(!box)return;
   box.innerHTML=memberPostFormHtml(prefix);
   box.querySelectorAll("[data-mp-login]").forEach(b=>b.onclick=openLogin);
@@ -3078,7 +3090,7 @@ function renderMemberPostForms(){
      await addDoc(collection(db,"events"),{...base,announce:base.category==="notice",
       authorName:(socialName()||myEmail()).slice(0,120),authorEmail:myEmail().slice(0,120),
       authorBadge:"committee",status:"approved",createdAt:serverTimestamp()});
-     toast(t("mpDoneStaff"));loadEvents();
+     toast(t("mpDoneStaff"));loadEvents();if(currentRoute==="profile")setTimeout(renderProfile,600);
     }else{
      await addDoc(collection(db,"memberPosts"),{...base,announce:false,
       uid:currentUser.uid,authorName:(socialName()||myEmail()).slice(0,120),
@@ -3097,6 +3109,7 @@ function renderMemberPostForms(){
 async function loadEvents(){
  try{const sn=await getDocs(query(collection(db,"events"),limit(100)));allEvents=sn.docs.map(d=>({id:d.id,...d.data()})).filter(e=>!e.status||e.status==="approved");_eventsLoaded=true}catch(e){allEvents=[]}
  renderEvents();renderBlog();loadPostSocial();
+ if(currentRoute==="profile")renderProfile();
 }
 function eventImages(e){
  const arr=Array.isArray(e.images)?e.images:[];
@@ -3193,6 +3206,11 @@ function blogPostCard(e){
   ${postSocialHtml(e.id,`<button type="button" data-share-event="${esc(e.id)}">↗ ${t("share")}</button><a href="#/events">${t("readMore")} →</a>`)}
   </article>`}
 function renderBlog(){
+ const pv=$("blogPostsView"),cv=$("blogCatView");
+ if(pv)pv.hidden=blogView!=="posts";
+ if(cv)cv.hidden=blogView!=="cats";
+ document.querySelectorAll("[data-blog-view]").forEach(b=>{b.classList.toggle("on",b.dataset.blogView===blogView);
+  b.onclick=()=>{blogView=b.dataset.blogView;renderBlog()}});
  const catsBox=$("blogCats");
  if(catsBox){catsBox.innerHTML=BLOG_CATS.map(([c,k])=>
    `<button type="button" data-blog-cat-btn="${c}" class="${blogCat===c?"on":""}">${t(k)}</button>`).join("");
@@ -3207,289 +3225,19 @@ function renderBlog(){
  if(sBox)sBox.innerHTML=stories.length?stories.map(blogPostCard).join("")
   :`<div class="empty"><span class="ic">💬</span>${t("blogStoriesEmpty")}</div>`;
  const box=$("blogList");if(!box)return;
- const list=sorted.filter(e=>blogCat==="all"||postCategory(e)===blogCat)
-  .sort((a,b)=>(isStoryPost(b)?1:0)-(isStoryPost(a)?1:0)).slice(0,20);
+ /* posts tab: only posts, newest first (stories included as posts) */
+ const list=sorted.slice(0,20);
  box.innerHTML=list.length?list.map(blogPostCard).join("")
-  :`<div class="empty"><span class="ic">📰</span>${blogCat==="all"?t("blogEmpty"):t("blogCatEmpty")}</div>`;
+  :`<div class="empty"><span class="ic">📰</span>${t("blogEmpty")}</div>`;
+ /* category option: filtered posts of the chosen category */
+ const cBox=$("blogCatList");
+ if(cBox){const clist=sorted.filter(e=>blogCat==="all"||postCategory(e)===blogCat)
+   .sort((a,b)=>(isStoryPost(b)?1:0)-(isStoryPost(a)?1:0)).slice(0,20);
+  cBox.innerHTML=clist.length?clist.map(blogPostCard).join("")
+   :`<div class="empty"><span class="ic">🗂️</span>${t("blogCatEmpty")}</div>`}
  refreshSocial();if(!_socialLoaded)loadPostSocial()}
 
 
-/* ===== v74: Shop products uploaded by admin (shopItems) =====
-   Public read, staff write (rules). No uploaded product = default
-   3 static cards stay. Shop page itself is hidden until admin
-   turns showShop on; staff can preview while hidden. */
-async function loadShopItems(){
- try{const sn=await getDocs(query(collection(db,"shopItems"),limit(100)));
-  allShopItems=sn.docs.map(d=>({id:d.id,...d.data()}))
-   .sort((a,b)=>((a.order||99)-(b.order||99))||(((a.createdAt&&a.createdAt.seconds)||0)-((b.createdAt&&b.createdAt.seconds)||0)))}
- catch(e){allShopItems=[]}
- renderShop();
-}
-function renderShop(){
- const box=$("shopGrid");if(!box||!allShopItems.length)return;
- box.innerHTML=allShopItems.map(x=>{
-  const img=safeImg(x.image||"");
-  return `<div class="card hover" style="text-align:center">${img?`<img src="${esc(img)}" alt="" loading="lazy" style="width:100%;height:180px;object-fit:cover;border-radius:16px">`:`<div style="font-size:3rem">🛍️</div>`}
-  <h3>${esc(loc(x,"name"))}</h3><p class="muted">${esc(loc(x,"desc"))}</p>
-  <p class="shopPrice">${x.price?esc(num(x.price)):t("shopSoon")}</p>
-  <a class="btn sm" href="#/contact">${t("shopOrder")}</a></div>`}).join("");
-}
-
-/* ================= Complaint ================= */
-$("complaintSubmit").onclick=async()=>{
- if(!guardForm("hp-cmp","cmp","complaintMsg"))return;
- if(!val("cm")){$("complaintMsg").textContent=t("msgNeed");toast(t("msgNeed"),true);return}
- if(val("cp")&&!isBdMobile(val("cp"))){$("complaintMsg").textContent=t("phoneBad");toast(t("phoneBad"),true);return}
- if(!rateOk("cmp")){$("complaintMsg").textContent=t("tooMany");toast(t("tooMany"),true);return}
- if(await ipBanned()){$("complaintMsg").textContent=t("banBlocked");toast(t("banBlocked"),true);return}
- $("complaintSubmit").disabled=true;
- try{await addDoc(collection(db,"complaints"),{name:val("cn"),phone:val("cp"),message:val("cm"),resolved:false,createdAt:serverTimestamp()});
- sheetBackup("Complaints",[val("cn"),val("cp"),val("cm")]);
- $("complaintMsg").textContent=t("msgDone");toast(t("msgDone"));$("cm").value=""}
- catch(e){$("complaintMsg").textContent=t("msgFail");toast(t("msgFail"),true)}
- resetCaptcha("cmp");$("complaintSubmit").disabled=false;
-};
-
-/* ================= Feedback / bug report ================= */
-let _fbOpenedAt=0;
-function openFeedback(){$("fbModal").hidden=false;_fbOpenedAt=Date.now();$("fbMsgStatus").textContent="";requestAnimationFrame(()=>renderCaptcha("fb"));$("fbCat").focus()}
-function closeFeedback(){$("fbModal").hidden=true}
-$("footFeedback").onclick=e=>{e.preventDefault();openFeedback()};
-$("fbClose").onclick=closeFeedback;
-$("fbModal").addEventListener("click",e=>{if(e.target===$("fbModal"))closeFeedback()});
-document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("fbModal").hidden)closeFeedback()});
-$("fbSubmit").onclick=async()=>{
- const st=$("fbMsgStatus");
- if($("hp-fb").value||isObviousBot()||Date.now()-_fbOpenedAt<2000){st.textContent=t("waitTry");toast(t("waitTry"),true);return}
- if(!captchaOk("fb")){st.textContent=t("captchaNeed");toast(t("captchaNeed"),true);return}
- if(!val("fbMsg")){st.textContent=t("msgNeed");toast(t("msgNeed"),true);return}
- const contact=val("fbContact");
- if(contact&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(contact)&&!isBdMobile(contact)){st.textContent=t("phoneBad");toast(t("phoneBad"),true);return}
- if(!rateOk("fb")){st.textContent=t("tooMany");toast(t("tooMany"),true);return}
- if(await ipBanned()){st.textContent=t("banBlocked");toast(t("banBlocked"),true);return}
- $("fbSubmit").disabled=true;
- try{await addDoc(collection(db,"complaints"),{type:"feedback",category:val("fbCat"),name:val("fbName"),phone:contact,message:val("fbMsg"),page:location.hash||"#/home",resolved:false,createdAt:serverTimestamp()});
- sheetBackup("Complaints",[val("fbName"),contact,"["+val("fbCat")+"] "+val("fbMsg")]);
- st.textContent=t("fbDone");toast(t("fbDone"));$("fbMsg").value="";setTimeout(closeFeedback,1400)}
- catch(e){st.textContent=t("msgFail");toast(t("msgFail"),true)}
- resetCaptcha("fb");$("fbSubmit").disabled=false;
-};
-
-/* ================= Admin panel ================= */
-let isSuper=false,justLoggedIn=false;
-/* ===== Member account: Google sign-in + free Email OTP =====
-   NOTE: Email-link চালু করতে Firebase Console > Authentication > Sign-in method >
-   "Email/Password" provider Enable করে তার ভেতরে "Email link (passwordless
-   sign-in)" অপশনটাও Enable করতে হবে (project: ctg-blood-foundation), এবং
-   Authentication > Settings > Authorized domains-এ cbf-ctg.netlify.app থাকতে হবে।
-   ফোন OTP বাদ দেওয়া হয়েছে: Firebase ফ্রি (Spark) প্ল্যানে SMS লগইন চলে না
-   (auth/billing-not-enabled)।
-   Admin/mod access শুধু অনুমোদিত Gmail-ভিত্তিকই থাকবে। */
-const loginMsg=m=>{$("loginMsg").textContent=m||""};
-function openLogin(){$("loginModal").hidden=false;loginMsg("");$("tabGoogleBtn").focus()}
-function closeLogin(){$("loginModal").hidden=true;loginMsg("")}
-function loginTab(email){
- $("tabGoogleBtn").classList.toggle("on",!email);$("tabEmailBtn").classList.toggle("on",email);
- $("paneGoogle").hidden=email;$("paneEmail").hidden=!email;loginMsg("");
- if(email)setTimeout(()=>$("loginEmail").focus(),60);
-}
-$("loginBtn").onclick=openLogin;
-const _maintBtn=$("maintLoginBtn");if(_maintBtn)_maintBtn.onclick=openLogin;
-$("headLoginBtn").onclick=openLogin;
-$("mobileLoginBtn").onclick=()=>{$("mobileNav").classList.remove("open");openLogin()};
-function renderAuthUI(u){
- const dispEmail=u?(u.email||(u.isAnonymous?storedMemberEmail():"")):"";
- const name=u?(u.displayName||(dispEmail?dispEmail.split("@")[0]:"")||num(u.phoneNumber||"")):"";
- const sub=u?(dispEmail||num(u.phoneNumber||"")):"";
- const mel=$("memberEmailLine");if(mel){mel.hidden=!dispEmail;mel.textContent=dispEmail?t("memberEmailIs",{email:dispEmail}):""}
- const photo=u&&u.photoURL&&/^https:\/\//.test(u.photoURL)?u.photoURL:"";
- const av=photo?`<img src="${esc(photo)}" alt="" referrerpolicy="no-referrer">`:esc((name||"👤").trim().charAt(0).toUpperCase()||"👤");
- $("headLoginBtn").style.display=u?"none":"";
- $("headProfile").style.display=u?"inline-flex":"none";
- $("headLogoutBtn").style.display=u?"inline-block":"none";
- $("headAvatar").innerHTML=av;$("headName").textContent=name;$("headProfile").title=name;
- $("mobileLoginBtn").style.display=u?"none":"flex";
- $("mobileProfile").style.display=u?"flex":"none";
- $("mobileLogoutBtn").style.display=u?"block":"none";
- $("mobileAvatar").innerHTML=av;$("mobileName").textContent=name;$("mobileSub").textContent=sub;
-}
-$("loginClose").onclick=closeLogin;
-$("loginModal").addEventListener("click",e=>{if(e.target===$("loginModal"))closeLogin()});
-document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("loginModal").hidden)closeLogin()});
-$("tabGoogleBtn").onclick=()=>loginTab(false);
-$("tabEmailBtn").onclick=()=>loginTab(true);
-const errCode=e=>(e&&e.code)?" ("+e.code+")":"";
-const loginErrText=e=>t("loginFail")+errCode(e);
-if(sessionStorage.getItem("cbfRedirectLogin")){sessionStorage.removeItem("cbfRedirectLogin")}
-getRedirectResult(auth).then(r=>{if(r&&r.user){closeLogin();toast(t("loginOk"));if(isStaffRole()){location.hash="#/admin";route()}else justLoggedIn=true}})
- .catch(e=>{justLoggedIn=false;console.error("Google redirect login failed",e);loginMsg(loginErrText(e));toast(loginErrText(e),true)});
-$("googleLoginBtn").onclick=async()=>{
- justLoggedIn=true;$("googleLoginBtn").disabled=true;
- try{await signInWithPopup(auth,new GoogleAuthProvider());closeLogin()}
- catch(e){
-  console.error("Google popup login failed",e);
-  if(["auth/popup-blocked","auth/operation-not-supported-in-this-environment"].includes(e&&e.code)){
-   try{sessionStorage.setItem("cbfRedirectLogin","1");await signInWithRedirect(auth,new GoogleAuthProvider());return}
-   catch(e2){sessionStorage.removeItem("cbfRedirectLogin");e=e2;console.error("Google redirect login failed",e)}
-  }
-  justLoggedIn=false;loginMsg(loginErrText(e));toast(loginErrText(e),true);
- }
- $("googleLoginBtn").disabled=false;
-};
-/* ===== Free email OTP (custom, no Firebase billing) =====
-   Flow: code generated in browser -> only SHA-256 hash stored in Firestore
-   emailOtps/{sha256(email)} -> plaintext code POSTed to Apps Script webhook
-   (MailApp.sendEmail) -> verify hash/expiry/attempts -> delete doc ->
-   signInAnonymously + cbf-member-email in localStorage.
-   UI ROLE: OTP is member-only. It never grants admin/mod (anonymous
-   session + localStorage email would be forgeable); staff access needs
-   Google sign-in with the authorized Gmail.
-   NOTE: Firebase Console > Authentication > Sign-in method > Anonymous
-   provider must be ENABLED, otherwise signInAnonymously fails. */
-const MEMBER_EMAIL_KEY="cbf-member-email";
-const storedMemberEmail=()=>{try{return localStorage.getItem(MEMBER_EMAIL_KEY)||""}catch(e){return""}};
-let otpEmail="",otpResendTimer=null,otpResendLeft=0;
-async function sha256Hex(str){
- const buf=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(str));
- return [...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,"0")).join("");
-}
-const otpDocRef=async email=>doc(db,"emailOtps",await sha256Hex(email));
-/* PBKDF2 (120k rounds) so the publicly-readable hash cannot be brute-forced
-   cheaply offline; output stays 64-hex so Firestore rules are unchanged. */
-async function otpHash(email,code){
- const key=await crypto.subtle.importKey("raw",new TextEncoder().encode(code),"PBKDF2",false,["deriveBits"]);
- const bits=await crypto.subtle.deriveBits({name:"PBKDF2",salt:new TextEncoder().encode("cbf-otp:"+email),iterations:120000,hash:"SHA-256"},key,256);
- return [...new Uint8Array(bits)].map(b=>b.toString(16).padStart(2,"0")).join("");
-}
-function otpStep(code){
- $("otpStepEmail").hidden=!!code;$("otpStepCode").hidden=!code;
- if(code)setTimeout(()=>$("otpCode").focus(),60);else setTimeout(()=>$("loginEmail").focus(),60);
-}
-function startResendCountdown(){
- otpResendLeft=60;const btn=$("resendOtpBtn");
- clearInterval(otpResendTimer);
- const tick=()=>{btn.disabled=otpResendLeft>0;
-  btn.textContent=otpResendLeft>0?t("resendWait",{n:num(otpResendLeft)}):t("resendOtp");
-  if(otpResendLeft>0)otpResendLeft--;else clearInterval(otpResendTimer)};
- tick();otpResendTimer=setInterval(tick,1000);
-}
-async function sendEmailOtp(){
- const email=(otpEmail||val("loginEmail")).toLowerCase();
- if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){loginMsg(t("emailBad"));toast(t("emailBad"),true);$("loginEmail").focus();return}
- if(isDisposableEmail(email)){loginMsg(t("tempEmail"));toast(t("tempEmail"),true);$("loginEmail").focus();return}
- if(($("hp-otp")&&$("hp-otp").value)||isObviousBot()){loginMsg(t("waitTry"));toast(t("waitTry"),true);return}
- if(!rateOk("otp")){loginMsg(t("tooMany"));toast(t("tooMany"),true);return}
- if(await isBanned("email",email)||await ipBanned()){loginMsg(t("banBlocked"));toast(t("banBlocked"),true);return}
- const btn=$("sendOtpBtn");btn.disabled=true;btn.textContent=t("sendingOtp");loginMsg("");
- try{
-  const code=String(100000+(crypto.getRandomValues(new Uint32Array(1))[0]%900000));
-  const now=Date.now();
-  await setDoc(await otpDocRef(email),{hash:await otpHash(email,code),exp:now+10*60*1000,attempts:0,at:now});
-  /* Apps Script webhook sends the email (MailApp); no-cors = fire-and-forget */
-  fetch(SHEET_WEBHOOK,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain"},
-   body:JSON.stringify({action:"otp",email,code,lang})}).catch(()=>{});
-  otpEmail=email;$("otpCode").value="";otpStep(true);startResendCountdown();
-  loginMsg(t("otpSent",{email}));toast(t("otpSent",{email}));
- }catch(e){
-  console.error("Email OTP send failed",e);
-  loginMsg(loginErrText(e));toast(loginErrText(e),true);
- }
- btn.disabled=false;btn.textContent=t("sendEmailOtp");
-}
-async function verifyEmailOtp(){
- const email=otpEmail||val("loginEmail").toLowerCase();
- const code=enDigits(val("otpCode")).replace(/\D/g,"");
- if(!/^\d{6}$/.test(code)){loginMsg(t("otpNeedCode"));toast(t("otpNeedCode"),true);$("otpCode").focus();return}
- if(isDisposableEmail(email)){loginMsg(t("tempEmail"));toast(t("tempEmail"),true);return}
- const btn=$("verifyOtpBtn");btn.disabled=true;btn.textContent=t("verifying");loginMsg("");
- try{
-  const ref=await otpDocRef(email);const snap=await getDoc(ref);
-  const d=snap.exists()?snap.data():null;
-  if(!d||Date.now()>d.exp){
-   if(d)deleteDoc(ref).catch(()=>{});
-   loginMsg(t("otpExpired"));toast(t("otpExpired"),true);
-  }else if((d.attempts||0)>=5){
-   loginMsg(t("otpTooMany"));toast(t("otpTooMany"),true);
-  }else if(await otpHash(email,code)!==d.hash){
-   try{await updateDoc(ref,{attempts:increment(1)})}catch(e){}
-   const left=5-((d.attempts||0)+1);
-   loginMsg(left>0?t("otpBad"):t("otpTooMany"));toast(left>0?t("otpBad"):t("otpTooMany"),true);
-   $("otpCode").select();
-  }else{
-   try{await updateDoc(ref,{attempts:5})}catch(e){}
-   await deleteDoc(ref).catch(()=>{});
-   try{localStorage.setItem(MEMBER_EMAIL_KEY,email)}catch(e){}
-   justLoggedIn=true;
-   await signInAnonymously(auth); /* OTP session; UI role set in onAuthStateChanged */
-   closeLogin();toast(t("loginOk"));
-  }
- }catch(e){
-  justLoggedIn=false;console.error("Email OTP verify failed",e);
-  loginMsg(loginErrText(e));toast(loginErrText(e),true);
- }
- btn.disabled=false;btn.textContent=t("verifyOtp");
-}
-$("sendOtpBtn").onclick=()=>{otpEmail="";sendEmailOtp()};
-$("resendOtpBtn").onclick=()=>{if(otpResendLeft<=0)sendEmailOtp()};
-$("verifyOtpBtn").onclick=verifyEmailOtp;
-$("changeEmailBtn").onclick=()=>{otpEmail="";clearInterval(otpResendTimer);otpStep(false);loginMsg("")};
-$("loginEmail").addEventListener("keydown",e=>{if(e.key==="Enter"){$("sendOtpBtn").click()}});
-$("otpCode").addEventListener("keydown",e=>{if(e.key==="Enter")verifyEmailOtp()});
-$("otpCode").addEventListener("input",e=>{e.target.value=enDigits(e.target.value).replace(/\D/g,"").slice(0,6)});
-const doLogout=async()=>{$("mobileNav").classList.remove("open");try{localStorage.removeItem(MEMBER_EMAIL_KEY)}catch(e){}const ab=$("adminBody");if(ab)ab.innerHTML="";stopCounterListeners();adminCurrentTab="donors";otpEmail="";clearInterval(otpResendTimer);try{await signOut(auth)}catch(e){toast(t("loginFail"),true)}};
-$("logoutBtn").onclick=doLogout;$("headLogoutBtn").onclick=doLogout;$("mobileLogoutBtn").onclick=doLogout;
-let authSeq=0;
-async function resolveStaffRole(u){
- const email=(u.email||"").trim(),lower=email.toLowerCase();
- if(lower===ADMIN)return "admin";
- const ids=[...new Set([lower,email].filter(Boolean))];
- for(let attempt=0;attempt<2;attempt++){
-  for(const id of ids){
-   try{const m=await getDoc(doc(db,"mods",id));
-    if(m.exists())return m.data().role==="admin"?"admin":"mod";
-   }catch(e){console.error("Moderator role lookup failed",e)}
-  }
-  /* one retry: covers a just-added moderator doc / transient network or
-     rules propagation, so a moderator is not stuck on Coming Soon */
-  if(attempt===0&&(MAINTENANCE||justLoggedIn))await new Promise(r=>setTimeout(r,900));else break;
- }
- return null;
-}
-onAuthStateChanged(auth,async u=>{
- const seq=++authSeq;
- if(u&&!u.isAnonymous&&u.email&&(u.email||"").toLowerCase()!==ADMIN&&await isBanned("email",(u.email||"").toLowerCase())){
-  /* banned staff check: mods are exempt so a ban can never lock out the team */
-  let staff=false;try{staff=(await getDoc(doc(db,"mods",(u.email||"").toLowerCase()))).exists()}catch(e){}
-  if(!staff){justLoggedIn=false;currentUser=null;role=null;isSuper=false;try{await signOut(auth)}catch(e){}loginMsg(t("banBlocked"));toast(t("banBlocked"),true);renderAuthUI(null);route();return}
- }
- if(u&&u.email&&isDisposableEmail(u.email)){justLoggedIn=false;currentUser=null;role=null;isSuper=false;try{await signOut(auth)}catch(e){}loginMsg(t("tempEmail"));toast(t("tempEmail"),true);renderAuthUI(null);route();return}
- currentUser=u;role=null;isSuper=false;
- const googleProvider=!!(u&&u.providerData&&u.providerData.some(x=>x.providerId==="google.com"));
- if(u&&!u.isAnonymous&&u.email&&(u.emailVerified||googleProvider)){
-  /* admin/mod: Google sign-in with the authorized Gmail (rules enforce
-     the same server-side; google.com provider proves mailbox ownership
-     even if emailVerified is absent on the token) */
-  role=await resolveStaffRole(u);
-  if(seq!==authSeq)return; /* a newer auth event superseded this one */
-  isSuper=role==="admin"&&(u.email||"").toLowerCase()===ADMIN;
- }
- /* SECURITY: email-OTP sessions are anonymous Firebase users and the email
-    lives in localStorage, so anyone could forge it. OTP = member only,
-    never admin/mod and never maintenance bypass. Staff must use Google
-    sign-in with the authorized Gmail (rules enforce the same server-side). */
- $("loginBtn").style.display=u?"none":"inline-block";renderAuthUI(u);
- $("logoutBtn").style.display=u?"inline-block":"none";
- const wf=$("whoFoot");wf.style.display=u?"inline":"none";wf.textContent=u?(u.email||(u.isAnonymous?storedMemberEmail():"")||num(u.phoneNumber||"")):"";
- document.querySelectorAll(".adminNav").forEach(a=>a.style.display=role?"":"none");
- if(role){startCounterListeners();buildAdminTabs()}else stopCounterListeners();
- if(u)logLoginToSheet(u.email||storedMemberEmail(),u.isAnonymous?"email-otp":"google");
- try{refreshSocial()}catch(e){}try{renderMemberPostForms();refreshDonorRequestBadge()}catch(e){}
- if(justLoggedIn&&u){justLoggedIn=false;
-  if(isStaffRole()){toast(t("welcomeBack"));location.hash="#/admin"}
-  else{location.hash="#/donors";
-   if(MAINTENANCE)toast(t(u.isAnonymous?"maintStaffGoogle":"notStaff"),true)}}
- route();
-});
 /* ===== v65: Admin find by blood group / volunteer ID / phone =====
    অ্যাডমিন প্যানেলের উপরে সবসময় দেখা যায় (ট্যাবের ভেতরে লুকানো নয়)।
    তিনটার যেকোনো একটা দিলেই খুঁজবে; একাধিক দিলে সব মিলতে হবে।
@@ -3545,7 +3293,7 @@ function wireAdminFind(){
 }
 function buildAdminTabs(){
  $("who").textContent=(currentUser.email||storedMemberEmail())+" ("+(isSuper?t("superAdmin"):role==="admin"?t("adminRole"):t("moderator"))+")";
- const tabs=[["donors","tabDonors"],["reqs","tabReqs"],["donorReqs","tabDonorReqs"],["bloodbanks","tabBloodBanks"],["team","tabTeam"],["report","tabReport"],["events","tabEvents"],["shop","tabShop"],["complaints","tabComplaints"],["ratings","tabRatings"],["visits","tabVisits"]];
+ const tabs=[["donors","tabDonors"],["reqs","tabReqs"],["donorReqs","tabDonorReqs"],["bloodbanks","tabBloodBanks"],["team","tabTeam"],["report","tabReport"],["events","tabEvents"],["complaints","tabComplaints"],["ratings","tabRatings"],["visits","tabVisits"]];
  if(role==="admin"){tabs.splice(5,0,["set","tabSet"]);tabs.splice(6,0,["mods","tabMods"]);tabs.splice(7,0,["bans","tabBans"])}
  $("adminTabs").innerHTML=tabs.map(x=>`<button type="button" data-tab="${x[0]}" class="${x[0]===adminCurrentTab?"on":""}">${t(x[1])}</button>`).join("");
  $("adminTabs").querySelectorAll("button").forEach(b=>b.onclick=()=>{adminCurrentTab=b.dataset.tab;
@@ -3834,10 +3582,8 @@ async function adminTab(k){
    <p class="row"><button type="button" class="btn green sm" id="visPublic">🌐 ${t("siteMakePublic")}</button>
    <button type="button" class="btn sm" id="visPrivate">🔒 ${t("siteMakePrivate")}</button></p></div>`
    +`<div class="card" style="margin-bottom:16px"><h3>${t("visShopBlogT")}</h3><p class="muted small">${t("visShopBlogSub")}</p>
-   <p><span class="badge ${S.showShop===true?"green":"amber"}">${S.showShop===true?t("shopShown"):t("shopHidden")}</span>
-   <span class="badge ${pageVisible("showBlog")?"green":"amber"}">${pageVisible("showBlog")?t("blogShown"):t("blogHidden")}</span></p>
-   <p class="row"><button type="button" class="btn ${S.showShop===true?"ghost":"green"} sm" id="visShopToggle">${S.showShop===true?t("hideShopBtn"):t("showShopBtn")}</button>
-   <button type="button" class="btn ${pageVisible("showBlog")?"ghost":"green"} sm" id="visBlogToggle">${pageVisible("showBlog")?t("hideBlogBtn"):t("showBlogBtn")}</button></p></div>`
+   <p><span class="badge ${pageVisible("showBlog")?"green":"amber"}">${pageVisible("showBlog")?t("blogShown"):t("blogHidden")}</span></p>
+   <p class="row"><button type="button" class="btn ${pageVisible("showBlog")?"ghost":"green"} sm" id="visBlogToggle">${pageVisible("showBlog")?t("hideBlogBtn"):t("showBlogBtn")}</button></p></div>`
    +'<div class="card">'+fields.map(([i,l])=>`<label for="s_${i}">${t(l)}</label><textarea id="s_${i}" rows="${i==="about"?4:2}">${esc(S[i]??"")}</textarea>`).join("")
    +`<p style="margin-top:16px"><button type="button" class="btn sm" id="ssave">${t("save")}</button></p></div>`);
   const setVis=async priv=>{if(priv===MAINTENANCE)return;
@@ -3849,7 +3595,6 @@ async function adminTab(k){
   const togglePage=async key=>{const o={};o[key]=!pageVisible(key);
    await setDoc(doc(db,"settings","site"),o,{merge:true});await loadSettings();
    toast(t("visSaved"));adminTab("set")};
-  $("visShopToggle").onclick=()=>togglePage("showShop");
   $("visBlogToggle").onclick=()=>togglePage("showBlog");
   $("visPublic").onclick=()=>setVis(false);
   $("visPrivate").onclick=()=>setVis(true);
@@ -3972,33 +3717,6 @@ async function adminTab(k){
      {status:"rejected",reviewedAt:Date.now(),reviewedBy:myEmail().slice(0,120)});
     toast(t("mpRejected"));adminTab("events")}
    catch(e){toast(t("mpFail"),true);b.disabled=false}});
- }
- if(k==="shop"){
-  const sn=await getDocs(query(collection(db,"shopItems"),limit(100))).catch(()=>({docs:[]}));
-  const list=sn.docs.map(d=>({id:d.id,...d.data()}));
-  body(`<div class="card"><h3>${t("shopUploadT")}</h3><p class="muted small">${t("shopUploadSub")}</p>
-   <div class="row"><div class="field"><label>${t("shopName")}</label><input id="spn" maxlength="120"></div>
-   <div class="field"><label>${t("shopNameEn")}</label><input id="spne" maxlength="120"></div>
-   <div class="field"><label>${t("shopPriceLbl")}</label><input id="spp" maxlength="40"></div></div>
-   <label>${t("shopDesc")}</label><textarea id="spd" maxlength="500"></textarea>
-   <label>${t("shopDescEn")}</label><textarea id="spde" maxlength="500"></textarea>
-   <label>${t("shopImage")}</label><input id="spi" placeholder="https://…">
-   <p style="margin-top:14px"><button type="button" class="btn sm" id="spadd">${t("shopAdd")}</button></p></div>`
-   +(list.length?list.map(x=>`<div class="card" style="margin-top:12px">
-     ${safeImg(x.image||"")?`<img src="${esc(safeImg(x.image))}" alt="" loading="lazy" style="width:56px;height:56px;object-fit:cover;border-radius:14px;vertical-align:middle;margin-right:10px">`:""}
-     <b>${esc(loc(x,"name"))}</b> <span class="badge">${esc(num(x.price||""))}</span>
-     <span class="muted small">${esc(loc(x,"desc"))}</span>
-     <button type="button" class="btn ghost sm" data-spdel="${esc(x.id)}" style="float:right">${t("del")}</button></div>`).join("")
-    :`<div class="empty" style="margin-top:14px">${t("shopEmptyAdmin")}</div>`));
-  $("spadd").onclick=async()=>{if(!val("spn")){toast(t("shopNeedName"),true);return}
-   const img=val("spi")?safeImg(val("spi")):"";
-   if(val("spi")&&!img){toast(t("evImageBad"),true);return}
-   await addDoc(collection(db,"shopItems"),{name:val("spn").slice(0,120),nameEn:val("spne").slice(0,120),
-    price:val("spp").slice(0,40),desc:val("spd").slice(0,500),descEn:val("spde").slice(0,500),
-    image:img,order:list.length+1,createdAt:serverTimestamp()});
-   toast(t("shopAdded"));loadShopItems();adminTab("shop")};
-  $("adminBody").querySelectorAll("[data-spdel]").forEach(b=>b.onclick=async()=>{
-   if(confirm(t("confirmDelete"))){await deleteDoc(doc(db,"shopItems",b.dataset.spdel));loadShopItems();adminTab("shop")}});
  }
  if(k==="complaints"){
   const sn=await getDocs(collection(db,"complaints"));
@@ -4210,7 +3928,7 @@ document.addEventListener("click",e=>{const m=$("msgMenu");if(!m.hidden&&!e.targ
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){$("msgMenu").hidden=true;$("chatFab").setAttribute("aria-expanded","false")}});
 /* ================= Init ================= */
 applyLang();
-(async()=>{await loadSettings();loadStats();loadDonors();loadRequests();loadTeam();loadEvents();loadBloodBanks();loadShopItems()})();
+(async()=>{await loadSettings();loadStats();loadDonors();loadRequests();loadTeam();loadEvents();loadBloodBanks()})();
 </script>
 </body>
 </html>

@@ -361,8 +361,7 @@ service cloud.firestore {
                     // ব্যবহারকারী নিজে বদলাতে পারবেন না (v89)
                     && (!('siteTheme' in request.resource.data)
                         || request.resource.data.siteTheme
-                           in ['crimson', 'ocean', 'emerald',
-                               'sunset', 'midnight'])
+                           in ['sunset', 'midnight', 'crimson'])
                     && (!('noticeUpdatedAt' in request.resource.data)
                         || request.resource.data.noticeUpdatedAt is int);
       // স্টাফ (মডারেটরসহ) সরাসরি নোটিশ দিতে পারবেন — শুধু নোটিশ

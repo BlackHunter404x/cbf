@@ -424,6 +424,11 @@ border:1px solid var(--glassBorder);background:var(--glassSoft);color:var(--text
 .rateMoneyRow label{display:flex;gap:6px;align-items:center;cursor:pointer;font-weight:600}
 .moneyWarn{border:2px solid #d81f36!important;background:rgba(216,31,54,.08)!important}
 .vBadge{display:inline-block;vertical-align:-2px;margin-left:5px;line-height:0}.vBadge svg{display:block;filter:drop-shadow(0 1px 2px rgba(0,0,0,.45))}.hero .vBadge{vertical-align:-3px}.vBadge.gold svg{filter:drop-shadow(0 1px 2px rgba(217,164,32,.55))}.vBadge img{display:block;width:20px;height:20px;object-fit:contain;filter:drop-shadow(0 1px 2px rgba(216,31,54,.45))}.vBadge.blue svg{filter:drop-shadow(0 1px 2px rgba(29,155,240,.55))}.vBadge{cursor:help}
+/* Verified badge stays inline beside the name, never drops to its own line */
+.donorTop .profLink{display:inline}
+.card h3:has(>.vBadge),.profileCard h2:has(>.vBadge){display:flex;align-items:center;justify-content:center;gap:5px;flex-wrap:nowrap}
+.donorTop h3:has(>.vBadge){justify-content:flex-start}
+.card h3>.vBadge,.profileCard h2>.vBadge{flex:0 0 auto;margin-left:0}
 
 /* ===== v9: donor grid, filters, address blocks, share, polish ===== */
 .donorGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}

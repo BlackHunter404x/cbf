@@ -1455,8 +1455,8 @@ Object.assign(T.en,{navBloodBanks:"Blood Banks",qaBloodBanks:"Blood banks and ot
 Object.assign(T.bn,{mPhone:"ফোন / WhatsApp নম্বর (ঐচ্ছিক)",waConnect:"WhatsApp-এ যোগাযোগ",mEdit:"সম্পাদনা",mCancelEdit:"বাতিল"});
 Object.assign(T.bn,{urgentBloodKicker:"🚨 জরুরি রক্তের প্রয়োজন",urgentBloodName:"জান্নাতুল ফেরদৌস",urgentBloodRole:"রক্ত ব্যবস্থাপনা সম্পাদক",urgentBloodSub:"জরুরি প্রয়োজনে সরাসরি কল বা WhatsApp করুন — সহজে পৌঁছানোর জন্য নম্বরটি এখানে দেওয়া হলো।",urgentBloodPhone:"০১৮৭৮-৬৩৬১৬৯"});
 Object.assign(T.en,{mPhone:"Phone / WhatsApp Number (optional)",waConnect:"Chat on WhatsApp",mEdit:"Edit",mCancelEdit:"Cancel"});
-Object.assign(T.bn,{maintTitle:"শীঘ্রই আসছে",maintSub:"ওয়েবসাইটের কাজ চলছে। খুব শীঘ্রই আমরা নতুনভাবে আসছি, ইনশাআল্লাহ।",maintNote:"সদস্য লগইন করুন",notStaff:"এই Gmail অ্যাডমিন/মডারেটর তালিকায় নেই — তাই মূল পেজ খুলবে না। সঠিক Gmail দিয়ে Google লগইন করুন।",maintStaffGoogle:"মডারেটর/অ্যাডমিন হলে Email OTP নয়, Google দিয়ে লগইন করুন — তাহলেই মূল পেজ খুলবে।"});
-Object.assign(T.en,{maintTitle:"Coming Soon",maintSub:"Our website is under maintenance. We will be back very soon, In Sha Allah.",maintNote:"Please log in as a member",notStaff:"This Gmail is not in the admin/moderator list, so the main site will not open. Please sign in with Google using the correct Gmail.",maintStaffGoogle:"Moderators/admins must sign in with Google, not Email OTP, to open the main site."});
+Object.assign(T.bn,{maintTitle:"শীঘ্রই আসছে",maintSub:"ওয়েবসাইটের কাজ চলছে। খুব শীঘ্রই আমরা নতুনভাবে আসছি, ইনশাআল্লাহ।",maintNote:"সদস্য লগইন করুন",notStaff:"এই Gmail অ্যাডমিন/মডারেটর তালিকায় নেই — তাই মূল পেজ খুলবে না। সঠিক Gmail দিয়ে Google লগইন করুন।",maintStaffGoogle:"মডারেটর/অ্যাডমিন হলে Email OTP নয়, Google দিয়ে লগইন করুন — তাহলেই মূল পেজ খুলবে।",siteVis:"ওয়েবসাইট পাবলিক / প্রাইভেট",siteVisSub:"প্রাইভেট করলে সাধারণ মানুষ শুধু ‘শীঘ্রই আসছে’ পেজ দেখবেন। অ্যাডমিন/মডারেটর Google লগইন করে আগের মতোই সব দেখতে ও কাজ করতে পারবেন।",sitePublic:"🌐 পাবলিক — সবার জন্য খোলা",sitePrivate:"🔒 প্রাইভেট — শুধু অ্যাডমিন/মডারেটর",siteMakePublic:"পাবলিক করুন",siteMakePrivate:"প্রাইভেট করুন",sitePrivateConfirm:"ওয়েবসাইট প্রাইভেট করবেন? সাধারণ মানুষ আর মূল পেজ দেখতে পারবেন না।",siteVisSaved:"ওয়েবসাইটের অবস্থা বদলে গেছে"});
+Object.assign(T.en,{maintTitle:"Coming Soon",maintSub:"Our website is under maintenance. We will be back very soon, In Sha Allah.",maintNote:"Please log in as a member",notStaff:"This Gmail is not in the admin/moderator list, so the main site will not open. Please sign in with Google using the correct Gmail.",maintStaffGoogle:"Moderators/admins must sign in with Google, not Email OTP, to open the main site.",siteVis:"Website Public / Private",siteVisSub:"When private, the public only sees the Coming Soon page. Admins/moderators signed in with Google can still see and manage everything as usual.",sitePublic:"🌐 Public — open to everyone",sitePrivate:"🔒 Private — admin/moderator only",siteMakePublic:"Make Public",siteMakePrivate:"Make Private",sitePrivateConfirm:"Make the website private? The public will no longer see the main site.",siteVisSaved:"Website visibility updated"});
 Object.assign(T.en,{urgentBloodKicker:"🚨 Urgent Blood Needed?",urgentBloodName:"Jannatul Ferdous",urgentBloodRole:"Blood Management Secretary",urgentBloodSub:"For urgent blood, call or WhatsApp directly — her number is highlighted here so anyone can reach her easily.",urgentBloodPhone:"01878-636169"});
 let lang=localStorage.getItem("cbf-lang")==="en"?"en":"bn";
 const t=(k,v)=>{let s=(T[lang]&&T[lang][k])||T.bn[k]||k;if(v)for(const x in v)s=s.replaceAll("{"+x+"}",v[x]);return s};
@@ -1503,10 +1503,12 @@ function toast(msg,err){const d=document.createElement("div");d.className="toast
 
 /* ================= Router ================= */
 const ROUTES=["home","donors","urgent","join","about","team","events","contact","bloodbanks","member","admin","maintenance"];
-/* v41 MAINTENANCE / PRIVATE MODE: public visitors only see Coming Soon.
+/* v41+v55 MAINTENANCE / PRIVATE MODE: public visitors only see Coming Soon.
    Admin/mod (role) bypass after login so corrections can continue.
-   To reopen the site publicly, set MAINTENANCE=false and publish. */
-const MAINTENANCE=false;
+   Controlled from Admin Panel > Settings (Firestore settings/site
+   .maintenance boolean); absent/false = public (default). The cached
+   last-known value only prevents a brief flash before settings load. */
+let MAINTENANCE=(()=>{try{return localStorage.getItem("cbf-maintenance")==="1"}catch(e){return false}})();
 /* v52: maintenance bypass is for BOTH staff roles — admin and moderator */
 const isStaffRole=()=>role==="admin"||role==="mod";
 let currentRoute="home",adminCurrentTab="donors";
@@ -1579,8 +1581,13 @@ $("langBtn").onclick=()=>{lang=lang==="bn"?"en":"bn";localStorage.setItem("cbf-l
 
 /* ================= Settings ================= */
 async function loadSettings(){
- try{const s=await getDoc(doc(db,"settings","site"));S=s.exists()?s.data():{}}catch(e){S={}}
+ const prevMaint=MAINTENANCE;
+ try{const s=await getDoc(doc(db,"settings","site"));S=s.exists()?s.data():{};
+  MAINTENANCE=S.maintenance===true; /* default public */
+  try{localStorage.setItem("cbf-maintenance",MAINTENANCE?"1":"0")}catch(e){}
+ }catch(e){S={} /* settings unreachable: keep last-known visibility */}
  renderSettings();
+ if(prevMaint!==MAINTENANCE)route();
 }
 function renderSettings(){
  if(S.notice){$("noticeBox").style.display="block";$("noticeBox").textContent="📢 "+S.notice}else $("noticeBox").style.display="none";
@@ -2443,8 +2450,20 @@ async function adminTab(k){
  }
  if(k==="set"){
   const fields=[["about","setAbout"],["address","setAddress"],["hotline","setHotline"],["email","setEmail"],["notice","setNotice"],["whatsapp","setWhatsapp"],["messenger","setMessenger"],["fbPage","setFbPage"],["fbGroup","setFbGroup"],["womenContact","setWomen"],["ambulance","setAmbulance"],["baselineDonations","setBaseline"]];
-  body('<div class="card">'+fields.map(([i,l])=>`<label for="s_${i}">${t(l)}</label><textarea id="s_${i}" rows="${i==="about"?4:2}">${esc(S[i]??"")}</textarea>`).join("")
+  body(`<div class="card" style="margin-bottom:16px"><h3>🌐 ${t("siteVis")}</h3><p class="muted small">${t("siteVisSub")}</p>
+   <p><span class="badge ${MAINTENANCE?"red":"green"}" id="visBadge">${MAINTENANCE?t("sitePrivate"):t("sitePublic")}</span></p>
+   <p class="row"><button type="button" class="btn green sm" id="visPublic">🌐 ${t("siteMakePublic")}</button>
+   <button type="button" class="btn sm" id="visPrivate">🔒 ${t("siteMakePrivate")}</button></p></div>`
+   +'<div class="card">'+fields.map(([i,l])=>`<label for="s_${i}">${t(l)}</label><textarea id="s_${i}" rows="${i==="about"?4:2}">${esc(S[i]??"")}</textarea>`).join("")
    +`<p style="margin-top:16px"><button type="button" class="btn sm" id="ssave">${t("save")}</button></p></div>`);
+  const setVis=async priv=>{if(priv===MAINTENANCE)return;
+   if(priv&&!confirm(t("sitePrivateConfirm")))return;
+   await setDoc(doc(db,"settings","site"),{maintenance:priv},{merge:true});
+   await loadSettings();
+   const vb=$("visBadge");if(vb){vb.className="badge "+(MAINTENANCE?"red":"green");vb.textContent=MAINTENANCE?t("sitePrivate"):t("sitePublic")}
+   toast(t("siteVisSaved"))};
+  $("visPublic").onclick=()=>setVis(false);
+  $("visPrivate").onclick=()=>setVis(true);
   $("ssave").onclick=async()=>{const o={};fields.forEach(([i])=>o[i]=val("s_"+i));if(o.email&&isDisposableEmail(o.email)){toast(t("tempEmail"),true);return}o.baselineDonations=Number(o.baselineDonations)||0;
    await setDoc(doc(db,"settings","site"),o,{merge:true});await loadSettings();loadStats();toast(t("saved"))};
  }

@@ -491,6 +491,25 @@ html.perf-lite header{background:linear-gradient(115deg,rgba(150,16,48,.96),rgba
 html.perf-lite .mobileNav{background:linear-gradient(165deg,rgba(150,16,48,.97),rgba(120,12,40,.97))}
 html.perf-lite footer{background:linear-gradient(180deg,rgba(130,14,42,.97),rgba(80,8,28,.98))}
 html.perf-lite .hero{background:linear-gradient(135deg,rgba(168,18,52,.97),rgba(224,36,77,.95) 55%,rgba(150,16,48,.97))}
+
+/* ===== v13: top login (header desktop + mobile menu first item) ===== */
+.loginTopBtn{display:inline-flex;align-items:center;gap:7px;background:linear-gradient(180deg,rgba(255,255,255,.94),rgba(255,231,238,.82));color:var(--red2);border-color:rgba(255,255,255,.95);font-weight:700}
+.loginTopBtn:hover{background:#fff;color:var(--red2)}
+.loginTopBtn svg{flex:0 0 auto}
+.headProfile{display:none;align-items:center;gap:8px;color:#fff;font-weight:600;font-size:.88rem;max-width:190px}
+.headProfile .av,.mobileProfile .av{width:32px;height:32px;flex:0 0 32px;border-radius:50%;display:grid;place-items:center;overflow:hidden;background:linear-gradient(145deg,#fff,#ffd9e3);color:var(--red2);font-weight:800;font-size:.95rem;border:1px solid rgba(255,255,255,.85)}
+.headProfile .av img,.mobileProfile .av img{width:100%;height:100%;object-fit:cover}
+.headProfile .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.headLogoutBtn{display:none}
+.mobileLoginBtn{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:linear-gradient(180deg,rgba(255,255,255,.94),rgba(255,231,238,.84));color:var(--red2);border:1px solid rgba(255,255,255,.9);border-radius:16px;padding:13px 14px;font:inherit;font-size:1.05rem;font-weight:700;cursor:pointer;margin-bottom:8px}
+.mobileProfile{display:none;align-items:center;gap:11px;padding:12px 12px 14px;border-bottom:1px solid rgba(255,255,255,.18);margin-bottom:6px;color:#fff}
+.mobileProfile .av{width:42px;height:42px;flex-basis:42px;font-size:1.15rem}
+.mobileProfile .who{min-width:0}
+.mobileProfile .who b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mobileProfile .who small{display:block;color:rgba(235,242,255,.85);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mobileLogoutBtn{display:none;width:100%;text-align:left;background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:14px;padding:11px 14px;font:inherit;font-size:1rem;font-weight:600;cursor:pointer;margin-bottom:8px}
+@media(max-width:1240px){.loginTopBtn{padding:6px 9px;font-size:.8rem;gap:5px}.headProfile{max-width:130px}}
+@media(max-width:1020px){.loginTopBtn,.headProfile,.headLogoutBtn{display:none!important}}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js" defer></script>
 </head>
@@ -513,12 +532,18 @@ html.perf-lite .hero{background:linear-gradient(135deg,rgba(168,18,52,.97),rgba(
 <a href="#/admin" data-route="admin" class="adminNav" style="display:none" data-i18n="adminH">অ্যাডমিন প্যানেল</a>
 </nav>
 <div class="headBtns">
+<button class="pillBtn loginTopBtn" id="headLoginBtn" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="currentColor"/><path d="M4 20c1.2-3.4 4.2-5 8-5s6.8 1.6 8 5" fill="currentColor"/></svg><span data-i18n="memberLogin">সদস্য লগইন</span></button>
+<a class="headProfile" id="headProfile" href="#/member"><span class="av" id="headAvatar">👤</span><span class="nm" id="headName"></span></a>
+<button class="pillBtn headLogoutBtn" id="headLogoutBtn" type="button" data-i18n="logout">লগআউট</button>
 <button class="pillBtn" id="langBtn" type="button" aria-label="Language">EN</button>
 <button class="pillBtn" id="themeBtn" type="button">🌙</button>
 <button id="burger" type="button" aria-label="Menu">☰</button>
 </div>
 </div></header>
 <nav class="mobileNav" id="mobileNav">
+<button class="mobileLoginBtn" id="mobileLoginBtn" type="button"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="currentColor"/><path d="M4 20c1.2-3.4 4.2-5 8-5s6.8 1.6 8 5" fill="currentColor"/></svg><span data-i18n="memberLogin">সদস্য লগইন</span></button>
+<div class="mobileProfile" id="mobileProfile"><span class="av" id="mobileAvatar">👤</span><span class="who"><b id="mobileName"></b><small id="mobileSub"></small></span></div>
+<button class="mobileLogoutBtn" id="mobileLogoutBtn" type="button">🚪 <span data-i18n="logout">লগআউট</span></button>
 <a href="#/home" data-route="home" data-i18n="navHome">হোম</a>
 <a href="#/donors" data-route="donors" data-i18n="navDonors">রক্তদাতা খুঁজুন</a>
 <a href="#/urgent" data-route="urgent" data-i18n="navUrgent">জরুরি আবেদন</a>
@@ -913,7 +938,7 @@ html.perf-lite .hero{background:linear-gradient(135deg,rgba(168,18,52,.97),rgba(
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import {getFirestore,collection,doc,getDoc,getDocs,setDoc,addDoc,updateDoc,deleteDoc,query,where,serverTimestamp,getCountFromServer,increment,onSnapshot,orderBy,limit} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-import {getAuth,GoogleAuthProvider,signInWithPopup,signOut,onAuthStateChanged,RecaptchaVerifier,signInWithPhoneNumber} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import {getAuth,GoogleAuthProvider,signInWithPopup,signInWithRedirect,getRedirectResult,signOut,onAuthStateChanged,RecaptchaVerifier,signInWithPhoneNumber} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
 const firebaseConfig={apiKey:"AIzaSyCqzjTSNZeTxgC43deO05vzD0oQzSYdsjU",authDomain:"ctg-blood-foundation.firebaseapp.com",projectId:"ctg-blood-foundation",storageBucket:"ctg-blood-foundation.firebasestorage.app",messagingSenderId:"584263330070",appId:"1:584263330070:web:61de89d12ead8006eb4837",databaseURL:"https://ctg-blood-foundation-default-rtdb.asia-southeast1.firebasedatabase.app"};
 const ADMIN="alaminkhan46772@gmail.com";
@@ -1180,6 +1205,7 @@ function applyLang(){
  buildDropdowns();renderSettings();renderStats(false);renderDonors();renderRequests();renderTeam();renderEvents();renderBloodBanks();match();restCalc();
  if(role)buildAdminTabs();
  try{if(!$("chatPanel").hidden)renderChatMsgs(chatLast)}catch(e){}
+ try{renderAuthUI(currentUser)}catch(e){}
  route();
 }
 $("langBtn").onclick=()=>{lang=lang==="bn"?"en":"bn";localStorage.setItem("cbf-lang",lang);applyLang()};
@@ -1521,28 +1547,56 @@ function loginTab(phone){
  if(phone)setTimeout(()=>$("loginPhone").focus(),60);
 }
 $("loginBtn").onclick=openLogin;
+$("headLoginBtn").onclick=openLogin;
+$("mobileLoginBtn").onclick=()=>{$("mobileNav").classList.remove("open");openLogin()};
+function renderAuthUI(u){
+ const name=u?(u.displayName||(u.email?u.email.split("@")[0]:"")||num(u.phoneNumber||"")):"";
+ const sub=u?(u.email||num(u.phoneNumber||"")):"";
+ const photo=u&&u.photoURL&&/^https:\/\//.test(u.photoURL)?u.photoURL:"";
+ const av=photo?`<img src="${esc(photo)}" alt="" referrerpolicy="no-referrer">`:esc((name||"👤").trim().charAt(0).toUpperCase()||"👤");
+ $("headLoginBtn").style.display=u?"none":"";
+ $("headProfile").style.display=u?"inline-flex":"none";
+ $("headLogoutBtn").style.display=u?"inline-block":"none";
+ $("headAvatar").innerHTML=av;$("headName").textContent=name;$("headProfile").title=name;
+ $("mobileLoginBtn").style.display=u?"none":"flex";
+ $("mobileProfile").style.display=u?"flex":"none";
+ $("mobileLogoutBtn").style.display=u?"block":"none";
+ $("mobileAvatar").innerHTML=av;$("mobileName").textContent=name;$("mobileSub").textContent=sub;
+}
 $("loginClose").onclick=closeLogin;
 $("loginModal").addEventListener("click",e=>{if(e.target===$("loginModal"))closeLogin()});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("loginModal").hidden)closeLogin()});
 $("tabGoogleBtn").onclick=()=>loginTab(false);
 $("tabPhoneBtn").onclick=()=>loginTab(true);
+const errCode=e=>(e&&e.code)?" ("+e.code+")":"";
+const loginErrText=e=>t("loginFail")+errCode(e);
+if(sessionStorage.getItem("cbfRedirectLogin")){sessionStorage.removeItem("cbfRedirectLogin");justLoggedIn=true}
+getRedirectResult(auth).then(r=>{if(r&&r.user){justLoggedIn=true;closeLogin();toast(t("loginOk"))}})
+ .catch(e=>{justLoggedIn=false;console.error("Google redirect login failed",e);loginMsg(loginErrText(e));toast(loginErrText(e),true)});
 $("googleLoginBtn").onclick=async()=>{
  justLoggedIn=true;$("googleLoginBtn").disabled=true;
  try{await signInWithPopup(auth,new GoogleAuthProvider());closeLogin()}
- catch(e){justLoggedIn=false;loginMsg(t("loginFail"));toast(t("loginFail"),true)}
+ catch(e){
+  console.error("Google popup login failed",e);
+  if(["auth/popup-blocked","auth/popup-closed-by-user","auth/cancelled-popup-request"].includes(e&&e.code)){
+   try{sessionStorage.setItem("cbfRedirectLogin","1");await signInWithRedirect(auth,new GoogleAuthProvider());return}
+   catch(e2){sessionStorage.removeItem("cbfRedirectLogin");e=e2;console.error("Google redirect login failed",e)}
+  }
+  justLoggedIn=false;loginMsg(loginErrText(e));toast(loginErrText(e),true);
+ }
  $("googleLoginBtn").disabled=false;
 };
 function phoneErr(e){
  const c=(e&&e.code)||"";
- if(c==="auth/invalid-phone-number"||c==="auth/missing-phone-number")return t("phoneBad");
- if(c==="auth/too-many-requests")return t("tooMany");
- if(c==="auth/quota-exceeded")return t("phoneQuota");
- if(c==="auth/operation-not-allowed")return t("phoneNotEnabled");
- if(c==="auth/captcha-check-failed"||c==="auth/missing-app-credential"||c==="auth/invalid-app-credential")return t("captchaFail");
- if(c==="auth/network-request-failed")return t("netFail");
- if(c==="auth/invalid-verification-code"||c==="auth/missing-verification-code")return t("otpBad");
- if(c==="auth/code-expired"||c==="auth/session-expired")return t("otpExpired");
- return t("loginFail");
+ if(c==="auth/invalid-phone-number"||c==="auth/missing-phone-number")return t("phoneBad")+errCode(e);
+ if(c==="auth/too-many-requests")return t("tooMany")+errCode(e);
+ if(c==="auth/quota-exceeded")return t("phoneQuota")+errCode(e);
+ if(c==="auth/operation-not-allowed")return t("phoneNotEnabled")+errCode(e);
+ if(c==="auth/captcha-check-failed"||c==="auth/missing-app-credential"||c==="auth/invalid-app-credential")return t("captchaFail")+errCode(e);
+ if(c==="auth/network-request-failed")return t("netFail")+errCode(e);
+ if(c==="auth/invalid-verification-code"||c==="auth/missing-verification-code")return t("otpBad")+errCode(e);
+ if(c==="auth/code-expired"||c==="auth/session-expired")return t("otpExpired")+errCode(e);
+ return t("loginFail")+errCode(e);
 }
 function resetVerifier(){
  try{if(phoneVerifier)phoneVerifier.clear()}catch(e){}
@@ -1560,8 +1614,8 @@ async function sendOtp(){
  const btn=$("sendOtpBtn"),rb=$("resendOtpBtn");
  btn.disabled=true;rb.disabled=true;btn.textContent=t("sendingOtp");loginMsg("");
  try{
-  if(!phoneVerifier)phoneVerifier=new RecaptchaVerifier(auth,"phoneRecaptcha",{size:"invisible",
-   "expired-callback":()=>resetVerifier()});
+  if(!phoneVerifier){phoneVerifier=new RecaptchaVerifier(auth,"phoneRecaptcha",{size:"invisible",
+   "expired-callback":()=>resetVerifier()});await phoneVerifier.render()}
   auth.languageCode=lang==="bn"?"bn":"en";
   confirmationResult=await signInWithPhoneNumber(auth,"+880"+phone.slice(1),phoneVerifier);
   $("otpBox").hidden=false;btn.style.display="none";
@@ -1597,14 +1651,15 @@ $("verifyOtpBtn").onclick=async()=>{
 };
 $("loginOtp").addEventListener("keydown",e=>{if(e.key==="Enter")$("verifyOtpBtn").click()});
 $("loginPhone").addEventListener("keydown",e=>{if(e.key==="Enter")sendOtp()});
-$("logoutBtn").onclick=()=>signOut(auth);
+const doLogout=()=>{$("mobileNav").classList.remove("open");signOut(auth)};
+$("logoutBtn").onclick=doLogout;$("headLogoutBtn").onclick=doLogout;$("mobileLogoutBtn").onclick=doLogout;
 onAuthStateChanged(auth,async u=>{
  currentUser=u;role=null;isSuper=false;
  if(u&&u.emailVerified){
   if(u.email===ADMIN){role="admin";isSuper=true}
   else{try{const m=await getDoc(doc(db,"mods",u.email));if(m.exists())role=m.data().role==="admin"?"admin":"mod"}catch(e){}}
  }
- $("loginBtn").style.display=u?"none":"inline-block";
+ $("loginBtn").style.display=u?"none":"inline-block";renderAuthUI(u);
  $("logoutBtn").style.display=u?"inline-block":"none";
  const wf=$("whoFoot");wf.style.display=u?"inline":"none";wf.textContent=u?(u.email||num(u.phoneNumber||"")):"";
  if(u&&u.phoneNumber&&$("dashPhone")&&!$("dashPhone").value)$("dashPhone").value=u.phoneNumber.replace(/^\+880/,"0");

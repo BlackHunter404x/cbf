@@ -598,6 +598,62 @@ html[lang="en"] nav.mainNav a{font-size:15px;padding:8px 7px;letter-spacing:-.2p
  html[lang="en"] nav.mainNav a{font-size:13px;padding:6px 4px}
 }
 @media(max-width:1180px){nav.mainNav{display:none}#burger{display:block}.brand{flex:0 1 auto;max-width:min(46vw,300px)}}
+/* ===== v46 header nav: full labels, never ellipsis-truncated =====
+   Nav links are flex:none + overflow:visible, so a label can never be cut
+   with "…". Room is made by shrinking brand/profile/pills instead, and the
+   burger menu now starts at 1200px (was 1180px) so the 1201-1326px range
+   still fits every label incl. Admin Panel, logged-in, BN and EN.
+   Width budget at 1326px (worst case EN + Admin Panel + profile/logout):
+   nav needs ~787px, ~896px is available after brand/profile shrink. */
+nav.mainNav{overflow:visible}
+nav.mainNav a{flex:0 0 auto;overflow:visible;text-overflow:clip;font-weight:700;font-size:16px;padding:8px 8px}
+nav.mainNav a.active{font-weight:800}
+html[lang="en"] nav.mainNav a{font-size:14.5px;padding:8px 6px;letter-spacing:-.3px}
+.brand{flex-basis:185px;max-width:185px}
+.headProfile{max-width:115px}
+body.maintenance .brand{flex:0 1 auto;max-width:min(60vw,340px)}
+@media(max-width:1500px){
+ header{margin:10px 8px 0}
+ .bar{gap:6px;padding:0 10px}
+ nav.mainNav{margin-left:2px}
+ .headBtns{margin-left:2px;gap:5px}
+ .brand{flex-basis:150px;max-width:150px;gap:8px}
+ .headProfile{max-width:92px}
+ .pillBtn{padding:6px 9px}
+ nav.mainNav a{font-size:15.5px;padding:7px 7px}
+ html[lang="en"] nav.mainNav a{font-size:14px;padding:7px 5px;letter-spacing:-.3px}
+}
+@media(max-width:1340px){
+ .brand{flex-basis:138px;max-width:138px}
+ .logo{width:40px;height:40px;flex-basis:40px}
+ .headProfile{max-width:80px;gap:6px}
+ .headProfile .av{width:30px;height:30px;flex-basis:30px}
+ .pillBtn{padding:6px 8px;font-size:.86rem}
+ nav.mainNav a{padding:7px 6px}
+ html[lang="en"] nav.mainNav a{font-size:13.5px;padding:7px 4px}
+}
+@media(max-width:1260px){
+ .brand{flex-basis:128px;max-width:128px}
+ .headProfile{max-width:72px}
+ nav.mainNav a{font-size:15px;padding:6px 5px}
+ html[lang="en"] nav.mainNav a{font-size:13px;padding:6px 4px}
+}
+@media(max-width:1200px){
+ nav.mainNav{display:none}
+ #burger{display:block}
+ .brand{flex:0 1 auto;max-width:min(46vw,300px)}
+ .brandName{font-size:14px}
+}
+@media(max-width:768px){
+ .brand{max-width:44vw}
+ .brandName{font-size:13.5px}
+ .headBtns{gap:5px}
+ .pillBtn{padding:5px 9px}
+}
+/* v49: Coming Soon কার্ডে স্লোগান গাঢ় লাল — হালকা ব্যাকগ্রাউন্ডে স্পষ্ট পড়া যাবে।
+   হোমের গাঢ় লাল hero-তে আগের হালকা রংই থাকবে (সেখানে ওটাই পড়া যায়)। */
+.maintCard .slogan{color:#a80e2e;font-weight:800}
+html[data-theme="dark"] .maintCard .slogan{color:#ff9db0}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js" defer></script>
 </head>
@@ -615,7 +671,7 @@ html[lang="en"] nav.mainNav a{font-size:15px;padding:8px 7px;letter-spacing:-.2p
 <a href="#/about" data-route="about" data-i18n="navAbout">সংগঠন</a>
 <a href="#/team" data-route="team" data-i18n="navTeam">কমিটি</a>
 <a href="#/events" data-route="events" data-i18n="navEvents">ইভেন্ট</a>
-<a href="#/contact" data-route="contact" data-i18n="navContact">যোগাযোগ</a>
+<a href="#/contact" data-route="contact" data-i18n="navContact">সাহায্য</a>
 <a href="#/member" data-route="member" data-i18n="navMember">সদস্য</a>
 <a href="#/admin" data-route="admin" class="adminNav" style="display:none" data-i18n="adminH">অ্যাডমিন প্যানেল</a>
 </nav>
@@ -639,7 +695,7 @@ html[lang="en"] nav.mainNav a{font-size:15px;padding:8px 7px;letter-spacing:-.2p
 <a href="#/about" data-route="about" data-i18n="navAbout">সংগঠন</a>
 <a href="#/team" data-route="team" data-i18n="navTeam">কমিটি</a>
 <a href="#/events" data-route="events" data-i18n="navEvents">ইভেন্ট</a>
-<a href="#/contact" data-route="contact" data-i18n="navContact">যোগাযোগ</a>
+<a href="#/contact" data-route="contact" data-i18n="navContact">সাহায্য</a>
 <a href="#/member" data-route="member" data-i18n="navMember">সদস্য</a>
 <a href="#/admin" data-route="admin" class="adminNav" style="display:none" data-i18n="adminH">অ্যাডমিন প্যানেল</a>
 </nav>
@@ -676,11 +732,9 @@ html[lang="en"] nav.mainNav a{font-size:15px;padding:8px 7px;letter-spacing:-.2p
 </div>
 </div>
 
-<div class="stats">
+<div class="stats" style="grid-template-columns:repeat(2,1fr)">
 <div class="stat"><div class="ic">🩸</div><b id="stDonors">—</b><span data-i18n="stDonors">মোট অনুমোদিত রক্তদাতা</span></div>
 <div class="stat"><div class="ic">❤️</div><b id="stDonations">—</b><span data-i18n="stDonations">মোট সফল রক্তদান / উপকৃত মানুষ</span></div>
-<div class="stat"><div class="ic">👥</div><b id="stVisitors">—</b><span data-i18n="stVisitors">মোট ভিজিটর</span></div>
-<div class="stat"><div class="ic">🌐</div><b id="stOnline">—</b><span><span class="liveDot"></span><span data-i18n="stOnline">এখন অনলাইন</span></span></div>
 </div>
 
 <h2 class="secTitle" data-i18n="qaTitle">দ্রুত সেবা</h2>
@@ -690,7 +744,7 @@ html[lang="en"] nav.mainNav a{font-size:15px;padding:8px 7px;letter-spacing:-.2p
 <a class="card hover qa navyQ" href="#/urgent"><div class="ic">🚨</div><h3 data-i18n="navUrgent">জরুরি আবেদন</h3><p class="muted" data-i18n="qaUrgent">জরুরি রক্ত লাগলে আবেদন করুন, চলমান আবেদন দেখুন</p></a>
 <a class="card hover qa greenQ" href="#/join"><div class="ic">🩸</div><h3 data-i18n="navJoin">রক্তদাতা হন</h3><p class="muted" data-i18n="qaJoin">রক্তদাতা হিসেবে নিবন্ধন করে মানবতার পাশে দাঁড়ান</p></a>
 <a class="card hover qa" href="#/bloodbanks"><div class="ic">🏥</div><h3 data-i18n="navBloodBanks">ব্লাড ব্যাংক</h3><p class="muted" data-i18n="qaBloodBanks">যেসব ব্লাড ব্যাংক ও উৎসে রক্ত পাওয়া যেতে পারে — ঠিকানা ও নম্বর</p></a>
-<a class="card hover qa goldQ" href="#/contact"><div class="ic">📞</div><h3 data-i18n="navContact">যোগাযোগ</h3><p class="muted" data-i18n="qaContact">হেল্পলাইন, অ্যাম্বুলেন্স ও ব্লাড ব্যাংকের নম্বর</p></a>
+<a class="card hover qa goldQ" href="#/contact"><div class="ic">📞</div><h3 data-i18n="navContact">সাহায্য</h3><p class="muted" data-i18n="qaContact">হেল্পলাইন, অ্যাম্বুলেন্স ও ব্লাড ব্যাংকের নম্বর</p></a>
 </div>
 
 <h2 class="secTitle" data-i18n="howTitle">কীভাবে কাজ করে?</h2>
@@ -884,8 +938,8 @@ html[lang="en"] nav.mainNav a{font-size:15px;padding:8px 7px;letter-spacing:-.2p
 
 <!-- ============ CONTACT ============ -->
 <section class="page" id="page-contact"><div class="wrap">
-<div class="pageHead"><span class="kicker" data-i18n="navContact">যোগাযোগ</span>
-<h2 data-i18n="contactH">যোগাযোগ ও সহায়তা</h2>
+<div class="pageHead"><span class="kicker" data-i18n="navContact">সাহায্য</span>
+<h2 data-i18n="contactH">সাহায্য</h2>
 <p class="sub" data-i18n="contactSub">হেল্পলাইন, অ্যাম্বুলেন্স, ব্লাড ব্যাংক ও অভিযোগ</p></div>
 <div class="contactCards" id="contactCards"></div>
 <div class="grid">
@@ -963,6 +1017,11 @@ html[lang="en"] nav.mainNav a{font-size:15px;padding:8px 7px;letter-spacing:-.2p
 <div class="pageHead"><span class="kicker">Admin</span>
 <h2 data-i18n="adminH">অ্যাডমিন প্যানেল</h2>
 <p class="sub" id="who"></p></div>
+<!-- v50: visitor/online counters are staff-only (admin panel), not public -->
+<div class="stats" style="grid-template-columns:repeat(2,1fr);margin:0 0 18px">
+<div class="stat"><div class="ic">👥</div><b id="stVisitors">—</b><span data-i18n="stVisitors">মোট ভিজিটর</span></div>
+<div class="stat"><div class="ic">🌐</div><b id="stOnline">—</b><span><span class="liveDot"></span><span data-i18n="stOnline">এখন অনলাইন</span></span></div>
+</div>
 <div class="tabs" id="adminTabs"></div>
 <div id="adminBody"></div>
 </div></section>
@@ -998,7 +1057,7 @@ html[lang="en"] nav.mainNav a{font-size:15px;padding:8px 7px;letter-spacing:-.2p
 <a href="#/about" data-i18n="navAbout">সংগঠন</a>
 <a href="#/team" data-i18n="navTeam">কমিটি</a>
 <a href="#/events" data-i18n="eventsH">ইভেন্ট ও গ্যালারি</a>
-<a href="#/contact" data-i18n="navContact">যোগাযোগ</a>
+<a href="#/contact" data-i18n="navContact">সাহায্য</a>
 <a href="#" id="footFeedback" data-i18n="fbLink">মতামত / সমস্যা জানান</a></div>
 <div><h4 data-i18n="officialContact">অফিশিয়াল যোগাযোগ</h4>
 <div id="footContact" class="small">…</div>
@@ -1240,7 +1299,7 @@ let S={},role=null,currentUser=null,allDonors=[],allEvents=[],allRequests=[],eve
 /* ================= i18n ================= */
 const T={
 bn:{verifiedMember:"যাচাইকৃত সদস্য",committeeMember:"কমিটি সদস্য",fAddress:"পূর্ণ ঠিকানা",fNid:"NID / জন্মনিবন্ধন নম্বর",nidHint:"ঠিকানা ও NID/জন্মনিবন্ধন শুধু যাচাইয়ের জন্য — কখনো প্রকাশ হবে না। যাচাই শেষে অনুমোদন পেলে আপনার নামের পাশে লাল verified badge দেখাবে।",addressLbl:"ঠিকানা",nidLbl:"NID/জন্মনিবন্ধন",privateInfo:"যাচাইয়ের তথ্য (শুধু স্টাফ দেখতে পাবেন)",badgeType:"ব্যাজের ধরন",badgeCommittee:"লাল (মুকুট) — কমিটি সদস্য",badgeMember:"লাল — সাধারণ যাচাইকৃত সদস্য",badgeBlue:"নীল — যাচাইকৃত সদস্য",badgeNone:"ব্যাজ নেই",orgName:"চট্টগ্রাম ব্লাড ফাউন্ডেশন",slogan:"রক্তদানে আমরা গর্বিত, মানবতায় আমরা ঐক্যবদ্ধ",orgMeta:"অরাজনৈতিক ও অলাভজনক সংগঠন · প্রতিষ্ঠিত ১৩ আগস্ট ২০২৪",warning:"রক্তের জন্য কাউকে টাকা দেবেন না। রক্ত কেনাবেচা অপরাধ।",
-navHome:"হোম",navDonors:"রক্তদাতা খুঁজুন",navUrgent:"জরুরি আবেদন",navJoin:"রক্তদাতা হন",navAbout:"সংগঠন",navTeam:"কমিটি",navEvents:"ইভেন্ট",navContact:"যোগাযোগ",navMember:"সদস্য",
+navHome:"হোম",navDonors:"রক্তদাতা খুঁজুন",navUrgent:"জরুরি আবেদন",navJoin:"রক্তদাতা হন",navAbout:"সংগঠন",navTeam:"কমিটি",navEvents:"ইভেন্ট",navContact:"সাহায্য",navMember:"সদস্য",
 urgentCta:"জরুরি আবেদন করুন",stDonors:"মোট অনুমোদিত রক্তদাতা",stDonations:"মোট সফল রক্তদান / উপকৃত মানুষ",stVisitors:"মোট ভিজিটর",stOnline:"এখন অনলাইন",
 qaTitle:"দ্রুত সেবা",qaSub:"এক ক্লিকেই আপনার প্রয়োজনীয় সেবায় পৌঁছে যান",qaDonors:"গ্রুপ ও এলাকা অনুযায়ী যাচাইকৃত দাতা খুঁজে সরাসরি কল করুন",qaUrgent:"জরুরি রক্ত লাগলে আবেদন করুন, চলমান আবেদন দেখুন",qaJoin:"রক্তদাতা হিসেবে নিবন্ধন করে মানবতার পাশে দাঁড়ান",qaContact:"হেল্পলাইন, অ্যাম্বুলেন্স ও ব্লাড ব্যাংকের নম্বর",
 howTitle:"কীভাবে কাজ করে?",howSub:"মাত্র তিনটি সহজ ধাপে রক্ত পৌঁছে যায় রোগীর কাছে",how1t:"আবেদন বা অনুসন্ধান",how1:"রোগীর স্বজন জরুরি আবেদন করেন অথবা তালিকা থেকে দাতা খোঁজেন।",how2t:"যাচাই ও মিলিয়ে দেওয়া",how2:"আমাদের টিম আবেদন যাচাই করে উপযুক্ত ও প্রস্তুত দাতার সঙ্গে যোগাযোগ করিয়ে দেয়।",how3t:"রক্তদান সম্পন্ন",how3:"দাতা হাসপাতালে রক্ত দেন — একটি জীবন বাঁচে, হিসাবেও যোগ হয় সফল রক্তদান।",
@@ -1270,7 +1329,7 @@ address:"ঠিকানা",helpline:"হেল্পলাইন",missionT:"�
 valuesT:"আমাদের মূল্যবোধ",values:"মানবতা সবার আগে। আমরা অরাজনৈতিক ও অলাভজনক — রক্ত কেনাবেচার বিরুদ্ধে আমাদের অবস্থান সবসময় কঠোর ও স্পষ্ট।",
 teamH:"সাংগঠনিক কমিটি",teamSub:"কার্যনির্বাহী কমিটির সদস্যবৃন্দ",tenure:"মেয়াদ",womenContactLbl:"নারী দাতার যোগাযোগ",noTeam:"কমিটির তালিকা শীঘ্রই প্রকাশ করা হবে।",
 eventsH:"ইভেন্ট ও গ্যালারি",eventsSub:"রক্তদান ক্যাম্পেইন, সভা ও মানবিক কার্যক্রম",evAll:"সব",evUpcoming:"আসন্ন",evDone:"সম্পন্ন",noEvents:"এখনো কোনো ইভেন্ট যুক্ত করা হয়নি।",
-contactH:"যোগাযোগ ও সহায়তা",contactSub:"হেল্পলাইন, অ্যাম্বুলেন্স, ব্লাড ব্যাংক ও অভিযোগ",officialContact:"অফিশিয়াল যোগাযোগ",ambulanceT:"অ্যাম্বুলেন্স হেল্পলাইন",bloodBankT:"ব্লাড ব্যাংক হেল্পলাইন",comingSoon:"শীঘ্রই যুক্ত করা হবে।",
+contactH:"সাহায্য",contactSub:"হেল্পলাইন, অ্যাম্বুলেন্স, ব্লাড ব্যাংক ও অভিযোগ",officialContact:"অফিশিয়াল যোগাযোগ",ambulanceT:"অ্যাম্বুলেন্স হেল্পলাইন",bloodBankT:"ব্লাড ব্যাংক হেল্পলাইন",comingSoon:"শীঘ্রই যুক্ত করা হবে।",
 hotline:"হটলাইন",womenContactFull:"নারী দাতার জন্য যোগাযোগ",contactSoon:"যোগাযোগের তথ্য শীঘ্রই যুক্ত করা হবে।",
 faqT:"সাধারণ প্রশ্নোত্তর",faq1q:"রক্তদান করলে কি শরীরের ক্ষতি হয়?",faq1a:"না। সুস্থ মানুষের শরীর কয়েক সপ্তাহেই রক্তের ঘাটতি পূরণ করে নেয়। নিয়ম মেনে ১২০ দিন পরপর রক্তদান নিরাপদ।",
 faq2q:"রক্তের জন্য কি টাকা দিতে হয়?",faq2a:"কখনোই না। রক্ত কেনাবেচা অপরাধ। কেউ টাকা চাইলে সংগঠনের হেল্পলাইনে জানান।",
@@ -1305,7 +1364,7 @@ lastMonth:"এই মাস",lastYear:"এই বছর",totalReqs:"মোট �
 csvDate:"তারিখ",csvGroup:"রক্তের গ্রুপ",csvArea:"এলাকা/হাসপাতাল",csvDonor:"দাতার নাম",csvSource:"উৎস",
 certTitle:"রক্তদান প্রশংসাপত্র",certLine:"মানবতার সেবায় স্বেচ্ছায় রক্তদানের জন্য আন্তরিক কৃতজ্ঞতা জানানো হচ্ছে",certGroup:"রক্তের গ্রুপ",certDate:"রক্তদানের তারিখ",certCode:"যাচাই কোড",certDefault:"রক্তদাতা"},
 en:{verifiedMember:"Verified Member",committeeMember:"Committee Member",fAddress:"Full Address",fNid:"NID / Birth Registration No.",nidHint:"Address and NID/birth registration are only for verification — never published. Once approved, a red verified badge will appear beside your name.",addressLbl:"Address",nidLbl:"NID/Birth Reg.",privateInfo:"Verification info (staff only)",badgeType:"Badge Type",badgeCommittee:"Red (Crown) — Committee Member",badgeMember:"Red — General Verified Member",badgeBlue:"Blue — Verified Member",badgeNone:"No badge",orgName:"Chattogram Blood Foundation",slogan:"Proud to donate blood, united in humanity",orgMeta:"Non-political & non-profit organisation · Founded 13 August 2024",warning:"Never pay anyone for blood. Buying and selling blood is a crime.",
-navHome:"Home",navDonors:"Find Donor",navUrgent:"Urgent Requests",navJoin:"Become a Donor",navAbout:"Organisation",navTeam:"Committee",navEvents:"Events",navContact:"Contact",navMember:"Member",
+navHome:"Home",navDonors:"Find Donor",navUrgent:"Urgent Requests",navJoin:"Become a Donor",navAbout:"Organisation",navTeam:"Committee",navEvents:"Events",navContact:"Help",navMember:"Member",
 urgentCta:"Post Urgent Request",stDonors:"Total Approved Donors",stDonations:"Successful Donations / People Helped",stVisitors:"Total Visitors",stOnline:"Online Now",
 qaTitle:"Quick Services",qaSub:"Reach the service you need in one click",qaDonors:"Find verified donors by group and area and call them directly",qaUrgent:"Post an urgent request and see ongoing requests",qaJoin:"Register as a blood donor and stand with humanity",qaContact:"Helpline, ambulance and blood bank numbers",
 howTitle:"How It Works",howSub:"Blood reaches the patient in just three simple steps",how1t:"Request or Search",how1:"The patient's family posts an urgent request or searches the donor list.",how2t:"Verification & Matching",how2:"Our team verifies the request and connects a suitable, ready donor.",how3t:"Donation Completed",how3:"The donor gives blood at the hospital — a life is saved and counted.",
@@ -1335,7 +1394,7 @@ address:"Address",helpline:"Helpline",missionT:"Our Mission",mission:"No patient
 valuesT:"Our Values",values:"Humanity comes first. We are non-political and non-profit — our stand against buying and selling blood is always firm and clear.",
 teamH:"Organisational Committee",teamSub:"Members of the executive committee",tenure:"Tenure",womenContactLbl:"Contact for female donors",noTeam:"The committee list will be published soon.",
 eventsH:"Events & Gallery",eventsSub:"Blood donation campaigns, meetings and humanitarian activities",evAll:"All",evUpcoming:"Upcoming",evDone:"Completed",noEvents:"No events have been added yet.",
-contactH:"Contact & Help",contactSub:"Helplines, ambulance, blood banks and complaints",officialContact:"Official Contact",ambulanceT:"Ambulance Helpline",bloodBankT:"Blood Bank Helpline",comingSoon:"Coming soon.",
+contactH:"Help",contactSub:"Helplines, ambulance, blood banks and complaints",officialContact:"Official Contact",ambulanceT:"Ambulance Helpline",bloodBankT:"Blood Bank Helpline",comingSoon:"Coming soon.",
 hotline:"Hotline",womenContactFull:"Contact for female donors",contactSoon:"Contact details will be added soon.",
 faqT:"Frequently Asked Questions",faq1q:"Does donating blood harm the body?",faq1a:"No. A healthy body replaces the blood within a few weeks. Donating every 120 days, following the rules, is safe.",
 faq2q:"Do I have to pay for blood?",faq2a:"Never. Buying and selling blood is a crime. If anyone asks for money, inform the organisation's helpline.",
@@ -1387,6 +1446,8 @@ Object.assign(T.bn,{loginSub:"Google অথবা ইমেইল দিয়�
 Object.assign(T.en,{loginSub:"Create an account / log in with Google or email",tabEmail:"Email",emailLbl:"Email Address",emailPh:"you@example.com",sendEmailLink:"Send Login Link",sendingEmailLink:"Sending link…",emailLinkNote:"The login link will be sent to your email. Open the email and tap the link to log in — no password needed. Never share the link with anyone.",emailLinkSent:"✅ Login link sent to {email}. Please open your email (check spam too) and tap the link.",emailBad:"Please enter a valid email address.",emailPrompt:"Please enter your email address to complete sign-in:",emailLinkExpired:"The login link has expired or is invalid. Please send a new link.",emailNotEnabled:"Email login is not enabled yet. Please log in with Google."});
 Object.assign(T.bn,{sendEmailOtp:"OTP কোড পাঠান",sendingOtp:"কোড পাঠানো হচ্ছে…",emailOtpNote:"আপনার ইমেইলে ৬ সংখ্যার OTP কোড যাবে। কোডটি এখানে বসালেই লগইন হয়ে যাবে — পাসওয়ার্ড লাগবে না। কোড কারো সঙ্গে শেয়ার করবেন না।",otpCodeLbl:"ইমেইলে পাওয়া ৬ সংখ্যার কোড",otpCodePh:"৬ সংখ্যার কোড",verifyOtp:"কোড দিয়ে লগইন করুন",verifying:"যাচাই হচ্ছে…",resendOtp:"আবার কোড পাঠান",resendWait:"আবার পাঠানো যাবে {n} সেকেন্ড পর",changeEmail:"ইমেইল বদলান",otpExpiryNote:"কোডটি ১০ মিনিট পর্যন্ত চলবে। ইমেইল না পেলে স্প্যাম ফোল্ডার দেখুন।",otpSent:"✅ {email} ঠিকানায় OTP কোড পাঠানো হয়েছে। ইমেইল (স্প্যাম ফোল্ডারসহ) দেখে কোডটি বসান।",otpBad:"কোডটি সঠিক নয়। আবার দেখে বসান।",otpExpired:"কোডের মেয়াদ শেষ। আবার নতুন কোড পাঠান।",otpTooMany:"অনেকবার ভুল কোড দেওয়া হয়েছে। আবার নতুন কোড পাঠান।",otpNeedCode:"৬ সংখ্যার কোডটি বসান।",memberEmailIs:"লগইন করা ইমেইল: {email}"});
 Object.assign(T.en,{sendEmailOtp:"Send OTP Code",sendingOtp:"Sending code…",emailOtpNote:"A 6-digit OTP code will be sent to your email. Enter it here to log in — no password needed. Never share the code with anyone.",otpCodeLbl:"6-digit code from your email",otpCodePh:"6-digit code",verifyOtp:"Log in with Code",verifying:"Verifying…",resendOtp:"Resend Code",resendWait:"You can resend in {n} seconds",changeEmail:"Change Email",otpExpiryNote:"The code is valid for 10 minutes. Check your spam folder if you don't see the email.",otpSent:"✅ OTP code sent to {email}. Please open your email (check spam too) and enter the code.",otpBad:"That code is not correct. Please check and try again.",otpExpired:"The code has expired. Please send a new code.",otpTooMany:"Too many wrong attempts. Please send a new code.",otpNeedCode:"Please enter the 6-digit code.",memberEmailIs:"Logged in as: {email}"});
+Object.assign(T.bn,{tabBans:"🚫 ব্যান তালিকা",banTitle:"প্রতারক / ব্যান ব্যবস্থাপনা",banSub:"প্রতারক বা অপব্যবহারকারীর ইমেইল, মোবাইল নম্বর বা IP ব্যান করুন। ব্যান থাকলে ওই ইমেইল দিয়ে লগইন, ওই নম্বর দিয়ে রক্তদাতা নিবন্ধন ও জরুরি আবেদন করা যাবে না।",banType:"ধরন",banEmail:"ইমেইল",banPhone:"মোবাইল নম্বর",banIp:"IP ঠিকানা",banValue:"ইমেইল / নম্বর / IP",banReason:"কারণ (ঐচ্ছিক)",banAdd:"🚫 ব্যান করুন",banNone:"এখনো কাউকে ব্যান করা হয়নি।",banRemove:"ব্যান তুলুন",banAdded:"✅ ব্যান করা হয়েছে।",banRemoved:"ব্যান তুলে দেওয়া হয়েছে।",banBad:"সঠিক ইমেইল / বাংলাদেশি মোবাইল নম্বর / IP দিন।",banBlocked:"🚫 আপনার অ্যাকাউন্ট/নম্বরটি সংগঠন কর্তৃক ব্লক করা হয়েছে। সাহায্যের জন্য সংগঠনের সঙ্গে যোগাযোগ করুন।",banNote:"নোট: IP ব্যান ব্রাউজার থেকে যাচাই হয় — VPN বা মোবাইল ডেটা বদলালে IP বদলে যেতে পারে, তাই ইমেইল ও নম্বর ব্যান সবচেয়ে নির্ভরযোগ্য। IP পাবেন Google Sheet-এর LoginLog ট্যাবে।"});
+Object.assign(T.en,{tabBans:"🚫 Ban List",banTitle:"Fraud / Ban Management",banSub:"Ban a fraudster's or abuser's email, mobile number or IP. A banned email cannot log in; a banned number cannot register as a donor or post an urgent request.",banType:"Type",banEmail:"Email",banPhone:"Mobile Number",banIp:"IP Address",banValue:"Email / Number / IP",banReason:"Reason (optional)",banAdd:"🚫 Ban",banNone:"Nobody has been banned yet.",banRemove:"Unban",banAdded:"✅ Banned.",banRemoved:"Ban removed.",banBad:"Enter a valid email / Bangladeshi mobile number / IP.",banBlocked:"🚫 Your account/number has been blocked by the organisation. Please contact the organisation for help.",banNote:"Note: IP bans are checked in the browser — VPN or mobile data can change the IP, so email and number bans are the most reliable. Find IPs in the LoginLog tab of the Google Sheet."});
 Object.assign(T.en,{tabRatings:"Ratings/Feedback",rateTitle:"Rate the Blood Donor",rateSub:"Alhamdulillah, you received blood! Tell us about the donor — this stays with the CBF team only and is never published.",rateDonor:"Who donated the blood?",rateChoose:"Please choose",rateDonorFree:"Not in the list — I'll type the name",rateDonorNameLbl:"Type the donor's name",rateDonorNamePh:"Donor's name",rateStars:"Overall rating (stars)",rateBehavior:"How was their behaviour?",behPolite:"Polite",behGood:"Good",behAverage:"Average",behBad:"Bad",rateMoney:"Did they ask for any money for donating?",rateYes:"Yes",rateNo:"No",rateFeedback:"Your feedback (optional)",rateFeedbackPh:"Write anything you want to share…",rateSubmit:"Send Rating",rateSkip:"Not now, skip",rateNeed:"Please give the donor name, star rating, behaviour, and whether money was asked.",rateDone:"✅ Thank you! Your rating has reached the CBF team.",rateFail:"Could not send the rating, please try again.",rateMoneyWarn:"⚠️ Reported to have asked for money!",rateMoneyNo:"Did not ask for money",rateNone:"No ratings yet.",rateAvgSummary:"Average rating by donor",rateCount:"ratings",rateAvg:"Average"});
 Object.assign(T.en,{navBloodBanks:"Blood Banks",qaBloodBanks:"Blood banks and other sources where blood may be available — addresses and numbers",bloodBanksH:"Blood Banks & Blood Sources",bloodBanksSub:"If blood is not available with us, try these blood banks and sources",bbEmpty:"Information will be added soon.",bbSeeAll:"See All Blood Banks",bbCall:"Call",bbWhatsApp:"WhatsApp",tabBloodBanks:"Blood Banks",bbAdd:"Add Blood Bank",bbName:"Name",bbAddress:"Address",bbArea:"Area",bbDistrict:"District",bbPhone:"Phone Number",bbNote:"Note (optional)",bbNeedName:"Please enter the blood bank name.",bbSaved:"✅ Saved.",bbEdit:"Edit",bbCancelEdit:"Cancel",setEmail:"Email Address",ccEmail:"Email Us",ccEmailSub:"Send any question or information by email",ccWhatsApp:"Chat on WhatsApp",ccWhatsAppSub:"Message us directly on WhatsApp",ccCall:"Call Us",ccCallSub:"Call the helpline directly",ccChat:"Live Chat",ccChatSub:"Message us right now from this website",ccSoon:"Coming soon",ccFbPage:"Facebook Page",ccFbPageSub:"Follow our official Facebook Page",ccFbGroup:"Facebook Group",ccFbGroupSub:"Join our Facebook group",fbPageLbl:"Facebook Page",fbGroupLbl:"Facebook Group",setFbPage:"Facebook Page link (blank = default link)",setFbGroup:"Facebook Group link (blank = default link)"});
 Object.assign(T.bn,{mPhone:"ফোন / WhatsApp নম্বর (ঐচ্ছিক)",waConnect:"WhatsApp-এ যোগাযোগ",mEdit:"সম্পাদনা",mCancelEdit:"বাতিল"});
@@ -1412,6 +1473,26 @@ function isDisposableEmail(email){
 }
 const normPhone=v=>enDigits(String(v||"")).replace(/[\s\-()]/g,"").replace(/^\+880/,"0").replace(/^880(?=1)/,"0");
 const isBdMobile=v=>/^01[3-9]\d{8}$/.test(enDigits(String(v||"")).replace(/[\s\-()]/g,"").replace(/^\+880/,"0").replace(/^880(?=1)/,"0"));
+/* ===== Ban system (fraud/abuse) =====
+   bans/{type_value} e.g. bans/email_x@y.com, bans/phone_01..., bans/ip_1.2.3.4
+   Public single-doc get only (rules: list is staff-only) so the client can
+   check before login/registration/request. Rules also hard-block banned
+   phone numbers on requests/donorPrivate/complaints create. IP is
+   browser-checked only (ipify) — VPN/mobile data changes it, so email +
+   phone bans are the reliable ones. Staff/super-admin are never blocked. */
+const banDocId=(type,value)=>type+"_"+String(value||"").trim().toLowerCase();
+async function isBanned(type,value){
+ if(!value)return false;
+ try{const sn=await getDoc(doc(db,"bans",banDocId(type,value)));return sn.exists()}catch(e){return false}
+}
+let _myIp=null;
+async function myIp(){
+ if(_myIp!==null)return _myIp;
+ try{const r=await fetch("https://api.ipify.org?format=json",{cache:"no-store"});
+  const j=r.ok?await r.json():null;_myIp=String((j&&j.ip)||"").slice(0,64)}catch(e){_myIp=""}
+ return _myIp;
+}
+async function ipBanned(){const ip=await myIp();return ip?isBanned("ip",ip):false}
 
 const num=n=>{if(n===null||n===undefined||n==="—")return "—";const s=String(n);return lang==="bn"?s.replace(/\d/g,d=>"০১২৩৪৫৬৭৮৯"[d]):s};
 const place=n=>lang==="en"?(PLACE_EN[n]||n):n;
@@ -1486,7 +1567,7 @@ function applyLang(){
  document.querySelectorAll("[data-i18n-ph]").forEach(el=>el.placeholder=t(el.dataset.i18nPh));
  $("langBtn").textContent=lang==="bn"?"EN":"বাংলা";$("yearNow").textContent=num(new Date().getFullYear());
  buildDropdowns();renderSettings();renderStats(false);renderDonors();renderRequests();renderTeam();renderEvents();renderBloodBanks();match();restCalc();
- if(role)buildAdminTabs();
+ if(role){startCounterListeners();buildAdminTabs()}
  try{renderAuthUI(currentUser)}catch(e){}
  route();
 }
@@ -1567,12 +1648,34 @@ function animateNum(el,target){
   el.textContent=num(v);if(p<1)requestAnimationFrame(step)};
  requestAnimationFrame(step);
 }
+/* v50: visitor/online totals are read & shown only for logged-in staff
+   (admin/mod) in the admin panel. Everyone is still counted (presence
+   push + daily visit increment), but public/member sessions never
+   subscribe to or display the totals. */
+let presenceMod=null,presenceDb=null,counterUnsubs=[];
+function renderVisitorStats(){
+ const v=$("stVisitors"),o=$("stOnline");if(!v||!o)return;
+ if(!role){v.textContent="—";o.textContent="—";return}
+ if(statsCache.visitors!==undefined)v.textContent=num(statsCache.visitors);
+ if(statsCache.online!==undefined)o.textContent=num(statsCache.online);
+}
+function startCounterListeners(){
+ if(!role||!presenceMod||!presenceDb||counterUnsubs.length)return;
+ const m=presenceMod,rtdb=presenceDb;
+ counterUnsubs.push(
+  m.onValue(m.ref(rtdb,"onlineUsers"),snap=>{statsCache.online=snap.size||0;renderVisitorStats()}),
+  m.onValue(m.ref(rtdb,"visits/total"),snap=>{statsCache.visitors=snap.val()||0;renderVisitorStats()})
+ );
+}
+function stopCounterListeners(){
+ counterUnsubs.forEach(u=>{try{u()}catch(e){}});counterUnsubs=[];
+ delete statsCache.visitors;delete statsCache.online;renderVisitorStats();
+}
 function renderStats(animate=true){
  const set=(id,v)=>{const el=$(id);if(animate)animateNum(el,v);else el.textContent=num(v)};
  set("stDonors",statsCache.donors);set("stDonations",statsCache.donations);
  set("aboutDonors",statsCache.donors);set("aboutDonations",statsCache.donations);
- if(statsCache.visitors!==undefined)$("stVisitors").textContent=num(statsCache.visitors);
- if(statsCache.online!==undefined)$("stOnline").textContent=num(statsCache.online);
+ renderVisitorStats();
 }
 async function loadStats(){
  let donors="—",donations="—";
@@ -1592,14 +1695,13 @@ async function initPresence(){
  if(presenceStarted||!firebaseConfig.databaseURL)return;presenceStarted=true;
  try{
   const m=await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js");
-  const rtdb=m.getDatabase(app);
+  const rtdb=m.getDatabase(app);presenceMod=m;presenceDb=rtdb;
   const me=m.push(m.ref(rtdb,"onlineUsers"));m.onDisconnect(me).remove();await m.set(me,true);
-  m.onValue(m.ref(rtdb,"onlineUsers"),snap=>{statsCache.online=snap.size||0;$("stOnline").textContent=num(statsCache.online)});
   const today=new Date().toISOString().slice(0,10);
   if(localStorage.getItem("cbf-visit")!==today){localStorage.setItem("cbf-visit",today);
    await m.runTransaction(m.ref(rtdb,"visits/total"),v=>(v||0)+1);
    await m.runTransaction(m.ref(rtdb,"visits/daily/"+today),v=>(v||0)+1)}
-  m.onValue(m.ref(rtdb,"visits/total"),snap=>{statsCache.visitors=snap.val()||0;$("stVisitors").textContent=num(statsCache.visitors)});
+  startCounterListeners(); /* no-op unless staff; auth handler starts it after login */
  }catch(e){presenceStarted=false}
 }
 
@@ -1692,6 +1794,7 @@ $("reqSubmit").onclick=async()=>{
  if(!val("uh")||!val("uc")){$("reqMsg").textContent=t("reqNeedFields");toast(t("reqNeedFields"),true);return}
  if(!isBdMobile(val("uc"))){$("reqMsg").textContent=t("phoneBad");toast(t("phoneBad"),true);return}
  if(!rateOk("req")){$("reqMsg").textContent=t("tooMany");toast(t("tooMany"),true);return}
+ if(await isBanned("phone",normPhone(val("uc")))||await ipBanned()){$("reqMsg").textContent=t("banBlocked");toast(t("banBlocked"),true);return}
  $("reqSubmit").disabled=true;
  try{
   const id=doc(collection(db,"requests")).id;
@@ -1765,6 +1868,7 @@ $("regSubmit").onclick=async()=>{
  if(emPhone&&!isBdMobile(emPhone)){$("regMsg").textContent=t("phoneBad");toast(t("phoneBad"),true);return}
  if(!$("rc").checked){$("regMsg").textContent=t("regNeedConsent");toast(t("regNeedConsent"),true);return}
  if(!rateOk("reg")){$("regMsg").textContent=t("tooMany");toast(t("tooMany"),true);return}
+ if(await isBanned("phone",phone)||await ipBanned()){$("regMsg").textContent=t("banBlocked");toast(t("banBlocked"),true);return}
  $("regSubmit").disabled=true;
  try{
   const id=doc(collection(db,"donors")).id;
@@ -1831,6 +1935,7 @@ $("complaintSubmit").onclick=async()=>{
  if(!val("cm")){$("complaintMsg").textContent=t("msgNeed");toast(t("msgNeed"),true);return}
  if(val("cp")&&!isBdMobile(val("cp"))){$("complaintMsg").textContent=t("phoneBad");toast(t("phoneBad"),true);return}
  if(!rateOk("cmp")){$("complaintMsg").textContent=t("tooMany");toast(t("tooMany"),true);return}
+ if(await ipBanned()){$("complaintMsg").textContent=t("banBlocked");toast(t("banBlocked"),true);return}
  $("complaintSubmit").disabled=true;
  try{await addDoc(collection(db,"complaints"),{name:val("cn"),phone:val("cp"),message:val("cm"),resolved:false,createdAt:serverTimestamp()});
  sheetBackup("Complaints",[val("cn"),val("cp"),val("cm")]);
@@ -1855,6 +1960,7 @@ $("fbSubmit").onclick=async()=>{
  const contact=val("fbContact");
  if(contact&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(contact)&&!isBdMobile(contact)){st.textContent=t("phoneBad");toast(t("phoneBad"),true);return}
  if(!rateOk("fb")){st.textContent=t("tooMany");toast(t("tooMany"),true);return}
+ if(await ipBanned()){st.textContent=t("banBlocked");toast(t("banBlocked"),true);return}
  $("fbSubmit").disabled=true;
  try{await addDoc(collection(db,"complaints"),{type:"feedback",category:val("fbCat"),name:val("fbName"),phone:contact,message:val("fbMsg"),page:location.hash||"#/home",resolved:false,createdAt:serverTimestamp()});
  sheetBackup("Complaints",[val("fbName"),contact,"["+val("fbCat")+"] "+val("fbMsg")]);
@@ -2009,6 +2115,7 @@ async function sendEmailOtp(){
  if(isDisposableEmail(email)){loginMsg(t("tempEmail"));toast(t("tempEmail"),true);$("loginEmail").focus();return}
  if(($("hp-otp")&&$("hp-otp").value)||isObviousBot()){loginMsg(t("waitTry"));toast(t("waitTry"),true);return}
  if(!rateOk("otp")){loginMsg(t("tooMany"));toast(t("tooMany"),true);return}
+ if(await isBanned("email",email)||await ipBanned()){loginMsg(t("banBlocked"));toast(t("banBlocked"),true);return}
  const btn=$("sendOtpBtn");btn.disabled=true;btn.textContent=t("sendingOtp");loginMsg("");
  try{
   const code=String(100000+(crypto.getRandomValues(new Uint32Array(1))[0]%900000));
@@ -2065,9 +2172,14 @@ $("changeEmailBtn").onclick=()=>{otpEmail="";clearInterval(otpResendTimer);otpSt
 $("loginEmail").addEventListener("keydown",e=>{if(e.key==="Enter"){$("sendOtpBtn").click()}});
 $("otpCode").addEventListener("keydown",e=>{if(e.key==="Enter")verifyEmailOtp()});
 $("otpCode").addEventListener("input",e=>{e.target.value=enDigits(e.target.value).replace(/\D/g,"").slice(0,6)});
-const doLogout=async()=>{$("mobileNav").classList.remove("open");try{localStorage.removeItem(MEMBER_EMAIL_KEY)}catch(e){}const ab=$("adminBody");if(ab)ab.innerHTML="";adminCurrentTab="donors";otpEmail="";clearInterval(otpResendTimer);try{await signOut(auth)}catch(e){toast(t("loginFail"),true)}};
+const doLogout=async()=>{$("mobileNav").classList.remove("open");try{localStorage.removeItem(MEMBER_EMAIL_KEY)}catch(e){}const ab=$("adminBody");if(ab)ab.innerHTML="";stopCounterListeners();adminCurrentTab="donors";otpEmail="";clearInterval(otpResendTimer);try{await signOut(auth)}catch(e){toast(t("loginFail"),true)}};
 $("logoutBtn").onclick=doLogout;$("headLogoutBtn").onclick=doLogout;$("mobileLogoutBtn").onclick=doLogout;
 onAuthStateChanged(auth,async u=>{
+ if(u&&!u.isAnonymous&&u.email&&(u.email||"").toLowerCase()!==ADMIN&&await isBanned("email",(u.email||"").toLowerCase())){
+  /* banned staff check: mods are exempt so a ban can never lock out the team */
+  let staff=false;try{staff=(await getDoc(doc(db,"mods",(u.email||"").toLowerCase()))).exists()}catch(e){}
+  if(!staff){justLoggedIn=false;currentUser=null;role=null;isSuper=false;try{await signOut(auth)}catch(e){}loginMsg(t("banBlocked"));toast(t("banBlocked"),true);renderAuthUI(null);route();return}
+ }
  if(u&&u.email&&isDisposableEmail(u.email)){justLoggedIn=false;currentUser=null;role=null;isSuper=false;try{await signOut(auth)}catch(e){}loginMsg(t("tempEmail"));toast(t("tempEmail"),true);renderAuthUI(null);route();return}
  currentUser=u;role=null;isSuper=false;
  if(u&&!u.isAnonymous&&u.emailVerified){ /* admin/mod: Google verified email */
@@ -2083,14 +2195,14 @@ onAuthStateChanged(auth,async u=>{
  const wf=$("whoFoot");wf.style.display=u?"inline":"none";wf.textContent=u?(u.email||(u.isAnonymous?storedMemberEmail():"")||num(u.phoneNumber||"")):"";
  if(u&&u.phoneNumber&&$("dashPhone")&&!$("dashPhone").value)$("dashPhone").value=u.phoneNumber.replace(/^\+880/,"0");
  document.querySelectorAll(".adminNav").forEach(a=>a.style.display=role?"":"none");
- if(role)buildAdminTabs();
+ if(role){startCounterListeners();buildAdminTabs()}else stopCounterListeners();
  if(justLoggedIn&&u){justLoggedIn=false;logLoginToSheet(u.email||storedMemberEmail(),u.isAnonymous?"email-otp":"google");if(role){toast(t("welcomeBack"));location.hash="#/admin"}else{location.hash="#/member"}}
  route();
 });
 function buildAdminTabs(){
  $("who").textContent=(currentUser.email||storedMemberEmail())+" ("+(isSuper?t("superAdmin"):role==="admin"?t("adminRole"):t("moderator"))+")";
  const tabs=[["donors","tabDonors"],["reqs","tabReqs"],["bloodbanks","tabBloodBanks"],["team","tabTeam"],["report","tabReport"],["events","tabEvents"],["complaints","tabComplaints"],["ratings","tabRatings"]];
- if(role==="admin"){tabs.splice(5,0,["set","tabSet"]);tabs.splice(6,0,["mods","tabMods"])}
+ if(role==="admin"){tabs.splice(5,0,["set","tabSet"]);tabs.splice(6,0,["mods","tabMods"]);tabs.splice(7,0,["bans","tabBans"])}
  $("adminTabs").innerHTML=tabs.map(x=>`<button type="button" data-tab="${x[0]}" class="${x[0]===adminCurrentTab?"on":""}">${t(x[1])}</button>`).join("");
  $("adminTabs").querySelectorAll("button").forEach(b=>b.onclick=()=>{adminCurrentTab=b.dataset.tab;
   $("adminTabs").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));adminTab(adminCurrentTab)});
@@ -2194,7 +2306,7 @@ function wireManualDonor(){
  };
 }
 async function adminTab(k){
- if(!role)return;if((k==="set"||k==="mods")&&role!=="admin"){k="donors";adminCurrentTab="donors"}
+ if(!role)return;if((k==="set"||k==="mods"||k==="bans")&&role!=="admin"){k="donors";adminCurrentTab="donors"}
  body(`<div class="skel"></div>`);
  try{
  if(k==="donors"){
@@ -2310,6 +2422,28 @@ async function adminTab(k){
    +sn.docs.map(d=>`<div class="card" style="margin-top:12px">${esc(d.id)} <span class="badge ${d.data().role==="admin"?"red":""}">${d.data().role==="admin"?t("adminRole"):t("moderator")}</span> <button type="button" class="btn ghost sm" data-moddel="${esc(d.id)}" style="float:right">${t("modRemove")}</button></div>`).join(""));
   $("modAdd").onclick=async()=>{const e=val("me").toLowerCase();if(e&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e)){toast(t("loginFail"),true);return}if(e&&isDisposableEmail(e)){toast(t("tempEmail"),true);return}if(e){await setDoc(doc(db,"mods",e),{role:val("mr2")==="admin"?"admin":"mod",at:Date.now()});adminTab("mods")}};
   $("adminBody").querySelectorAll("[data-moddel]").forEach(b=>b.onclick=async()=>{await deleteDoc(doc(db,"mods",b.dataset.moddel));adminTab("mods")});
+ }
+ if(k==="bans"){
+  const sn=await getDocs(collection(db,"bans"));
+  const typeLbl=x=>x==="email"?t("banEmail"):x==="phone"?t("banPhone"):t("banIp");
+  body(`<div class="card"><h3>${t("banTitle")}</h3><p class="muted small">${t("banSub")}</p>
+   <div class="row"><div class="field"><label>${t("banType")}</label><select id="banType"><option value="email">${t("banEmail")}</option><option value="phone">${t("banPhone")}</option><option value="ip">${t("banIp")}</option></select></div>
+   <div class="field"><label>${t("banValue")}</label><input id="banValue" placeholder="example@gmail.com / 01XXXXXXXXX / 1.2.3.4"></div>
+   <div class="field"><label>${t("banReason")}</label><input id="banReason" maxlength="200"></div>
+   <button type="button" class="btn sm" id="banAdd">${t("banAdd")}</button></div>
+   <p class="muted small">${t("banNote")}</p></div>`
+   +(sn.docs.length?sn.docs.map(d=>{const b=d.data();return `<div class="card" style="margin-top:12px">🚫 <b>${esc(b.value||d.id)}</b> <span class="badge red">${esc(typeLbl(b.type))}</span>${b.reason?` <span class="muted">${esc(b.reason)}</span>`:""}${b.at?` <span class="muted small">${esc(new Date(b.at).toLocaleString())}</span>`:""} <button type="button" class="btn ghost sm" data-bandel="${esc(d.id)}" style="float:right">${t("banRemove")}</button></div>`}).join("")
+    :`<div class="empty" style="margin-top:12px">${t("banNone")}</div>`));
+  $("banAdd").onclick=async()=>{
+   const type=val("banType");let value=val("banValue").toLowerCase();
+   if(type==="phone")value=normPhone(value);
+   const ok=type==="email"?/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)
+    :type==="phone"?isBdMobile(value)
+    :/^[0-9a-f.:]{3,64}$/i.test(value);
+   if(!ok||value===ADMIN){toast(t("banBad"),true);return}
+   await setDoc(doc(db,"bans",banDocId(type,value)),{type,value,reason:val("banReason").slice(0,200),at:Date.now(),by:(currentUser&&currentUser.email)||""});
+   toast(t("banAdded"));adminTab("bans")};
+  $("adminBody").querySelectorAll("[data-bandel]").forEach(b=>b.onclick=async()=>{if(confirm(t("confirmDelete"))){await deleteDoc(doc(db,"bans",b.dataset.bandel));toast(t("banRemoved"));adminTab("bans")}});
  }
  if(k==="report")renderReport();
  if(k==="events"){

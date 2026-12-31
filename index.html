@@ -9,7 +9,7 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <!-- CSP also in _headers for Netlify; meta copy protects GitHub Pages hosting.
      'unsafe-inline' is unavoidable in this single-file app; keep allowlist tight. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://apis.google.com https://www.gstatic.com https://cdn.jsdelivr.net https://www.google.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' blob:; manifest-src 'self'; connect-src 'self' https://api.ipify.org https://script.google.com https://script.googleusercontent.com https://www.google.com https://www.gstatic.com https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebasedatabase.app wss://*.firebasedatabase.app https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; frame-src https://www.google.com https://accounts.google.com https://ctg-blood-foundation.firebaseapp.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://apis.google.com https://www.gstatic.com https://www.google.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' blob:; manifest-src 'self'; connect-src 'self' https://api.ipify.org https://script.google.com https://script.googleusercontent.com https://www.google.com https://www.gstatic.com https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebasedatabase.app wss://*.firebasedatabase.app https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; frame-src https://www.google.com https://accounts.google.com https://ctg-blood-foundation.firebaseapp.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta property="og:title" content="চট্টগ্রাম ব্লাড ফাউন্ডেশন (CBF)">
 <meta property="og:image" content="logo.jpg">
 <meta property="og:description" content="রক্তদাতা খুঁজুন, জরুরি রক্তের আবেদন করুন, রক্তদাতা হিসেবে নিবন্ধন করুন।">
@@ -323,12 +323,6 @@ summary{cursor:pointer;font-weight:700;font-size:1.04rem}
 details p{margin:10px 0 2px;color:var(--muted)}
 canvas.chart{width:100%;max-width:700px;background:var(--glass);border:1px solid var(--glassBorder);border-radius:20px;
 box-shadow:var(--specular),var(--shadow);backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur)}
-.idcard{width:min(440px,100%);color:#fff;border-radius:28px;corner-shape:squircle;padding:24px;
-background:linear-gradient(135deg,rgba(120,10,32,.76),rgba(190,22,48,.68) 60%,rgba(90,8,28,.72) 135%);
-border:1px solid rgba(255,255,255,.42);
-box-shadow:inset 0 1px 0 rgba(255,255,255,.55),var(--shadowLg);
-backdrop-filter:blur(20px) saturate(185%);-webkit-backdrop-filter:blur(20px) saturate(185%)}
-.idcard .qr{background:rgba(255,255,255,.94);border-radius:16px;padding:6px;width:108px;height:108px;flex:0 0 auto;box-shadow:inset 0 1px 0 #fff,0 8px 20px rgba(0,0,0,.25)}
 
 /* ---------- Floating glass footer ---------- */
 footer{margin:8px 12px 14px;border-radius:34px;corner-shape:squircle;color:rgba(215,229,255,.94);
@@ -711,7 +705,6 @@ padding:9px 6px;border-radius:12px;cursor:pointer;text-decoration:none}
 border-radius:16px;padding:13px 15px;margin-top:14px;cursor:pointer}
 .evAnnounceField input{width:20px;height:20px;flex:0 0 20px;margin-top:2px;accent-color:#d81f36}
 </style>
-<script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js" defer></script>
 </head>
 <body class="maintenance">
 <header><div class="bar">
@@ -1050,34 +1043,19 @@ border-radius:16px;padding:13px 15px;margin-top:14px;cursor:pointer}
 <section class="page" id="page-member"><div class="wrap">
 <div class="pageHead"><span class="kicker" data-i18n="navMember">সদস্য</span>
 <h2 data-i18n="memberH">সদস্য সেবা ও স্মার্ট টুলস</h2>
-<p class="sub" data-i18n="memberSub">গ্রুপ ম্যাচিং, বিশ্রাম হিসাব, নিজের রেকর্ড ও আইডি কার্ড</p></div>
+<p class="sub" data-i18n="memberSub">গ্রুপ ম্যাচিং ও নিজের রেকর্ড</p></div>
 <p id="memberEmailLine" class="muted" hidden></p>
 <div class="grid">
 <div class="card hover"><h3>🧬 <span data-i18n="matchT">রক্তের গ্রুপ ম্যাচিং</span></h3>
 <div class="row"><div class="field"><label for="cg" data-i18n="fGroup">রক্তের গ্রুপ</label><select id="cg"></select></div>
 <div class="field"><label for="cmo" data-i18n="condition">শর্ত</label><select id="cmo"><option value="g" data-i18n="canGive">রক্ত দিতে পারবে</option><option value="r" data-i18n="canTake">রক্ত নিতে পারবে</option></select></div></div>
 <p id="matchResult" style="font-weight:700;margin-top:16px"></p></div>
-<div class="card hover"><h3>⏳ <span data-i18n="restT">বিশ্রাম হিসাব</span></h3>
-<label for="restDate" data-i18n="fLast">শেষ রক্তদানের তারিখ</label><input id="restDate" type="date">
-<p id="restResult" class="muted" data-i18n="restHint">তারিখ দিলে পরবর্তী রক্তদানের উপযোগী তারিখ (১২০ দিন পর) দেখাবে।</p></div>
 <div class="card hover"><h3>👤 <span data-i18n="dashT">সদস্য ড্যাশবোর্ড</span></h3>
 <label for="dashPhone" data-i18n="dashPhone">নিবন্ধিত ফোন নম্বর</label><input id="dashPhone" type="tel" placeholder="01XXXXXXXXX">
 <p style="margin-top:14px"><button class="btn navy sm" id="dashBtn" type="button" data-i18n="dashBtn">আমার রেকর্ড দেখুন</button></p>
 <div id="dashResult" class="muted small" data-i18n="dashHint">নিজের ফোন নম্বর দিয়েই শুধু খুঁজুন। অন্যের নম্বর দিয়ে খোঁজা উচিত নয় — গোপনীয়তার প্রতি সম্মান রাখুন।</div></div>
 </div>
 
-<div class="card" style="margin-top:22px">
-<h3>🪪 <span data-i18n="idCardT">সদস্য আইডি কার্ড</span></h3>
-<div class="row">
-<div class="field"><label for="idName" data-i18n="fName">পূর্ণ নাম</label><input id="idName"></div>
-<div class="field"><label for="idRole" data-i18n="idRole">পদবি / পরিচয়</label><input id="idRole" data-i18n-ph="phRole" placeholder="যেমন: সদস্য"></div>
-<div class="field"><label for="idGroup" data-i18n="fGroup">রক্তের গ্রুপ</label><select id="idGroup"></select></div>
-<div class="field"><label for="idCode" data-i18n="idCode">সদস্য নম্বর</label><input id="idCode" placeholder="CBF-0001"></div>
-</div>
-<p class="row" style="margin-top:16px"><button class="btn sm" id="idMake" type="button" data-i18n="idMake">কার্ড তৈরি করুন</button>
-<button class="btn ghost sm" id="idPrint" type="button" data-i18n="print">প্রিন্ট করুন</button></p>
-<div id="idPreview" style="margin-top:14px"></div>
-</div>
 </div></section>
 
 <!-- ============ ADMIN ============ -->
@@ -1407,13 +1385,11 @@ faq4q:"জরুরি রক্ত লাগলে কী করবো?",faq4a:
 complaintT:"প্রশ্ন / মতামত / অভিযোগ পাঠান",yourName:"আপনার নাম",message:"বার্তা",phMessage:"আপনার প্রশ্ন, মতামত বা অভিযোগ লিখুন",send:"পাঠান",
 msgNeed:"বার্তা লিখুন।",msgDone:"✅ বার্তা পাঠানো হয়েছে। ধন্যবাদ।",msgFail:"পাঠানো হয়নি, আবার চেষ্টা করুন।",
 fbLink:"মতামত / সমস্যা জানান",fbSub:"ওয়েবসাইটে কোনো সমস্যা বা বাগ দেখলে, অথবা কোনো পরামর্শ থাকলে এখানে জানান — সরাসরি CBF টিমের কাছে যাবে।",fbCat:"ধরন",fbCatBug:"ওয়েবসাইট সমস্যা / বাগ",fbCatSug:"পরামর্শ",fbCatOther:"অন্যান্য",fbContact:"ফোন / ইমেইল",fbOptional:"(ঐচ্ছিক)",fbPh:"সমস্যাটা কোথায়, কী হচ্ছে — বিস্তারিত লিখুন",fbCardSub:"ওয়েবসাইটের সমস্যা, বাগ বা পরামর্শ জানান",fbDone:"✅ ধন্যবাদ! আপনার মতামত CBF টিমের কাছে পৌঁছেছে।",fbBadgeFeedback:"মতামত/সমস্যা",
-memberH:"সদস্য সেবা ও স্মার্ট টুলস",memberSub:"গ্রুপ ম্যাচিং, বিশ্রাম হিসাব, নিজের রেকর্ড ও আইডি কার্ড",
+memberH:"সদস্য সেবা ও স্মার্ট টুলস",memberSub:"গ্রুপ ম্যাচিং ও নিজের রেকর্ড",
 matchT:"রক্তের গ্রুপ ম্যাচিং",condition:"শর্ত",canGive:"রক্ত দিতে পারবে",canTake:"রক্ত নিতে পারবে",matchGive:"{g} রক্ত দিতে পারবে: {list}",matchTake:"{g} রক্ত নিতে পারবে: {list}",
-restT:"বিশ্রাম হিসাব",restHint:"তারিখ দিলে পরবর্তী রক্তদানের উপযোগী তারিখ (১২০ দিন পর) দেখাবে।",restReady:"✅ আপনি এখন রক্ত দিতে পারবেন। উপযোগী তারিখ ছিল {date}।",restWait:"পরবর্তী রক্তদানের উপযোগী তারিখ: {date} (আরও {n} দিন বিশ্রামে থাকুন)।",
 dashT:"সদস্য ড্যাশবোর্ড",dashPhone:"নিবন্ধিত ফোন নম্বর",dashBtn:"আমার রেকর্ড দেখুন",dashHint:"নিজের ফোন নম্বর দিয়েই শুধু খুঁজুন। অন্যের নম্বর দিয়ে খোঁজা উচিত নয় — গোপনীয়তার প্রতি সম্মান রাখুন।",
 dashNeed:"ফোন নম্বর দিন।",dashSearching:"খোঁজা হচ্ছে…",dashNone:"এই নম্বরে কোনো প্রকাশ্য দাতা রেকর্ড পাওয়া যায়নি। নম্বর গোপন রাখা থাকলে বা যাচাই বাকি থাকলে রেকর্ড এখানে দেখাবে না — সংগঠনের সঙ্গে যোগাযোগ করুন।",
 dashStatus:"অবস্থা",dashReady:"🟢 রক্ত দিতে প্রস্তুত",dashResting:"🟡 বিশ্রামে আছেন",dashTotal:"মোট রেকর্ডকৃত রক্তদান",dashFail:"রেকর্ড আনা যায়নি। পরে আবার চেষ্টা করুন।",groupLbl:"গ্রুপ",
-idCardT:"সদস্য আইডি কার্ড",idRole:"পদবি / পরিচয়",phRole:"যেমন: সদস্য",idCode:"সদস্য নম্বর",idMake:"কার্ড তৈরি করুন",print:"প্রিন্ট করুন",idDefaultName:"সদস্যের নাম",idDefaultRole:"সদস্য",
 adminH:"অ্যাডমিন প্যানেল",memberLogin:"সদস্য লগইন",adminRole:"অ্যাডমিন",modRoleLbl:"ভূমিকা",welcomeBack:"স্বাগতম",logout:"লগআউট",footServices:"সেবা",footOrg:"সংগঠন",
 superAdmin:"সুপার অ্যাডমিন",moderator:"মডারেটর",loginFail:"লগইন হয়নি",loading:"লোড হচ্ছে…",loadFail:"তথ্য আনা যায়নি। ইন্টারনেট বা ডেটাবেসের অনুমতি (Rules) যাচাই করুন।",
 tabDonors:"দাতা যাচাই",tabReqs:"আবেদন",tabTeam:"কমিটি",tabSet:"সেটিংস",tabMods:"মডারেটর",tabReport:"রিপোর্ট",tabEvents:"ইভেন্ট ও নোটিশ",tabComplaints:"প্রশ্ন/অভিযোগ",
@@ -1472,13 +1448,11 @@ faq4q:"What should I do if I urgently need blood?",faq4a:"Post a request in the 
 complaintT:"Send a Question / Feedback / Complaint",yourName:"Your Name",message:"Message",phMessage:"Write your question, feedback or complaint",send:"Send",
 msgNeed:"Please write a message.",msgDone:"✅ Message sent. Thank you.",msgFail:"Sending failed, please try again.",
 fbLink:"Feedback / Report a Problem",fbSub:"If you find a problem or bug on the website, or have a suggestion, tell us here — it goes straight to the CBF team.",fbCat:"Type",fbCatBug:"Website problem / Bug",fbCatSug:"Suggestion",fbCatOther:"Other",fbContact:"Phone / Email",fbOptional:"(optional)",fbPh:"Where is the problem, what happens — describe in detail",fbCardSub:"Report a website problem, bug or suggestion",fbDone:"✅ Thank you! Your feedback has reached the CBF team.",fbBadgeFeedback:"Feedback/Problem",
-memberH:"Member Services & Smart Tools",memberSub:"Group matching, rest calculator, your record and ID card",
+memberH:"Member Services & Smart Tools",memberSub:"Group matching and your record",
 matchT:"Blood Group Matching",condition:"Condition",canGive:"Can donate to",canTake:"Can receive from",matchGive:"{g} can donate to: {list}",matchTake:"{g} can receive from: {list}",
-restT:"Rest Calculator",restHint:"Enter a date to see the next eligible donation date (after 120 days).",restReady:"✅ You can donate now. You became eligible on {date}.",restWait:"Next eligible donation date: {date} ({n} more day(s) of rest).",
 dashT:"Member Dashboard",dashPhone:"Registered Phone Number",dashBtn:"View My Record",dashHint:"Search only with your own phone number. Please respect privacy — do not search with someone else's number.",
 dashNeed:"Please enter a phone number.",dashSearching:"Searching…",dashNone:"No public donor record found for this number. If your number is hidden or verification is pending, it will not show here — please contact the organisation.",
 dashStatus:"Status",dashReady:"🟢 Ready to donate",dashResting:"🟡 Resting",dashTotal:"Total recorded donations",dashFail:"Could not load the record. Please try again later.",groupLbl:"Group",
-idCardT:"Member ID Card",idRole:"Role / Title",phRole:"e.g. Member",idCode:"Member Number",idMake:"Create Card",print:"Print",idDefaultName:"Member Name",idDefaultRole:"Member",
 adminH:"Admin Panel",memberLogin:"Member Login",adminRole:"Admin",modRoleLbl:"Role",welcomeBack:"Welcome",logout:"Logout",footServices:"Services",footOrg:"Organisation",
 superAdmin:"Super Admin",moderator:"Moderator",loginFail:"Login failed",loading:"Loading…",loadFail:"Could not load data. Please check your internet or database rules.",
 tabDonors:"Donor Verification",tabReqs:"Requests",tabTeam:"Committee",tabSet:"Settings",tabMods:"Moderators",tabReport:"Reports",tabEvents:"Events & Notice",tabComplaints:"Questions/Complaints",
@@ -1499,8 +1473,8 @@ csvDate:"Date",csvGroup:"Blood Group",csvArea:"Area/Hospital",csvDonor:"Donor Na
 certTitle:"Blood Donation Certificate of Appreciation",certLine:"With heartfelt gratitude for voluntarily donating blood in the service of humanity",certGroup:"Blood Group",certDate:"Donation Date",certCode:"Verification Code",certDefault:"Blood Donor"}
 };
 
-Object.assign(T.bn,{allUpazilas:"সব উপজেলা",fVillageOpt:"গ্রাম / এলাকা (ঐচ্ছিক)",fVillage:"গ্রাম / এলাকা",phVillage:"গ্রাম বা এলাকার নাম",fAvail:"প্রস্তুতি",availAll:"সবাই",availReady:"শুধু প্রস্তুত (১২০ দিন পার)",availResting:"শুধু বিশ্রামে",compatLbl:"মিলিয়ে যাওয়া গ্রুপও দেখান (যারা এই গ্রুপকে রক্ত দিতে পারবেন)",clearFilters:"ফিল্টার মুছুন",personalInfo:"ব্যক্তিগত তথ্য",presentAddr:"বর্তমান ঠিকানা",permanentAddr:"স্থায়ী ঠিকানা",sameAddr:"স্থায়ী ঠিকানা বর্তমান ঠিকানার মতোই",fFullLine:"পূর্ণ ঠিকানা (বাসা/হোল্ডিং, রোড, পোস্ট অফিসসহ)",fDob:"জন্মতারিখ",fOccupation:"পেশা (ঐচ্ছিক)",emergencyInfo:"জরুরি যোগাযোগ (ঐচ্ছিক)",emName:"জরুরি যোগাযোগের নাম",emPhone:"জরুরি যোগাযোগের ফোন",share:"শেয়ার করুন",copyLink:"লিংক কপি",copied:"কপি হয়েছে",waShare:"WhatsApp-এ শেয়ার",lastDonationLbl:"শেষ রক্তদান",neverDonated:"আগে রক্ত দেননি / তারিখ দেওয়া নেই",regNeedAll:"নাম, ফোন, NID এবং বর্তমান ও স্থায়ী ঠিকানার বাধ্যতামূলক ঘরগুলো পূরণ করুন (গ্রাম/এলাকা ঐচ্ছিক)।",phoneBad:"সঠিক বাংলাদেশি মোবাইল নম্বর দিন (013–019 দিয়ে শুরু, ১১ সংখ্যা)। ভার্চুয়াল/টেম্প নম্বর চলবে না।",dobLbl:"জন্মতারিখ",occupationLbl:"পেশা",emergencyLbl:"জরুরি যোগাযোগ",urgentShareText:"জরুরি রক্ত প্রয়োজন: {group}, {bags} ব্যাগ, {hospital}। যোগাযোগ: {contact} — CBF",donorShareText:"রক্তদাতা: {name} ({group}), {area} — CBF-এর মাধ্যমে যোগাযোগ করুন"});
-Object.assign(T.en,{allUpazilas:"All Upazilas",fVillageOpt:"Village / Area (optional)",fVillage:"Village / Area",phVillage:"Village or area name",fAvail:"Availability",availAll:"Everyone",availReady:"Only ready (120 days passed)",availResting:"Only resting",compatLbl:"Also show compatible groups (who can donate to this group)",clearFilters:"Clear filters",personalInfo:"Personal Information",presentAddr:"Present Address",permanentAddr:"Permanent Address",sameAddr:"Permanent address is the same as present address",fFullLine:"Full address (house/holding, road, post office)",fDob:"Date of Birth",fOccupation:"Occupation (optional)",emergencyInfo:"Emergency Contact (optional)",emName:"Emergency contact name",emPhone:"Emergency contact phone",share:"Share",copyLink:"Copy link",copied:"Copied",waShare:"Share on WhatsApp",lastDonationLbl:"Last donation",neverDonated:"No previous donation / date not given",regNeedAll:"Please fill name, phone, NID and the required fields of both present and permanent address (village/area is optional).",phoneBad:"Please enter a valid Bangladeshi mobile number (starting 013-019, 11 digits). Virtual/temp numbers are not allowed.",dobLbl:"Date of birth",occupationLbl:"Occupation",emergencyLbl:"Emergency contact",urgentShareText:"Urgent blood needed: {group}, {bags} bag(s), {hospital}. Contact: {contact} — CBF",donorShareText:"Blood donor: {name} ({group}), {area} — contact via CBF"});
+Object.assign(T.bn,{allUpazilas:"সব উপজেলা",fVillageOpt:"গ্রাম / এলাকা (ঐচ্ছিক)",fVillage:"গ্রাম / এলাকা",phVillage:"গ্রাম বা এলাকার নাম",fAvail:"প্রস্তুতি",availAll:"সবাই",availReady:"শুধু প্রস্তুত (১২০ দিন পার)",availResting:"শুধু বিশ্রামে",compatLbl:"মিলিয়ে যাওয়া গ্রুপও দেখান (যারা এই গ্রুপকে রক্ত দিতে পারবেন)",clearFilters:"ফিল্টার মুছুন",personalInfo:"ব্যক্তিগত তথ্য",presentAddr:"বর্তমান ঠিকানা",permanentAddr:"স্থায়ী ঠিকানা",sameAddr:"স্থায়ী ঠিকানা বর্তমান ঠিকানার মতোই",fFullLine:"পূর্ণ ঠিকানা (বাসা/হোল্ডিং, রোড, পোস্ট অফিসসহ)",fDob:"জন্মতারিখ",fOccupation:"পেশা (ঐচ্ছিক)",emergencyInfo:"জরুরি যোগাযোগ (ঐচ্ছিক)",emName:"জরুরি যোগাযোগের নাম",emPhone:"জরুরি যোগাযোগের ফোন",share:"শেয়ার করুন",copyLink:"লিংক কপি",copied:"কপি হয়েছে",waShare:"WhatsApp-এ শেয়ার",lastDonationLbl:"শেষ রক্তদান",profRest:"বিশ্রামের অবস্থা",nextEligible:"পরবর্তী রক্তদানের উপযোগী তারিখ",neverDonated:"আগে রক্ত দেননি / তারিখ দেওয়া নেই",regNeedAll:"নাম, ফোন, NID এবং বর্তমান ও স্থায়ী ঠিকানার বাধ্যতামূলক ঘরগুলো পূরণ করুন (গ্রাম/এলাকা ঐচ্ছিক)।",phoneBad:"সঠিক বাংলাদেশি মোবাইল নম্বর দিন (013–019 দিয়ে শুরু, ১১ সংখ্যা)। ভার্চুয়াল/টেম্প নম্বর চলবে না।",dobLbl:"জন্মতারিখ",occupationLbl:"পেশা",emergencyLbl:"জরুরি যোগাযোগ",urgentShareText:"জরুরি রক্ত প্রয়োজন: {group}, {bags} ব্যাগ, {hospital}। যোগাযোগ: {contact} — CBF",donorShareText:"রক্তদাতা: {name} ({group}), {area} — CBF-এর মাধ্যমে যোগাযোগ করুন"});
+Object.assign(T.en,{allUpazilas:"All Upazilas",fVillageOpt:"Village / Area (optional)",fVillage:"Village / Area",phVillage:"Village or area name",fAvail:"Availability",availAll:"Everyone",availReady:"Only ready (120 days passed)",availResting:"Only resting",compatLbl:"Also show compatible groups (who can donate to this group)",clearFilters:"Clear filters",personalInfo:"Personal Information",presentAddr:"Present Address",permanentAddr:"Permanent Address",sameAddr:"Permanent address is the same as present address",fFullLine:"Full address (house/holding, road, post office)",fDob:"Date of Birth",fOccupation:"Occupation (optional)",emergencyInfo:"Emergency Contact (optional)",emName:"Emergency contact name",emPhone:"Emergency contact phone",share:"Share",copyLink:"Copy link",copied:"Copied",waShare:"Share on WhatsApp",lastDonationLbl:"Last donation",profRest:"Rest status",nextEligible:"Next eligible donation date",neverDonated:"No previous donation / date not given",regNeedAll:"Please fill name, phone, NID and the required fields of both present and permanent address (village/area is optional).",phoneBad:"Please enter a valid Bangladeshi mobile number (starting 013-019, 11 digits). Virtual/temp numbers are not allowed.",dobLbl:"Date of birth",occupationLbl:"Occupation",emergencyLbl:"Emergency contact",urgentShareText:"Urgent blood needed: {group}, {bags} bag(s), {hospital}. Contact: {contact} — CBF",donorShareText:"Blood donor: {name} ({group}), {area} — contact via CBF"});
 Object.assign(T.bn,{mdTitle:"ম্যানুয়ালি দাতা যোগ করুন",mdSub:"আবেদন ছাড়াই সরাসরি দাতা যোগ করে যাচাইকৃত ব্যাজ দিয়ে দিন।",mdDistrict:"জেলা",mdUpazila:"উপজেলা / থানা",mdArea:"গ্রাম / এলাকা",mdVerified:"যাচাইকৃত (verified) হিসেবে যোগ করুন",mdAdd:"দাতা যোগ করুন",mdNeed:"নাম ও সঠিক ফোন নম্বর দিন।",mdDone:"✅ দাতা যোগ হয়েছে।",mdFail:"যোগ করা যায়নি, আবার চেষ্টা করুন।",csvTitle:"CSV থেকে দাতা ইমপোর্ট",csvSub:"কলাম: name, phone, group, gender, district, upazila, area, badge (red/blue/committee/none)। সবাই যাচাইকৃত হিসেবে যোগ হবে।",csvSample:"নমুনা CSV ডাউনলোড",csvImport:"ইমপোর্ট করুন",csvPreview:"{n} জন দাতা পাওয়া গেছে ({ok} জন ঠিক, {bad} জন ভুল)।",csvNoFile:"আগে CSV ফাইল বেছে নিন।",csvDone:"✅ ইমপোর্ট শেষ: {ok} জন সফল, {bad} জন ব্যর্থ।",csvWorking:"ইমপোর্ট হচ্ছে… {n}/{total}",pendingTitle:"যাচাইয়ের অপেক্ষায় আবেদন"});
 Object.assign(T.en,{mdTitle:"Add Donor Manually",mdSub:"Add a donor directly without an application and give a verified badge.",mdDistrict:"District",mdUpazila:"Upazila / Thana",mdArea:"Village / Area",mdVerified:"Add as verified",mdAdd:"Add Donor",mdNeed:"Please enter a name and valid phone number.",mdDone:"✅ Donor added.",mdFail:"Could not add, please try again.",csvTitle:"Import Donors from CSV",csvSub:"Columns: name, phone, group, gender, district, upazila, area, badge (red/blue/committee/none). Everyone is imported as verified.",csvSample:"Download Sample CSV",csvImport:"Import",csvPreview:"{n} donor(s) found ({ok} valid, {bad} invalid).",csvNoFile:"Please choose a CSV file first.",csvDone:"✅ Import finished: {ok} succeeded, {bad} failed.",csvWorking:"Importing… {n}/{total}",pendingTitle:"Applications Awaiting Verification"});
 Object.assign(T.bn,{approvedId:"অনুমোদিত হয়েছে — ভলান্টিয়ার আইডি: {id}",vidBackfill:"🪪 পুরনো অনুমোদিত সদস্যদের অটো আইডি দিন",vidBackfillDone:"{n} জন সদস্যের ভলান্টিয়ার আইডি তৈরি হয়েছে।",vidBackfillNone:"সব অনুমোদিত সদস্যের আইডি আগেই আছে।",mVolId:"ভলান্টিয়ার আইডি (প্রাইভেট — শুধু অ্যাডমিন/মডারেটর দেখবেন)",volIdLbl:"ভলান্টিয়ার আইডি"});
@@ -1628,12 +1602,12 @@ function fillUpazilas(){const el=$("su");if(!el)return;const keep=el.value,dist=
  el.innerHTML=`<option value="">${esc(t("allUpazilas"))}</option>`+list.map(x=>`<option value="${esc(x)}">${esc(x)}</option>`).join("");
  if(keep&&list.includes(keep))el.value=keep}
 function buildDropdowns(){
- const keep={};["sg","sv","sd","ug","rg","pv","pd","qv","qd","cg","idGroup"].forEach(id=>keep[id]=$(id).value);
- ["sg","ug","rg","cg","idGroup"].forEach(id=>fill(id,GROUPS,id==="sg"));
+ const keep={};["sg","sv","sd","ug","rg","pv","pd","qv","qd","cg"].forEach(id=>keep[id]=$(id).value);
+ ["sg","ug","rg","cg"].forEach(id=>fill(id,GROUPS,id==="sg"));
  ["sv","pv","qv"].forEach(id=>fill(id,Object.keys(DIVISIONS),id==="sv"));
  ["sv","pv","qv"].forEach(id=>{if(keep[id])$(id).value=keep[id]});
  fillDistricts("sv","sd",true);fillDistricts("pv","pd",false);fillDistricts("qv","qd",false);
- ["sg","sd","ug","rg","pd","qd","cg","idGroup"].forEach(id=>{if(keep[id])$(id).value=keep[id]});
+ ["sg","sd","ug","rg","pd","qd","cg"].forEach(id=>{if(keep[id])$(id).value=keep[id]});
  fillUpazilas();
 }
 $("sv").onchange=()=>{fillDistricts("sv","sd",true);fillUpazilas();renderDonors()};
@@ -1650,7 +1624,7 @@ function applyLang(){
  document.querySelectorAll("[data-i18n-title]").forEach(el=>el.title=t(el.dataset.i18nTitle));
  document.querySelectorAll("[data-i18n-ph]").forEach(el=>el.placeholder=t(el.dataset.i18nPh));
  $("langBtn").textContent=lang==="bn"?"EN":"বাংলা";$("yearNow").textContent=num(new Date().getFullYear());
- buildDropdowns();renderSettings();renderStats(false);renderDonors();renderRequests();renderTeam();renderProfile();renderEvents();renderBloodBanks();match();restCalc();
+ buildDropdowns();renderSettings();renderStats(false);renderDonors();renderRequests();renderTeam();renderProfile();renderEvents();renderBloodBanks();match();
  if(role){startCounterListeners();buildAdminTabs()}
  try{renderAuthUI(currentUser)}catch(e){}
  route();
@@ -2021,6 +1995,8 @@ function renderProfile(){
   row("volIdLbl",d.volunteerId?`<b>🪪 ${esc(num(d.volunteerId))}</b>`:"");
   row("profBlood",esc(d.group||""));row("profArea",esc(area));
   row("lastDonationLbl",d.last?esc(fmtDate(d.last)):t("neverDonated"));
+  row("profRest",r.ready?t("ready"):t("resting",{n:num(r.left)}));
+  if(d.last&&!r.ready){const nd=new Date(d.last);if(!isNaN(nd)){nd.setDate(nd.getDate()+120);row("nextEligible",esc(fmtDate(nd.toISOString().slice(0,10))))}}
   box.innerHTML=`<div class="card profileCard">
    <div class="avatar" style="display:grid;place-items:center;font-size:3.4rem">🩸</div>
    <h2>${esc(d.name)}${d.badge==="none"?"":vBadge((d.badge==="committee"||d.badge==="gold")?"committee":d.badge==="blue"?"blue":"member",20)}</h2>
@@ -2233,12 +2209,6 @@ function match(){const g=val("cg")||"A+",mode=val("cmo");
  const list=mode==="g"?CAN_GIVE[g]:GROUPS.filter(x=>CAN_GIVE[x].includes(g));
  $("matchResult").innerHTML=list.map(x=>`<span class="badge red" style="margin:2px">${x}</span>`).join(" ")+`<div class="muted small" style="margin-top:8px">${t(mode==="g"?"matchGive":"matchTake",{g,list:list.join(", ")})}</div>`;}
 $("cg").onchange=match;$("cmo").onchange=match;
-function restCalc(){const v=val("restDate");if(!v){$("restResult").textContent=t("restHint");return}
- const next=new Date(v);next.setDate(next.getDate()+120);
- const days=Math.ceil((next-Date.now())/86400000);
- const ds=fmtDate(next.toISOString().slice(0,10));
- $("restResult").innerHTML=days<=0?t("restReady",{date:ds}):t("restWait",{date:"<b>"+ds+"</b>",n:num(days)});}
-$("restDate").onchange=restCalc;
 $("dashBtn").onclick=async()=>{
  const phone=normPhone(val("dashPhone"));if(!phone){$("dashResult").textContent=t("dashNeed");return}
  if(!rateOk("dash")){$("dashResult").textContent=t("tooMany");return}
@@ -2250,25 +2220,11 @@ $("dashBtn").onclick=async()=>{
   let total="—";
   try{total=(await getCountFromServer(query(collection(db,"donations"),where("donorName","==",d.name)))).data().count}catch(e){}
   const area=[d.upazila,d.district?place(d.district):""].filter(Boolean).join(", ");
-  if(d.volunteerId){$("idCode").value=d.volunteerId;$("idName").value=d.name||"";if(GROUPS.includes(d.group))$("idGroup").value=d.group}
   $("dashResult").innerHTML=`<b>${esc(d.name)}</b> · ${t("groupLbl")} ${esc(d.group)} · ${esc(area)}${d.volunteerId?`<br>🪪 ${t("volIdLbl")}: <b>${esc(num(d.volunteerId))}</b>`:""}<br>
   ${t("dashStatus")}: ${r.ready?t("dashReady"):t("dashResting")} · ${t("dashTotal")}: ${num(total)}`;
  }catch(e){$("dashResult").textContent=t("dashFail")}
 };
 
-/* ================= ID card ================= */
-$("idMake").onclick=async()=>{
- const name=val("idName")||t("idDefaultName"),roleTxt=val("idRole")||t("idDefaultRole"),group=val("idGroup"),code=val("idCode")||"CBF-0000";
- $("idPreview").innerHTML=`<div class="idcard"><div style="display:flex;justify-content:space-between;gap:16px;align-items:center">
- <div><div style="display:flex;align-items:center;gap:10px"><img src="logo.jpg" alt="CBF" width="48" height="48" style="border-radius:50%;object-fit:cover"><div style="font-weight:800">${t("orgName")} (CBF)</div></div>
- <div style="font-size:1.4rem;font-weight:800;margin-top:12px">${esc(name)}</div>
- <div>${esc(roleTxt)} · ${t("fGroup")}: <b>${esc(group)}</b></div>
- <div class="small">${t("idCode")}: ${esc(num(code))}</div>
- <div class="small" style="opacity:.85;margin-top:8px">${t("slogan")}</div></div>
- <canvas class="qr" id="idQr" width="108" height="108"></canvas></div></div>`;
- try{if(window.QRCode&&QRCode.toCanvas)await QRCode.toCanvas($("idQr"),`CBF|${code}|${name}|${group}`,{width:108,margin:1})}catch(e){}
-};
-$("idPrint").onclick=()=>window.print();
 
 /* ================= Admin panel ================= */
 let isSuper=false,justLoggedIn=false;

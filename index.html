@@ -1016,6 +1016,11 @@ html[data-theme="midnight"] .stat b{color:#f5c451}
 html[data-theme="midnight"] #rowArrow{background:transparent}
 html.perf-lite[data-theme="midnight"] header{background:#0b0b10}
 @media(max-width:768px){html[data-theme="crimson"] body,html[data-theme="ocean"] body,html[data-theme="emerald"] body,html[data-theme="sunset"] body,html[data-theme="midnight"] body{background:var(--mesh)}html[data-theme="crimson"] header,html[data-theme="ocean"] header,html[data-theme="emerald"] header,html[data-theme="sunset"] header,html[data-theme="midnight"] header{background:var(--headerBg)}html[data-theme="crimson"] .hero,html[data-theme="ocean"] .hero,html[data-theme="emerald"] .hero,html[data-theme="sunset"] .hero,html[data-theme="midnight"] .hero{background:var(--heroBg)}html[data-theme="crimson"] footer,html[data-theme="ocean"] footer,html[data-theme="emerald"] footer,html[data-theme="sunset"] footer,html[data-theme="midnight"] footer{background:var(--footerBg)}}
+/* v96: theme-matched hero banner (admin theme changes banner too) */
+.hero{padding:0!important}
+.heroBanner{display:block;width:100%;height:auto;aspect-ratio:3/1;object-fit:cover;object-position:center}
+.srOnly{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media(max-width:640px){.heroBanner{aspect-ratio:2/1}}
 </style>
 </head>
 <body class="maintenance">
@@ -1084,11 +1089,11 @@ html.perf-lite[data-theme="midnight"] header{background:#0b0b10}
 <!-- ============ HOME ============ -->
 <section class="page" id="page-home"><div class="wrap">
 <div class="hero">
-<div class="biglogo"><img src="logo.jpg" alt="চট্টগ্রাম ব্লাড ফাউন্ডেশন (CBF) লোগো / Chattogram Blood Foundation logo" width="112" height="112" decoding="async"></div>
-<h1><span data-i18n="orgName">চট্টগ্রাম ব্লাড ফাউন্ডেশন</span></h1>
-<div class="slogan" data-i18n="slogan">রক্তদানে আমরা গর্বিত, মানবতায় আমরা ঐক্যবদ্ধ</div>
-<p class="heroMeta" data-i18n="orgMeta">অরাজনৈতিক ও অলাভজনক সংগঠন · প্রতিষ্ঠিত ১৩ আগস্ট ২০২৪</p>
-<div><span class="warn">⚠️ <span data-i18n="warning">রক্তের জন্য কাউকে টাকা দেবেন না। রক্ত কেনাবেচা অপরাধ।</span></span></div>
+<img class="heroBanner" id="heroBanner" src="banner-crimson.jpg" alt="চট্টগ্রাম ব্লাড ফাউন্ডেশন — রক্তদানে আমরা গর্বিত, মানবতায় আমরা ঐক্যবদ্ধ / Chattogram Blood Foundation" width="1600" height="533" fetchpriority="high" decoding="async">
+<div class="srOnly"><h1><span data-i18n="orgName">চট্টগ্রাম ব্লাড ফাউন্ডেশন</span></h1>
+<div data-i18n="slogan">রক্তদানে আমরা গর্বিত, মানবতায় আমরা ঐক্যবদ্ধ</div>
+<p data-i18n="orgMeta">অরাজনৈতিক ও অলাভজনক সংগঠন · প্রতিষ্ঠিত ১৩ আগস্ট ২০২৪</p>
+<span data-i18n="warning">রক্তের জন্য কাউকে টাকা দেবেন না। রক্ত কেনাবেচা অপরাধ।</span></div>
 
 </div>
 
@@ -2200,10 +2205,14 @@ const SITE_THEMES=[["crimson","themeCrimson","linear-gradient(135deg,#e85d75,#8c
 const validSiteTheme=id=>SITE_THEMES.some(x=>x[0]===id)?id:"crimson";
 try{localStorage.removeItem("cbf-theme")}catch(e){}
 document.documentElement.dataset.theme=validSiteTheme((()=>{try{return localStorage.getItem("cbf-site-theme")}catch(e){return null}})());
+const THEME_BANNERS={crimson:"banner-crimson.jpg",ocean:"banner-ocean.jpg",emerald:"banner-emerald.jpg",sunset:"banner-sunset.jpg",midnight:"banner-midnight.jpg"};
 function applySiteTheme(id){const th=validSiteTheme(id);
  document.documentElement.dataset.theme=th;
+ const hb=$("heroBanner");if(hb&&hb.getAttribute("src")!==THEME_BANNERS[th])hb.src=THEME_BANNERS[th];
  try{localStorage.setItem("cbf-site-theme",th)}catch(e){}
  renderThemePanel()}
+applySiteTheme(document.documentElement.dataset.theme);
+try{(window.requestIdleCallback||setTimeout)(()=>{Object.values(THEME_BANNERS).forEach(u=>{const im=new Image();im.src=u})})}catch(e){}
 function renderThemePanel(){const g=$("adminThemeGrid");if(!g)return;const cur=validSiteTheme(S.siteTheme||document.documentElement.dataset.theme);
  const cb=$("adminThemeCurrent");if(cb)cb.textContent=t("themeCurrent")+": "+t((SITE_THEMES.find(x=>x[0]===cur)||SITE_THEMES[0])[1]);
  g.innerHTML=SITE_THEMES.map(([id,k,sw])=>`<button type="button" class="themeOpt${id===cur?" sel":""}" data-site-theme="${id}" aria-pressed="${id===cur}"><span class="sw" style="background:${sw}"></span>${t(k)}${id===cur?" ✓":""}</button>`).join("");

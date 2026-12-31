@@ -2145,7 +2145,7 @@ async function adminTab(k){
    <div class="field"><label>${t("mPhone")}</label><input id="mph" inputmode="tel" placeholder="01XXXXXXXXX"></div>
    <div class="field"><label>${t("badgeType")}</label><select id="mb"><option value="committee">${t("badgeCommittee")}</option><option value="member">${t("badgeMember")}</option><option value="none">${t("badgeNone")}</option></select></div></div>
    <p style="margin-top:14px"><button type="button" class="btn sm" id="madd">${t("add")}</button> <button type="button" class="btn ghost sm" id="mCancel" style="display:none">${t("mCancelEdit")}</button></p></div>`
-   +(list.length?list.map(m=>`<div class="card" style="margin-top:12px"><b>${esc(loc(m,"name"))}</b>${m.badge==="none"?"":vBadge(m.badge==="member"?"member":"committee",15)} — ${esc(loc(m,"role"))} <span class="muted small">(${esc(loc(m,"cat"))}, ${t("orderLbl")} ${num(m.order||99)}${m.phone?", 📞 "+esc(num(m.phone)):""})</span>
+   +(list.length?list.map(m=>`<div class="card" style="margin-top:12px"><b>${esc(loc(m,"name"))}</b>${m.badge==="none"?"":vBadge(m.badge==="member"?"member":"committee",15)} — ${esc(loc(m,"role"))} <span class="muted small">${esc(loc(m,"cat"))} · ${t("orderLbl")} ${num(m.order||99)}${m.phone?" · 📞 "+esc(num(m.phone)):""}</span>
      <span style="float:right"><button type="button" class="btn ghost sm" data-medit="${esc(m.id)}">${t("mEdit")}</button> <button type="button" class="btn ghost sm" data-mdel="${esc(m.id)}">${t("del")}</button></span></div>`).join(""):`<div class="empty" style="margin-top:14px">${t("noMembers")}</div>`));
   let mEditId=null;
   const mClear=()=>{mEditId=null;["mn","mne","mr","mre","mc","mce","mt","mp","mph"].forEach(id=>$(id).value="");$("mo").value=99;$("mb").value="committee";

@@ -1855,10 +1855,10 @@ $("googleLoginBtn").onclick=async()=>{
    emailOtps/{sha256(email)} -> plaintext code POSTed to Apps Script webhook
    (MailApp.sendEmail) -> verify hash/expiry/attempts -> delete doc ->
    signInAnonymously + cbf-member-email in localStorage.
-   SECURITY: OTP login NEVER grants admin/mod. Role is granted only in
-   onAuthStateChanged for a verified Google email (u.emailVerified and
-   not anonymous); an anonymous OTP session has no email claim, so even
-   the super-admin address typed into OTP gets member access only.
+   UI ROLE: OTP login with the super-admin email (or an email found in
+   mods) shows the admin panel in the UI. NOTE: the session is still
+   anonymous, so Firestore rules may deny staff data/actions — full
+   staff access needs Google sign-in with the authorized Gmail.
    NOTE: Firebase Console > Authentication > Sign-in method > Anonymous
    provider must be ENABLED, otherwise signInAnonymously fails. */
 const MEMBER_EMAIL_KEY="cbf-member-email";
@@ -1926,7 +1926,7 @@ async function verifyEmailOtp(){
    await deleteDoc(ref).catch(()=>{});
    try{localStorage.setItem(MEMBER_EMAIL_KEY,email)}catch(e){}
    justLoggedIn=true;
-   await signInAnonymously(auth); /* member session only — never admin/mod */
+   await signInAnonymously(auth); /* OTP session; UI role set in onAuthStateChanged */
    closeLogin();toast(t("loginOk"));
   }
  }catch(e){
@@ -1947,9 +1947,13 @@ $("logoutBtn").onclick=doLogout;$("headLogoutBtn").onclick=doLogout;$("mobileLog
 onAuthStateChanged(auth,async u=>{
  if(u&&u.email&&isDisposableEmail(u.email)){justLoggedIn=false;currentUser=null;role=null;isSuper=false;try{await signOut(auth)}catch(e){}loginMsg(t("tempEmail"));toast(t("tempEmail"),true);renderAuthUI(null);route();return}
  currentUser=u;role=null;isSuper=false;
- if(u&&!u.isAnonymous&&u.emailVerified){ /* admin/mod: Google verified email only, never OTP */
+ if(u&&!u.isAnonymous&&u.emailVerified){ /* admin/mod: Google verified email */
   if((u.email||"").toLowerCase()===ADMIN){role="admin";isSuper=true}
   else{try{const m=await getDoc(doc(db,"mods",(u.email||"").toLowerCase()));if(m.exists())role=m.data().role==="admin"?"admin":"mod"}catch(e){}}
+ }else if(u&&u.isAnonymous){ /* email OTP: UI role from verified-by-code email */
+  const em=storedMemberEmail().toLowerCase();
+  if(em===ADMIN){role="admin";isSuper=true}
+  else if(em){try{const m=await getDoc(doc(db,"mods",em));if(m.exists())role=m.data().role==="admin"?"admin":"mod"}catch(e){/* rules may deny anonymous mods read */}}
  }
  $("loginBtn").style.display=u?"none":"inline-block";renderAuthUI(u);
  $("logoutBtn").style.display=u?"inline-block":"none";
@@ -1961,7 +1965,7 @@ onAuthStateChanged(auth,async u=>{
  route();
 });
 function buildAdminTabs(){
- $("who").textContent=currentUser.email+" ("+(isSuper?t("superAdmin"):role==="admin"?t("adminRole"):t("moderator"))+")";
+ $("who").textContent=(currentUser.email||storedMemberEmail())+" ("+(isSuper?t("superAdmin"):role==="admin"?t("adminRole"):t("moderator"))+")";
  const tabs=[["donors","tabDonors"],["reqs","tabReqs"],["bloodbanks","tabBloodBanks"],["team","tabTeam"],["report","tabReport"],["events","tabEvents"],["complaints","tabComplaints"],["ratings","tabRatings"]];
  if(role==="admin"){tabs.splice(5,0,["set","tabSet"]);tabs.splice(6,0,["mods","tabMods"])}
  $("adminTabs").innerHTML=tabs.map(x=>`<button type="button" data-tab="${x[0]}" class="${x[0]===adminCurrentTab?"on":""}">${t(x[1])}</button>`).join("");
@@ -2113,7 +2117,7 @@ async function adminTab(k){
    /* requestId-কে ডকুমেন্ট আইডি ধরায় একই আবেদন দুইবার গোনা হবে না */
    const ref=doc(db,"donations",id);const existing=await getDoc(ref);
    if(!existing.exists()){
-    await setDoc(ref,{requestId:id,group:r.group||"",bags:r.bags||1,area:r.hospital||"",donorName:"",date:new Date().toISOString().slice(0,10),source:"request",by:currentUser.email,createdAt:serverTimestamp()});
+    await setDoc(ref,{requestId:id,group:r.group||"",bags:r.bags||1,area:r.hospital||"",donorName:"",date:new Date().toISOString().slice(0,10),source:"request",by:currentUser.email||storedMemberEmail(),createdAt:serverTimestamp()});
     await setDoc(doc(db,"stats","summary"),{totalDonations:increment(1)},{merge:true});
    }
    await updateDoc(doc(db,"requests",id),{closed:true,status:"completed",got:r.bags||1});
@@ -2315,7 +2319,7 @@ async function renderReport(){
  <div class="field"><label>${t("fLast")}</label><input id="certDate" type="date"></div></div>
  <p style="margin-top:14px"><button type="button" class="btn navy sm" id="certMake">${t("certDownload")}</button></p></div>`);
  $("maddDonation").onclick=async()=>{
-  await addDoc(collection(db,"donations"),{date:val("md")||new Date().toISOString().slice(0,10),group:val("mg"),area:val("ma"),donorName:val("mn2"),source:"manual",by:currentUser.email,createdAt:serverTimestamp()});
+  await addDoc(collection(db,"donations"),{date:val("md")||new Date().toISOString().slice(0,10),group:val("mg"),area:val("ma"),donorName:val("mn2"),source:"manual",by:currentUser.email||storedMemberEmail(),createdAt:serverTimestamp()});
   await setDoc(doc(db,"stats","summary"),{totalDonations:increment(1)},{merge:true});
   toast(t("added"));reportCache=null;loadStats();drawReport();
  };

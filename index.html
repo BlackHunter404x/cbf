@@ -192,7 +192,7 @@ box-shadow:0 0 0 4px rgba(216,31,54,.16),0 18px 42px rgba(180,20,50,.42),inset 0
 @keyframes urgentGlow{0%,100%{box-shadow:0 0 0 4px rgba(216,31,54,.14),0 18px 42px rgba(180,20,50,.40),inset 0 1px 0 rgba(255,255,255,.45)}50%{box-shadow:0 0 0 9px rgba(216,31,54,.26),0 20px 48px rgba(180,20,50,.55),inset 0 1px 0 rgba(255,255,255,.45)}}
 .urgentBlood::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(120deg,rgba(255,255,255,.20),transparent 45%)}
 .urgentBlood>*{position:relative;z-index:1}
-.urgentBlood img.ph{width:96px;height:96px;flex:0 0 96px;border-radius:50%;object-fit:cover;object-position:top center;border:3px solid #fff;box-shadow:0 8px 22px rgba(0,0,0,.35)}
+.urgentBlood img.ph{width:96px;height:120px;flex:0 0 96px;border-radius:18px;object-fit:cover;object-position:center 12%;border:3px solid #fff;box-shadow:0 8px 22px rgba(0,0,0,.35)}
 .urgentBlood .tx{flex:1;min-width:0}
 .urgentBlood .kick{display:inline-block;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.5);border-radius:999px;padding:4px 14px;font-weight:800;font-size:.92rem}
 .urgentBlood h2{margin:.35em 0 0;font-size:clamp(1.35rem,3.4vw,1.8rem);line-height:1.25;text-shadow:0 3px 14px rgba(0,0,0,.35)}
@@ -246,10 +246,10 @@ html[data-theme="dark"] .secTitle{color:#e6efff}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(265px,1fr));gap:16px}
 .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:16px}
 .profLink{color:inherit;text-decoration:none;display:block}.profLink:hover h3{color:#c8102e}
-.profileCard{max-width:760px;margin:0 auto;text-align:center;padding:36px 26px}.profileCard .avatar{width:176px;height:176px}.profileCard h2{font-size:clamp(1.6rem,4vw,2.2rem);margin:.35em 0 .2em}
+.profileCard{max-width:760px;margin:0 auto;text-align:center;padding:36px 26px}.profileCard .avatar{width:160px;height:200px}.profileCard h2{font-size:clamp(1.6rem,4vw,2.2rem);margin:.35em 0 .2em}
 .profDetails{max-width:760px;margin:18px auto 0;text-align:left}.profRow{display:flex;justify-content:space-between;gap:18px;padding:12px 4px;border-bottom:1px solid var(--line)}.profRow:last-child{border-bottom:0}.profRow b{color:var(--muted);font-weight:600}.profRow span{text-align:right;overflow-wrap:anywhere}
-@media(max-width:640px){.profileCard{padding:24px 14px}.profileCard .avatar{width:128px;height:128px}.profRow{flex-direction:column;gap:2px}.profRow span{text-align:left}}
-.teamTop{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;max-width:880px;margin:0 auto 22px}.teamTop .card{padding:32px 24px}.teamTop .avatar{width:144px;height:144px}.teamTop .card h3{font-size:1.5rem}.teamTop .badge{font-size:.98rem;padding:5px 18px}@media(max-width:640px){.teamTop{gap:10px}.teamTop .card{padding:18px 10px}.teamTop .avatar{width:88px;height:88px}.teamTop .card h3{font-size:1.02rem}.teamTop .badge{font-size:.8rem;padding:3px 10px}.teamTop .bbActions .btn{flex:1 1 100%}}
+@media(max-width:640px){.profileCard{padding:24px 14px}.profileCard .avatar{width:120px;height:150px}.profRow{flex-direction:column;gap:2px}.profRow span{text-align:left}}
+.teamTop{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;max-width:880px;margin:0 auto 22px}.teamTop .card{padding:32px 24px}.teamTop .avatar{width:132px;height:165px}.teamTop .card h3{font-size:1.5rem}.teamTop .badge{font-size:.98rem;padding:5px 18px}@media(max-width:640px){.teamTop{gap:10px}.teamTop .card{padding:18px 10px}.teamTop .avatar{width:80px;height:100px}.teamTop .card h3{font-size:1.02rem}.teamTop .badge{font-size:.8rem;padding:3px 10px}.teamTop .bbActions .btn{flex:1 1 100%}}
 .card{border-radius:var(--radius);corner-shape:squircle;padding:22px;position:relative;
 transition:transform .45s var(--spring),box-shadow .3s,border-color .3s}
 .card.hover:hover{transform:translateY(-6px) scale(1.012);box-shadow:var(--specular),var(--shadowLg);border-color:rgba(255,255,255,.9)}
@@ -281,7 +281,7 @@ html[data-theme="dark"] .badge{background:linear-gradient(180deg,rgba(255,255,25
 .badge.grey{background:linear-gradient(180deg,rgba(255,255,255,.7),rgba(215,219,232,.55));color:#444}
 html[data-theme="dark"] .badge.green{background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(15,58,43,.6));color:#8fe3c0}
 html[data-theme="dark"] .badge.grey{background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(42,51,80,.6));color:#c6cee4}
-.avatar{width:92px;height:92px;border-radius:50%;object-fit:cover;background:var(--glassSoft);display:block;margin:0 auto;
+.avatar{width:104px;height:130px;border-radius:18px;object-fit:cover;object-position:center 12%;background:var(--glassSoft);display:block;margin:0 auto;
 border:2px solid var(--glassBorder);box-shadow:var(--specular),var(--shadow)}
 .hl{outline:2.5px solid var(--gold)}
 img.ph{width:100%;height:180px;object-fit:cover;border-radius:20px;background:var(--glassSoft);border:1px solid var(--glassBorder)}
@@ -1002,6 +1002,9 @@ border-radius:16px;padding:13px 15px;margin-top:14px;cursor:pointer}
 <h2 data-i18n="contactH">সাহায্য</h2>
 <p class="sub" data-i18n="contactSub">হেল্পলাইন, অ্যাম্বুলেন্স, ব্লাড ব্যাংক ও অভিযোগ</p></div>
 <div class="contactCards" id="contactCards"></div>
+<h3 class="secTitle">🆘 <span data-i18n="helpDeskT">হেল্প ডেস্ক</span></h3>
+<p class="secSub" data-i18n="helpDeskSub">সাহায্যের জন্য সরাসরি দায়িত্বপ্রাপ্তদের কল বা WhatsApp করুন</p>
+<div class="grid" id="helpDeskBox"></div>
 <div class="grid">
 <div class="card hover"><h3>📞 <span data-i18n="officialContact">অফিশিয়াল যোগাযোগ</span></h3><div id="contactBox" class="muted">…</div></div>
 <div class="card hover"><h3>🚑 <span data-i18n="ambulanceT">অ্যাম্বুলেন্স হেল্পলাইন</span></h3><div id="ambulanceBox" class="muted" data-i18n="comingSoon">শীঘ্রই যুক্ত করা হবে।</div></div>
@@ -1260,6 +1263,7 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const val=id=>$(id).value.trim();
 /* Google Sheet ব্যাকআপ — fire-and-forget, ব্যর্থ হলেও মূল কাজ থামবে না */
+const SHEET_URL="https://docs.google.com/spreadsheets/d/1hdAXjg29vGTGb8mcy-ZmGqEw9IYZHl4c4pBOvCIDQZ0/edit";
 const SHEET_WEBHOOK="https://script.google.com/macros/s/AKfycbyzBWIUczN9PB5V64Miam6aLdRCpHLSiwEGaeJ2v5dMRGw8NYhI_mHz3pUXqj6tsbmt2w/exec";
 function sheetBackup(sheet,row){
  try{
@@ -1277,9 +1281,15 @@ async function logLoginToSheet(email,method){
  try{const r=await fetch("https://api.ipify.org?format=json",{cache:"no-store"});
   if(r.ok){const j=await r.json();ip=String((j&&j.ip)||"").slice(0,64)}}catch(e){}
  const time=new Date().toISOString(),ua=String(navigator.userAgent||"").slice(0,300);
+ /* IP-এর পাশে নাম/ঠিকানা/ফোন/আইডি — Sheet-এ খুঁজে পাওয়া সহজ করতে */
+ let name="",address="",phone="",volId="";
+ try{const cm=(typeof allTeam!=="undefined"?allTeam:[]).find(x=>String(x.email||"").toLowerCase()===em);
+  if(cm){name=cm.name||cm.nameEn||"";address=cm.area||cm.areaEn||"";phone=cm.phone||""}
+  const dn=(typeof allDonors!=="undefined"?allDonors:[]).find(x=>String(x.email||"").toLowerCase()===em);
+  if(dn){name=name||dn.name||"";address=address||[dn.area||dn.village,dn.upazila,dn.district,dn.division].filter(Boolean).join(", ");phone=phone||dn.phone||"";volId=dn.volunteerId||""}}catch(e){}
  try{fetch(SHEET_WEBHOOK,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain"},
-  body:JSON.stringify({action:"loginlog",sheet:"LoginLog",email:em,ip,time,ua,method:method||"",
-   row:[time,em,ip,ua,method||""]})}).catch(()=>{})}catch(e){}
+  body:JSON.stringify({action:"loginlog",sheet:"LoginLog",email:em,ip,time,ua,method:method||"",name,address,phone,volunteerId:volId,
+   row:[time,em,ip,name,address,phone,volId,ua,method||""]})}).catch(()=>{})}catch(e){}
 }
 const GROUPS=["A+","A-","B+","B-","AB+","AB-","O+","O-"];
 const COMPAT={"O-":GROUPS,"O+":["O+","A+","B+","AB+"],"A-":["A-","A+","AB-","AB+"],"A+":["A+","AB+"],"B-":["B-","B+","AB-","AB+"],"B+":["B+","AB+"],"AB-":["AB-","AB+"],"AB+":["AB+"]};
@@ -1485,6 +1495,8 @@ Object.assign(T.en,{maintTitle:"Coming Soon",maintSub:"Our website is under main
 Object.assign(T.bn,{evDescEn:"ক্যাপশন (English, ঐচ্ছিক)",evAnnounce:"📢 Announce / Highlight করুন — নোটিফিকেশন যাবে",evAnnounceHint:"শুধু এই অপশন চালু থাকলেই পোস্টটি উপরে হাইলাইট ব্যানারে দেখাবে এবং নোটিফিকেশন চালু করা ব্যবহারকারীদের ব্রাউজারে নোটিফিকেশন যাবে। সাধারণ পোস্টে কোনো নোটিফিকেশন যাবে না।",evAnnounced:"Announce / Highlight",evImageBad:"ছবির লিংক ঠিক নেই — https:// দিয়ে শুরু হওয়া সঠিক লিংক দিন (প্রতি লাইনে একটি)।",evShareText:"{title} — চট্টগ্রাম ব্লাড ফাউন্ডেশন (CBF)",evPhotoCount:"{n}টি ছবি",noticeBannerT:"ঘোষণা / নোটিশ",noticeEnLbl:"ব্যানার নোটিশ (English, ঐচ্ছিক)",noticeStyleLbl:"ব্যানারের ধরন",styleNormal:"সাধারণ (হলুদ)",styleHighlight:"Highlight (লাল)",styleUrgent:"জরুরি (গাঢ় লাল)",noticeLinkLbl:"বিস্তারিত লিংক (ঐচ্ছিক, https:// অথবা #/events)",noticeDetails:"বিস্তারিত দেখুন",setNoticeEn:"ব্যানার নোটিশ (English, ঐচ্ছিক)",notifyOn:"নোটিফিকেশন চালু করুন",notifyOff:"নোটিফিকেশন বন্ধ করুন",notifyHint:"নোটিফিকেশন চালু করলে নতুন Announce/Highlight পোস্ট ও নোটিশ বদলালে এই ব্রাউজারে জানানো হবে (সাইট খোলা থাকলে বা পরের বার ঢুকলে)। সাইট বন্ধ থাকলে পুশ নোটিফিকেশন যাবে না।",notifyGranted:"🔔 নোটিফিকেশন চালু হয়েছে। নতুন Announce/Highlight পোস্ট এলেই জানানো হবে।",notifyOffDone:"নোটিফিকেশন বন্ধ করা হয়েছে।",notifyDenied:"ব্রাউজার নোটিফিকেশনের অনুমতি দেওয়া হয়নি। ব্রাউজারের সেটিংস থেকে অনুমতি দিন।",notifyUnsupported:"এই ব্রাউজারে নোটিফিকেশন সাপোর্ট করে না।",notifyTestB:"নোটিফিকেশন চালু হয়েছে। নতুন Announce/Highlight পোস্ট ও নোটিশ এলেই এখানে জানানো হবে।",notifyAdminHint:"সৎ সীমা: এখন পুশ সার্ভার নেই, তাই সাইট বন্ধ থাকলে ফোনে নোটিফিকেশন যাবে না। নোটিফিকেশন চালু করা ব্যবহারকারী সাইট খোলা রাখলে (৫ মিনিট পরপর চেক) বা পরের বার ঢুকলে নতুন Announce/Highlight পোস্ট ও বদলানো নোটিশের নোটিফিকেশন পাবেন। সাধারণ পোস্টে নোটিফিকেশন যাবে না।"});
 Object.assign(T.en,{evDescEn:"Caption (English, optional)",evAnnounce:"📢 Announce / Highlight — send notification",evAnnounceHint:"Only with this option on will the post appear in the highlight banner at the top and notify users who turned notifications on. A normal post sends no notification.",evAnnounced:"Announce / Highlight",evImageBad:"Image link is not valid — enter a correct https:// link (one per line).",evShareText:"{title} — Chattogram Blood Foundation (CBF)",evPhotoCount:"{n} photos",noticeBannerT:"Announcement / Notice",noticeEnLbl:"Banner notice (English, optional)",noticeStyleLbl:"Banner style",styleNormal:"Normal (yellow)",styleHighlight:"Highlight (red)",styleUrgent:"Urgent (dark red)",noticeLinkLbl:"Details link (optional, https:// or #/events)",noticeDetails:"View details",setNoticeEn:"Banner notice (English, optional)",notifyOn:"Turn on notifications",notifyOff:"Turn off notifications",notifyHint:"With notifications on, this browser will be told about new Announce/Highlight posts and notice changes (while the site is open, or on your next visit). No push notification is sent while the site is closed.",notifyGranted:"🔔 Notifications are on. You will be told about new Announce/Highlight posts.",notifyOffDone:"Notifications turned off.",notifyDenied:"Browser notification permission was not granted. Please allow it in your browser settings.",notifyUnsupported:"This browser does not support notifications.",notifyTestB:"Notifications are on. New Announce/Highlight posts and notices will be announced here.",notifyAdminHint:"Honest limit: there is no push server yet, so no notification reaches the phone while the site is closed. Users who turned notifications on get notified about new Announce/Highlight posts and changed notices while the site is open (checked every 5 minutes) or on their next visit. Normal posts send no notification."});
 Object.assign(T.en,{urgentBloodKicker:"🚨 Urgent Blood Needed?",urgentBloodName:"Jannatul Ferdous",urgentBloodRole:"Blood Management Secretary",urgentBloodSub:"For urgent blood, call or WhatsApp directly — her number is highlighted here so anyone can reach her easily.",urgentBloodPhone:"01878-636169"});
+Object.assign(T.bn,{helpDeskT:"হেল্প ডেস্ক",helpDeskSub:"সাহায্যের জন্য সরাসরি দায়িত্বপ্রাপ্তদের কল বা WhatsApp করুন",setHelpDesk:"হেল্প ডেস্ক (প্রতি লাইনে: নাম | দায়িত্ব | মোবাইল নম্বর)",helpDeskSoon:"হেল্প ডেস্কের দায়িত্বপ্রাপ্তদের তথ্য শীঘ্রই যোগ হবে।",profVisits:"👀 প্রোফাইল ভিজিট",profVisitsNone:"এখনো কেউ প্রোফাইল দেখেননি।",profGuest:"অতিথি",tabVisits:"👀 প্রোফাইল ভিজিট",visitsTitle:"কে কার প্রোফাইল দেখেছেন",profRating:"⭐ রেটিং ও ফিডব্যাক",profRateNone:"এখনো কোনো রেটিং নেই।",profRateStars:"আপনার রেটিং (১–৫ তারা)",profRateFeedback:"ফিডব্যাক (রক্ত দেওয়ার সময় কেমন ছিল লিখুন)",profRateSubmit:"রেটিং পাঠান",profRateLogin:"রেটিং দিতে আগে সদস্য লগইন করুন।",profRateDone:"✅ ধন্যবাদ! আপনার রেটিং প্রোফাইলে যোগ হয়েছে।",profRateNeed:"তারা ও ফিডব্যাক দিন।",sheetTitle:"📊 Google Sheet (IP + সদস্য তথ্য)",sheetSub:"লগইন IP, নাম, ঠিকানা, ফোন, আইডিসহ সব তথ্য এই Sheet-এ থাকে। অ্যাডমিন/মডারেটরদের Sheet-এ অ্যাক্সেস দেওয়া থাকলে সরাসরি খুলতে পারবেন।",sheetOpen:"Google Sheet খুলুন"});
+Object.assign(T.en,{helpDeskT:"Help Desk",helpDeskSub:"Call or WhatsApp the responsible people directly for help",setHelpDesk:"Help desk (one per line: Name | Role | Mobile number)",helpDeskSoon:"Help desk contacts will be added soon.",profVisits:"👀 Profile Visits",profVisitsNone:"Nobody has viewed this profile yet.",profGuest:"Guest",tabVisits:"👀 Profile Visits",visitsTitle:"Who viewed whose profile",profRating:"⭐ Ratings & Feedback",profRateNone:"No ratings yet.",profRateStars:"Your rating (1-5 stars)",profRateFeedback:"Feedback (how was it during donation)",profRateSubmit:"Send Rating",profRateLogin:"Please log in as a member to rate.",profRateDone:"✅ Thank you! Your rating was added to the profile.",profRateNeed:"Please give stars and feedback.",sheetTitle:"📊 Google Sheet (IP + Member Details)",sheetSub:"Login IP, name, address, phone and ID details are kept in this Sheet. Admins/moderators with Sheet access can open it directly.",sheetOpen:"Open Google Sheet"});
 let lang=localStorage.getItem("cbf-lang")==="en"?"en":"bn";
 const t=(k,v)=>{let s=(T[lang]&&T[lang][k])||T.bn[k]||k;if(v)for(const x in v)s=s.replaceAll("{"+x+"}",v[x]);return s};
 const loc=(o,f)=>lang==="en"?((o&&o[f+"En"])||(o&&o[f])||""):((o&&o[f])||"");
@@ -1644,6 +1656,10 @@ function renderSettings(){
    return `<p style="margin:6px 0">${esc(name)}${n?` — <a href="tel:${esc(digits)}">${esc(num(n))}</a>`:""}</p>`});
   el.innerHTML=items.length?items.join(""):t("comingSoon")};
  parseList(S.ambulance,"ambulanceBox");renderContactCards();
+ const hd=$("helpDeskBox");if(hd){const items=String(S.helpDesk||"").split("\n").map(x=>x.trim()).filter(Boolean).map(line=>{
+   const parts=line.split("|").map(x=>x.trim());const nm=parts[0]||"",rl=parts[1]||"",ph=normPhone(parts[2]||"");const ok=isBdMobile(ph);
+   return `<div class="card hover" style="text-align:center"><h3>🆘 ${esc(nm)}</h3>${rl?`<p><span class="badge red">${esc(rl)}</span></p>`:""}${ok?`<p class="muted">${esc(num(ph))}</p><div class="bbActions" style="justify-content:center"><a class="btn green sm" target="_blank" rel="noopener" href="https://wa.me/880${esc(ph.slice(1))}">🟢 WhatsApp</a><a class="btn sm" href="tel:${esc(ph)}">📞 ${t("bbCall")}</a></div>`:""}</div>`});
+  hd.innerHTML=items.length?items.join(""):`<div class="empty">${t("helpDeskSoon")}</div>`}
  if(S.whatsapp){$("fw").href="https://wa.me/"+String(S.whatsapp).replace(/\D/g,"");$("fw").style.display="grid"}else{$("fw").style.display="none";$("fw").removeAttribute("href")}
  const waDigits=S.whatsapp?String(S.whatsapp).replace(/\D/g,""):"";
  if(waDigits){$("msgWa").href="https://wa.me/"+waDigits+"?text="+encodeURIComponent(t("waGreet"));$("msgWa").style.display="flex"}else{$("msgWa").style.display="none";$("msgWa").removeAttribute("href")}
@@ -2005,6 +2021,49 @@ function renderTeam(){
 /* ===== Public profile page for each committee member (#/profile/<id>) =====
    Shows only public committee fields. The private Volunteer ID lives in
    committeePrivate (staff-only rules) and is never read or shown here. */
+
+/* ===== v61: profile visits + public profile rating/feedback =====
+   Visit log: profileVisits/{auto} {targetType,targetId,targetName,
+   viewerEmail,viewerName,at}. Owner (profile email = login email) and
+   staff can see who viewed; admin tab lists all. Public ratings:
+   profileRatings/{auto} {targetType,targetId,stars,feedback,byEmail,
+   byName,at} — logged-in members only (rules), staff can delete. */
+let _visitLoggedFor="";
+function myEmail(){return ((currentUser&&currentUser.email)||storedMemberEmail()||"").toLowerCase()}
+function logProfileVisit(type,id,name,ownerEmail){
+ const key=type+":"+id;if(_visitLoggedFor===key)return;_visitLoggedFor=key;
+ try{addDoc(collection(db,"profileVisits"),{targetType:type,targetId:String(id).slice(0,80),
+  targetName:String(name||"").slice(0,120),targetEmail:String(ownerEmail||"").toLowerCase().slice(0,120),viewerEmail:myEmail().slice(0,120),
+  viewerName:String((currentUser&&currentUser.displayName)||"").slice(0,120),at:Date.now()}).catch(()=>{})}catch(e){}
+}
+async function profileExtraHtml(type,id,ownerEmail){
+ let visitsHtml="",ratingHtml="";
+ const canSeeVisits=isStaffRole()||(ownerEmail&&myEmail()===String(ownerEmail).toLowerCase());
+ if(canSeeVisits){try{const sn=await getDocs(query(collection(db,"profileVisits"),where("targetId","==",String(id)),limit(50)));
+  const list=sn.docs.map(d=>d.data()).filter(v=>v.targetType===type).sort((a,b)=>(b.at||0)-(a.at||0)).slice(0,20);
+  visitsHtml=`<div class="card profDetails"><h3>${t("profVisits")} (${num(list.length)})</h3>`+
+   (list.length?list.map(v=>`<div class="profRow"><b>${esc(v.viewerName||v.viewerEmail||t("profGuest"))}</b><span>${esc(v.viewerEmail||"")} · ${esc(new Date(v.at||0).toLocaleString())}</span></div>`).join("")
+   :`<p class="muted">${t("profVisitsNone")}</p>`)+"</div>"}catch(e){}}
+ try{const sn=await getDocs(query(collection(db,"profileRatings"),where("targetId","==",String(id)),limit(100)));
+  const list=sn.docs.map(d=>({id:d.id,...d.data()})).filter(v=>v.targetType===type).sort((a,b)=>(b.at||0)-(a.at||0));
+  const avg=list.length?(list.reduce((a,v)=>a+(+v.stars||0),0)/list.length):0;
+  ratingHtml=`<div class="card profDetails"><h3>${t("profRating")}${list.length?` — ⭐ ${num(avg.toFixed(1))} (${num(list.length)})`:""}</h3>`+
+   (list.length?list.slice(0,20).map(v=>`<div class="profRow"><b>${"⭐".repeat(Math.max(1,Math.min(5,+v.stars||0)))}</b><span>${esc(v.feedback||"")}<br><small class="muted">${esc(v.byName||v.byEmail||"")} · ${esc(new Date(v.at||0).toLocaleDateString())}</small></span></div>`).join("")
+   :`<p class="muted">${t("profRateNone")}</p>`)+
+   (currentUser?`<label>${t("profRateStars")}</label><select id="prStars"><option value="5">⭐⭐⭐⭐⭐</option><option value="4">⭐⭐⭐⭐</option><option value="3">⭐⭐⭐</option><option value="2">⭐⭐</option><option value="1">⭐</option></select>
+   <label>${t("profRateFeedback")}</label><textarea id="prFeedback" maxlength="1000"></textarea>
+   <p style="margin-top:12px"><button type="button" class="btn sm" id="prSubmit">${t("profRateSubmit")}</button></p>`
+   :`<p class="muted small">${t("profRateLogin")}</p>`)+"</div>"}catch(e){}
+ return visitsHtml+ratingHtml;
+}
+function bindProfileRating(type,id){
+ const b=$("prSubmit");if(!b)return;
+ b.onclick=async()=>{const fb=val("prFeedback");if(!fb){toast(t("profRateNeed"),true);return}
+  try{await addDoc(collection(db,"profileRatings"),{targetType:type,targetId:String(id).slice(0,80),
+   stars:Math.max(1,Math.min(5,+val("prStars")||5)),feedback:fb.slice(0,1000),
+   byEmail:myEmail().slice(0,120),byName:String((currentUser&&currentUser.displayName)||"").slice(0,120),at:Date.now()});
+   toast(t("profRateDone"));renderProfile()}catch(e){toast(t("rateFail"),true)}};
+}
 function renderProfile(){
  const box=$("profileBox");if(!box)return;
  /* সাধারণ ভলান্টিয়ার/সদস্যের পাবলিক প্রোফাইল (#/volunteer/<id>):
@@ -2030,6 +2089,8 @@ function renderProfile(){
   </div>
   ${rows.length?`<div class="card profDetails"><h3>${t("profDetails")}</h3>${rows.join("")}</div>`:""}`;
   document.title=d.name+" — "+t("orgName")+" (CBF)";
+  logProfileVisit("volunteer",d.id,d.name,d.email||"");
+  profileExtraHtml("volunteer",d.id,d.email||"").then(h=>{if(h&&currentProfileId==="vol:"+d.id){box.insertAdjacentHTML("beforeend",h);bindProfileRating("volunteer",d.id)}});
   const sb=$("profShare");if(sb)sb.onclick=()=>shareText(d.name+(d.volunteerId?" ("+d.volunteerId+")":"")+" — "+t("orgName"),"#/volunteer/"+encodeURIComponent(d.id));
   return;
  }
@@ -2061,6 +2122,8 @@ function renderProfile(){
  </div>
  ${rows.length?`<div class="card profDetails"><h3>${t("profDetails")}</h3>${rows.join("")}</div>`:""}`;
  document.title=loc(m,"name")+" — "+t("orgName")+" (CBF)";
+ logProfileVisit("committee",m.id,loc(m,"name"),m.email||"");
+ profileExtraHtml("committee",m.id,m.email||"").then(h=>{if(h&&currentProfileId===m.id){box.insertAdjacentHTML("beforeend",h);bindProfileRating("committee",m.id)}});
  const sb=$("profShare");if(sb)sb.onclick=()=>shareText(loc(m,"name")+" — "+loc(m,"role")+" — "+t("orgName"),"#/profile/"+encodeURIComponent(m.id));
 }
 
@@ -2442,7 +2505,7 @@ onAuthStateChanged(auth,async u=>{
 });
 function buildAdminTabs(){
  $("who").textContent=(currentUser.email||storedMemberEmail())+" ("+(isSuper?t("superAdmin"):role==="admin"?t("adminRole"):t("moderator"))+")";
- const tabs=[["donors","tabDonors"],["reqs","tabReqs"],["bloodbanks","tabBloodBanks"],["team","tabTeam"],["report","tabReport"],["events","tabEvents"],["complaints","tabComplaints"],["ratings","tabRatings"]];
+ const tabs=[["donors","tabDonors"],["reqs","tabReqs"],["bloodbanks","tabBloodBanks"],["team","tabTeam"],["report","tabReport"],["events","tabEvents"],["complaints","tabComplaints"],["ratings","tabRatings"],["visits","tabVisits"]];
  if(role==="admin"){tabs.splice(5,0,["set","tabSet"]);tabs.splice(6,0,["mods","tabMods"]);tabs.splice(7,0,["bans","tabBans"])}
  $("adminTabs").innerHTML=tabs.map(x=>`<button type="button" data-tab="${x[0]}" class="${x[0]===adminCurrentTab?"on":""}">${t(x[1])}</button>`).join("");
  $("adminTabs").querySelectorAll("button").forEach(b=>b.onclick=()=>{adminCurrentTab=b.dataset.tab;
@@ -2584,6 +2647,7 @@ function wireManualDonor(){
   $("csvImportBtn").disabled=false;loadDonors();loadStats();
  };
 }
+function sheetCardHtml(){return `<div class="card" style="margin-bottom:16px"><h3>${t("sheetTitle")}</h3><p class="muted small">${t("sheetSub")}</p><p><a class="btn green sm" target="_blank" rel="noopener" href="${SHEET_URL}">📊 ${t("sheetOpen")}</a></p></div>`}
 async function adminTab(k){
  if(!role)return;if((k==="set"||k==="mods"||k==="bans")&&role!=="admin"){k="donors";adminCurrentTab="donors"}
  body(`<div class="skel"></div>`);
@@ -2707,7 +2771,7 @@ async function adminTab(k){
   $("adminBody").querySelectorAll("[data-mdel]").forEach(b=>b.onclick=async()=>{if(confirm(t("confirmDelete"))){await deleteDoc(doc(db,"committee",b.dataset.mdel));try{await deleteDoc(doc(db,"committeePrivate",b.dataset.mdel))}catch(e){}adminTab("team");loadTeam()}});
  }
  if(k==="set"){
-  const fields=[["about","setAbout"],["address","setAddress"],["hotline","setHotline"],["email","setEmail"],["notice","setNotice"],["noticeEn","setNoticeEn"],["whatsapp","setWhatsapp"],["messenger","setMessenger"],["fbPage","setFbPage"],["fbGroup","setFbGroup"],["womenContact","setWomen"],["ambulance","setAmbulance"],["baselineDonations","setBaseline"]];
+  const fields=[["about","setAbout"],["address","setAddress"],["hotline","setHotline"],["email","setEmail"],["notice","setNotice"],["noticeEn","setNoticeEn"],["whatsapp","setWhatsapp"],["messenger","setMessenger"],["fbPage","setFbPage"],["fbGroup","setFbGroup"],["womenContact","setWomen"],["helpDesk","setHelpDesk"],["ambulance","setAmbulance"],["baselineDonations","setBaseline"]];
   body(`<div class="card" style="margin-bottom:16px"><h3>🌐 ${t("siteVis")}</h3><p class="muted small">${t("siteVisSub")}</p>
    <p><span class="badge ${MAINTENANCE?"red":"green"}" id="visBadge">${MAINTENANCE?t("sitePrivate"):t("sitePublic")}</span></p>
    <p class="row"><button type="button" class="btn green sm" id="visPublic">🌐 ${t("siteMakePublic")}</button>
@@ -2737,7 +2801,7 @@ async function adminTab(k){
  if(k==="bans"){
   const sn=await getDocs(collection(db,"bans"));
   const typeLbl=x=>x==="email"?t("banEmail"):x==="phone"?t("banPhone"):t("banIp");
-  body(`<div class="card"><h3>${t("banTitle")}</h3><p class="muted small">${t("banSub")}</p>
+  body(sheetCardHtml()+`<div class="card"><h3>${t("banTitle")}</h3><p class="muted small">${t("banSub")}</p>
    <div class="row"><div class="field"><label>${t("banType")}</label><select id="banType"><option value="email">${t("banEmail")}</option><option value="phone">${t("banPhone")}</option><option value="ip">${t("banIp")}</option></select></div>
    <div class="field"><label>${t("banValue")}</label><input id="banValue" placeholder="example@gmail.com / 01XXXXXXXXX / 1.2.3.4"></div>
    <div class="field"><label>${t("banReason")}</label><input id="banReason" maxlength="200"></div>
@@ -2819,6 +2883,13 @@ async function adminTab(k){
   $("adminBody").querySelectorAll("[data-cdel]").forEach(b=>b.onclick=async()=>{if(confirm(t("confirmDelete"))){await deleteDoc(doc(db,"complaints",b.dataset.cdel));adminTab("complaints")}});
  }
 
+ if(k==="visits"){
+  const sn=await getDocs(query(collection(db,"profileVisits"),limit(200)));
+  const list=sn.docs.map(d=>d.data()).sort((a,b)=>(b.at||0)-(a.at||0)).slice(0,100);
+  body(sheetCardHtml()+`<div class="card"><h3>${t("visitsTitle")}</h3>`+
+   (list.length?list.map(v=>`<div class="profRow"><b>${esc(v.viewerName||v.viewerEmail||t("profGuest"))}</b><span>→ ${esc(v.targetName||v.targetId)} (${esc(v.targetType)}) · ${esc(new Date(v.at||0).toLocaleString())}</span></div>`).join("")
+   :`<p class="muted">${t("profVisitsNone")}</p>`)+"</div>");
+ }
  if(k==="ratings"){
   const sn=await getDocs(collection(db,"ratings"));
   const when=r=>r.at&&r.at.toDate?fmtDate(r.at.toDate()):fmtDate(r.at);

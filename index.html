@@ -654,6 +654,58 @@ body.maintenance .brand{flex:0 1 auto;max-width:min(60vw,340px)}
    হোমের গাঢ় লাল hero-তে আগের হালকা রংই থাকবে (সেখানে ওটাই পড়া যায়)। */
 .maintCard .slogan{color:#a80e2e;font-weight:800}
 html[data-theme="dark"] .maintCard .slogan{color:#ff9db0}
+
+/* ===== v56: notice/highlight banner + Facebook-style event posts ===== */
+.noticeBanner{margin:14px 12px 0;border-radius:22px;corner-shape:squircle;padding:13px 16px;position:relative;z-index:60;
+border:1px solid rgba(255,255,255,.75);box-shadow:inset 0 1px 0 #fff,var(--shadow)}
+.noticeBanner[hidden]{display:none!important}
+body.maintenance .noticeBanner{display:none!important}
+.noticeBanner.normal{background:linear-gradient(120deg,rgba(255,244,207,.95),rgba(255,232,170,.9));color:#6b4e00}
+.noticeBanner.highlight{background:linear-gradient(120deg,rgba(168,15,38,.97),rgba(216,31,54,.95) 55%,rgba(140,10,32,.97));color:#fff;border-color:rgba(245,179,1,.85);box-shadow:0 0 0 3px rgba(216,31,54,.18),0 14px 34px rgba(180,20,50,.38),inset 0 1px 0 rgba(255,255,255,.45)}
+.noticeBanner.urgent{background:linear-gradient(120deg,#5c0212,#a80e2e 55%,#5c0212);color:#fff;border-color:#f5b301;animation:urgentGlow 2.2s ease-in-out infinite}
+.nbInner{display:flex;align-items:center;gap:12px;max-width:1180px;margin:auto}
+.nbIcon{font-size:1.5rem;flex:0 0 auto}
+.nbTx{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.nbTx b{font-size:.92rem;letter-spacing:.02em}
+.nbTx span{font-weight:700;overflow-wrap:anywhere;white-space:pre-line}
+.nbTx small{opacity:.85;font-size:.78rem}
+.nbBtn{flex:0 0 auto;border:1px solid rgba(255,255,255,.65);background:rgba(255,255,255,.2);color:inherit;
+border-radius:999px;padding:7px 14px;font:inherit;font-weight:700;font-size:.88rem;cursor:pointer;text-decoration:none}
+.nbBtn:hover{background:rgba(255,255,255,.38)}
+.nbClose{flex:0 0 auto;border:0;background:transparent;color:inherit;font-size:1.05rem;cursor:pointer;padding:6px;border-radius:50%}
+@media(max-width:640px){.noticeBanner{margin:10px 8px 0;padding:11px 12px}.nbInner{flex-wrap:wrap}.nbTx{flex:1 1 calc(100% - 90px)}}
+@media(prefers-reduced-motion:reduce){.noticeBanner.urgent{animation:none}}
+.eventFeed{display:flex;flex-direction:column;gap:20px;max-width:680px;margin:0 auto}
+.eventFeed .skel{min-height:220px}
+.fbPost{padding:0;overflow:hidden;text-align:left}
+.fbHead{display:flex;align-items:center;gap:11px;padding:16px 18px 10px;flex-wrap:wrap}
+.fbAvatar{width:48px;height:48px;border-radius:50%;object-fit:cover;flex:0 0 48px;border:2px solid var(--glassBorder)}
+.fbWho{flex:1;min-width:160px;display:flex;flex-direction:column}
+.fbWho b{font-size:1.02rem;line-height:1.3}
+.fbWho small{color:var(--muted)}
+.fbTick{display:inline-grid;place-items:center;width:17px;height:17px;border-radius:50%;background:#1d9bf0;color:#fff;font-size:.68rem;font-weight:900;vertical-align:-2px}
+.fbTitle{padding:0 18px;margin:.1em 0 .25em;font-size:1.18rem}
+.fbCaption{padding:0 18px 14px;margin:0;white-space:pre-line;overflow-wrap:anywhere;line-height:1.65}
+.hashTag{color:var(--red);font-weight:700}
+.fbGallery{display:grid;gap:3px;background:var(--glassSoft)}
+.fbGallery.n1{grid-template-columns:1fr}
+.fbGallery.n2{grid-template-columns:1fr 1fr}
+.fbGallery.n3{grid-template-columns:1fr 1fr}
+.fbGallery.n3 a:first-child{grid-column:1/-1}
+.fbGallery.n4{grid-template-columns:1fr 1fr}
+.fbGallery a{position:relative;display:block;overflow:hidden}
+.fbGallery a:nth-child(n+5){display:none}
+.fbGallery img{width:100%;height:100%;display:block;object-fit:cover;aspect-ratio:4/3}
+.fbGallery.n1 img{aspect-ratio:auto;max-height:560px}
+.fbGallery.n3 a:first-child img{aspect-ratio:16/9}
+.morePhotos{position:absolute;inset:0;display:grid;place-items:center;background:rgba(10,10,20,.55);color:#fff;font-size:1.9rem;font-weight:800}
+.fbActions{display:flex;gap:8px;padding:10px 14px;border-top:1px solid var(--glassBorder)}
+.fbActions button,.fbActions a{flex:1;text-align:center;border:0;background:transparent;color:var(--muted);font:inherit;font-weight:700;
+padding:9px 6px;border-radius:12px;cursor:pointer;text-decoration:none}
+.fbActions button:hover,.fbActions a:hover{background:var(--redSoft);color:var(--red)}
+.evAnnounceField{display:flex;gap:10px;align-items:flex-start;background:var(--redSoft);border:1px dashed rgba(216,31,54,.45);
+border-radius:16px;padding:13px 15px;margin-top:14px;cursor:pointer}
+.evAnnounceField input{width:20px;height:20px;flex:0 0 20px;margin-top:2px;accent-color:#d81f36}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js" defer></script>
 </head>
@@ -699,6 +751,13 @@ html[data-theme="dark"] .maintCard .slogan{color:#ff9db0}
 <a href="#/member" data-route="member" data-i18n="navMember">সদস্য</a>
 <a href="#/admin" data-route="admin" class="adminNav" style="display:none" data-i18n="adminH">অ্যাডমিন প্যানেল</a>
 </nav>
+<div id="noticeBanner" class="noticeBanner highlight" hidden role="status" aria-live="polite"><div class="nbInner">
+<span class="nbIcon" id="nbIcon" aria-hidden="true">📢</span>
+<div class="nbTx"><b id="nbTitle"></b><span id="nbText"></span><small data-i18n="notifyHint">নোটিফিকেশন চালু করলে নতুন Announce/Highlight পোস্ট ও নোটিশ বদলালে এই ব্রাউজারে জানানো হবে (সাইট খোলা থাকলে বা পরের বার ঢুকলে)। সাইট বন্ধ থাকলে পুশ নোটিফিকেশন যাবে না।</small></div>
+<a class="nbBtn" id="nbLink" hidden href="#/events"></a>
+<button class="nbBtn" id="nbNotify" type="button" aria-pressed="false">🔕 <span data-i18n="notifyOn">নোটিফিকেশন চালু করুন</span></button>
+<button class="nbClose" id="nbClose" type="button" aria-label="Close">✕</button>
+</div></div>
 
 <main>
 <!-- ============ HOME ============ -->
@@ -709,7 +768,6 @@ html[data-theme="dark"] .maintCard .slogan{color:#ff9db0}
 <div class="slogan" data-i18n="slogan">রক্তদানে আমরা গর্বিত, মানবতায় আমরা ঐক্যবদ্ধ</div>
 <p class="heroMeta" data-i18n="orgMeta">অরাজনৈতিক ও অলাভজনক সংগঠন · প্রতিষ্ঠিত ১৩ আগস্ট ২০২৪</p>
 <div><span class="warn">⚠️ <span data-i18n="warning">রক্তের জন্য কাউকে টাকা দেবেন না। রক্ত কেনাবেচা অপরাধ।</span></span></div>
-<div class="notice" id="noticeBox"></div>
 <div class="heroBtns">
 <a class="btn white" href="#/donors">🔍 <span data-i18n="navDonors">রক্তদাতা খুঁজুন</span></a>
 <a class="btn" href="#/urgent">🚨 <span data-i18n="urgentCta">জরুরি আবেদন করুন</span></a>
@@ -933,7 +991,7 @@ html[data-theme="dark"] .maintCard .slogan{color:#ff9db0}
 <button type="button" data-ev="upcoming" data-i18n="evUpcoming">আসন্ন</button>
 <button type="button" data-ev="done" data-i18n="evDone">সম্পন্ন</button>
 </div>
-<div id="eventList" class="grid"><div class="skel"></div><div class="skel"></div><div class="skel"></div></div>
+<div id="eventList" class="eventFeed"><div class="skel"></div><div class="skel"></div></div>
 </div></section>
 
 <!-- ============ CONTACT ============ -->
@@ -1063,6 +1121,7 @@ html[data-theme="dark"] .maintCard .slogan{color:#ff9db0}
 <div id="footContact" class="small">…</div>
 <p style="margin-top:16px">
 <span id="whoFoot" class="small" style="display:none"></span> <button class="pillBtn" id="loginBtn" type="button" data-i18n="memberLogin">সদস্য লগইন</button>
+<button class="pillBtn" id="notifyBtnFoot" type="button" aria-pressed="false">🔕 <span data-i18n="notifyOn">নোটিফিকেশন চালু করুন</span></button>
 <button class="pillBtn" id="logoutBtn" type="button" style="display:none" data-i18n="logout">লগআউট</button>
 </p></div>
 </div>
@@ -1355,8 +1414,8 @@ addMember:"নতুন সদস্য যোগ করুন",mName:"নাম
 save:"সংরক্ষণ করুন",saved:"সংরক্ষিত হয়েছে",
 setAbout:"আমাদের সম্পর্কে",setAddress:"ঠিকানা",setHotline:"হেল্পলাইন",setNotice:"জরুরি নোটিশ (ফাঁকা = বন্ধ)",setWhatsapp:"WhatsApp নম্বর (880...)",setMessenger:"Messenger username",setWomen:"নারী দাতার জন্য যোগাযোগ (নারী বিষয়ক সম্পাদক)",setAmbulance:"অ্যাম্বুলেন্স হেল্পলাইন (প্রতি লাইনে: নাম — নম্বর)",setBloodBank:"ব্লাড ব্যাংক হেল্পলাইন (প্রতি লাইনে: নাম — নম্বর)",setBaseline:"আগের মোট সফল রক্তদান (ওয়েবসাইটের আগের হিসাব, সংখ্যায়)",
 modEmail:"Gmail ঠিকানা",modAdd:"যোগ করুন",modRemove:"সরান",
-noticeT:"জরুরি নোটিশ",noticeLbl:"হোমপেজের নোটিশ (ফাঁকা = বন্ধ)",noticeSave:"নোটিশ সংরক্ষণ",noticeSaved:"নোটিশ সংরক্ষিত হয়েছে",
-newEvent:"নতুন ইভেন্ট",evTitle:"শিরোনাম (বাংলা)",evTitleEn:"শিরোনাম (English, ঐচ্ছিক)",evDate:"তারিখ",evPlace:"স্থান",evType:"ধরন",evTypePh:"ক্যাম্পেইন / সভা",evImage:"ছবির লিংক",evDesc:"বিবরণ",evPublish:"ইভেন্ট প্রকাশ করুন",needTitle:"শিরোনাম দিন",
+noticeT:"জরুরি নোটিশ",noticeLbl:"সব পেজের উপরে ব্যানার নোটিশ (বাংলা, ফাঁকা = বন্ধ)",noticeSave:"নোটিশ সংরক্ষণ",noticeSaved:"নোটিশ সংরক্ষিত হয়েছে",
+newEvent:"নতুন ইভেন্ট",evTitle:"শিরোনাম (বাংলা)",evTitleEn:"শিরোনাম (English, ঐচ্ছিক)",evDate:"তারিখ",evPlace:"স্থান",evType:"ধরন",evTypePh:"ক্যাম্পেইন / সভা",evImage:"ছবির লিংকসমূহ (প্রতি লাইনে একটি, সর্বোচ্চ ১০টি)",evDesc:"ক্যাপশন / বিবরণ (বাংলা)",evPublish:"ইভেন্ট প্রকাশ করুন",needTitle:"শিরোনাম দিন",
 anonymous:"নামহীন",resolved:"সমাধান হয়েছে",unresolved:"বাকি আছে",markResolved:"সমাধান হয়েছে",noComplaints:"কোনো প্রশ্ন বা অভিযোগ আসেনি।",
 manualEntry:"ম্যানুয়াল সফল রক্তদান এন্ট্রি",manualNote:"ওয়েবসাইটের বাইরে (ফেসবুক/ফোনে) হওয়া রক্তদান এখানে যোগ করুন।",date:"তারিখ",areaHospital:"এলাকা / হাসপাতাল",donorName:"দাতার নাম",addToCount:"হিসাবে যোগ করুন",added:"যোগ হয়েছে",
 monthly:"মাসিক",yearly:"বাৎসরিক",manualMonthly:"ম্যানুয়াল মাসিক মোট যোগ",manualMonthlyNote:"কোনো মাসে মোট কতটি সফল রক্তদান হয়েছে তা একসঙ্গে যোগ করুন (যেমন আগের মাসের রিপোর্ট)। মাসিক ও বাৎসরিক রিপোর্টে যোগ হবে।",monthLbl:"মাস",countLbl:"সংখ্যা",addMonthly:"মাসিক মোট যোগ করুন",needMonthCount:"সঠিক মাস ও সংখ্যা (১–১০০০০) দিন। ভবিষ্যতের মাস দেওয়া যাবে না।",reportMaking:"রিপোর্ট তৈরি হচ্ছে…",certT:"ডিজিটাল সার্টিফিকেট",certDownload:"সার্টিফিকেট PNG ডাউনলোড",
@@ -1420,8 +1479,8 @@ addMember:"Add New Member",mName:"Name (Bangla)",mNameEn:"Name (English, optiona
 save:"Save",saved:"Saved",
 setAbout:"About Us",setAddress:"Address",setHotline:"Helpline",setNotice:"Urgent Notice (blank = off)",setWhatsapp:"WhatsApp Number (880...)",setMessenger:"Messenger username",setWomen:"Contact for female donors (Women's Affairs Secretary)",setAmbulance:"Ambulance Helpline (one per line: Name — Number)",setBloodBank:"Blood Bank Helpline (one per line: Name — Number)",setBaseline:"Previous total successful donations (before this website, as a number)",
 modEmail:"Gmail address",modAdd:"Add",modRemove:"Remove",
-noticeT:"Urgent Notice",noticeLbl:"Homepage notice (blank = off)",noticeSave:"Save Notice",noticeSaved:"Notice saved",
-newEvent:"New Event",evTitle:"Title (Bangla)",evTitleEn:"Title (English, optional)",evDate:"Date",evPlace:"Place",evType:"Type",evTypePh:"Campaign / Meeting",evImage:"Image Link",evDesc:"Description",evPublish:"Publish Event",needTitle:"Please enter a title",
+noticeT:"Urgent Notice",noticeLbl:"Banner notice on all pages (Bangla, blank = off)",noticeSave:"Save Notice",noticeSaved:"Notice saved",
+newEvent:"New Event",evTitle:"Title (Bangla)",evTitleEn:"Title (English, optional)",evDate:"Date",evPlace:"Place",evType:"Type",evTypePh:"Campaign / Meeting",evImage:"Image Links (one per line, max 10)",evDesc:"Caption / Description (Bangla)",evPublish:"Publish Event",needTitle:"Please enter a title",
 anonymous:"Anonymous",resolved:"Resolved",unresolved:"Pending",markResolved:"Mark Resolved",noComplaints:"No questions or complaints yet.",
 manualEntry:"Manual Successful Donation Entry",manualNote:"Add donations that happened outside the website (Facebook/phone) here.",date:"Date",areaHospital:"Area / Hospital",donorName:"Donor Name",addToCount:"Add to Count",added:"Added",
 monthly:"Monthly",yearly:"Yearly",manualMonthly:"Manual Monthly Total",manualMonthlyNote:"Add a whole month\u0027s successful-donation total at once (e.g. a previous month\u0027s report). It counts in monthly and yearly reports.",monthLbl:"Month",countLbl:"Count",addMonthly:"Add Monthly Total",needMonthCount:"Enter a valid month and count (1–10000). Future months are not allowed.",reportMaking:"Preparing report…",certT:"Digital Certificate",certDownload:"Download Certificate PNG",
@@ -1457,6 +1516,8 @@ Object.assign(T.bn,{urgentBloodKicker:"🚨 জরুরি রক্তের �
 Object.assign(T.en,{mPhone:"Phone / WhatsApp Number (optional)",waConnect:"Chat on WhatsApp",mEdit:"Edit",mCancelEdit:"Cancel"});
 Object.assign(T.bn,{maintTitle:"শীঘ্রই আসছে",maintSub:"ওয়েবসাইটের কাজ চলছে। খুব শীঘ্রই আমরা নতুনভাবে আসছি, ইনশাআল্লাহ।",maintNote:"সদস্য লগইন করুন",notStaff:"এই Gmail অ্যাডমিন/মডারেটর তালিকায় নেই — তাই মূল পেজ খুলবে না। সঠিক Gmail দিয়ে Google লগইন করুন।",maintStaffGoogle:"মডারেটর/অ্যাডমিন হলে Email OTP নয়, Google দিয়ে লগইন করুন — তাহলেই মূল পেজ খুলবে।",siteVis:"ওয়েবসাইট পাবলিক / প্রাইভেট",siteVisSub:"প্রাইভেট করলে সাধারণ মানুষ শুধু ‘শীঘ্রই আসছে’ পেজ দেখবেন। অ্যাডমিন/মডারেটর Google লগইন করে আগের মতোই সব দেখতে ও কাজ করতে পারবেন।",sitePublic:"🌐 পাবলিক — সবার জন্য খোলা",sitePrivate:"🔒 প্রাইভেট — শুধু অ্যাডমিন/মডারেটর",siteMakePublic:"পাবলিক করুন",siteMakePrivate:"প্রাইভেট করুন",sitePrivateConfirm:"ওয়েবসাইট প্রাইভেট করবেন? সাধারণ মানুষ আর মূল পেজ দেখতে পারবেন না।",siteVisSaved:"ওয়েবসাইটের অবস্থা বদলে গেছে"});
 Object.assign(T.en,{maintTitle:"Coming Soon",maintSub:"Our website is under maintenance. We will be back very soon, In Sha Allah.",maintNote:"Please log in as a member",notStaff:"This Gmail is not in the admin/moderator list, so the main site will not open. Please sign in with Google using the correct Gmail.",maintStaffGoogle:"Moderators/admins must sign in with Google, not Email OTP, to open the main site.",siteVis:"Website Public / Private",siteVisSub:"When private, the public only sees the Coming Soon page. Admins/moderators signed in with Google can still see and manage everything as usual.",sitePublic:"🌐 Public — open to everyone",sitePrivate:"🔒 Private — admin/moderator only",siteMakePublic:"Make Public",siteMakePrivate:"Make Private",sitePrivateConfirm:"Make the website private? The public will no longer see the main site.",siteVisSaved:"Website visibility updated"});
+Object.assign(T.bn,{evDescEn:"ক্যাপশন (English, ঐচ্ছিক)",evAnnounce:"📢 Announce / Highlight করুন — নোটিফিকেশন যাবে",evAnnounceHint:"শুধু এই অপশন চালু থাকলেই পোস্টটি উপরে হাইলাইট ব্যানারে দেখাবে এবং নোটিফিকেশন চালু করা ব্যবহারকারীদের ব্রাউজারে নোটিফিকেশন যাবে। সাধারণ পোস্টে কোনো নোটিফিকেশন যাবে না।",evAnnounced:"Announce / Highlight",evImageBad:"ছবির লিংক ঠিক নেই — https:// দিয়ে শুরু হওয়া সঠিক লিংক দিন (প্রতি লাইনে একটি)।",evShareText:"{title} — চট্টগ্রাম ব্লাড ফাউন্ডেশন (CBF)",evPhotoCount:"{n}টি ছবি",noticeBannerT:"ঘোষণা / নোটিশ",noticeEnLbl:"ব্যানার নোটিশ (English, ঐচ্ছিক)",noticeStyleLbl:"ব্যানারের ধরন",styleNormal:"সাধারণ (হলুদ)",styleHighlight:"Highlight (লাল)",styleUrgent:"জরুরি (গাঢ় লাল)",noticeLinkLbl:"বিস্তারিত লিংক (ঐচ্ছিক, https:// অথবা #/events)",noticeDetails:"বিস্তারিত দেখুন",setNoticeEn:"ব্যানার নোটিশ (English, ঐচ্ছিক)",notifyOn:"নোটিফিকেশন চালু করুন",notifyOff:"নোটিফিকেশন বন্ধ করুন",notifyHint:"নোটিফিকেশন চালু করলে নতুন Announce/Highlight পোস্ট ও নোটিশ বদলালে এই ব্রাউজারে জানানো হবে (সাইট খোলা থাকলে বা পরের বার ঢুকলে)। সাইট বন্ধ থাকলে পুশ নোটিফিকেশন যাবে না।",notifyGranted:"🔔 নোটিফিকেশন চালু হয়েছে। নতুন Announce/Highlight পোস্ট এলেই জানানো হবে।",notifyOffDone:"নোটিফিকেশন বন্ধ করা হয়েছে।",notifyDenied:"ব্রাউজার নোটিফিকেশনের অনুমতি দেওয়া হয়নি। ব্রাউজারের সেটিংস থেকে অনুমতি দিন।",notifyUnsupported:"এই ব্রাউজারে নোটিফিকেশন সাপোর্ট করে না।",notifyTestB:"নোটিফিকেশন চালু হয়েছে। নতুন Announce/Highlight পোস্ট ও নোটিশ এলেই এখানে জানানো হবে।",notifyAdminHint:"সৎ সীমা: এখন পুশ সার্ভার নেই, তাই সাইট বন্ধ থাকলে ফোনে নোটিফিকেশন যাবে না। নোটিফিকেশন চালু করা ব্যবহারকারী সাইট খোলা রাখলে (৫ মিনিট পরপর চেক) বা পরের বার ঢুকলে নতুন Announce/Highlight পোস্ট ও বদলানো নোটিশের নোটিফিকেশন পাবেন। সাধারণ পোস্টে নোটিফিকেশন যাবে না।"});
+Object.assign(T.en,{evDescEn:"Caption (English, optional)",evAnnounce:"📢 Announce / Highlight — send notification",evAnnounceHint:"Only with this option on will the post appear in the highlight banner at the top and notify users who turned notifications on. A normal post sends no notification.",evAnnounced:"Announce / Highlight",evImageBad:"Image link is not valid — enter a correct https:// link (one per line).",evShareText:"{title} — Chattogram Blood Foundation (CBF)",evPhotoCount:"{n} photos",noticeBannerT:"Announcement / Notice",noticeEnLbl:"Banner notice (English, optional)",noticeStyleLbl:"Banner style",styleNormal:"Normal (yellow)",styleHighlight:"Highlight (red)",styleUrgent:"Urgent (dark red)",noticeLinkLbl:"Details link (optional, https:// or #/events)",noticeDetails:"View details",setNoticeEn:"Banner notice (English, optional)",notifyOn:"Turn on notifications",notifyOff:"Turn off notifications",notifyHint:"With notifications on, this browser will be told about new Announce/Highlight posts and notice changes (while the site is open, or on your next visit). No push notification is sent while the site is closed.",notifyGranted:"🔔 Notifications are on. You will be told about new Announce/Highlight posts.",notifyOffDone:"Notifications turned off.",notifyDenied:"Browser notification permission was not granted. Please allow it in your browser settings.",notifyUnsupported:"This browser does not support notifications.",notifyTestB:"Notifications are on. New Announce/Highlight posts and notices will be announced here.",notifyAdminHint:"Honest limit: there is no push server yet, so no notification reaches the phone while the site is closed. Users who turned notifications on get notified about new Announce/Highlight posts and changed notices while the site is open (checked every 5 minutes) or on their next visit. Normal posts send no notification."});
 Object.assign(T.en,{urgentBloodKicker:"🚨 Urgent Blood Needed?",urgentBloodName:"Jannatul Ferdous",urgentBloodRole:"Blood Management Secretary",urgentBloodSub:"For urgent blood, call or WhatsApp directly — her number is highlighted here so anyone can reach her easily.",urgentBloodPhone:"01878-636169"});
 let lang=localStorage.getItem("cbf-lang")==="en"?"en":"bn";
 const t=(k,v)=>{let s=(T[lang]&&T[lang][k])||T.bn[k]||k;if(v)for(const x in v)s=s.replaceAll("{"+x+"}",v[x]);return s};
@@ -1521,6 +1582,7 @@ function route(){
  else if(r==="maintenance")r="home";
  if(r==="admin"&&!isStaffRole())r="home";
  document.body.classList.toggle("maintenance",MAINTENANCE&&!isStaffRole());
+ try{renderNoticeBanner()}catch(e){}
  currentRoute=r;
  document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id==="page-"+r));
  renderVisibleCaptchas();
@@ -1590,7 +1652,7 @@ async function loadSettings(){
  if(prevMaint!==MAINTENANCE)route();
 }
 function renderSettings(){
- if(S.notice){$("noticeBox").style.display="block";$("noticeBox").textContent="📢 "+S.notice}else $("noticeBox").style.display="none";
+ renderNoticeBanner();checkAnnounceNotifications();
  $("aboutText").textContent=S.about||t("aboutDefault");
  $("aboutMeta").textContent=[S.address&&t("address")+": "+S.address,S.hotline&&t("helpline")+": "+num(S.hotline)].filter(Boolean).join(" · ");
  const lines=[];
@@ -1921,22 +1983,126 @@ function renderTeam(){
  $("teamList").innerHTML=list.length>2?list.slice(2).map(card).join(""):(list.length?"":`<div class="empty"><span class="ic">👥</span>${t("noTeam")}</div>`);
 }
 
-/* ================= Events ================= */
+/* ===== v56: Notice/highlight banner + browser notification (opt-in) =====
+   Honest limit: there is no push server / FCM / service worker, so a closed
+   site cannot push to the phone. Notifications fire only for (a) a new
+   Announce/Highlight event post, or (b) a changed settings notice, detected
+   while the site is open (5-minute poll, opted-in users only) or on the
+   next visit. Normal event posts NEVER notify. */
+const notifySupported=()=>"Notification" in window;
+const notifyOptedIn=()=>{try{return localStorage.getItem("cbf-notify")==="1"}catch(e){return false}};
+function noticeKeyOf(str){let h=0;const v=String(str||"");for(let i=0;i<v.length;i++){h=((h<<5)-h+v.charCodeAt(i))|0}return "n"+h}
+const noticeFingerprint=()=>noticeKeyOf((S.notice||"")+"|"+(S.noticeEn||"")+"|"+(S.noticeUpdatedAt||""));
+function safeNoticeLink(v){const str=String(v||"").trim();
+ if(/^#\/(home|donors|urgent|join|about|team|events|contact|bloodbanks|member)$/.test(str))return str;
+ try{const u=new URL(str);return u.protocol==="https:"?u.href:""}catch(e){return ""}}
+function announcedEvents(){return allEvents.filter(e=>e.announce===true)
+ .sort((a,b)=>(((b.createdAt&&b.createdAt.seconds)||0)-((a.createdAt&&a.createdAt.seconds)||0))||String(b.date||"").localeCompare(String(a.date||"")))}
+function bannerData(){
+ const notice=lang==="en"?(S.noticeEn||S.notice||""):(S.notice||"");
+ if(String(notice).trim())return{key:"notice:"+noticeFingerprint(),title:t("noticeBannerT"),text:String(notice).trim(),
+  style:["normal","highlight","urgent"].includes(S.noticeStyle)?S.noticeStyle:"highlight",link:safeNoticeLink(S.noticeLink)};
+ const ev=announcedEvents()[0];
+ if(ev)return{key:"event:"+ev.id,title:t("evAnnounced"),
+  text:[loc(ev,"title"),fmtDate(ev.date),ev.place].filter(Boolean).join(" · "),style:"highlight",link:"#/events"};
+ return null}
+let _bannerKey="";
+function renderNoticeBanner(){
+ const box=$("noticeBanner");if(!box)return;
+ const d=(MAINTENANCE&&!isStaffRole())?null:bannerData();
+ let dismissed="";try{dismissed=localStorage.getItem("cbf-banner-dismissed")||""}catch(e){}
+ if(!d||dismissed===d.key){box.hidden=true;_bannerKey="";updateNotifyButtons();return}
+ _bannerKey=d.key;box.hidden=false;box.className="noticeBanner "+d.style;
+ $("nbIcon").textContent=d.style==="urgent"?"🚨":"📢";
+ $("nbTitle").textContent=d.title;$("nbText").textContent=d.text;
+ const link=$("nbLink");
+ if(d.link){link.hidden=false;link.href=d.link;link.target=d.link.startsWith("https:")?"_blank":"";link.rel="noopener";link.textContent=t("noticeDetails")}else link.hidden=true;
+ updateNotifyButtons()}
+function updateNotifyButtons(){
+ const on=notifyOptedIn()&&notifySupported()&&Notification.permission==="granted";
+ [$("nbNotify"),$("notifyBtnFoot")].forEach(b=>{if(!b)return;
+  b.textContent=on?"🔔 "+t("notifyOff"):"🔕 "+t("notifyOn");b.setAttribute("aria-pressed",on?"true":"false")})}
+function showBrowserNotification(title,body,hash){
+ if(!notifySupported()||Notification.permission!=="granted"||!notifyOptedIn())return false;
+ try{const n=new Notification(title,{body:String(body||"").slice(0,240),icon:"logo.jpg",badge:"logo.jpg",tag:"cbf-announce"});
+  n.onclick=()=>{window.focus();if(hash)location.hash=hash;n.close()};return true}catch(e){return false}}
+let _eventsLoaded=false;
+function markAnnouncedSeen(){
+ try{if(_eventsLoaded)localStorage.setItem("cbf-announced-seen",JSON.stringify(announcedEvents().map(e=>e.id).slice(0,50)));
+  if(S.notice)localStorage.setItem("cbf-notice-seen",noticeFingerprint())}catch(e){}}
+function checkAnnounceNotifications(){
+ if(!notifyOptedIn()||!notifySupported()||Notification.permission!=="granted")return;
+ if(!_eventsLoaded)return;
+ let seenRaw=null;try{seenRaw=localStorage.getItem("cbf-announced-seen")}catch(e){}
+ if(seenRaw===null){markAnnouncedSeen();return} /* first opt-in: old posts never notify */
+ let seen=[];try{seen=JSON.parse(seenRaw||"[]")}catch(e){}
+ const fresh=announcedEvents().filter(e=>!seen.includes(e.id));
+ if(fresh.length){const e=fresh[0];
+  showBrowserNotification("📢 "+t("evAnnounced")+" — CBF",
+   [loc(e,"title"),fmtDate(e.date),e.place].filter(Boolean).join(" · "),"#/events")}
+ let noticeSeen="";try{noticeSeen=localStorage.getItem("cbf-notice-seen")||""}catch(e){}
+ if(S.notice&&noticeSeen&&noticeFingerprint()!==noticeSeen)
+  showBrowserNotification("📢 "+t("noticeBannerT")+" — CBF",lang==="en"?(S.noticeEn||S.notice):S.notice,"#/home");
+ markAnnouncedSeen()}
+async function toggleNotify(){
+ if(!notifySupported()){toast(t("notifyUnsupported"),true);return}
+ if(notifyOptedIn()&&Notification.permission==="granted"){
+  try{localStorage.setItem("cbf-notify","0")}catch(e){}
+  updateNotifyButtons();toast(t("notifyOffDone"));return}
+ let perm=Notification.permission;
+ if(perm==="default"){try{perm=await Notification.requestPermission()}catch(e){perm="denied"}}
+ if(perm!=="granted"){toast(t("notifyDenied"),true);updateNotifyButtons();return}
+ try{localStorage.setItem("cbf-notify","1")}catch(e){}
+ markAnnouncedSeen(); /* old announced posts do not notify on first opt-in */
+ updateNotifyButtons();toast(t("notifyGranted"));
+ showBrowserNotification("🔔 CBF",t("notifyTestB"),"#/home");startNotifyPoll()}
+let _notifyPoll=null;
+function startNotifyPoll(){
+ if(_notifyPoll||!notifyOptedIn())return;
+ _notifyPoll=setInterval(()=>{if(document.hidden)return;loadSettings();loadEvents()},300000)}
+document.addEventListener("visibilitychange",()=>{
+ if(!document.hidden&&notifyOptedIn()){loadSettings();loadEvents()}});
+$("nbNotify").onclick=toggleNotify;
+$("notifyBtnFoot").onclick=toggleNotify;
+$("nbClose").onclick=()=>{try{localStorage.setItem("cbf-banner-dismissed",_bannerKey)}catch(e){}$("noticeBanner").hidden=true};
+updateNotifyButtons();startNotifyPoll();
+
+/* ================= Events (Facebook-style posts) ================= */
 async function loadEvents(){
- try{const sn=await getDocs(query(collection(db,"events"),limit(100)));allEvents=sn.docs.map(d=>({id:d.id,...d.data()}))}catch(e){allEvents=[]}
+ try{const sn=await getDocs(query(collection(db,"events"),limit(100)));allEvents=sn.docs.map(d=>({id:d.id,...d.data()}));_eventsLoaded=true}catch(e){allEvents=[]}
  renderEvents();
 }
+function eventImages(e){
+ const arr=Array.isArray(e.images)?e.images:[];
+ const list=[...arr,...(e.image?[e.image]:[])].map(safeImg).filter(Boolean);
+ return [...new Set(list)].slice(0,10)}
+const captionHtml=str=>esc(str).replace(/(^|\s)#([^\s#]{1,60})/g,'$1<span class="hashTag">#$2</span>');
 function renderEvents(){
  const today=new Date().toISOString().slice(0,10);
  const list=allEvents.filter(e=>eventFilter==="all"||(eventFilter==="upcoming"?(e.date||"")>=today:(e.date||"")<today))
-  .sort((a,b)=>String(b.date||"").localeCompare(String(a.date||"")));
- $("eventList").innerHTML=list.length?list.map(e=>`<div class="card hover">
-  ${e.image?`<img class="ph" src="${esc(safeImg(e.image))}" alt="${esc(loc(e,"title"))}" loading="lazy">`:`<div class="ph" style="display:grid;place-items:center;font-size:3rem;background:linear-gradient(135deg,var(--redSoft),#e4ecfd)">🩸</div>`}
-  <h3 style="margin-top:14px">${esc(loc(e,"title"))}</h3>
-  <p><span class="badge ${(e.date||"")>=today?"green":"grey"}">${(e.date||"")>=today?t("evUpcoming"):t("evDone")}</span>
-  <span class="muted small">📅 ${esc(fmtDate(e.date))}${e.place?" · 📍 "+esc(e.place):""}</span></p>
-  <p class="muted">${esc(e.desc||"")}</p></div>`).join("")
+  .sort((a,b)=>String(b.date||"").localeCompare(String(a.date||""))||(((b.createdAt&&b.createdAt.seconds)||0)-((a.createdAt&&a.createdAt.seconds)||0)));
+ $("eventList").innerHTML=list.length?list.map(e=>{
+  const imgs=eventImages(e),title=loc(e,"title"),cap=loc(e,"desc");
+  const meta=[fmtDate(e.date),e.place,e.type].filter(Boolean).join(" · ");
+  const gallery=imgs.length?`<div class="fbGallery n${Math.min(imgs.length,4)}">${imgs.map((src,i)=>
+   `<a href="${esc(src)}" target="_blank" rel="noopener" aria-label="${esc(title)}"><img src="${esc(src)}" alt="${esc(title)}" loading="lazy" decoding="async">${i===3&&imgs.length>4?`<span class="morePhotos">+${num(imgs.length-4)}</span>`:""}</a>`).join("")}</div>`:"";
+  return `<article class="card fbPost">
+   <div class="fbHead"><img class="fbAvatar" src="logo.jpg" alt="" loading="lazy" decoding="async">
+    <div class="fbWho"><b>${esc(t("orgName"))} <span class="fbTick" aria-hidden="true">✓</span></b>
+    <small>${esc(meta)}${meta?" · ":""}🌐</small></div>
+    <span class="badge ${(e.date||"")>=today?"green":"grey"}">${(e.date||"")>=today?t("evUpcoming"):t("evDone")}</span>
+    ${e.announce===true?`<span class="badge red">📢 ${t("evAnnounced")}</span>`:""}</div>
+   ${title?`<h3 class="fbTitle">${esc(title)}</h3>`:""}
+   ${cap?`<p class="fbCaption">${captionHtml(cap)}</p>`:""}
+   ${gallery}
+   <div class="fbActions"><button type="button" data-share-event="${esc(e.id)}">↗ ${t("share")}</button>
+    <a href="${esc(fbUrl(S.fbPage,DEFAULT_FB_PAGE))}" target="_blank" rel="noopener">f ${t("fbPageLbl")}</a></div>
+  </article>`}).join("")
  :`<div class="empty"><span class="ic">📅</span>${t("noEvents")}</div>`;
+ $("eventList").querySelectorAll("[data-share-event]").forEach(b=>b.onclick=()=>{
+  const e=allEvents.find(y=>y.id===b.dataset.shareEvent);if(!e)return;
+  shareText(t("evShareText",{title:loc(e,"title")})+(loc(e,"desc")?"\n"+loc(e,"desc").slice(0,300):""),"#/events")});
+ renderNoticeBanner();checkAnnounceNotifications();
 }
 $("eventTabs").querySelectorAll("button").forEach(b=>b.onclick=()=>{eventFilter=b.dataset.ev;$("eventTabs").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));renderEvents()});
 
@@ -2449,7 +2615,7 @@ async function adminTab(k){
   $("adminBody").querySelectorAll("[data-mdel]").forEach(b=>b.onclick=async()=>{if(confirm(t("confirmDelete"))){await deleteDoc(doc(db,"committee",b.dataset.mdel));try{await deleteDoc(doc(db,"committeePrivate",b.dataset.mdel))}catch(e){}adminTab("team");loadTeam()}});
  }
  if(k==="set"){
-  const fields=[["about","setAbout"],["address","setAddress"],["hotline","setHotline"],["email","setEmail"],["notice","setNotice"],["whatsapp","setWhatsapp"],["messenger","setMessenger"],["fbPage","setFbPage"],["fbGroup","setFbGroup"],["womenContact","setWomen"],["ambulance","setAmbulance"],["baselineDonations","setBaseline"]];
+  const fields=[["about","setAbout"],["address","setAddress"],["hotline","setHotline"],["email","setEmail"],["notice","setNotice"],["noticeEn","setNoticeEn"],["whatsapp","setWhatsapp"],["messenger","setMessenger"],["fbPage","setFbPage"],["fbGroup","setFbGroup"],["womenContact","setWomen"],["ambulance","setAmbulance"],["baselineDonations","setBaseline"]];
   body(`<div class="card" style="margin-bottom:16px"><h3>🌐 ${t("siteVis")}</h3><p class="muted small">${t("siteVisSub")}</p>
    <p><span class="badge ${MAINTENANCE?"red":"green"}" id="visBadge">${MAINTENANCE?t("sitePrivate"):t("sitePublic")}</span></p>
    <p class="row"><button type="button" class="btn green sm" id="visPublic">🌐 ${t("siteMakePublic")}</button>
@@ -2501,23 +2667,46 @@ async function adminTab(k){
  if(k==="report")renderReport();
  if(k==="events"){
   const sn=await getDocs(collection(db,"events"));
-  body((role==="admin"?`<div class="card"><h3>${t("noticeT")}</h3><label for="noticeEdit">${t("noticeLbl")}</label>
+  body((role==="admin"?`<div class="card"><h3>📢 ${t("noticeT")}</h3><label for="noticeEdit">${t("noticeLbl")}</label>
    <textarea id="noticeEdit">${esc(S.notice||"")}</textarea>
+   <label for="noticeEditEn">${t("noticeEnLbl")}</label>
+   <textarea id="noticeEditEn">${esc(S.noticeEn||"")}</textarea>
+   <div class="row"><div class="field"><label for="noticeStyle">${t("noticeStyleLbl")}</label>
+   <select id="noticeStyle"><option value="normal"${S.noticeStyle==="normal"?" selected":""}>${t("styleNormal")}</option>
+   <option value="highlight"${!S.noticeStyle||S.noticeStyle==="highlight"?" selected":""}>${t("styleHighlight")}</option>
+   <option value="urgent"${S.noticeStyle==="urgent"?" selected":""}>${t("styleUrgent")}</option></select></div>
+   <div class="field"><label for="noticeLink">${t("noticeLinkLbl")}</label>
+   <input id="noticeLink" value="${esc(S.noticeLink||"")}" placeholder="#/events"></div></div>
+   <p class="muted small">${t("notifyAdminHint")}</p>
    <p style="margin-top:14px"><button type="button" class="btn sm" id="noticeSave">${t("noticeSave")}</button></p></div>`:"")
    +`<div class="card" style="margin-top:16px"><h3>${t("newEvent")}</h3><div class="row">
    <div class="field"><label>${t("evTitle")}</label><input id="et"></div>
    <div class="field"><label>${t("evTitleEn")}</label><input id="ete"></div>
    <div class="field"><label>${t("evDate")}</label><input id="ed" type="date"></div>
    <div class="field"><label>${t("evPlace")}</label><input id="ep"></div>
-   <div class="field"><label>${t("evType")}</label><input id="ey" placeholder="${t("evTypePh")}"></div>
-   <div class="field"><label>${t("evImage")}</label><input id="ei" placeholder="https://…"></div></div>
+   <div class="field"><label>${t("evType")}</label><input id="ey" placeholder="${t("evTypePh")}"></div></div>
+   <label>${t("evImage")}</label><textarea id="ei" rows="3" placeholder="https://…&#10;https://…"></textarea>
    <label>${t("evDesc")}</label><textarea id="ex"></textarea>
+   <label>${t("evDescEn")}</label><textarea id="exe"></textarea>
+   <label class="evAnnounceField"><input type="checkbox" id="eann"><span><b>${t("evAnnounce")}</b><br><small class="muted">${t("evAnnounceHint")}</small></span></label>
    <p style="margin-top:14px"><button type="button" class="btn sm" id="eadd">${t("evPublish")}</button></p></div>`
-   +sn.docs.map(d=>{const e=d.data();return `<div class="card" style="margin-top:12px"><b>${esc(loc(e,"title"))}</b> <span class="muted small">${esc(fmtDate(e.date))} · ${esc(e.place||"")}</span>
+   +sn.docs.map(d=>{const e=d.data();const imgs=eventImages(e);return `<div class="card" style="margin-top:12px">
+     ${imgs.length?`<img src="${esc(imgs[0])}" alt="" loading="lazy" style="width:56px;height:56px;object-fit:cover;border-radius:14px;vertical-align:middle;margin-right:10px">`:""}
+     <b>${esc(loc(e,"title"))}</b> ${e.announce===true?`<span class="badge red">📢 ${t("evAnnounced")}</span>`:""}
+     <span class="muted small">${esc(fmtDate(e.date))} · ${esc(e.place||"")}${imgs.length?" · "+t("evPhotoCount",{n:num(imgs.length)}):""}</span>
      <button type="button" class="btn ghost sm" data-edel="${esc(d.id)}" style="float:right">${t("del")}</button></div>`}).join(""));
-  $("noticeSave")&&($("noticeSave").onclick=async()=>{await setDoc(doc(db,"settings","site"),{notice:val("noticeEdit")},{merge:true});await loadSettings();toast(t("noticeSaved"))});
+  $("noticeSave")&&($("noticeSave").onclick=async()=>{
+   await setDoc(doc(db,"settings","site"),{notice:val("noticeEdit").slice(0,500),noticeEn:val("noticeEditEn").slice(0,500),
+    noticeStyle:val("noticeStyle"),noticeLink:val("noticeLink").slice(0,300),noticeUpdatedAt:Date.now()},{merge:true});
+   await loadSettings();toast(t("noticeSaved"))});
   $("eadd").onclick=async()=>{if(!val("et")){toast(t("needTitle"),true);return}
-   await addDoc(collection(db,"events"),{title:val("et"),titleEn:val("ete"),date:val("ed"),place:val("ep"),type:val("ey"),image:val("ei"),desc:val("ex"),createdAt:serverTimestamp()});
+   const rawLines=val("ei").split(/[\n,]+/).map(x=>x.trim()).filter(Boolean);
+   const images=[...new Set(rawLines.map(safeImg).filter(Boolean))].slice(0,10);
+   if(rawLines.length&&!images.length){toast(t("evImageBad"),true);return}
+   await addDoc(collection(db,"events"),{title:val("et").slice(0,200),titleEn:val("ete").slice(0,200),date:val("ed"),
+    place:val("ep").slice(0,200),type:val("ey").slice(0,80),image:images[0]||"",images,
+    desc:val("ex").slice(0,5000),descEn:val("exe").slice(0,5000),announce:$("eann").checked===true,
+    createdAt:serverTimestamp()});
    adminTab("events");loadEvents()};
   $("adminBody").querySelectorAll("[data-edel]").forEach(b=>b.onclick=async()=>{if(confirm(t("confirmDelete"))){await deleteDoc(doc(db,"events",b.dataset.edel));adminTab("events");loadEvents()}});
  }

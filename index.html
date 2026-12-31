@@ -372,9 +372,9 @@ footer{background:linear-gradient(180deg,#0a2450,#060f28)}
  body::before{animation:none}
 }
 /* ---------- Member login modal (Google + Phone OTP) ---------- */
-#loginModal{position:fixed;inset:0;z-index:300;display:grid;place-items:center;padding:16px;
+#loginModal,#rateModal{position:fixed;inset:0;z-index:300;display:grid;place-items:center;padding:16px;
 background:rgba(40,4,14,.48);backdrop-filter:blur(8px) saturate(150%);-webkit-backdrop-filter:blur(8px) saturate(150%)}
-#loginModal[hidden]{display:none}
+#loginModal[hidden],#rateModal[hidden]{display:none}
 .loginCard{position:relative;width:min(430px,100%);max-height:92vh;overflow:auto;border-radius:30px;corner-shape:squircle;
 padding:26px 24px 22px;color:var(--text);background:var(--glassStrong);border:1px solid var(--glassBorder);
 box-shadow:var(--specular),var(--shadowLg);backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur);
@@ -391,7 +391,13 @@ border:1px solid var(--glassBorder);background:var(--glassSoft);color:var(--text
 .loginPane .btn.ghost{margin-top:10px}
 .loginNote{color:var(--muted);font-size:.9rem;margin:12px 0 0;text-align:center}
 #loginOtp{letter-spacing:6px;text-align:center;font-size:1.25rem;font-weight:700}
-@media print{header,footer,.fab,.tabs,.mobileNav,#toastBox,#loginModal,button{display:none!important}body{background:#fff}body::before{display:none}.page{display:none!important}.page.active{display:block!important;animation:none}.card,.stat{backdrop-filter:none;-webkit-backdrop-filter:none;background:#fff}}
+@media print{header,footer,.fab,.tabs,.mobileNav,#toastBox,#loginModal,#rateModal,button{display:none!important}body{background:#fff}body::before{display:none}.page{display:none!important}.page.active{display:block!important;animation:none}.card,.stat{backdrop-filter:none;-webkit-backdrop-filter:none;background:#fff}}
+.starRow{display:flex;gap:6px;margin:4px 0 2px}
+.starRow button{font-size:1.9rem;line-height:1;background:none;border:none;cursor:pointer;color:#c9c9d4;padding:2px 4px}
+.starRow button.on{color:#f5a623}
+.rateMoneyRow{display:flex;gap:18px;align-items:center;margin:6px 0 2px}
+.rateMoneyRow label{display:flex;gap:6px;align-items:center;cursor:pointer;font-weight:600}
+.moneyWarn{border:2px solid #d81f36!important;background:rgba(216,31,54,.08)!important}
 .vBadge{display:inline-block;vertical-align:-2px;margin-left:5px;line-height:0}.vBadge svg{display:block;filter:drop-shadow(0 1px 2px rgba(29,155,240,.45))}.hero .vBadge{vertical-align:-3px}.vBadge.gold svg{filter:drop-shadow(0 1px 2px rgba(217,164,32,.55))}.vBadge{cursor:help}
 
 /* ===== v9: donor grid, filters, address blocks, share, polish ===== */
@@ -448,7 +454,15 @@ html[data-theme="dark"] .formSec{color:#ff9db0}
 .adminChatItem{text-align:left;cursor:pointer;width:100%}
 .adminChatMsgs{max-height:46vh;overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding:6px 2px}
 @media(max-width:640px){#chatPanel{right:12px;bottom:12px}}
-@media print{#chatPanel,#chatFab{display:none!important}}
+@media print{#chatPanel,#chatFab,#msgMenu{display:none!important}}
+/* ===== v17: message menu (WhatsApp/Email/Live chat, perf-lite solid) ===== */
+.fab{align-items:flex-end}
+#msgMenu{display:flex;flex-direction:column;gap:8px;align-items:flex-end}
+#msgMenu[hidden]{display:none}
+#msgMenu a,#msgMenu button{display:flex;align-items:center;gap:9px;padding:11px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.55);color:#fff;font-weight:700;font-size:.95rem;text-decoration:none;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.22);font-family:inherit}
+#msgWa{background:linear-gradient(180deg,#2ee06f,#1da851)}
+#msgMail{background:linear-gradient(180deg,#5b8cff,#2f5fe0)}
+#msgChat{background:linear-gradient(180deg,#f0567a,#c21842)}
 /* ===== v13: blood banks + contact cards (perf-lite, no extra blur) ===== */
 .contactCards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;margin:18px 0 26px}
 .contactCard{display:block;text-decoration:none;color:inherit}
@@ -474,7 +488,7 @@ html[data-theme="dark"] .formSec{color:#ff9db0}
  .page.active{animation:windowIn .28s ease both}
  .page.active>*{animation:none}
  .card.hover:hover,.stat:hover,.btn:hover{transform:none}
- #loginModal{background:rgba(40,4,14,.62)}
+ #loginModal,#rateModal{background:rgba(40,4,14,.62)}
  .skel{animation:none}
  header{background:linear-gradient(115deg,rgba(150,16,48,.96),rgba(214,36,78,.94) 52%,rgba(140,14,44,.96));box-shadow:0 8px 22px rgba(160,20,60,.28)}
  .mobileNav{background:linear-gradient(165deg,rgba(150,16,48,.97),rgba(120,12,40,.97))}
@@ -894,7 +908,7 @@ html.perf-lite .hero{background:linear-gradient(135deg,rgba(168,18,52,.97),rgba(
 </div>
 <div class="footBottom">© <span id="yearNow"></span> <span data-i18n="orgName">চট্টগ্রাম ব্লাড ফাউন্ডেশন</span> (CBF) · <span data-i18n="slogan">রক্তদানে আমরা গর্বিত, মানবতায় আমরা ঐক্যবদ্ধ</span></div>
 </div></footer>
-<div class="fab"><button id="chatFab" type="button" aria-label="Live Chat">💬<span id="chatBadge"></span></button><a id="fw" target="_blank" rel="noopener" aria-label="WhatsApp">WA</a><a id="fm" target="_blank" rel="noopener" aria-label="Messenger">M</a></div>
+<div class="fab"><div id="msgMenu" hidden role="menu"><a id="msgWa" target="_blank" rel="noopener" role="menuitem" style="display:none">🟢 <span data-i18n="ccWhatsApp">WhatsApp-এ কথা বলুন</span></a><a id="msgMail" role="menuitem" style="display:none">✉️ <span data-i18n="ccEmail">ইমেইল করুন</span></a></div><button id="chatFab" type="button" aria-label="Message" aria-haspopup="menu" aria-expanded="false">💬<span id="chatBadge"></span></button><a id="fw" target="_blank" rel="noopener" aria-label="WhatsApp">WA</a><a id="fm" target="_blank" rel="noopener" aria-label="Messenger">M</a></div>
 <div id="loginModal" hidden>
 <div class="loginCard" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
 <button class="loginClose" id="loginClose" type="button" aria-label="Close">✕</button>
@@ -923,6 +937,42 @@ html.perf-lite .hero{background:linear-gradient(135deg,rgba(168,18,52,.97),rgba(
 <p class="loginNote" data-i18n="phoneLoginNote">আপনার মোবাইলে SMS-এ ৬ সংখ্যার কোড যাবে। কোড কারো সঙ্গে শেয়ার করবেন না।</p>
 </div>
 <p class="msg" id="loginMsg" aria-live="polite"></p>
+</div>
+</div>
+<div id="rateModal" hidden>
+<div class="loginCard" role="dialog" aria-modal="true" aria-labelledby="rateTitle">
+<button class="loginClose" id="rateClose" type="button" aria-label="Close">✕</button>
+<h3 id="rateTitle" data-i18n="rateTitle">রক্তদাতাকে রেটিং দিন</h3>
+<p class="sub" data-i18n="rateSub">আলহামদুলিল্লাহ, রক্ত পেয়েছেন! যিনি রক্ত দিয়েছেন তাঁর সম্পর্কে জানান — এটা শুধু CBF টিমের কাছে থাকবে, প্রকাশ হবে না।</p>
+<input class="hpField" id="rateHp" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+<div class="field"><label for="rateDonorSel" data-i18n="rateDonor">কে রক্ত দিয়েছেন?</label>
+<select id="rateDonorSel"></select></div>
+<div class="field" id="rateDonorFreeBox" hidden><label for="rateDonorName" data-i18n="rateDonorNameLbl">দাতার নাম লিখুন</label>
+<input id="rateDonorName" type="text" maxlength="80" data-i18n-ph="rateDonorNamePh" placeholder="দাতার নাম"></div>
+<div class="field"><label data-i18n="rateStars">সার্বিক রেটিং (তারকা)</label>
+<div class="starRow" id="rateStars" role="radiogroup" aria-label="Stars">
+<button type="button" data-star="1" aria-label="1">★</button><button type="button" data-star="2" aria-label="2">★</button><button type="button" data-star="3" aria-label="3">★</button><button type="button" data-star="4" aria-label="4">★</button><button type="button" data-star="5" aria-label="5">★</button>
+</div></div>
+<div class="field"><label for="rateBehavior" data-i18n="rateBehavior">তাঁর ব্যবহার কেমন ছিল?</label>
+<select id="rateBehavior">
+<option value="" data-i18n="rateChoose">বেছে নিন</option>
+<option value="polite" data-i18n="behPolite">বিনয়ী</option>
+<option value="good" data-i18n="behGood">ভালো</option>
+<option value="average" data-i18n="behAverage">সাধারণ</option>
+<option value="bad" data-i18n="behBad">খারাপ</option>
+</select></div>
+<div class="field"><label data-i18n="rateMoney">রক্ত দেওয়ার জন্য তিনি কি টাকা-পয়সা চেয়েছেন?</label>
+<div class="rateMoneyRow">
+<label><input type="radio" name="rateMoney" value="yes"> <span data-i18n="rateYes">হ্যাঁ</span></label>
+<label><input type="radio" name="rateMoney" value="no"> <span data-i18n="rateNo">না</span></label>
+</div></div>
+<div class="field"><label for="rateFeedback" data-i18n="rateFeedback">আপনার মতামত / ফিডব্যাক (ঐচ্ছিক)</label>
+<textarea id="rateFeedback" rows="3" maxlength="1000" data-i18n-ph="rateFeedbackPh" placeholder="কিছু বলতে চাইলে লিখুন…"></textarea></div>
+<p class="msg" id="rateMsg" aria-live="polite"></p>
+<div class="loginPane">
+<button class="btn green" id="rateSubmit" type="button" data-i18n="rateSubmit">রেটিং পাঠান</button>
+<button class="btn ghost sm" id="rateSkip" type="button" data-i18n="rateSkip">এখন নয়, বাদ দিন</button>
+</div>
 </div>
 </div>
 <div id="chatPanel" hidden role="dialog" aria-label="Live Chat">
@@ -991,6 +1041,14 @@ const app=initializeApp(firebaseConfig),db=getFirestore(app),auth=getAuth(app);
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const val=id=>$(id).value.trim();
+/* Google Sheet ব্যাকআপ — fire-and-forget, ব্যর্থ হলেও মূল কাজ থামবে না */
+const SHEET_WEBHOOK="https://script.google.com/macros/s/AKfycbyzBWIUczN9PB5V64Miam6aLdRCpHLSiwEGaeJ2v5dMRGw8NYhI_mHz3pUXqj6tsbmt2w/exec";
+function sheetBackup(sheet,row){
+ try{
+  fetch(SHEET_WEBHOOK,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain"},
+   body:JSON.stringify({sheet,row:[new Date().toISOString(),...row]})}).catch(()=>{});
+ }catch(e){}
+}
 const GROUPS=["A+","A-","B+","B-","AB+","AB-","O+","O-"];
 const COMPAT={"O-":GROUPS,"O+":["O+","A+","B+","AB+"],"A-":["A-","A+","AB-","AB+"],"A+":["A+","AB+"],"B-":["B-","B+","AB-","AB+"],"B+":["B+","AB+"],"AB-":["AB-","AB+"],"AB+":["AB+"]};
 const enDigits=s=>String(s||"").replace(/[০-৯]/g,d=>"০১২৩৪৫৬৭৮৯".indexOf(d));
@@ -1141,11 +1199,13 @@ Object.assign(T.bn,{fVillage:"গ্রাম / এলাকা",phVillage:"গ�
 Object.assign(T.en,{fVillage:"Village / Area",phVillage:"Village or area name",fAvail:"Availability",availAll:"Everyone",availReady:"Only ready (120 days passed)",availResting:"Only resting",compatLbl:"Also show compatible groups (who can donate to this group)",clearFilters:"Clear filters",personalInfo:"Personal Information",presentAddr:"Present Address",permanentAddr:"Permanent Address",sameAddr:"Permanent address is the same as present address",fFullLine:"Full address (house/holding, road, post office)",fDob:"Date of Birth",fOccupation:"Occupation (optional)",emergencyInfo:"Emergency Contact (optional)",emName:"Emergency contact name",emPhone:"Emergency contact phone",share:"Share",copyLink:"Copy link",copied:"Copied",waShare:"Share on WhatsApp",lastDonationLbl:"Last donation",neverDonated:"No previous donation / date not given",regNeedAll:"Please fill name, phone, NID and every field of both present and permanent address.",phoneBad:"Please enter a valid Bangladeshi mobile number (starting 013-019, 11 digits). Virtual/temp numbers are not allowed.",dobLbl:"Date of birth",occupationLbl:"Occupation",emergencyLbl:"Emergency contact",urgentShareText:"Urgent blood needed: {group}, {bags} bag(s), {hospital}. Contact: {contact} — CBF",donorShareText:"Blood donor: {name} ({group}), {area} — contact via CBF"});
 Object.assign(T.bn,{loginSub:"Google অথবা ফোন নম্বর দিয়ে অ্যাকাউন্ট খুলুন / লগইন করুন",tabGoogle:"Google",tabPhone:"ফোন নম্বর",googleLogin:"Google দিয়ে অ্যাকাউন্ট খুলুন / লগইন",googleNote:"আপনার Gmail দিয়ে এক ক্লিকেই হয়ে যাবে — আলাদা পাসওয়ার্ড লাগবে না।",phoneLoginNote:"আপনার মোবাইলে SMS-এ ৬ সংখ্যার কোড যাবে। কোড কারো সঙ্গে শেয়ার করবেন না।",sendOtp:"OTP কোড পাঠান",sendingOtp:"কোড পাঠানো হচ্ছে…",otpLbl:"SMS-এ পাওয়া ৬ সংখ্যার কোড",otpPh:"৬ সংখ্যার কোড",verifyOtp:"কোড দিয়ে লগইন করুন",verifying:"যাচাই হচ্ছে…",otpSent:"✅ {phone} নম্বরে কোড পাঠানো হয়েছে। SMS দেখে কোডটি বসান।",otpBad:"কোডটি সঠিক নয়। আবার দেখে বসান।",otpExpired:"কোডের মেয়াদ শেষ। আবার কোড পাঠান।",resendOtp:"আবার কোড পাঠান",resendWait:"আবার পাঠানো যাবে {n} সেকেন্ড পর",changeNumber:"নম্বর বদলান",phoneQuota:"আজকের SMS সীমা শেষ হয়ে গেছে। পরে আবার চেষ্টা করুন অথবা Google দিয়ে লগইন করুন।",phoneNotEnabled:"ফোন লগইন এখনো চালু হয়নি। Google দিয়ে লগইন করুন।",tooMany:"অনেকবার চেষ্টা হয়েছে। কিছুক্ষণ অপেক্ষা করে আবার চেষ্টা করুন।",captchaFail:"নিরাপত্তা যাচাই হয়নি। পেজটি রিফ্রেশ করে আবার চেষ্টা করুন।",netFail:"ইন্টারনেট সংযোগ পাওয়া যাচ্ছে না। আবার চেষ্টা করুন।",loginOk:"✅ লগইন হয়েছে। স্বাগতম!"});
 Object.assign(T.en,{loginSub:"Create an account / log in with Google or your phone number",tabGoogle:"Google",tabPhone:"Phone Number",googleLogin:"Create account / log in with Google",googleNote:"One click with your Gmail — no separate password needed.",phoneLoginNote:"A 6-digit code will be sent by SMS to your mobile. Never share the code with anyone.",sendOtp:"Send OTP Code",sendingOtp:"Sending code…",otpLbl:"6-digit code from the SMS",otpPh:"6-digit code",verifyOtp:"Log in with Code",verifying:"Verifying…",otpSent:"✅ Code sent to {phone}. Please enter the code from the SMS.",otpBad:"That code is not correct. Please check and try again.",otpExpired:"The code has expired. Please send a new code.",resendOtp:"Resend Code",resendWait:"You can resend in {n} seconds",changeNumber:"Change Number",phoneQuota:"Today's SMS limit is reached. Please try later or log in with Google.",phoneNotEnabled:"Phone login is not enabled yet. Please log in with Google.",tooMany:"Too many attempts. Please wait a while and try again.",captchaFail:"Security check failed. Please refresh the page and try again.",netFail:"No internet connection. Please try again.",loginOk:"✅ Logged in. Welcome!"});
-Object.assign(T.bn,{chatTitle:"লাইভ চ্যাট",chatSub:"CBF টিমকে সরাসরি মেসেজ করুন",chatNamePh:"আপনার নাম (ঐচ্ছিক)",chatPh:"মেসেজ লিখুন…",chatSend:"পাঠান",chatHello:"আসসালামু আলাইকুম! রক্ত বা সংগঠন সম্পর্কে যেকোনো প্রশ্ন লিখুন — CBF টিম উত্তর দেবে। জরুরি রক্ত লাগলে হেল্পলাইনে কল করুন।",chatYou:"আপনি",chatTeam:"CBF টিম",chatSlow:"একটু ধীরে পাঠান, আবার চেষ্টা করুন।",chatFail:"মেসেজ পাঠানো যায়নি। ইন্টারনেট দেখে আবার চেষ্টা করুন।",tabChat:"লাইভ চ্যাট",chatNone:"এখনো কোনো চ্যাট আসেনি।",chatReplyPh:"উত্তর লিখুন…",chatReply:"উত্তর পাঠান",chatVisitor:"ভিজিটর",chatNew:"নতুন",chatBack:"সব চ্যাট"});
-Object.assign(T.en,{chatTitle:"Live Chat",chatSub:"Message the CBF team directly",chatNamePh:"Your name (optional)",chatPh:"Type a message…",chatSend:"Send",chatHello:"Assalamu alaikum! Ask anything about blood or the organisation — the CBF team will reply. For urgent blood, please call the helpline.",chatYou:"You",chatTeam:"CBF Team",chatSlow:"Please slow down and try again.",chatFail:"Message could not be sent. Check your internet and try again.",tabChat:"Live Chat",chatNone:"No chats yet.",chatReplyPh:"Type a reply…",chatReply:"Send Reply",chatVisitor:"Visitor",chatNew:"New",chatBack:"All Chats"});
+Object.assign(T.bn,{chatTitle:"লাইভ চ্যাট",chatSub:"CBF টিমকে সরাসরি মেসেজ করুন",chatNamePh:"আপনার নাম (ঐচ্ছিক)",chatPh:"মেসেজ লিখুন…",chatSend:"পাঠান",chatHello:"আসসালামু আলাইকুম! রক্ত বা সংগঠন সম্পর্কে যেকোনো প্রশ্ন লিখুন — CBF টিম উত্তর দেবে। জরুরি রক্ত লাগলে হেল্পলাইনে কল করুন।",chatYou:"আপনি",chatTeam:"CBF টিম",chatSlow:"একটু ধীরে পাঠান, আবার চেষ্টা করুন।",chatFail:"মেসেজ পাঠানো যায়নি। ইন্টারনেট দেখে আবার চেষ্টা করুন।",tabChat:"লাইভ চ্যাট",chatNone:"এখনো কোনো চ্যাট আসেনি।",chatReplyPh:"উত্তর লিখুন…",chatReply:"উত্তর পাঠান",chatVisitor:"ভিজিটর",chatNew:"নতুন",chatBack:"সব চ্যাট",waGreet:"আসসালামু আলাইকুম! আমি CBF ওয়েবসাইট থেকে মেসেজ করছি। রক্ত/সংগঠন সম্পর্কে জানতে চাই।",mailSubject:"CBF ওয়েবসাইট থেকে মেসেজ"});
+Object.assign(T.en,{chatTitle:"Live Chat",chatSub:"Message the CBF team directly",chatNamePh:"Your name (optional)",chatPh:"Type a message…",chatSend:"Send",chatHello:"Assalamu alaikum! Ask anything about blood or the organisation — the CBF team will reply. For urgent blood, please call the helpline.",chatYou:"You",chatTeam:"CBF Team",chatSlow:"Please slow down and try again.",chatFail:"Message could not be sent. Check your internet and try again.",tabChat:"Live Chat",chatNone:"No chats yet.",chatReplyPh:"Type a reply…",chatReply:"Send Reply",chatVisitor:"Visitor",chatNew:"New",chatBack:"All Chats",waGreet:"Assalamu alaikum! I am messaging from the CBF website. I would like to know about blood/the organisation.",mailSubject:"Message from CBF website"});
 Object.assign(T.bn,{navBloodBanks:"ব্লাড ব্যাংক",qaBloodBanks:"যেসব ব্লাড ব্যাংক ও উৎসে রক্ত পাওয়া যেতে পারে — ঠিকানা ও নম্বর",bloodBanksH:"ব্লাড ব্যাংক ও রক্তের উৎস",bloodBanksSub:"আমাদের কাছে রক্ত না পেলে এসব ব্লাড ব্যাংক ও উৎসে খোঁজ নিতে পারেন",bbEmpty:"তথ্য শীঘ্রই যোগ হবে।",bbSeeAll:"সব ব্লাড ব্যাংক দেখুন",bbCall:"কল করুন",bbWhatsApp:"WhatsApp",tabBloodBanks:"ব্লাড ব্যাংক",bbAdd:"ব্লাড ব্যাংক যোগ করুন",bbName:"নাম",bbAddress:"ঠিকানা",bbArea:"এলাকা",bbDistrict:"জেলা",bbPhone:"ফোন নম্বর",bbNote:"নোট (ঐচ্ছিক)",bbNeedName:"ব্লাড ব্যাংকের নাম দিন।",bbSaved:"✅ সংরক্ষণ হয়েছে।",bbEdit:"সম্পাদনা",bbCancelEdit:"বাতিল",setEmail:"ইমেইল ঠিকানা",ccEmail:"ইমেইল করুন",ccEmailSub:"যেকোনো প্রশ্ন বা তথ্য ইমেইলে পাঠান",ccWhatsApp:"WhatsApp-এ কথা বলুন",ccWhatsAppSub:"সরাসরি WhatsApp মেসেজে যোগাযোগ করুন",ccCall:"কল করুন",ccCallSub:"হেল্পলাইনে সরাসরি কল করুন",ccChat:"লাইভ চ্যাট",ccChatSub:"ওয়েবসাইট থেকেই এখনই মেসেজ করুন",ccSoon:"শীঘ্রই যোগ হবে"});
 Object.assign(T.bn,{tempEmail:"অস্থায়ী (temp) ইমেইল ব্যবহার করা যাবে না। আসল ইমেইল দিন।"});
+Object.assign(T.bn,{tabRatings:"রেটিং/ফিডব্যাক",rateTitle:"রক্তদাতাকে রেটিং দিন",rateSub:"আলহামদুলিল্লাহ, রক্ত পেয়েছেন! যিনি রক্ত দিয়েছেন তাঁর সম্পর্কে জানান — এটা শুধু CBF টিমের কাছে থাকবে, প্রকাশ হবে না।",rateDonor:"কে রক্ত দিয়েছেন?",rateChoose:"বেছে নিন",rateDonorFree:"তালিকায় নেই — নাম লিখব",rateDonorNameLbl:"দাতার নাম লিখুন",rateDonorNamePh:"দাতার নাম",rateStars:"সার্বিক রেটিং (তারকা)",rateBehavior:"তাঁর ব্যবহার কেমন ছিল?",behPolite:"বিনয়ী",behGood:"ভালো",behAverage:"সাধারণ",behBad:"খারাপ",rateMoney:"রক্ত দেওয়ার জন্য তিনি কি টাকা-পয়সা চেয়েছেন?",rateYes:"হ্যাঁ",rateNo:"না",rateFeedback:"আপনার মতামত / ফিডব্যাক (ঐচ্ছিক)",rateFeedbackPh:"কিছু বলতে চাইলে লিখুন…",rateSubmit:"রেটিং পাঠান",rateSkip:"এখন নয়, বাদ দিন",rateNeed:"দাতার নাম, তারকা রেটিং, ব্যবহার আর টাকা চেয়েছেন কিনা — সবগুলো দিন।",rateDone:"✅ ধন্যবাদ! আপনার রেটিং CBF টিমের কাছে পৌঁছেছে।",rateFail:"রেটিং পাঠানো যায়নি, আবার চেষ্টা করুন।",rateMoneyWarn:"⚠️ টাকা চেয়েছেন বলে জানানো হয়েছে!",rateMoneyNo:"টাকা চাননি",rateNone:"এখনো কোনো রেটিং আসেনি।",rateAvgSummary:"দাতা অনুযায়ী গড় রেটিং",rateCount:"টি রেটিং",rateAvg:"গড়"});
 Object.assign(T.en,{tempEmail:"Disposable (temp) email is not allowed. Please use a real email."});
+Object.assign(T.en,{tabRatings:"Ratings/Feedback",rateTitle:"Rate the Blood Donor",rateSub:"Alhamdulillah, you received blood! Tell us about the donor — this stays with the CBF team only and is never published.",rateDonor:"Who donated the blood?",rateChoose:"Please choose",rateDonorFree:"Not in the list — I'll type the name",rateDonorNameLbl:"Type the donor's name",rateDonorNamePh:"Donor's name",rateStars:"Overall rating (stars)",rateBehavior:"How was their behaviour?",behPolite:"Polite",behGood:"Good",behAverage:"Average",behBad:"Bad",rateMoney:"Did they ask for any money for donating?",rateYes:"Yes",rateNo:"No",rateFeedback:"Your feedback (optional)",rateFeedbackPh:"Write anything you want to share…",rateSubmit:"Send Rating",rateSkip:"Not now, skip",rateNeed:"Please give the donor name, star rating, behaviour, and whether money was asked.",rateDone:"✅ Thank you! Your rating has reached the CBF team.",rateFail:"Could not send the rating, please try again.",rateMoneyWarn:"⚠️ Reported to have asked for money!",rateMoneyNo:"Did not ask for money",rateNone:"No ratings yet.",rateAvgSummary:"Average rating by donor",rateCount:"ratings",rateAvg:"Average"});
 Object.assign(T.en,{navBloodBanks:"Blood Banks",qaBloodBanks:"Blood banks and other sources where blood may be available — addresses and numbers",bloodBanksH:"Blood Banks & Blood Sources",bloodBanksSub:"If blood is not available with us, try these blood banks and sources",bbEmpty:"Information will be added soon.",bbSeeAll:"See All Blood Banks",bbCall:"Call",bbWhatsApp:"WhatsApp",tabBloodBanks:"Blood Banks",bbAdd:"Add Blood Bank",bbName:"Name",bbAddress:"Address",bbArea:"Area",bbDistrict:"District",bbPhone:"Phone Number",bbNote:"Note (optional)",bbNeedName:"Please enter the blood bank name.",bbSaved:"✅ Saved.",bbEdit:"Edit",bbCancelEdit:"Cancel",setEmail:"Email Address",ccEmail:"Email Us",ccEmailSub:"Send any question or information by email",ccWhatsApp:"Chat on WhatsApp",ccWhatsAppSub:"Message us directly on WhatsApp",ccCall:"Call Us",ccCallSub:"Call the helpline directly",ccChat:"Live Chat",ccChatSub:"Message us right now from this website",ccSoon:"Coming soon"});
 let lang=localStorage.getItem("cbf-lang")==="en"?"en":"bn";
 const t=(k,v)=>{let s=(T[lang]&&T[lang][k])||T.bn[k]||k;if(v)for(const x in v)s=s.replaceAll("{"+x+"}",v[x]);return s};
@@ -1252,18 +1312,19 @@ function renderSettings(){
   el.innerHTML=items.length?items.join(""):t("comingSoon")};
  parseList(S.ambulance,"ambulanceBox");renderContactCards();
  if(S.whatsapp){$("fw").href="https://wa.me/"+String(S.whatsapp).replace(/\D/g,"");$("fw").style.display="grid"}else{$("fw").style.display="none";$("fw").removeAttribute("href")}
+ const waDigits=S.whatsapp?String(S.whatsapp).replace(/\D/g,""):"";
+ if(waDigits){$("msgWa").href="https://wa.me/"+waDigits+"?text="+encodeURIComponent(t("waGreet"));$("msgWa").style.display="flex"}else{$("msgWa").style.display="none";$("msgWa").removeAttribute("href")}
+ if(S.email){$("msgMail").href="mailto:"+S.email+"?subject="+encodeURIComponent(t("mailSubject"));$("msgMail").style.display="flex"}else{$("msgMail").style.display="none";$("msgMail").removeAttribute("href")}
+ $("chatFab").style.display=(waDigits||S.email)?"grid":"none";
  if(S.messenger){$("fm").href="https://m.me/"+S.messenger;$("fm").style.display="grid"}else{$("fm").style.display="none";$("fm").removeAttribute("href")}
 }
 function renderContactCards(){
  const wa=S.whatsapp?String(S.whatsapp).replace(/\D/g,""):"";
  const card=(ic,title,sub,val,href,extra="")=>`<a class="card hover contactCard" ${href?`href="${esc(href)}"`:""} ${extra}><div class="ic">${ic}</div><h3>${t(title)}</h3><p class="muted small" style="margin:0 0 8px">${t(sub)}</p><div class="ccVal">${val?esc(val):t("ccSoon")}</div></a>`;
- const chatCard=`<a class="card hover contactCard" href="#/contact" id="ccChatCard"><div class="ic">💬</div><h3>${t("ccChat")}</h3><p class="muted small" style="margin:0 0 8px">${t("ccChatSub")}</p><div class="ccVal">${t("chatTitle")}</div></a>`;
  $("contactCards").innerHTML=
   card("✉️","ccEmail","ccEmailSub",S.email||"",S.email?"mailto:"+S.email:"")+
   card("🟢","ccWhatsApp","ccWhatsAppSub",S.whatsapp?num(S.whatsapp):"",wa?"https://wa.me/"+wa:"",'target="_blank" rel="noopener"')+
-  card("📞","ccCall","ccCallSub",S.hotline?num(S.hotline):"",S.hotline?"tel:"+S.hotline:"")+
-  chatCard;
- const cc=$("ccChatCard");if(cc)cc.onclick=e=>{e.preventDefault();const p=$("chatPanel");if(p.hidden)$("chatFab").click()};
+  card("📞","ccCall","ccCallSub",S.hotline?num(S.hotline):"",S.hotline?"tel:"+S.hotline:"");
 }
 
 /* ================= Blood banks ================= */
@@ -1412,7 +1473,7 @@ function renderRequests(){
  $("reqList").querySelectorAll("[data-close]").forEach(b=>b.onclick=async()=>{
   const code=$("code-"+b.dataset.close).value.trim();
   if(!/^\d{6}$/.test(code)){toast(t("badCode"),true);return}
-  try{await updateDoc(doc(db,"requests",b.dataset.close),{closed:true,status:"completed",closeCode:code});toast(t("closedOk"));loadRequests()}
+  try{await updateDoc(doc(db,"requests",b.dataset.close),{closed:true,status:"completed",closeCode:code});toast(t("closedOk"));loadRequests();openRate(b.dataset.close,code)}
   catch(e){toast(t("codeMismatch"),true)}
  });
 }
@@ -1426,10 +1487,57 @@ $("reqSubmit").onclick=async()=>{
   const code=String(Math.floor(100000+Math.random()*900000));
   await setDoc(doc(db,"secrets",id),{code});
   await setDoc(doc(db,"requests",id),{group:val("ug"),bags:+val("ub")||1,got:0,hospital:val("uh"),ward:val("uw"),deadline:val("ut"),contact:val("uc"),approved:false,closed:false,status:"pending",createdAt:serverTimestamp()});
+  sheetBackup("Requests",["",val("ug"),+val("ub")||1,val("uh"),"",val("uc")]);
   $("reqMsg").innerHTML=t("reqDone",{code:"<b>"+num(code)+"</b>"});
   toast(t("reqDone",{code:num(code)}));
  }catch(e){$("reqMsg").textContent=t("reqFail");toast(t("reqFail"),true)}
  $("reqSubmit").disabled=false;
+};
+
+
+/* ================= Donor rating / feedback ================= */
+let rateState={reqId:"",code:"",stars:0};
+function paintStars(){$("rateStars").querySelectorAll("button").forEach(b=>b.classList.toggle("on",+b.dataset.star<=rateState.stars))}
+function openRate(reqId,code){
+ rateState={reqId,code,stars:0};paintStars();
+ const sel=$("rateDonorSel");
+ sel.innerHTML=`<option value="">${esc(t("rateChoose"))}</option>`
+  +allDonors.slice().sort((a,b)=>String(a.name||"").localeCompare(String(b.name||"")))
+    .map(d=>`<option value="${esc(d.id)}">${esc(d.name||"")}${d.group?" ("+esc(d.group)+")":""}</option>`).join("")
+  +`<option value="__free">${esc(t("rateDonorFree"))}</option>`;
+ $("rateDonorFreeBox").hidden=true;$("rateDonorName").value="";
+ $("rateBehavior").value="";$("rateFeedback").value="";$("rateMsg").textContent="";
+ document.querySelectorAll('input[name="rateMoney"]').forEach(r=>r.checked=false);
+ $("rateModal").hidden=false;sel.focus();
+}
+function closeRate(){$("rateModal").hidden=true}
+$("rateClose").onclick=closeRate;
+$("rateSkip").onclick=closeRate;
+$("rateModal").addEventListener("click",e=>{if(e.target===$("rateModal"))closeRate()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("rateModal").hidden)closeRate()});
+$("rateDonorSel").onchange=()=>{$("rateDonorFreeBox").hidden=$("rateDonorSel").value!=="__free";
+ if(!$("rateDonorFreeBox").hidden)$("rateDonorName").focus()};
+$("rateStars").querySelectorAll("button").forEach(b=>b.onclick=()=>{rateState.stars=+b.dataset.star;paintStars()});
+$("rateSubmit").onclick=async()=>{
+ if($("rateHp").value){closeRate();return}
+ const selVal=$("rateDonorSel").value;
+ const donor=selVal&&selVal!=="__free"?allDonors.find(d=>d.id===selVal):null;
+ const donorName=donor?(donor.name||""):val("rateDonorName");
+ const money=document.querySelector('input[name="rateMoney"]:checked');
+ if(!donorName||!rateState.stars||!val("rateBehavior")||!money){
+  $("rateMsg").textContent=t("rateNeed");toast(t("rateNeed"),true);return}
+ $("rateSubmit").disabled=true;
+ try{
+  const data={requestId:rateState.reqId,donorName,stars:rateState.stars,
+   behavior:val("rateBehavior"),moneyAsked:money.value==="yes",
+   feedback:val("rateFeedback"),closeCode:rateState.code,at:serverTimestamp()};
+  if(donor)data.donorId=donor.id;
+  /* ডক আইডি = আবেদনের আইডি, তাই এক আবেদনে একটাই রেটিং */
+  await setDoc(doc(db,"ratings",rateState.reqId),data);
+  sheetBackup("Ratings",[donorName,rateState.stars,data.behavior,data.moneyAsked?"হ্যাঁ":"না",data.feedback]);
+  closeRate();toast(t("rateDone"));
+ }catch(e){$("rateMsg").textContent=t("rateFail");toast(t("rateFail"),true)}
+ $("rateSubmit").disabled=false;
 };
 
 /* ================= Registration ================= */
@@ -1457,6 +1565,7 @@ $("regSubmit").onclick=async()=>{
    ...flat("present",pres),...flat("permanent",perm),
    dob:val("rdob"),occupation:val("rocc"),emergencyName:val("remn"),
    emergencyPhone:enDigits(val("remp")).replace(/[\s-]/g,"")});
+  sheetBackup("Donors",[val("rn"),phone,val("rg"),val("rx"),pres.district,pres.upazila]);
   $("regMsg").textContent=t("regDone");toast(t("regDone"));
  }catch(e){$("regMsg").textContent=t("regFail");toast(t("regFail"),true)}
  $("regSubmit").disabled=false;
@@ -1506,6 +1615,7 @@ $("complaintSubmit").onclick=async()=>{
  if(val("cp")&&!isBdMobile(val("cp"))){$("complaintMsg").textContent=t("phoneBad");toast(t("phoneBad"),true);return}
  $("complaintSubmit").disabled=true;
  try{await addDoc(collection(db,"complaints"),{name:val("cn"),phone:val("cp"),message:val("cm"),resolved:false,createdAt:serverTimestamp()});
+ sheetBackup("Complaints",[val("cn"),val("cp"),val("cm")]);
  $("complaintMsg").textContent=t("msgDone");toast(t("msgDone"));$("cm").value=""}
  catch(e){$("complaintMsg").textContent=t("msgFail");toast(t("msgFail"),true)}
  $("complaintSubmit").disabled=false;
@@ -1693,7 +1803,7 @@ onAuthStateChanged(auth,async u=>{
 });
 function buildAdminTabs(){
  $("who").textContent=currentUser.email+" ("+(isSuper?t("superAdmin"):role==="admin"?t("adminRole"):t("moderator"))+")";
- const tabs=[["donors","tabDonors"],["reqs","tabReqs"],["chat","tabChat"],["bloodbanks","tabBloodBanks"],["team","tabTeam"],["report","tabReport"],["events","tabEvents"],["complaints","tabComplaints"]];
+ const tabs=[["donors","tabDonors"],["reqs","tabReqs"],["bloodbanks","tabBloodBanks"],["team","tabTeam"],["report","tabReport"],["events","tabEvents"],["complaints","tabComplaints"],["ratings","tabRatings"]];
  if(role==="admin"){tabs.splice(5,0,["set","tabSet"]);tabs.splice(6,0,["mods","tabMods"])}
  $("adminTabs").innerHTML=tabs.map(x=>`<button type="button" data-tab="${x[0]}" class="${x[0]===adminCurrentTab?"on":""}">${t(x[1])}</button>`).join("");
  $("adminTabs").querySelectorAll("button").forEach(b=>b.onclick=()=>{adminCurrentTab=b.dataset.tab;
@@ -1822,6 +1932,31 @@ async function adminTab(k){
    :`<div class="empty">${t("noComplaints")}</div>`);
   $("adminBody").querySelectorAll("[data-resolve]").forEach(b=>b.onclick=async()=>{await updateDoc(doc(db,"complaints",b.dataset.resolve),{resolved:true});adminTab("complaints")});
   $("adminBody").querySelectorAll("[data-cdel]").forEach(b=>b.onclick=async()=>{if(confirm(t("confirmDelete"))){await deleteDoc(doc(db,"complaints",b.dataset.cdel));adminTab("complaints")}});
+ }
+
+ if(k==="ratings"){
+  const sn=await getDocs(collection(db,"ratings"));
+  const when=r=>r.at&&r.at.toDate?fmtDate(r.at.toDate()):fmtDate(r.at);
+  const list=sn.docs.map(d=>({id:d.id,...d.data()}))
+   .sort((a,b)=>((b.at&&b.at.seconds)||0)-((a.at&&a.at.seconds)||0));
+  const beh={polite:"behPolite",good:"behGood",average:"behAverage",bad:"behBad"};
+  const starsHtml=n=>`<span style="color:#f5a623;font-size:1.1rem">${"★".repeat(Math.max(0,Math.min(5,n||0)))}</span><span style="color:#c9c9d4;font-size:1.1rem">${"★".repeat(5-Math.max(0,Math.min(5,n||0)))}</span> ${num(n||0)}/${num(5)}`;
+  const agg={};
+  list.forEach(r=>{const key=r.donorName||"—";agg[key]=agg[key]||{sum:0,n:0,money:0};
+   agg[key].sum+=+r.stars||0;agg[key].n++;if(r.moneyAsked)agg[key].money++});
+  const aggHtml=Object.keys(agg).length?`<div class="card" style="margin-bottom:14px"><h3>${t("rateAvgSummary")}</h3>`
+   +Object.entries(agg).sort((a,b)=>(b[1].sum/b[1].n)-(a[1].sum/a[1].n)).map(([name,a])=>
+     `<p style="margin:6px 0"><b>${esc(name)}</b> — ${t("rateAvg")} ${num((a.sum/a.n).toFixed(1))} ★ (${num(a.n)} ${t("rateCount")})${a.money?` <span class="badge red">${t("rateMoneyWarn")} ×${num(a.money)}</span>`:""}</p>`).join("")
+   +`</div>`:"";
+  body(aggHtml+(list.length?list.map(r=>`<div class="card${r.moneyAsked?" moneyWarn":""}" style="margin-bottom:12px">
+   <b>${esc(r.donorName||"—")}</b> ${starsHtml(r.stars)}
+   <span class="badge ${r.behavior==="bad"?"red":r.behavior==="average"?"amber":"green"}">${t(beh[r.behavior]||"behGood")}</span>
+   ${r.moneyAsked?`<span class="badge red">${t("rateMoneyWarn")}</span>`:`<span class="badge green">${t("rateMoneyNo")}</span>`}
+   <div class="muted small">${esc(when(r))}</div>
+   ${r.feedback?`<p>${esc(r.feedback)}</p>`:""}
+   <p class="row"><button type="button" class="btn ghost sm" data-rdel2="${esc(r.id)}">${t("del")}</button></p></div>`).join("")
+   :`<div class="empty">${t("rateNone")}</div>`));
+  $("adminBody").querySelectorAll("[data-rdel2]").forEach(b=>b.onclick=async()=>{if(confirm(t("confirmDelete"))){await deleteDoc(doc(db,"ratings",b.dataset.rdel2));adminTab("ratings")}});
  }
  if(k==="bloodbanks"){
   const sn=await getDocs(collection(db,"bloodbanks"));
@@ -2042,20 +2177,24 @@ async function sendChat(){
  }catch(e){$("chatMsg").textContent=t("chatFail")}
  $("chatSend").disabled=false;$("chatInput").focus();
 }
-$("chatFab").onclick=()=>{
- const p=$("chatPanel");p.hidden=!p.hidden;
- if(!p.hidden){
+function openChatPanel(){
+ const p=$("chatPanel");p.hidden=false;$("msgMenu").hidden=true;$("chatFab").setAttribute("aria-expanded","false");
+ {
   $("chatName").value=localStorage.getItem("cbf-chat-name")||"";
   if(chatId){listenChat();updateDoc(doc(db,"chats",chatId),{unreadVisitor:false}).catch(()=>{})}
   else renderChatMsgs([]);
   $("chatBadge").style.display="none";$("chatInput").focus();
  }
-};
+}
+$("chatFab").onclick=()=>{const m=$("msgMenu");m.hidden=!m.hidden;$("chatFab").setAttribute("aria-expanded",String(!m.hidden))};
+/* live chat removed: message menu = WhatsApp + Email only */
+document.addEventListener("click",e=>{const m=$("msgMenu");if(!m.hidden&&!e.target.closest(".fab")){m.hidden=true;$("chatFab").setAttribute("aria-expanded","false")}});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){$("msgMenu").hidden=true;$("chatFab").setAttribute("aria-expanded","false")}});
 $("chatClose").onclick=()=>{$("chatPanel").hidden=true};
 $("chatSend").onclick=sendChat;
 $("chatInput").addEventListener("keydown",e=>{if(e.key==="Enter")sendChat()});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("chatPanel").hidden)$("chatPanel").hidden=true});
-if(chatId)listenChat(); /* badge for replies while panel closed */
+/* live chat disabled */
 
 /* Admin: unread badge on chat tab */
 let adminChatBadgeUnsub=null;

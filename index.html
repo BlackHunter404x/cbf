@@ -1043,6 +1043,19 @@ html[data-theme="midnight"]{--bg:#050508;--glass:#17171f;--glassStrong:#1e1e28;-
 html[data-theme="crimson"] body,html[data-theme="sunset"] body,html[data-theme="midnight"] body{background:var(--mesh)}
 #snowCanvas{z-index:2;opacity:.92}
 @media(max-width:768px){html[data-theme="crimson"] body,html[data-theme="sunset"] body,html[data-theme="midnight"] body{background:var(--mesh)}}
+/* v104: top menu contrast — crimson/midnight headers are dark, so nav
+   text must be light there (was dark-on-dark, invisible). Sunset header
+   is light, keep dark text. Active pill keeps white text. */
+html[data-theme="crimson"] .rowNav>a,html[data-theme="crimson"] .rowMore>a{color:#ffe9ec}
+html[data-theme="crimson"] .rowNav>a:hover,html[data-theme="crimson"] .rowMore>a:hover{background:rgba(255,255,255,.16);color:#fff}
+html[data-theme="crimson"] .rowNav>a.active,html[data-theme="crimson"] .rowMore>a.active{color:#fff}
+html[data-theme="crimson"] #rowArrow{background:transparent;color:#ffd7dd;border-color:rgba(255,215,221,.65)}
+html[data-theme="crimson"] #rowArrow:hover{background:rgba(255,255,255,.16);color:#fff}
+html[data-theme="crimson"] #rowArrow.open{background:#c8102e;color:#fff}
+html[data-theme="midnight"] .rowNav>a,html[data-theme="midnight"] .rowMore>a{color:#f5ecd7}
+html[data-theme="midnight"] .rowNav>a:hover,html[data-theme="midnight"] .rowMore>a:hover{background:rgba(245,179,1,.16);color:#ffe9b0}
+html[data-theme="midnight"] .rowNav>a.active,html[data-theme="midnight"] .rowMore>a.active{color:#1a1200}
+html[data-theme="sunset"] .rowNav>a,html[data-theme="sunset"] .rowMore>a{color:#3d2412}
 </style>
 </head>
 <body class="maintenance">

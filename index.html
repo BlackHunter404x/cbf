@@ -925,6 +925,13 @@ html[data-theme="dark"]{--glass:#12203e;--glassStrong:#16264a;--glassSoft:#0f1c3
 .memberCardPreview img.qr{width:118px;height:118px;background:#fff;border-radius:12px;padding:6px}
 .legalBody h3{margin-top:26px}.legalBody li{margin:6px 0}
 .reqFilterCard{margin:0 0 18px}
+
+/* v86: winter snowfall background (lightweight canvas, see script at end) */
+:root{--mesh:linear-gradient(180deg,#f2f7fd 0%,#e8f0fa 55%,#f6f9fd 100%)}
+html[data-theme="dark"]{--mesh:linear-gradient(180deg,#081426,#0b1e3a 55%,#081426)}
+#snowCanvas{position:fixed;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
+@media print{#snowCanvas{display:none!important}}
+@media(prefers-reduced-motion:reduce){#snowCanvas{display:none!important}}
 </style>
 </head>
 <body class="maintenance">
@@ -4756,6 +4763,48 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"){$("msgMenu").hidden
 /* ================= Init ================= */
 applyLang();
 (async()=>{await loadSettings();loadStats();loadDonors();loadRequests();loadTeam();loadEvents();loadBloodBanks()})();
+</script>
+<script>
+/* v86: winter snowfall — lightweight: few flakes, ~30fps, DPR 1,
+   pauses when tab hidden, off for reduced-motion / data-saver. */
+(function(){
+ try{
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  if(navigator.connection&&navigator.connection.saveData)return;
+  var lite=document.documentElement.classList.contains("perf-lite");
+  var cv=document.createElement("canvas");cv.id="snowCanvas";cv.setAttribute("aria-hidden","true");
+  document.body.appendChild(cv);
+  var ctx=cv.getContext("2d");if(!ctx)return;
+  var W=0,H=0,flakes=[],raf=0,last=0;
+  function count(){var n=Math.round(innerWidth/18);n=Math.max(24,Math.min(72,n));return lite?Math.min(30,n):n}
+  function make(init){return{x:Math.random()*W,y:init?Math.random()*H:-6,r:.8+Math.random()*1.9,
+    s:.25+Math.random()*.65,ph:Math.random()*6.283,sw:.3+Math.random()*.7,a:.35+Math.random()*.45}}
+  function resize(){W=cv.width=innerWidth;H=cv.height=innerHeight;
+    var n=count();while(flakes.length<n)flakes.push(make(true));flakes.length=n}
+  function frame(ts){
+    raf=requestAnimationFrame(frame);
+    if(ts-last<33)return;last=ts;
+    ctx.clearRect(0,0,W,H);
+    var dark=document.documentElement.getAttribute("data-theme")==="dark";
+    for(var i=0;i<flakes.length;i++){var f=flakes[i];
+      f.y+=f.s;f.ph+=.012;f.x+=Math.sin(f.ph)*f.sw*.35;
+      if(f.y>H+6){flakes[i]=make(false);continue}
+      if(f.x<-6)f.x=W+6;else if(f.x>W+6)f.x=-6;
+      ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,6.283);
+      ctx.fillStyle=dark?("rgba(255,255,255,"+f.a+")"):("rgba(140,178,222,"+f.a+")");
+      ctx.fill();
+      if(f.r>2){ctx.beginPath();ctx.arc(f.x,f.y,f.r*.45,0,6.283);
+        ctx.fillStyle="rgba(255,255,255,"+(f.a*.9)+")";ctx.fill()}
+    }
+  }
+  resize();
+  var rt;addEventListener("resize",function(){clearTimeout(rt);rt=setTimeout(resize,200)},{passive:true});
+  document.addEventListener("visibilitychange",function(){
+    if(document.hidden){cancelAnimationFrame(raf);raf=0}
+    else if(!raf){last=0;raf=requestAnimationFrame(frame)}});
+  raf=requestAnimationFrame(frame);
+ }catch(e){}
+})();
 </script>
 </body>
 </html>

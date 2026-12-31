@@ -727,7 +727,7 @@ service cloud.firestore {
     match /reports/{id} {
       allow create: if request.resource.data.keys().hasOnly(
                          ['targetType', 'targetId', 'targetLabel', 'reason',
-                          'note', 'reporterEmail', 'resolved', 'createdAt'])
+                          'note', 'evidence', 'reporterEmail', 'resolved', 'createdAt'])
                     && request.resource.data.resolved == false
                     && request.resource.data.targetType
                          in ['request', 'donor', 'committee']
@@ -739,7 +739,11 @@ service cloud.firestore {
                     && request.resource.data.reason
                          in ['fake', 'money', 'wrongphone', 'misconduct', 'other']
                     && request.resource.data.get('note', '') is string
-                    && request.resource.data.get('note', '').size() <= 500
+                    && request.resource.data.note is string
+                    && request.resource.data.note.size() >= 10
+                    && request.resource.data.note.size() <= 1000
+                    && request.resource.data.get('evidence', '') is string
+                    && request.resource.data.get('evidence', '').size() <= 900000
                     && request.resource.data.get('reporterEmail', '') is string
                     && request.resource.data.get('reporterEmail', '').size() <= 120;
       allow read, update, delete: if isStaff();

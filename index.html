@@ -714,9 +714,6 @@ padding:9px 6px;border-radius:12px;cursor:pointer;text-decoration:none}
 .pcBody{flex:1;min-width:0}.pcBody b{font-size:.92rem}.pcBody p{margin:2px 0;white-space:pre-line;overflow-wrap:anywhere}
 .pcMeta{color:var(--muted);font-size:.78rem}.pcDel{border:0;background:transparent;color:var(--red);cursor:pointer;font:inherit;font-size:.8rem;font-weight:700;padding:2px 4px}
 .pcForm{display:flex;gap:8px;margin-top:10px}.pcForm textarea{flex:1;min-height:42px;resize:vertical}
-.blogCats{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 18px}
-.blogCats button{border:1px solid var(--glassBorder);background:var(--glassSoft);color:var(--text);font:inherit;font-weight:800;padding:8px 14px;border-radius:999px;cursor:pointer}
-.blogCats button.on{background:var(--red);border-color:var(--red);color:#fff}
 .blogStatic .postSocial{margin:12px -6px -6px}.blogStatic .fbActions{border-top:1px solid var(--glassBorder)}
 .evAnnounceField{display:flex;gap:10px;align-items:flex-start;background:var(--redSoft);border:1px dashed rgba(216,31,54,.45);
 border-radius:16px;padding:13px 15px;margin-top:14px;cursor:pointer}
@@ -1139,6 +1136,8 @@ html.perf-lite[data-theme="midnight"] header{background:#0b0b10}
 <p class="secSub" data-i18n="liveReqSub">এই মুহূর্তে যাদের রক্ত প্রয়োজন — আপনার এক ব্যাগ রক্তই পারে জীবন বাঁচাতে</p>
 <div class="card reqFilterCard"><div class="filterGrid">
 <div class="field"><label for="hrfG" data-i18n="fGroup">রক্তের গ্রুপ</label><select id="hrfG"><option value="" data-i18n="allGroups">সব গ্রুপ</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option><option>O+</option><option>O-</option></select></div>
+<div class="field"><label for="hrfV" data-i18n="fDivision">বিভাগ</label><select id="hrfV"><option value="" data-i18n="allDivisions">সব বিভাগ</option><option>চট্টগ্রাম</option><option>ঢাকা</option><option>খুলনা</option><option>রাজশাহী</option><option>বরিশাল</option><option>সিলেট</option><option>রংপুর</option><option>ময়মনসিংহ</option></select></div>
+<div class="field"><label for="hrfD" data-i18n="fDistrict">জেলা</label><select id="hrfD"><option value="" data-i18n="allDistricts">সব জেলা</option></select></div>
 <div class="field"><label for="hrfA" data-i18n="fAreaThana">থানা / এলাকা</label><select id="hrfA"><option value="" data-i18n="allAreas">সব এলাকা</option></select></div>
 <div class="field"><label for="hrfH" data-i18n="fHospitalSearch">হাসপাতাল খুঁজুন</label><input id="hrfH" type="search" data-i18n-ph="phHospitalSearch" placeholder="হাসপাতালের নাম লিখুন"></div>
 </div></div>
@@ -1196,6 +1195,8 @@ html.perf-lite[data-theme="midnight"] header{background:#0b0b10}
 <p class="sub" data-i18n="urgentSub">চলমান আবেদনগুলো নিচে আছে। নতুন আবেদন জমা দিলে অ্যাডমিন যাচাই করে অনুমোদন দিলে বোর্ডে আসবে।</p></div>
 <div class="card reqFilterCard"><div class="filterGrid">
 <div class="field"><label for="urfG" data-i18n="fGroup">রক্তের গ্রুপ</label><select id="urfG"><option value="" data-i18n="allGroups">সব গ্রুপ</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option><option>O+</option><option>O-</option></select></div>
+<div class="field"><label for="urfV" data-i18n="fDivision">বিভাগ</label><select id="urfV"><option value="" data-i18n="allDivisions">সব বিভাগ</option><option>চট্টগ্রাম</option><option>ঢাকা</option><option>খুলনা</option><option>রাজশাহী</option><option>বরিশাল</option><option>সিলেট</option><option>রংপুর</option><option>ময়মনসিংহ</option></select></div>
+<div class="field"><label for="urfD" data-i18n="fDistrict">জেলা</label><select id="urfD"><option value="" data-i18n="allDistricts">সব জেলা</option></select></div>
 <div class="field"><label for="urfA" data-i18n="fAreaThana">থানা / এলাকা</label><select id="urfA"><option value="" data-i18n="allAreas">সব এলাকা</option></select></div>
 <div class="field"><label for="urfH" data-i18n="fHospitalSearch">হাসপাতাল খুঁজুন</label><input id="urfH" type="search" data-i18n-ph="phHospitalSearch" placeholder="হাসপাতালের নাম লিখুন"></div>
 </div></div>
@@ -1215,6 +1216,12 @@ html.perf-lite[data-theme="midnight"] header{background:#0b0b10}
 <div class="field"><label for="uc"><span data-i18n="fContact">যোগাযোগের নম্বর</span> *</label><input id="uc" type="tel" placeholder="01XXXXXXXXX"></div>
 <div class="field"><label for="uarea" data-i18n="fAreaThana">থানা / এলাকা</label><input id="uarea" list="uareaList" data-i18n-ph="phAreaThana" placeholder="যেমন: আগ্রাবাদ, চকবাজার"><datalist id="uareaList"></datalist></div>
 </div>
+<div class="row">
+<div class="field"><label for="uv" data-i18n="fDivision">বিভাগ</label><select id="uv"><option value="">—</option><option>চট্টগ্রাম</option><option>ঢাকা</option><option>খুলনা</option><option>রাজশাহী</option><option>বরিশাল</option><option>সিলেট</option><option>রংপুর</option><option>ময়মনসিংহ</option></select></div>
+<div class="field"><label for="ud" data-i18n="fDistrict">জেলা</label><select id="ud"><option value="">—</option></select></div>
+<div class="field"><label for="uthana" data-i18n="fUpazila">উপজেলা / থানা</label><input id="uthana" list="uareaList" data-i18n-ph="phAreaThana" placeholder="যেমন: বন্দর, আগ্রাবাদ"></div>
+</div>
+<div class="field"><label for="uaddr" data-i18n="fHospAddr">হাসপাতাল / জায়গার পূর্ণ ঠিকানা ও বিবরণ</label><textarea id="uaddr" maxlength="500" data-i18n-ph="phHospAddr" placeholder="হাসপাতালের ঠিকানা, ওয়ার্ড/বেড, কীভাবে পৌঁছাবেন — বিস্তারিত লিখুন"></textarea></div>
 <p class="small muted" data-i18n="secretNote">জমা দিলে একটি ৬ সংখ্যার গোপন কোড পাবেন। রক্ত পেয়ে গেলে ওই কোড দিয়ে নিজের আবেদন বন্ধ করতে পারবেন — কোডটি যত্নে রাখুন, কাউকে দেবেন না।</p>
 <input id="hp-req" name="website-req" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;top:-9999px;width:1px;height:1px;opacity:0"><div id="cap-req" style="margin:12px 0"></div>
 <button class="btn" id="reqSubmit" type="button" data-i18n="submitReq">আবেদন জমা দিন</button>
@@ -1357,7 +1364,7 @@ html.perf-lite[data-theme="midnight"] header{background:#0b0b10}
 <div class="pageHead"><span class="kicker" data-i18n="navMyRequests">আমার অনুরোধ</span>
 <h2 data-i18n="myReqH">রক্তের অনুরোধ</h2>
 <p class="sub" data-i18n="myReqSub">আপনার কাছে আসা অনুরোধ গ্রহণ/বাতিল করুন এবং নিজের পাঠানো অনুরোধের অবস্থা দেখুন</p></div>
-<div id="myUrgentBox"></div>
+<div id="matchedUrgentBox"></div><div id="urgentAcceptBox"></div><div id="myUrgentBox"></div>
 <div id="donorReqBox"><div class="skel"></div></div>
 </div></section>
 
@@ -1480,29 +1487,15 @@ html.perf-lite[data-theme="midnight"] header{background:#0b0b10}
 <div class="pageHead"><span class="kicker" data-i18n="navBlog">ব্লগ</span>
 <h2 data-i18n="blogH">ব্লগ ও সচেতনতা</h2>
 <p class="sub" data-i18n="blogSub">রক্তদান, প্লেটলেট, থ্যালাসেমিয়া ও স্বাস্থ্য সচেতনতামূলক লেখা</p></div>
-<div class="blogCats" id="blogViewTabs" role="tablist">
-<button type="button" data-blog-view="posts" class="on" data-i18n="blogTabPosts">📰 পোস্ট</button>
-<button type="button" data-blog-view="cats" data-i18n="blogTabCats">🗂️ ক্যাটাগরি</button></div>
-<div id="blogPostsView">
 <div id="memberPostBoxBlog"></div>
 <h3 class="secTitle" data-i18n="blogPostsT">সাম্প্রতিক পোস্ট</h3>
 <div id="blogList" class="eventFeed"></div>
-</div>
-<div id="blogCatView" hidden>
-<h3 class="secTitle" data-i18n="blogCatsT">ক্যাটাগরি</h3>
-<div class="blogCats" id="blogCats"></div>
+<h3 class="secTitle" data-i18n="blogAwareT">সচেতনতামূলক লেখা</h3>
 <div class="grid2 blogStatic" id="blogStatic">
-<div class="card hover" data-blog-cat="donation"><span class="badge red" data-i18n="blogCatDonation">রক্তদান</span><h3 data-i18n="blog1T">নিয়মিত রক্তদান কেন জরুরি?</h3><p class="muted" data-i18n="blog1">এক ব্যাগ রক্ত একাধিক রোগীর কাজে লাগতে পারে। সুস্থ মানুষ ১২০ দিন পরপর নিরাপদে রক্ত দিতে পারেন — নিয়মিত দাতা থাকলেই জরুরি মুহূর্তে রক্ত পাওয়া সহজ হয়।</p><div data-post-social="blog-donation"></div></div>
-<div class="card hover" data-blog-cat="thalassemia"><span class="badge red" data-i18n="navThalassemia">থ্যালাসেমিয়া</span><h3 data-i18n="blog2T">বিয়ের আগে থ্যালাসেমিয়া পরীক্ষা</h3><p class="muted" data-i18n="blog2">দুজন ক্যারিয়ারের সন্তানের থ্যালাসেমিয়া হওয়ার ঝুঁকি থাকে। বিয়ের আগে সহজ রক্ত পরীক্ষায় ক্যারিয়ার কিনা জানা যায় — সচেতনতাই প্রতিরোধ।</p><div data-post-social="blog-thalassemia"></div></div>
-<div class="card hover" data-blog-cat="platelet"><span class="badge red" data-i18n="typePlatelet">প্লেটলেট দাতা</span><h3 data-i18n="blog3T">প্লেটলেট দান সম্পর্কে জানুন</h3><p class="muted" data-i18n="blog3">ডেঙ্গু ও ক্যান্সার চিকিৎসায় প্লেটলেট লাগতে পারে। বয়স ১৮+, ওজন ৬০ কেজি+ ও স্পষ্ট ভেইন থাকলে নিবন্ধনের সময় প্লেটলেট দাতা হিসেবেও নাম দিতে পারবেন।</p><div data-post-social="blog-platelet"></div></div>
-<div class="card hover" data-blog-cat="warning"><span class="badge red" data-i18n="blogCatFraud">সতর্কতা</span><h3 data-i18n="blog4T">রক্তের জন্য টাকা দেবেন না</h3><p class="muted" data-i18n="blog4">রক্ত কেনাবেচা অপরাধ। কেউ রক্তের বিনিময়ে টাকা চাইলে দেবেন না — সংগঠনের হেল্পলাইন বা সাহায্য পেজে জানান।</p><div data-post-social="blog-warning"></div></div>
-<div class="card hover" data-blog-cat="campaign"><span class="badge red" data-i18n="catCampaign">ক্যাম্পেইন</span><h3 data-i18n="blogCampaignT">রক্তদান ক্যাম্পেইন</h3><p class="muted" data-i18n="blogCampaign">আমাদের রক্তদান ক্যাম্পেইন, সভা ও মানবিক কার্যক্রমের খবর ইভেন্ট পেজে পোস্ট আকারে দেওয়া হয় — ছবি, ক্যাপশনসহ।</p><div data-post-social="blog-campaign"></div></div>
-<div class="card hover" data-blog-cat="news"><span class="badge red" data-i18n="catNews">খবর</span><h3 data-i18n="blogNewsT">সংগঠনের খবর ও নোটিশ</h3><p class="muted" data-i18n="blogNews">জরুরি নোটিশ ও ঘোষণা Announce করা হলে উপরে ব্যানারে দেখাবে এবং নোটিফিকেশন চালু থাকলে জানানো হবে।</p><div data-post-social="blog-news"></div></div>
-<div class="card hover" data-blog-cat="donorfind"><span class="badge red" data-i18n="catDonorFind">রক্তদাতা খোঁজা</span><h3 data-i18n="blogDonorFindT">দ্রুত রক্তদাতা খুঁজুন</h3><p class="muted" data-i18n="blogDonorFind">রক্তের গ্রুপ, বিভাগ, জেলা বা উপজেলা — যেকোনো একটা বেছে খুঁজলেই মিলে যাওয়া সদস্য ও রক্তদাতাদের প্রোফাইল দেখাবে।</p><div data-post-social="blog-donorfind"></div></div>
-<div class="card hover" data-blog-cat="bloodcard"><span class="badge red" data-i18n="navBloodCard">ব্লাড কার্ড</span><h3 data-i18n="blogBloodCardT">নিজের ব্লাড কার্ড বানান</h3><p class="muted" data-i18n="blogBloodCard">নিবন্ধন ও যাচাইয়ের পর অটো ভলান্টিয়ার আইডিসহ প্রোফাইল থেকে ফটোকার্ড/ব্লাড কার্ড ডাউনলোড করে শেয়ার করুন।</p><div data-post-social="blog-bloodcard"></div></div>
-</div>
-<h3 class="secTitle" data-i18n="blogCatPostsT">ক্যাটাগরির পোস্ট</h3>
-<div id="blogCatList" class="eventFeed"></div>
+<div class="card hover"><h3 data-i18n="blog1T">নিয়মিত রক্তদান কেন জরুরি?</h3><p class="muted" data-i18n="blog1">এক ব্যাগ রক্ত একাধিক রোগীর কাজে লাগতে পারে। সুস্থ মানুষ ১২০ দিন পরপর নিরাপদে রক্ত দিতে পারেন — নিয়মিত দাতা থাকলেই জরুরি মুহূর্তে রক্ত পাওয়া সহজ হয়।</p><div data-post-social="blog-donation"></div></div>
+<div class="card hover"><h3 data-i18n="blog2T">বিয়ের আগে থ্যালাসেমিয়া পরীক্ষা</h3><p class="muted" data-i18n="blog2">দুজন ক্যারিয়ারের সন্তানের থ্যালাসেমিয়া হওয়ার ঝুঁকি থাকে। বিয়ের আগে সহজ রক্ত পরীক্ষায় ক্যারিয়ার কিনা জানা যায় — সচেতনতাই প্রতিরোধ।</p><div data-post-social="blog-thalassemia"></div></div>
+<div class="card hover"><h3 data-i18n="blog3T">প্লেটলেট দান সম্পর্কে জানুন</h3><p class="muted" data-i18n="blog3">ডেঙ্গু ও ক্যান্সার চিকিৎসায় প্লেটলেট লাগতে পারে। বয়স ১৮+, ওজন ৬০ কেজি+ ও স্পষ্ট ভেইন থাকলে নিবন্ধনের সময় প্লেটলেট দাতা হিসেবেও নাম দিতে পারবেন।</p><div data-post-social="blog-platelet"></div></div>
+<div class="card hover"><h3 data-i18n="blog4T">রক্তের জন্য টাকা দেবেন না</h3><p class="muted" data-i18n="blog4">রক্ত কেনাবেচা অপরাধ। কেউ রক্তের বিনিময়ে টাকা চাইলে দেবেন না — সংগঠনের হেল্পলাইন বা সাহায্য পেজে জানান।</p><div data-post-social="blog-warning"></div></div>
 </div>
 </div></section>
 
@@ -2045,8 +2038,8 @@ Object.assign(T.bn,{navBloodCard:"ব্লাড কার্ড",navThalassemi
 Object.assign(T.en,{navBloodCard:"Blood Card",navThalassemia:"Thalassemia",navVolunteers:"Volunteers",navPartners:"Partner Organisations",navBlog:"Blog",navShop:"Shop",homeSearchT:"Find a donor right here",homeSearchSub:"Pick any one — blood group, division, district or upazila — and everyone matching will show.",qaBloodCard:"Make and share your digital blood card and photo card",qaThalassemia:"Stand beside thalassemia patients who need regular blood",qaVolunteers:"See committee and verified volunteer profiles",qaPartners:"Our partner organisations",qaBlog:"Blood donation and health awareness writing",qaShop:"CBF souvenir products — for promotion and support",bloodCardH:"CBF Blood Card",bloodCardSub:"Your identity, blood group and volunteer ID on one card — for quick identification and contact in an emergency.",bloodCardMockName:"Your Name",bloodCardHowT:"How do you get it?",bloodCardHow:"Register as a blood donor. After verification and approval your automatic volunteer ID (from CBF-2001) is created, and from your profile you can make, download and share your photo card / blood card.",bloodCardWhyT:"Why keep it?",bloodCardWhy1:"Your blood group can be shared quickly in an emergency",bloodCardWhy2:"You can be found easily by volunteer ID",bloodCardWhy3:"Sharing your photo card encourages others to donate",thalH:"Thalassemia & Regular Donation",thalSub:"Thalassemia patients need blood at regular intervals — one regular donor can be their lifeline.",thalWhatT:"What is thalassemia?",thalWhat:"Thalassemia is an inherited blood disorder where normal haemoglobin is not made properly. In severe cases the patient needs regular blood transfusions. A thalassemia carrier screening test before marriage reveals the risk early.",thalHelpT:"How can you help?",thalHelp1:"Register as a regular blood donor",thalHelp2:"Donate every 120 days and stand beside one patient",thalHelp3:"Encourage family and friends to take the thalassemia test",thalNote:"This is awareness information only, not medical advice. Treatment and transfusion decisions must follow a doctor's advice.",volH:"Our Volunteers",volSub:"Committee and verified members/donors — tap a profile for details. Women's numbers are never published.",volEmpty:"The volunteer list is coming soon.",partnersH:"Partner Organisations",partnersSub:"Organisations standing with us in blood donation and humanitarian service",partnersEmpty:"The partner list will be added soon.",partnersJoinT:"Want to partner with us?",partnersJoin:"If your organisation wants to work with CBF on blood donation, contact us from the Help page.",blogH:"Blog & Awareness",blogSub:"Writing on blood donation, platelets, thalassemia and health awareness",blogCatDonation:"Blood Donation",blogCatFraud:"Warning",blog1T:"Why regular donation matters",blog1:"One bag of blood can help more than one patient. A healthy person can safely donate every 120 days — with regular donors ready, blood is easier to find in an emergency.",blog2T:"Thalassemia test before marriage",blog2:"If both parents are carriers, their child may have thalassemia. A simple blood test before marriage shows carrier status — awareness is prevention.",blog3T:"About platelet donation",blog3:"Platelets may be needed in dengue and cancer treatment. If you are 18+, weigh 60 kg+ and have visible veins, you can also register as a platelet donor.",blog4T:"Never pay for blood",blog4:"Buying and selling blood is a crime. If anyone asks for money for blood, do not pay — inform the organisation helpline or the Help page.",readMore:"Read more",blogPostsT:"Recent Posts",blogEmpty:"No posts yet — new posts on the Events page will also appear here.",shopH:"CBF Shop",shopSub:"Buying souvenir products supports the organisation's promotion and humanitarian work",shop1T:"Silicone Wristband",shop1:"Wristband with the CBF logo — spread the donation message.",shop2T:"Cap",shop2:"Cap with the CBF logo — for campaigns and events.",shop3T:"Mug",shop3:"Mug with the CBF slogan — for yourself or as a gift.",shopSoon:"Price to be announced soon",shopOrder:"Contact to order",setPartners:"Partner organisations (one per line: Organisation name | Area | Mobile number)",shopNote:"Blood is never sold — the shop only has souvenir products. Ask on the Help page for order and payment details."});
 Object.assign(T.bn,{myProfileT:"আমার প্রোফাইল",myIdentityT:"আমার পরিচয়",myRoleStaff:"স্টাফ",myNotLinked:"আপনার লগইন ইমেইলের সঙ্গে এখনো কোনো সদস্য/কমিটি প্রোফাইল যুক্ত নেই। রক্তদাতা হিসেবে নিবন্ধন করলে যাচাইয়ের পর পরিচয় এখানে দেখাবে।",myLoginFirst:"নিজের প্রোফাইল দেখতে আগে লগইন করুন।",blogStoriesT:"💬 গল্প ও অভিজ্ঞতা",blogStoriesSub:"রক্তদাতা, রোগী ও ভলান্টিয়ারদের গল্প আর বাস্তব অভিজ্ঞতা সবার আগে",blogCatsT:"ক্যাটাগরি",blogTabPosts:"📰 পোস্ট",blogTabCats:"🗂️ ক্যাটাগরি",blogCatPostsT:"ক্যাটাগরির পোস্ট",profPostsT:"📝 আমার পোস্ট",profPostsEmpty:"এখনো কোনো পোস্ট নেই।",catAll:"সব",catStory:"গল্প",catExperience:"অভিজ্ঞতা",catCampaign:"ক্যাম্পেইন",catNews:"খবর",catDonorFind:"রক্তদাতা খোঁজা",catEvent:"ইভেন্ট",catNotice:"নোটিশ",blogStoriesEmpty:"এখনো গল্প/অভিজ্ঞতার পোস্ট নেই — অ্যাডমিন প্যানেল থেকে ক্যাটাগরি ‘গল্প’ বা ‘অভিজ্ঞতা’ দিয়ে পোস্ট করলেই এখানে সবার আগে দেখাবে।",blogCatEmpty:"এই ক্যাটাগরিতে এখনো কোনো পোস্ট নেই।",blogCampaignT:"রক্তদান ক্যাম্পেইন",blogCampaign:"আমাদের রক্তদান ক্যাম্পেইন, সভা ও মানবিক কার্যক্রমের খবর ইভেন্ট পেজে পোস্ট আকারে দেওয়া হয় — ছবি, ক্যাপশনসহ।",blogNewsT:"সংগঠনের খবর ও নোটিশ",blogNews:"জরুরি নোটিশ ও ঘোষণা Announce করা হলে উপরে ব্যানারে দেখাবে এবং নোটিফিকেশন চালু থাকলে জানানো হবে।",blogDonorFindT:"দ্রুত রক্তদাতা খুঁজুন",blogDonorFind:"রক্তের গ্রুপ, বিভাগ, জেলা বা উপজেলা — যেকোনো একটা বেছে খুঁজলেই মিলে যাওয়া সদস্য ও রক্তদাতাদের প্রোফাইল দেখাবে।",blogBloodCardT:"নিজের ব্লাড কার্ড বানান",blogBloodCard:"নিবন্ধন ও যাচাইয়ের পর অটো ভলান্টিয়ার আইডিসহ প্রোফাইল থেকে ফটোকার্ড/ব্লাড কার্ড ডাউনলোড করে শেয়ার করুন।",blogStoryShareT:"আপনার গল্প শেয়ার করুন",blogStoryShare:"রক্ত দিয়ে বা রক্ত পেয়ে আপনার অভিজ্ঞতা সংগঠনকে জানান — যাচাইয়ের পর গল্প ও অভিজ্ঞতা অংশে প্রকাশ করা হবে।",blogExpT:"প্রথম রক্তদানের অভিজ্ঞতা",blogExp:"প্রথমবার রক্ত দেওয়ার আগে পানি খান, হালকা খাবার খান ও বিশ্রাম নিন। ভয় পাওয়ার কিছু নেই — কয়েক মিনিটেই শেষ, আর আপনার এক ব্যাগ রক্ত বাঁচাতে পারে একটি জীবন।",likeLbl:"লাইক",likedLbl:"লাইক দিয়েছেন",commentLbl:"কমেন্ট",commentsT:"কমেন্ট",commentPh:"কমেন্ট লিখুন…",commentSend:"পাঠান",commentNone:"এখনো কোনো কমেন্ট নেই। প্রথম কমেন্টটি করুন।",commentLogin:"লাইক ও কমেন্ট করতে লগইন করুন।",commentNeed:"কমেন্ট লিখুন।",commentDone:"কমেন্ট প্রকাশ হয়েছে।",commentFail:"কমেন্ট পাঠানো যায়নি। আবার চেষ্টা করুন।",likeFail:"লাইক দেওয়া যায়নি। আবার চেষ্টা করুন।",memberLbl:"সদস্য",evCategory:"ক্যাটাগরি",evCategoryHint:"গল্প/অভিজ্ঞতা বেছে নিলে পোস্টটি ব্লগের সবার উপরে ‘গল্প ও অভিজ্ঞতা’ অংশে দেখাবে।"});
 Object.assign(T.en,{myProfileT:"My Profile",myIdentityT:"My Identity",myRoleStaff:"Staff",myNotLinked:"No member/committee profile is linked to your login email yet. Register as a donor and after verification your identity will show here.",myLoginFirst:"Please log in first to see your profile.",blogStoriesT:"💬 Stories & Experience",blogStoriesSub:"Stories and real experiences of donors, patients and volunteers — first",blogCatsT:"Categories",blogTabPosts:"📰 Posts",blogTabCats:"🗂️ Categories",blogCatPostsT:"Posts in Category",profPostsT:"📝 My Posts",profPostsEmpty:"No posts yet.",catAll:"All",catStory:"Story",catExperience:"Experience",catCampaign:"Campaign",catNews:"News",catDonorFind:"Find a Donor",catEvent:"Event",catNotice:"Notice",blogStoriesEmpty:"No story/experience posts yet — post from the admin panel with category ‘Story’ or ‘Experience’ and it will appear here first.",blogCatEmpty:"No posts in this category yet.",blogCampaignT:"Blood Donation Campaigns",blogCampaign:"Our campaigns, meetings and humanitarian work are posted on the Events page with photos and captions.",blogNewsT:"Organisation News & Notices",blogNews:"Urgent notices announced with Announce appear in the top banner and notify users who turned notifications on.",blogDonorFindT:"Find a donor quickly",blogDonorFind:"Pick any one — blood group, division, district or upazila — and matching members and donors will show with profiles.",blogBloodCardT:"Make your blood card",blogBloodCard:"After registration and verification, download and share your photo card / blood card with your automatic volunteer ID from your profile.",blogStoryShareT:"Share your story",blogStoryShare:"Tell the organisation about giving or receiving blood — after verification it will be published in Stories & Experience.",blogExpT:"First donation experience",blogExp:"Before your first donation, drink water, eat lightly and rest. There is nothing to fear — it takes a few minutes, and one bag of your blood can save a life.",likeLbl:"Like",likedLbl:"Liked",commentLbl:"Comment",commentsT:"Comments",commentPh:"Write a comment…",commentSend:"Post",commentNone:"No comments yet. Be the first to comment.",commentLogin:"Log in to like and comment.",commentNeed:"Please write a comment.",commentDone:"Comment posted.",commentFail:"Comment could not be posted. Please try again.",likeFail:"Like could not be saved. Please try again.",memberLbl:"Member",evCategory:"Category",evCategoryHint:"Choose Story/Experience and the post will appear at the very top of the blog in ‘Stories & Experience’."});
-Object.assign(T.bn,{visShopBlogT:"🙈 ব্লগ দেখানো / লুকানো",visShopBlogSub:"নিচের বাটনে ব্লগ সবার জন্য চালু বা লুকান। লুকানো থাকলেও অ্যাডমিন/মডারেটর প্রিভিউ দেখতে ও আপলোড করতে পারবেন। ব্লগ পোস্ট আপলোড: ইভেন্ট ট্যাব থেকে ক্যাটাগরি বেছে পোস্ট করুন।",shopShown:"🛍️ শপ — সবার জন্য চালু",shopHidden:"🙈 শপ — লুকানো (শুধু স্টাফ প্রিভিউ)",blogShown:"📰 ব্লগ — সবার জন্য চালু",blogHidden:"🙈 ব্লগ — লুকানো (শুধু স্টাফ প্রিভিউ)",showShopBtn:"শপ চালু করুন",hideShopBtn:"শপ লুকান",showBlogBtn:"ব্লগ চালু করুন",hideBlogBtn:"ব্লগ লুকান",visSaved:"✅ অবস্থা বদলে গেছে",visFail:"অবস্থা বদলানো যায়নি — আবার চেষ্টা করুন",tabShop:"🛍️ শপ আপলোড",shopUploadT:"শপ পণ্য আপলোড",shopUploadSub:"পণ্য যোগ করলেই শপ পেজে দেখাবে (শপ চালু থাকলে সবার জন্য, লুকানো থাকলে শুধু স্টাফ প্রিভিউতে)। ছবির https লিংক দিন।",shopName:"পণ্যের নাম",shopNameEn:"পণ্যের নাম (English, ঐচ্ছিক)",shopPriceLbl:"দাম (যেমন: ৳১৫০)",shopDesc:"বিবরণ",shopDescEn:"বিবরণ (English, ঐচ্ছিক)",shopImage:"ছবির লিংক (https://…)",shopAdd:"পণ্য যোগ করুন",shopNeedName:"পণ্যের নাম দিন।",shopAdded:"✅ পণ্য যোগ হয়েছে।",shopEmptyAdmin:"এখনো কোনো পণ্য আপলোড করা হয়নি — ডিফল্ট ৩টি পণ্য দেখাচ্ছে।"});
-Object.assign(T.en,{visShopBlogT:"🙈 Show / Hide Blog",visShopBlogSub:"Use the buttons below to turn the blog on for everyone or hide it. While hidden, admins/moderators can still preview and upload. Blog upload: post from the Events tab with a category.",shopShown:"🛍️ Shop — on for everyone",shopHidden:"🙈 Shop — hidden (staff preview only)",blogShown:"📰 Blog — on for everyone",blogHidden:"🙈 Blog — hidden (staff preview only)",showShopBtn:"Turn Shop On",hideShopBtn:"Hide Shop",showBlogBtn:"Turn Blog On",hideBlogBtn:"Hide Blog",visSaved:"✅ Visibility updated",visFail:"Could not change visibility — please try again",tabShop:"🛍️ Shop Upload",shopUploadT:"Upload Shop Product",shopUploadSub:"Added products appear on the Shop page (for everyone when Shop is on, staff preview only while hidden). Give an https image link.",shopName:"Product name",shopNameEn:"Product name (English, optional)",shopPriceLbl:"Price (e.g. ৳150)",shopDesc:"Description",shopDescEn:"Description (English, optional)",shopImage:"Image link (https://…)",shopAdd:"Add Product",shopNeedName:"Please give the product name.",shopAdded:"✅ Product added.",shopEmptyAdmin:"No products uploaded yet — the default 3 products are showing."});
+Object.assign(T.bn,{visShopBlogT:"🙈 ব্লগ দেখানো / লুকানো",visShopBlogSub:"নিচের বাটনে ব্লগ সবার জন্য চালু বা লুকান। লুকানো থাকলেও অ্যাডমিন/মডারেটর প্রিভিউ দেখতে ও আপলোড করতে পারবেন। ব্লগ পোস্ট আপলোড: ইভেন্ট ট্যাব থেকে পোস্ট করুন।",shopShown:"🛍️ শপ — সবার জন্য চালু",shopHidden:"🙈 শপ — লুকানো (শুধু স্টাফ প্রিভিউ)",blogShown:"📰 ব্লগ — সবার জন্য চালু",blogHidden:"🙈 ব্লগ — লুকানো (শুধু স্টাফ প্রিভিউ)",showShopBtn:"শপ চালু করুন",hideShopBtn:"শপ লুকান",showBlogBtn:"ব্লগ চালু করুন",hideBlogBtn:"ব্লগ লুকান",visSaved:"✅ অবস্থা বদলে গেছে",visFail:"অবস্থা বদলানো যায়নি — আবার চেষ্টা করুন",tabShop:"🛍️ শপ আপলোড",shopUploadT:"শপ পণ্য আপলোড",shopUploadSub:"পণ্য যোগ করলেই শপ পেজে দেখাবে (শপ চালু থাকলে সবার জন্য, লুকানো থাকলে শুধু স্টাফ প্রিভিউতে)। ছবির https লিংক দিন।",shopName:"পণ্যের নাম",shopNameEn:"পণ্যের নাম (English, ঐচ্ছিক)",shopPriceLbl:"দাম (যেমন: ৳১৫০)",shopDesc:"বিবরণ",shopDescEn:"বিবরণ (English, ঐচ্ছিক)",shopImage:"ছবির লিংক (https://…)",shopAdd:"পণ্য যোগ করুন",shopNeedName:"পণ্যের নাম দিন।",shopAdded:"✅ পণ্য যোগ হয়েছে।",shopEmptyAdmin:"এখনো কোনো পণ্য আপলোড করা হয়নি — ডিফল্ট ৩টি পণ্য দেখাচ্ছে।"});
+Object.assign(T.en,{visShopBlogT:"🙈 Show / Hide Blog",visShopBlogSub:"Use the buttons below to turn the blog on for everyone or hide it. While hidden, admins/moderators can still preview and upload. Blog upload: post from the Events tab.",shopShown:"🛍️ Shop — on for everyone",shopHidden:"🙈 Shop — hidden (staff preview only)",blogShown:"📰 Blog — on for everyone",blogHidden:"🙈 Blog — hidden (staff preview only)",showShopBtn:"Turn Shop On",hideShopBtn:"Hide Shop",showBlogBtn:"Turn Blog On",hideBlogBtn:"Hide Blog",visSaved:"✅ Visibility updated",visFail:"Could not change visibility — please try again",tabShop:"🛍️ Shop Upload",shopUploadT:"Upload Shop Product",shopUploadSub:"Added products appear on the Shop page (for everyone when Shop is on, staff preview only while hidden). Give an https image link.",shopName:"Product name",shopNameEn:"Product name (English, optional)",shopPriceLbl:"Price (e.g. ৳150)",shopDesc:"Description",shopDescEn:"Description (English, optional)",shopImage:"Image link (https://…)",shopAdd:"Add Product",shopNeedName:"Please give the product name.",shopAdded:"✅ Product added.",shopEmptyAdmin:"No products uploaded yet — the default 3 products are showing."});
 let lang=localStorage.getItem("cbf-lang")==="en"?"en":"bn";
 const t=(k,v)=>{let s=(T[lang]&&T[lang][k])||T.bn[k]||k;if(v)for(const x in v)s=s.replaceAll("{"+x+"}",v[x]);return s};
 const loc=(o,f)=>lang==="en"?((o&&o[f+"En"])||(o&&o[f])||""):((o&&o[f])||"");
@@ -2133,8 +2126,8 @@ Object.assign(T.en,{all:"All",footLegal:"Policy & Terms",privacyTerms:"Privacy P
 Object.assign(T.en,{navMore:"More",navMenuShow:"Show menu",navMenuHide:"Hide menu",navMyRequests:"My Requests",myReqH:"Blood Requests",myReqSub:"Accept or decline requests sent to you and see the status of requests you sent",drTitle:"Send a Blood Request",drName:"Your name",drPhone:"Your mobile number",drHospital:"Hospital / place",drDate:"When is it needed",drMsg:"Message (optional)",drNote:"The donor/committee member and staff will see this request. If accepted, you will be contacted on your number.",drSend:"Send Request",drBtn:"🩸 Send Request",drLogin:"Please log in first to send a request.",drNeed:"Please give your name, a valid mobile number and the hospital/place.",drDone:"✅ Request sent. You will see here when the donor accepts.",drFail:"Request could not be sent. Please try again.",drIncoming:"📥 Requests to Me",drSent:"📤 Requests I Sent",drNoneIn:"No requests have come to you yet.",drNoneSent:"You have not sent any request yet.",drAccept:"✅ Accept",drDecline:"❌ Decline",drCancelReq:"Cancel request",drPending:"Pending",drAccepted:"Accepted",drDeclined:"Declined",drCancelled:"Cancelled",drExpired:"Expired",drTo:"Sent to",drFrom:"Sent by",drAcceptedOk:"✅ Request accepted.",drDeclinedOk:"Request declined.",drStaffNote:"As staff you can see every request — talk to the donor, then accept or decline.",tabDonorReqs:"🩸 Donor Requests",mpTitle:"✍️ Make a Post",mpSub:"Member posts are published after staff approval. Staff can publish events/notices directly.",mpLogin:"Please log in first to post.",mpNeed:"Please give a title and caption/description.",mpDone:"✅ Post sent — it will be published after staff approval.",mpDoneStaff:"✅ Post published directly.",mpFail:"Post could not be sent. Please try again.",mpSubmit:"Send for Approval",mpSubmitStaff:"Publish Directly",mpMine:"My Posts",mpPending:"Awaiting approval",mpApproved:"Published",mpRejected:"Rejected",mpApprove:"✅ Approve & Publish",mpReject:"❌ Reject",mpPendingT:"Member Posts — Awaiting Approval",mpNone:"No member posts are awaiting approval.",mpAnnounce:"📢 Publish with Announce/Highlight",authorMember:"Member",authorStaff:"Staff",pcLive:"Live preview — the card updates as you type",peArea:"Area",placeMismatch:"District and division do not match — please fix and try again.",mDivision:"Division (public)",mDistrict:"District (public)",mUpazila:"Upazila / Thana (public)",cancel:"Cancel"});
 Object.assign(T.bn,{themePick:"থিম বেছে নিন (৫টি)",themeCrimson:"রক্তিম লাল",themeOcean:"সাগর নীল",themeEmerald:"সবুজ বন",themeSunset:"সূর্যাস্ত কমলা",themeMidnight:"মধ্যরাত সোনালি",visNowPublic:"এখন ওয়েবসাইট পাবলিক আছে — সবাই দেখতে পারছেন",visNowPrivate:"এখন ওয়েবসাইট প্রাইভেট আছে — সাধারণ মানুষ দেখতে পারছেন না",visCurrent:"বর্তমান অবস্থা",evSchedule:"শিডিউল (পরে প্রকাশ, ঐচ্ছিক)",evScheduleHint:"ফাঁকা রাখলে এখনই প্রকাশ হবে। ভবিষ্যতের তারিখ-সময় দিলে ওই সময়ের আগে পোস্টটি সাধারণ মানুষ দেখতে পাবেন না।",evPhotoUpload:"ছবি সরাসরি আপলোড করুন (সর্বোচ্চ ৪টি)",evPhotoHint:"ফোন/কম্পিউটার থেকে ছবি বেছে নিন — লিংক লাগবে না। ছবি ছোট করে পোস্টের সঙ্গেই সংরক্ষণ হবে।",evPhotoTooBig:"ছবি অনেক বড় — ছোট ছবি দিন।",evScheduled:"⏰ শিডিউল করা",evAutoDate:"তারিখ অটো বসবে (যেদিন পোস্ট করবেন)",bcMakerT:"নিজের ব্লাড কার্ড বানান",bcMakerSub:"তথ্য বসান, পছন্দের থিম বেছে নিন — লাইভ প্রিভিউ দেখে PNG ডাউনলোড করুন। সবার জন্য খোলা।",bcArea:"এলাকা / থানা",volCommitteeH:"আমাদের কমিটি",volCommitteeSub:"কমিটির সদস্যরা — প্রোফাইলে চাপ দিলেই বিস্তারিত দেখা যাবে।",counterLoading:"লোড হচ্ছে…",counterFail:"সংখ্যা আনা যায়নি — ইন্টারনেট দেখুন",themeAdminT:"ওয়েবসাইটের থিম (সবার জন্য)",themeAdminSub:"আপনি যে থিম সিলেক্ট করবেন, সব ভিজিটর সেটাই দেখবেন। সাধারণ ব্যবহারকারী নিজে থিম বদলাতে/কাস্টমাইজ করতে পারবেন না।",themeSaved:"থিম সবার জন্য সেট হয়েছে",themeCurrent:"বর্তমান থিম"});
 Object.assign(T.en,{themePick:"Choose a theme (5)",themeCrimson:"Crimson Red",themeOcean:"Ocean Blue",themeEmerald:"Emerald Green",themeSunset:"Sunset Orange",themeMidnight:"Midnight Gold",visNowPublic:"The website is PUBLIC now — everyone can see it",visNowPrivate:"The website is PRIVATE now — the public cannot see it",visCurrent:"Current state",evSchedule:"Schedule (publish later, optional)",evScheduleHint:"Leave empty to publish now. With a future date-time, the public will not see this post before that time.",evPhotoUpload:"Upload photos directly (max 4)",evPhotoHint:"Pick photos from your phone/computer — no link needed. Photos are resized and saved with the post.",evPhotoTooBig:"Photo is too large — please use a smaller photo.",evScheduled:"⏰ Scheduled",evAutoDate:"Date is set automatically (the day you post)",bcMakerT:"Make your own blood card",bcMakerSub:"Fill in your details, pick a theme you like — check the live preview and download the PNG. Open to everyone.",bcArea:"Area / Thana",volCommitteeH:"Our Committee",volCommitteeSub:"Committee members — tap a profile for details.",counterLoading:"Loading…",counterFail:"Could not load the count — check your connection",themeAdminT:"Website Theme (for everyone)",themeAdminSub:"The theme you select is what every visitor will see. Ordinary users cannot change or customize the theme themselves.",themeSaved:"Theme set for everyone",themeCurrent:"Current theme"});
-Object.assign(T.bn,{profName:"নাম",profProfession:"পেশা",profCommitteeStyle:"কমিটি স্টাইল / ব্যাজ",profId:"আইডি",profAddressFull:"ঠিকানা",mProfession:"পেশা (বাংলা, পাবলিক)",mProfessionEn:"পেশা (English, ঐচ্ছিক)",peProfession:"পেশা",badgeStyleCommittee:"লাল মুকুট ব্যাজ — কমিটি",badgeStyleMember:"লাল ব্যাজ — যাচাইকৃত সদস্য",badgeStyleBlue:"নীল ব্যাজ — যাচাইকৃত সদস্য",badgeStyleNone:"ব্যাজ নেই",profVisitorsAll:"সব প্রোফাইল ভিজিটর"});
-Object.assign(T.en,{profName:"Name",profProfession:"Profession",profCommitteeStyle:"Committee Style / Badge",profId:"ID",profAddressFull:"Address",mProfession:"Profession (Bangla, public)",mProfessionEn:"Profession (English, optional)",peProfession:"Profession",badgeStyleCommittee:"Red crown badge — Committee",badgeStyleMember:"Red badge — Verified member",badgeStyleBlue:"Blue badge — Verified member",badgeStyleNone:"No badge",profVisitorsAll:"All Profile Visitors"});
+Object.assign(T.bn,{profName:"নাম",profProfession:"পেশা",profCommitteeStyle:"কমিটি স্টাইল / ব্যাজ",profId:"আইডি",profAddressFull:"ঠিকানা",mProfession:"পেশা (বাংলা, পাবলিক)",mProfessionEn:"পেশা (English, ঐচ্ছিক)",peProfession:"পেশা",badgeStyleCommittee:"লাল মুকুট ব্যাজ — কমিটি",badgeStyleMember:"লাল ব্যাজ — যাচাইকৃত সদস্য",badgeStyleBlue:"নীল ব্যাজ — যাচাইকৃত সদস্য",badgeStyleNone:"ব্যাজ নেই",profVisitorsAll:"সব প্রোফাইল ভিজিটর",fHospAddr:"হাসপাতাল / জায়গার পূর্ণ ঠিকানা ও বিবরণ",phHospAddr:"হাসপাতালের ঠিকানা, ওয়ার্ড/বেড, কীভাবে পৌঁছাবেন — বিস্তারিত লিখুন",reqAcceptBtn:"✅ আমি রক্ত দিতে পারব (Accept)",reqAcceptDone:"✅ গ্রহণ করা হয়েছে — আবেদনকারী ও স্টাফ আপনার নম্বর দেখতে পাবেন, যোগাযোগ করা হবে।",reqAcceptFail:"গ্রহণ করা যায়নি। আবার চেষ্টা করুন।",reqAcceptPhone:"আপনার মোবাইল নম্বর দিন (যোগাযোগের জন্য)",matchedUrgentT:"🔔 আপনার গ্রুপ ও এলাকার সঙ্গে মিলে যাওয়া জরুরি আবেদন",matchedUrgentSub:"আপনার রক্তের গ্রুপ ও বিভাগ/জেলা/থানার সঙ্গে মিলেছে বলে এই আবেদনগুলো আপনার কাছে এসেছে। পারলে Accept করুন।",urgentAcceptsT:"✅ আমার আবেদনে যাঁরা সাড়া দিয়েছেন",urgentAcceptsNone:"এখনো কেউ সাড়া দেননি।",blogAwareT:"সচেতনতামূলক লেখা",repAuto:"অটো (অনুমোদিত ও সম্পন্ন আবেদন)",repManual:"ম্যানুয়াল যোগ",repFulfilled:"সম্পন্ন আবেদন",repAutoNote:"অনুমোদিত আবেদন সম্পন্ন হলেই মাসিক ও বাৎসরিক রিপোর্টে অটো যোগ হয়। ম্যানুয়াল যোগও আগের মতোই থাকবে।"});
+Object.assign(T.en,{profName:"Name",profProfession:"Profession",profCommitteeStyle:"Committee Style / Badge",profId:"ID",profAddressFull:"Address",mProfession:"Profession (Bangla, public)",mProfessionEn:"Profession (English, optional)",peProfession:"Profession",badgeStyleCommittee:"Red crown badge — Committee",badgeStyleMember:"Red badge — Verified member",badgeStyleBlue:"Blue badge — Verified member",badgeStyleNone:"No badge",profVisitorsAll:"All Profile Visitors",fHospAddr:"Full hospital / place address & description",phHospAddr:"Hospital address, ward/bed, how to reach — write in detail",reqAcceptBtn:"✅ I can donate (Accept)",reqAcceptDone:"✅ Accepted — the requester and staff will see your number and contact you.",reqAcceptFail:"Could not accept. Please try again.",reqAcceptPhone:"Enter your mobile number (for contact)",matchedUrgentT:"🔔 Urgent requests matching your group & area",matchedUrgentSub:"These requests match your blood group and division/district/thana, so they were sent to you. Accept if you can donate.",urgentAcceptsT:"✅ People who responded to my request",urgentAcceptsNone:"No one has responded yet.",blogAwareT:"Awareness Writing",repAuto:"Auto (approved & fulfilled requests)",repManual:"Manual entries",repFulfilled:"Fulfilled requests",repAutoNote:"Approved requests count automatically in monthly and yearly reports once fulfilled. Manual entries remain as before."});
 const ROUTES=["home","me","donors","myrequests","urgent","join","about","team","profile","events","contact","bloodbanks","bloodcard","thalassemia","volunteers","partners","blog","privacy","verify","admin","maintenance"];
 /* v41+v55 MAINTENANCE / PRIVATE MODE: public visitors only see Coming Soon.
    Admin/mod (role) bypass after login so corrections can continue.
@@ -2236,13 +2229,16 @@ function fillUpazilas(){const el=$("su");if(!el)return;const keep=el.value,dist=
 function buildDropdowns(){
  const keep={};["sg","sv","sd","ug","rg","pv","pd","qv","qd","hsG","hsV","hsD","hsU"].forEach(id=>keep[id]=$(id).value);
  ["sg","ug","rg","hsG"].forEach(id=>fill(id,GROUPS,id==="sg"||id==="hsG"));
- ["sv","pv","qv","hsV"].forEach(id=>fill(id,Object.keys(DIVISIONS),id==="sv"||id==="hsV"));
+ ["sv","pv","qv","hsV","uv"].forEach(id=>{if($(id))fill(id,Object.keys(DIVISIONS),id==="sv"||id==="hsV"||id==="uv")});
  ["sv","pv","qv","hsV"].forEach(id=>{if(keep[id])$(id).value=keep[id]});
- fillDistricts("sv","sd",true);fillDistricts("pv","pd",false);fillDistricts("qv","qd",false);fillDistricts("hsV","hsD",true);
+ fillDistricts("sv","sd",true);fillDistricts("pv","pd",false);fillDistricts("qv","qd",false);fillDistricts("hsV","hsD",true);if($("uv"))fillDistricts("uv","ud",true);
  ["sg","sd","ug","rg","pd","qd","hsG","hsD"].forEach(id=>{if(keep[id])$(id).value=keep[id]});fillHomeUpazilas();if(keep.hsU)$("hsU").value=keep.hsU;
  fillUpazilas();
 }
 $("sv").onchange=()=>{fillDistricts("sv","sd",true);fillUpazilas();renderDonors()};
+if($("uv"))$("uv").onchange=()=>fillDistricts("uv","ud",true);
+if($("ud"))$("ud").onchange=()=>{if($("ud").value&&!$("uv").value)$("uv").value=divisionForDistrict($("ud").value)};
+["hrfV","urfV"].forEach(id=>{const el=$(id);if(el)el.addEventListener("change",()=>{const ds=$(id.slice(0,3)+"D");if(ds)ds.value="";renderRequests()})});
 $("sd").onchange=()=>{fillUpazilas();renderDonors()};
 $("pv").onchange=()=>fillDistricts("pv","pd",false);
 $("qv").onchange=()=>fillDistricts("qv","qd",false);
@@ -2532,11 +2528,18 @@ function reqState(r){
 function reqSorted(list){return list.slice().sort((a,b)=>
  ((URG_RANK[a.urgency]??1)-(URG_RANK[b.urgency]??1))
  ||(((b.createdAt&&b.createdAt.seconds)||0)-((a.createdAt&&a.createdAt.seconds)||0)))}
-function reqFilterVals(pre){return{g:val(pre+"G"),a:val(pre+"A"),h:enDigits(val(pre+"H")).trim().toLowerCase()}}
-function reqMatches(r,f){return(!f.g||r.group===f.g)
- &&(!f.a||String(r.area||"")===f.a||String(r.hospital||"").includes(f.a))
- &&(!f.h||String(r.hospital||"").toLowerCase().includes(f.h))}
-function fillReqAreas(){const areas=[...new Set(allRequests.map(r=>String(r.area||"").trim()).filter(Boolean))].sort();
+function reqFilterVals(pre){return{g:val(pre+"G"),v:val(pre+"V"),d:val(pre+"D"),a:val(pre+"A"),h:enDigits(val(pre+"H")).trim().toLowerCase()}}
+function reqMatches(r,f){const txt=[r.hospital,r.address,r.area,r.thana,r.district,r.division,r.ward].filter(Boolean).join(" ").toLowerCase();
+ return(!f.g||r.group===f.g)
+ &&(!f.v||String(r.division||divisionForDistrict(r.district)||"")===f.v||txt.includes(f.v.toLowerCase()))
+ &&(!f.d||String(r.district||"")===f.d||txt.includes(f.d.toLowerCase()))
+ &&(!f.a||String(r.thana||"")===f.a||String(r.area||"")===f.a||txt.includes(f.a.toLowerCase()))
+ &&(!f.h||txt.includes(f.h))}
+function fillReqAreas(){const areas=[...new Set(allRequests.flatMap(r=>[r.thana,r.area]).map(x=>String(x||"").trim()).filter(Boolean))].sort();
+ ["hrf","urf"].forEach(pre=>{const dv=$(pre+"V"),ds=$(pre+"D");if(!dv||!ds)return;const keepD=ds.value;
+  const list=dv.value?DIVISIONS[dv.value]:Object.values(DIVISIONS).flat();
+  ds.innerHTML=`<option value="">${esc(t("allDistricts"))}</option>`+list.map(x=>`<option value="${esc(x)}">${esc(place(x))}</option>`).join("");
+  ds.value=list.includes(keepD)?keepD:""});
  ["hrfA","urfA"].forEach(id=>{const el=$(id);if(!el)return;const keep=el.value;
   el.innerHTML=`<option value="">${esc(t("allAreas"))}</option>`+areas.map(a=>`<option value="${esc(a)}">${esc(a)}</option>`).join("");
   el.value=areas.includes(keep)?keep:""});
@@ -2548,8 +2551,11 @@ function reqCard(r,withClose){
  return `<div class="card hover${st!=="open"?" reqDoneCard":""}">
   <h3><span class="badge red">${esc(r.group)}</span> ${t("bagsNeeded",{n:num(r.bags||1)})}</h3>
   <p>${urgBadge} ${st==="open"?`<span class="badge amber">🚨 ${t("ongoing")}</span>`:""}</p>
-  <p class="muted">🏥 ${esc(r.hospital||"")}${r.area?" · 📍 "+esc(r.area):""}${r.ward?" · "+t("ward")+": "+esc(r.ward):""}${r.deadline?"<br>⏰ "+t("deadline")+": "+esc(fmtDate(r.deadline)):""}</p>
+  <p class="muted">🏥 ${esc(r.hospital||"")}${r.ward?" · "+t("ward")+": "+esc(r.ward):""}${r.deadline?"<br>⏰ "+t("deadline")+": "+esc(fmtDate(r.deadline)):""}</p>
+  ${[r.thana,r.area,r.district?place(r.district):"",r.division?place(r.division):""].filter(Boolean).length?`<p class="muted">📍 ${esc([...new Set([r.thana,r.area,r.district?place(r.district):"",r.division?place(r.division):""].filter(Boolean))].join(", "))}</p>`:""}
+  ${r.address?`<p class="muted">🧭 ${esc(r.address)}</p>`:""}
   ${st==="open"&&r.contact?`<a class="btn sm" href="tel:${esc(String(r.contact).replace(/[^\d+]/g,""))}">📞 ${t("callNow")} ${esc(num(r.contact))}</a>`:""}
+  ${st==="open"?` <button type="button" class="btn green sm" data-req-accept="${esc(r.id)}">${t("reqAcceptBtn")}</button>`:""}
   <div class="shareRow"><button type="button" class="btn ghost sm" data-share-req="${esc(r.id)}">${t("share")}</button>
   <a class="btn green sm" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(t("urgentShareText",{group:r.group,bags:num(r.bags||1),hospital:r.hospital||"",contact:r.contact||""})+" "+siteLink("#/urgent"))}">${t("waShare")}</a>
   <button type="button" class="btn ghost sm reportBtn" data-report="request:${esc(r.id)}:${esc(r.group)} · ${esc(r.hospital||"")}">🚩 ${t("reportT")}</button></div>
@@ -2583,17 +2589,85 @@ function renderRequests(){
    toast(t("closedOk"));loadRequests();openRate(b.dataset.close,code)}
   catch(e){b.disabled=false;toast(t("codeMismatch"),true)}
  });
- bindReportButtons(document);
+ bindReportButtons(document);bindReqAccept(document);checkMatchedUrgentNotify();
 }
-["hrfG","hrfA","urfG","urfA"].forEach(id=>{const el=$(id);if(el)el.onchange=renderRequests});
+["hrfG","hrfV","hrfD","hrfA","urfG","urfV","urfD","urfA"].forEach(id=>{const el=$(id);if(el)el.onchange=renderRequests});
 ["hrfH","urfH"].forEach(id=>{const el=$(id);if(el)el.addEventListener("input",renderRequests)});
+
+/* v93: urgent request -> matching donors (compatible group + same
+   thana/district/division) get it in My Requests + browser notification
+   (opted-in, site open/next visit; no closed-site push). Accept writes
+   urgentAccepts/{requestId__uid}; requester + staff see responders. */
+function myDonorProfile(){
+ const em=myEmail();if(!em)return null;
+ const d=(typeof allDonors!=="undefined"?allDonors:[]).find(x=>String(x.email||"").toLowerCase()===em);
+ if(d)return{group:d.group||"",division:d.division||"",district:d.district||"",upazila:d.upazila||"",area:d.area||"",name:d.name||"",phone:d.phone||""};
+ const m=(typeof allTeam!=="undefined"?allTeam:[]).find(x=>String(x.email||"").toLowerCase()===em);
+ if(m)return{group:m.bloodGroup||"",division:m.division||"",district:m.district||"",upazila:m.upazila||"",area:m.area||"",name:loc(m,"name"),phone:m.phone||""};
+ return null}
+function reqMatchesMe(r,me){
+ if(!me||!me.group||!(COMPAT[me.group]||[]).includes(r.group))return false;
+ const rDiv=r.division||divisionForDistrict(r.district);
+ if(!rDiv&&!r.district&&!r.thana&&!r.area)return true;
+ const same=(a,b)=>a&&b&&String(a).trim()===String(b).trim();
+ return same(r.thana,me.upazila)||same(r.area,me.area)||same(r.area,me.upazila)
+  ||same(r.district,me.district)||same(rDiv,me.division||divisionForDistrict(me.district))}
+function matchedUrgent(){const me=myDonorProfile();if(!me)return[];
+ return reqSorted(allRequests.filter(r=>reqState(r)==="open"&&reqMatchesMe(r,me)))}
+function checkMatchedUrgentNotify(){
+ try{if(!currentUser||typeof showBrowserNotification!=="function")return;
+  const list=matchedUrgent();if(!list.length)return;
+  const seen=JSON.parse(localStorage.getItem("cbf-urgent-seen")||"[]");
+  const fresh=list.filter(r=>!seen.includes(r.id));if(!fresh.length)return;
+  const r=fresh[0];
+  if(showBrowserNotification("🚨 "+t("matchedUrgentT")+" — CBF",
+   r.group+" · "+(r.hospital||"")+" · "+[r.thana,r.district].filter(Boolean).join(", "),"#/myrequests"))
+   localStorage.setItem("cbf-urgent-seen",JSON.stringify([...seen,...fresh.map(x=>x.id)].slice(-100)));
+ }catch(e){}}
+function bindReqAccept(root){
+ (root||document).querySelectorAll("[data-req-accept]").forEach(b=>{
+  if(b._accBound)return;b._accBound=true;
+  b.onclick=async()=>{
+   if(!currentUser){toast(t("drLogin"),true);openLogin();return}
+   const r=allRequests.find(x=>x.id===b.dataset.reqAccept);if(!r)return;
+   const me=myDonorProfile()||{};
+   let phone=normPhone(me.phone||"");
+   if(!isBdMobile(phone)){phone=normPhone(prompt(t("reqAcceptPhone"))||"");
+    if(!isBdMobile(phone)){toast(t("phoneBad"),true);return}}
+   if(await isBanned("email",myEmail())||await isBanned("phone",phone)||await ipBanned()){toast(t("banBlocked"),true);return}
+   b.disabled=true;
+   try{await setDoc(doc(db,"urgentAccepts",r.id+"__"+currentUser.uid),{
+     requestId:r.id,uid:currentUser.uid,email:myEmail().slice(0,120),
+     name:String(me.name||socialName()||myEmail()).slice(0,120),phone,
+     group:String(me.group||"").slice(0,5),reqGroup:r.group||"",hospital:String(r.hospital||"").slice(0,200),
+     requesterEmail:String(r.requesterEmail||"").toLowerCase().slice(0,120),
+     status:"accepted",at:Date.now(),createdAt:serverTimestamp()});
+    toast(t("reqAcceptDone"))}
+   catch(e){b.disabled=false;toast(t("reqAcceptFail"),true)}}})}
+async function renderMatchedUrgent(){
+ const box=$("matchedUrgentBox");if(!box)return;
+ const list=currentUser?matchedUrgent():[];
+ box.innerHTML=list.length?`<h3 class="secTitle">${t("matchedUrgentT")}</h3><p class="secSub">${t("matchedUrgentSub")}</p><div class="grid">${list.map(r=>reqCard(r,false)).join("")}</div>`:"";
+ bindReportButtons(box);bindReqAccept(box);
+ const ab=$("urgentAcceptBox");if(!ab)return;
+ if(!currentUser){ab.innerHTML="";return}
+ try{let docs=[];
+  if(isStaffRole()){const sn=await getDocs(query(collection(db,"urgentAccepts"),limit(100)));docs=sn.docs.map(d=>({id:d.id,...d.data()}))}
+  else if(myEmail()){const sn=await getDocs(query(collection(db,"urgentAccepts"),where("requesterEmail","==",myEmail()),limit(100)));docs=sn.docs.map(d=>({id:d.id,...d.data()}))}
+  docs.sort((a,b)=>(b.at||0)-(a.at||0));
+  ab.innerHTML=docs.length?`<h3 class="secTitle">${t("urgentAcceptsT")}</h3>`+docs.map(a=>
+   `<div class="card" style="margin-bottom:12px"><b>${esc(a.name||"")}</b>${a.group?` <span class="badge red">${esc(a.group)}</span>`:""} <span class="badge green">✅ ${t("drAccepted")}</span>
+    <div class="muted">🩸 ${esc(a.reqGroup||"")} · 🏥 ${esc(a.hospital||"")}</div>
+    <p class="row" style="margin:10px 0 0"><a class="btn sm" href="tel:${esc(a.phone||"")}">📞 ${esc(num(a.phone||""))}</a>
+    <a class="btn green sm" target="_blank" rel="noopener" href="https://wa.me/880${esc(String(a.phone||"").slice(1))}">WhatsApp</a></p></div>`).join(""):"";
+ }catch(e){ab.innerHTML=""}}
 function myUrgentIds(){try{return JSON.parse(localStorage.getItem("cbf-my-urgent")||"[]")}catch(e){return[]}}
 function renderMyUrgent(){
  const box=$("myUrgentBox");if(!box)return;
  const ids=myUrgentIds().map(x=>x.id);
  const mine=allRequests.filter(r=>ids.includes(r.id));
  box.innerHTML=mine.length?`<h3 class="secTitle">${t("myUrgentT")}</h3><div class="grid">${reqSorted(mine).map(r=>reqCard(r,true)).join("")}</div>`:"";
- bindReportButtons(box);
+ bindReportButtons(box);bindReqAccept(box);
  box.querySelectorAll("[data-close]").forEach(b=>{const orig=b.onclick;
   b.onclick=async()=>{const saved=myUrgentIds().find(x=>x.id===b.dataset.close);
    const inp=$("code-"+b.dataset.close);if(inp&&!inp.value&&saved)inp.value=saved.code;
@@ -2610,7 +2684,7 @@ $("reqSubmit").onclick=async()=>{
   const id=doc(collection(db,"requests")).id;
   const code=String(10000000+(crypto.getRandomValues(new Uint32Array(1))[0]%90000000));
   await setDoc(doc(db,"secrets",id),{code});
-  await setDoc(doc(db,"requests",id),{group:val("ug"),bags:Math.min(20,Math.max(1,parseInt(val("ub"))||1)),got:0,hospital:val("uh"),ward:val("uw"),area:val("uarea").slice(0,80),urgency:["critical","today","planned"].includes(val("uurg"))?val("uurg"):"today",deadline:val("ut"),contact:normPhone(val("uc")),requesterEmail:myEmail().slice(0,120),approved:false,closed:false,status:"pending",createdAt:serverTimestamp()});
+  await setDoc(doc(db,"requests",id),{group:val("ug"),bags:Math.min(20,Math.max(1,parseInt(val("ub"))||1)),got:0,hospital:val("uh").slice(0,200),ward:val("uw").slice(0,80),area:val("uarea").slice(0,80),division:val("uv").slice(0,40),district:val("ud").slice(0,60),thana:val("uthana").slice(0,80),address:val("uaddr").slice(0,500),urgency:["critical","today","planned"].includes(val("uurg"))?val("uurg"):"today",deadline:val("ut"),contact:normPhone(val("uc")),requesterEmail:myEmail().slice(0,120),approved:false,closed:false,status:"pending",createdAt:serverTimestamp()});
   try{const mine=myUrgentIds();mine.unshift({id,code});localStorage.setItem("cbf-my-urgent",JSON.stringify(mine.slice(0,20)))}catch(e){}
   sheetBackup("Requests",["",val("ug"),Math.min(20,Math.max(1,parseInt(val("ub"))||1)),val("uh"),"",normPhone(val("uc"))]);
   $("reqMsg").innerHTML=t("reqDone",{code:"<b>"+num(code)+"</b>"});
@@ -3298,7 +3372,7 @@ function renderLegal(){
 }
 function renderLeaders(){
  const box=$("aboutLeaders");if(!box)return;
- const list=teamDisplayList(typeof allTeam!=="undefined"?allTeam:[]).slice(0,4);
+ const list=teamDisplayList(typeof allTeam!=="undefined"?allTeam:[]); /* v93: ALL committee in leadership, not only top 4 */
  box.innerHTML=list.map(m=>`<div class="card hover" style="text-align:center">
   ${m.photo?`<img class="avatar" style="width:96px;height:120px;margin:0 auto" src="${esc(safeImg(m.photo))}" alt="${esc(loc(m,"name"))}" loading="lazy">`:""}
   <h3 style="margin:10px 0 2px">${esc(loc(m,"name"))}</h3>
@@ -3538,17 +3612,7 @@ updateNotifyButtons();startNotifyPoll();
    postLikes/{postId__uid} (one like per account), postComments/{auto}.
    Same event post in Blog and Events shares likes/comments.
    Login required to like/comment; own comment or staff can delete. */
-const BLOG_CATS=[["all","catAll"],["campaign","catCampaign"],["news","catNews"],["donorfind","catDonorFind"],["bloodcard","navBloodCard"],["donation","blogCatDonation"],["platelet","typePlatelet"],["thalassemia","navThalassemia"],["warning","blogCatFraud"],["event","catEvent"],["notice","catNotice"]];
-let blogCat="all";let blogView="posts"; /* v79: blog opens on posts only; stories/categories behind the Category option */
-function postCategory(e){
- const c=String((e&&e.category)||"").toLowerCase();
- if(BLOG_CATS.some(x=>x[0]===c&&c!=="all"))return c;
- const ty=String((e&&e.type)||"").toLowerCase();
- if(/ক্যাম্পেইন|campaign/.test(ty))return "campaign";
- if(/খবর|news/.test(ty))return "news";
- if(e&&e.announce===true)return "notice";
- return "event"}
-const catLabel=c=>{const f=BLOG_CATS.find(x=>x[0]===c);return f?t(f[1]):c};
+/* v93: blog category option removed entirely (user order) */
 const isStoryPost=e=>false; /* v82: category stories removed */
 let _likesByPost={},_commentsByPost={},_socialLoaded=false,_socialLoading=false;
 const _openComments=new Set(),_commentDrafts={},_socialExtra={};
@@ -3738,7 +3802,7 @@ async function loadDonorRequests(){
  out.incoming.sort(byAt);out.sent.sort(byAt);return out;
 }
 async function renderMyRequests(){
- renderMyUrgent();
+ renderMyUrgent();renderMatchedUrgent();
  const box=$("donorReqBox");if(!box)return;
  if(!currentUser){box.innerHTML=`<div class="empty">🩸 ${t("drLogin")}<p style="margin-top:12px"><button type="button" class="btn sm" id="drLoginBtn">${t("memberLogin")}</button></p></div>`;
   const b=$("drLoginBtn");if(b)b.onclick=openLogin;return}
@@ -3808,13 +3872,10 @@ function memberPostFormHtml(prefix){
  if(!currentUser)return `<div class="card" style="margin-bottom:16px"><h3>${t("mpTitle")}</h3>
   <p class="muted small">${t("mpSub")}</p>
   <p><button type="button" class="btn sm" data-mp-login>${t("memberLogin")}</button></p></div>`;
- const cats=BLOG_CATS.filter(x=>x[0]!=="all");
  return `<div class="card" style="margin-bottom:16px"><h3>${t("mpTitle")}</h3>
  <p class="muted small">${t("mpSub")}</p>
  <div class="row">
   <div class="field"><label for="${prefix}Title">${t("evTitle")}</label><input id="${prefix}Title" maxlength="200"></div>
-  <div class="field"><label for="${prefix}Cat">${t("evCategory")}</label>
-   <select id="${prefix}Cat">${cats.map(([c,k])=>`<option value="${c}"${c==="story"?" selected":""}>${t(k)}</option>`).join("")}</select></div>
   <div class="field"><label for="${prefix}Sched">${t("evSchedule")}</label><input id="${prefix}Sched" type="datetime-local">
   <small class="muted">${t("evAutoDate")}. ${t("evScheduleHint")}</small></div>
  </div>
@@ -3852,10 +3913,10 @@ function renderMemberPostForms(){
    if(await isBanned("email",myEmail())||await ipBanned()){toast(t("banBlocked"),true);return}
    btn.disabled=true;
    const base={title,titleEn:"",date:publishAt?localDateStr(new Date(publishAt)):localDateStr(),place:"",
-    type:"",category:val(prefix+"Cat")||"news",image:"",images,desc,descEn:"",publishAt:publishAt||0};
+    type:"",category:"event",image:"",images,desc,descEn:"",publishAt:publishAt||0};
    try{
     if(isStaffRole()){
-     await addDoc(collection(db,"events"),{...base,announce:base.category==="notice",
+     await addDoc(collection(db,"events"),{...base,announce:false,
       authorName:(socialName()||myEmail()).slice(0,120),authorEmail:myEmail().slice(0,120),
       authorBadge:"committee",status:"approved",createdAt:serverTimestamp()});
      toast(t("mpDoneStaff"));loadEvents();if(currentRoute==="profile")setTimeout(renderProfile,600);
@@ -3901,7 +3962,7 @@ function renderEvents(){
     <span class="badge ${(e.date||"")>=today?"green":"grey"}">${(e.date||"")>=today?t("evUpcoming"):t("evDone")}</span>
     ${e.announce===true?`<span class="badge red">📢 ${t("evAnnounced")}</span>`:""}
     ${isScheduled(e)?`<span class="badge schedBadge">${t("evScheduled")} · ${esc(new Date(e.publishAt).toLocaleString())}</span>`:""}
-    <span class="badge">${esc(catLabel(postCategory(e)))}</span></div>
+</div>
    ${title?`<h3 class="fbTitle">${esc(title)}</h3>`:""}
    ${cap?`<p class="fbCaption">${captionHtml(cap)}</p>`:""}
    ${gallery}
@@ -3968,7 +4029,6 @@ function blogPostCard(e){
  const imgs=eventImages(e);
  return `<article class="card fbPost"><div class="fbHead"><img class="fbAvatar" src="logo.jpg" alt="" loading="lazy" decoding="async">
   <div class="fbWho">${authorLineHtml(e)}<small>${esc(fmtDate(e.date))}</small></div>
-  <span class="badge red">${esc(catLabel(postCategory(e)))}</span>
   ${e.announce===true?`<span class="badge red">📢 ${t("evAnnounced")}</span>`:""}</div>
   ${loc(e,"title")?`<h3 class="fbTitle">${esc(loc(e,"title"))}</h3>`:""}
   ${loc(e,"desc")?`<p class="fbCaption">${captionHtml(loc(e,"desc"))}</p>`:""}
@@ -3976,29 +4036,12 @@ function blogPostCard(e){
   ${postSocialHtml(e.id,`<button type="button" data-share-event="${esc(e.id)}">↗ ${t("share")}</button>`)}
   </article>`}
 function renderBlog(){
- const pv=$("blogPostsView"),cv=$("blogCatView");
- if(pv)pv.hidden=blogView!=="posts";
- if(cv)cv.hidden=blogView!=="cats";
- document.querySelectorAll("[data-blog-view]").forEach(b=>{b.classList.toggle("on",b.dataset.blogView===blogView);
-  b.onclick=()=>{blogView=b.dataset.blogView;renderBlog()}});
- const catsBox=$("blogCats");
- if(catsBox){catsBox.innerHTML=BLOG_CATS.map(([c,k])=>
-   `<button type="button" data-blog-cat-btn="${c}" class="${blogCat===c?"on":""}">${t(k)}</button>`).join("");
-  catsBox.querySelectorAll("[data-blog-cat-btn]").forEach(b=>b.onclick=()=>{blogCat=b.dataset.blogCatBtn;renderBlog()})}
- document.querySelectorAll("#blogStatic [data-blog-cat]").forEach(card=>{
-  card.style.display=(blogCat==="all"||card.dataset.blogCat===blogCat)?"":"none"});
+ const box=$("blogList");if(!box)return;
  const sorted=visibleEvents().slice()
   .sort((a,b)=>String(b.date||"").localeCompare(String(a.date||""))||(((b.createdAt&&b.createdAt.seconds)||0)-((a.createdAt&&a.createdAt.seconds)||0)));
- /* posts tab: only posts, newest first (stories included as posts) */
  const list=sorted.slice(0,20);
  box.innerHTML=list.length?list.map(blogPostCard).join("")
   :`<div class="empty"><span class="ic">📰</span>${t("blogEmpty")}</div>`;
- /* category option: filtered posts of the chosen category */
- const cBox=$("blogCatList");
- if(cBox){const clist=sorted.filter(e=>blogCat==="all"||postCategory(e)===blogCat)
-   .sort((a,b)=>(isStoryPost(b)?1:0)-(isStoryPost(a)?1:0)).slice(0,20);
-  cBox.innerHTML=clist.length?clist.map(blogPostCard).join("")
-   :`<div class="empty"><span class="ic">🗂️</span>${t("blogCatEmpty")}</div>`}
  refreshSocial();if(!_socialLoaded)loadPostSocial()}
 
 
@@ -4518,7 +4561,13 @@ async function adminTab(k){
    +`<h3 style="margin-top:26px">${t("liveReqs")}</h3>`+(live.empty?`<div class="empty">${t("noLiveReqs")}</div>`
     :live.docs.map(d=>card({id:d.id,...d.data()},`<button type="button" class="btn green sm" data-done="${esc(d.id)}">${t("doneBtn")}</button><button type="button" class="btn ghost sm" data-cancel="${esc(d.id)}">${t("cancelBtn")}</button>`)).join("")));
   const refresh=()=>{adminTab("reqs");loadRequests()};
-  $("adminBody").querySelectorAll("[data-rok]").forEach(b=>b.onclick=async()=>{await updateDoc(doc(db,"requests",b.dataset.rok),{approved:true,status:"open"});logAdmin("request-approve",b.dataset.rok,"");refresh()});
+  $("adminBody").querySelectorAll("[data-rok]").forEach(b=>b.onclick=async()=>{b.disabled=true;
+   await updateDoc(doc(db,"requests",b.dataset.rok),{approved:true,status:"open"});
+   try{const snap=await getDoc(doc(db,"requests",b.dataset.rok));const r=snap.exists()?snap.data():{};
+    await setDoc(doc(db,"urgentAlerts",b.dataset.rok),{requestId:b.dataset.rok,group:r.group||"",bags:r.bags||1,
+     division:r.division||"",district:r.district||"",thana:r.thana||"",area:r.area||"",hospital:r.hospital||"",
+     urgency:r.urgency||"today",status:"open",at:Date.now(),createdAt:serverTimestamp()})}catch(e){}
+   logAdmin("request-approve",b.dataset.rok,"");refresh()});
   $("adminBody").querySelectorAll("[data-rdel]").forEach(b=>b.onclick=async()=>{if(confirm(t("confirmDelete"))){await deleteDoc(doc(db,"requests",b.dataset.rdel));logAdmin("request-delete",b.dataset.rdel,"");refresh()}});
   $("adminBody").querySelectorAll("[data-cancel]").forEach(b=>b.onclick=async()=>{if(confirm(t("confirmCancel"))){await updateDoc(doc(db,"requests",b.dataset.cancel),{closed:true,status:"cancelled",closedAt:Date.now()});logAdmin("request-cancel",b.dataset.cancel,"");refresh()}});
   const countRequest=async id=>{
@@ -4526,7 +4575,7 @@ async function adminTab(k){
    /* requestId-কে ডকুমেন্ট আইডি ধরায় একই আবেদন দুইবার গোনা হবে না */
    const ref=doc(db,"donations",id);const existing=await getDoc(ref);
    if(!existing.exists()){
-    await setDoc(ref,{requestId:id,group:r.group||"",bags:r.bags||1,area:r.hospital||"",donorName:"",date:new Date().toISOString().slice(0,10),source:"request",by:currentUser.email||storedMemberEmail(),createdAt:serverTimestamp()});
+    await setDoc(ref,{requestId:id,group:r.group||"",bags:r.bags||1,area:r.hospital||"",donorName:"",date:(r.closedAt?new Date(r.closedAt).toISOString().slice(0,10):new Date().toISOString().slice(0,10)),source:"request",by:currentUser.email||storedMemberEmail(),createdAt:serverTimestamp()});
     await setDoc(doc(db,"stats","summary"),{totalDonations:increment(1)},{merge:true});
    }
    await updateDoc(doc(db,"requests",id),{closed:true,status:"completed",got:r.bags||1});
@@ -4717,7 +4766,7 @@ async function adminTab(k){
   const pendHtml=`<div class="card" style="margin-bottom:16px"><h3>✍️ ${t("mpPendingT")} (${num(pendPosts.length)})</h3>`
    +(pendPosts.length?pendPosts.map(x=>{const imgs=eventImages(x);return `<div class="card" style="margin-top:12px">
      ${imgs.length?`<img src="${esc(imgs[0])}" alt="" loading="lazy" style="width:56px;height:56px;object-fit:cover;border-radius:14px;vertical-align:middle;margin-right:10px">`:""}
-     <b>${esc(x.title||"")}</b>${vBadge("member",16)} <span class="badge">${esc(catLabel(postCategory(x)))}</span>
+     <b>${esc(x.title||"")}</b>${vBadge("member",16)}
      <div class="muted small">${esc(x.authorName||"")} · ${esc(x.authorEmail||"")} · ${esc(fmtDate(x.date))}${Number(x.publishAt)>Date.now()?" · "+t("evScheduled"):""}</div>
      <p style="white-space:pre-line">${esc(String(x.desc||"").slice(0,600))}</p>
      <label class="evAnnounceField"><input type="checkbox" data-mp-announce="${esc(x.id)}"><span><b>${t("mpAnnounce")}</b></span></label>
@@ -4741,8 +4790,7 @@ async function adminTab(k){
    <div class="field"><label>${t("evTitleEn")}</label><input id="ete"></div>
    <div class="field"><label>${t("evSchedule")}</label><input id="esched" type="datetime-local">
    <small class="muted">${t("evAutoDate")}. ${t("evScheduleHint")}</small></div>
-   <div class="field"><label>${t("evCategory")}</label><select id="ecat">${BLOG_CATS.filter(x=>x[0]!=="all").map(([c,k])=>`<option value="${c}"${c==="event"?" selected":""}>${t(k)}</option>`).join("")}</select>
-   <small class="muted">${t("evCategoryHint")}</small></div></div>
+</div>
    ${photoUploadHtml("adm")}
    <label>${t("evDesc")}</label><textarea id="ex"></textarea>
    <label>${t("evDescEn")}</label><textarea id="exe"></textarea>
@@ -4750,7 +4798,7 @@ async function adminTab(k){
    <p style="margin-top:14px"><button type="button" class="btn sm" id="eadd">${t("evPublish")}</button></p></div>`
    +sn.docs.map(d=>{const e=d.data();const imgs=eventImages(e);return `<div class="card" style="margin-top:12px">
      ${imgs.length?`<img src="${esc(imgs[0])}" alt="" loading="lazy" style="width:56px;height:56px;object-fit:cover;border-radius:14px;vertical-align:middle;margin-right:10px">`:""}
-     <b>${esc(loc(e,"title"))}</b> <span class="badge">${esc(catLabel(postCategory(e)))}</span> ${e.announce===true?`<span class="badge red">📢 ${t("evAnnounced")}</span>`:""}
+     <b>${esc(loc(e,"title"))}</b> ${e.announce===true?`<span class="badge red">📢 ${t("evAnnounced")}</span>`:""}
      <span class="muted small">${esc(fmtDate(e.date))}${isScheduled(e)?" · "+t("evScheduled")+" "+esc(new Date(e.publishAt).toLocaleString()):""}${imgs.length?" · "+t("evPhotoCount",{n:num(imgs.length)}):""}</span>
      <button type="button" class="btn ghost sm" data-edel="${esc(d.id)}" style="float:right">${t("del")}</button></div>`}).join(""));
   bindPhotoUpload("admPhoto","admThumbs","adm");
@@ -4763,18 +4811,18 @@ async function adminTab(k){
    const publishAt=val("esched")?new Date(val("esched")).getTime():0;
    await addDoc(collection(db,"events"),{title:val("et").slice(0,200),titleEn:val("ete").slice(0,200),
     date:publishAt?localDateStr(new Date(publishAt)):localDateStr(),
-    place:"",type:"",category:val("ecat")||"event",image:"",images,publishAt:publishAt||0,
+    place:"",type:"",category:"event",image:"",images,publishAt:publishAt||0,
     desc:val("ex").slice(0,5000),descEn:val("exe").slice(0,5000),announce:$("eann").checked===true,
     authorName:(socialName()||myEmail()).slice(0,120),authorEmail:myEmail().slice(0,120),
     authorBadge:"committee",status:"approved",createdAt:serverTimestamp()});
-   _postPhotos.adm=[];logAdmin("event-add",val("et"),val("ecat"));adminTab("events");loadEvents()};
+   _postPhotos.adm=[];logAdmin("event-add",val("et"),"");adminTab("events");loadEvents()};
   $("adminBody").querySelectorAll("[data-edel]").forEach(b=>b.onclick=async()=>{if(confirm(t("confirmDelete"))){await deleteDoc(doc(db,"events",b.dataset.edel));logAdmin("event-delete",b.dataset.edel,"");adminTab("events");loadEvents()}});
   $("adminBody").querySelectorAll("[data-mp-approve]").forEach(b=>b.onclick=async()=>{
    const x=pendPosts.find(y=>y.id===b.dataset.mpApprove);if(!x)return;b.disabled=true;
    const ann=document.querySelector(`[data-mp-announce="${CSS.escape(x.id)}"]`);
    try{await addDoc(collection(db,"events"),{title:String(x.title||"").slice(0,200),titleEn:"",
      date:Number(x.publishAt)>Date.now()?localDateStr(new Date(Number(x.publishAt))):localDateStr(),place:"",type:"",
-     category:postCategory(x),image:"",images:eventImages(x),publishAt:Number(x.publishAt)||0,
+     category:"event",image:"",images:eventImages(x),publishAt:Number(x.publishAt)||0,
      desc:String(x.desc||"").slice(0,5000),descEn:"",announce:!!(ann&&ann.checked),
      authorName:String(x.authorName||"").slice(0,120),authorEmail:String(x.authorEmail||"").slice(0,120),
      authorBadge:"member",status:"approved",createdAt:serverTimestamp()});
@@ -4958,16 +5006,36 @@ async function drawReport(){
  const start=reportPeriod==="year"?new Date(selY,0,1):new Date(selY,selM-1,1);
  const end=reportPeriod==="year"?new Date(selY+1,0,1):new Date(selY,selM,1);
  const inRange=v=>{const d=toDate(v);return d&&d>=start&&d<end};
- const don=reportCache.donations.filter(d=>inRange(d.date||d.createdAt));
+ /* v94: approved + fulfilled requests auto-count in monthly/yearly.
+    Fulfilled = approved and (awaiting-verification/completed, or closed
+    via CBF). Date = closedAt (fallback deadline/createdAt). A request
+    already recorded in donations (same doc id / requestId) is not
+    counted twice. Manual + manual-monthly entries remain. */
+ const recordedReqIds=new Set(reportCache.donations.flatMap(d=>[d.id,d.requestId]).filter(Boolean));
+ const fulfilledAll=reportCache.requests.filter(r=>r.approved===true&&
+  (r.status==="awaiting-verification"||r.status==="completed"||(r.closed===true&&r.viaCbf===true)));
+ const autoDon=fulfilledAll.filter(r=>!recordedReqIds.has(r.id))
+  .map(r=>({id:r.id,date:r.closedAt?new Date(r.closedAt).toISOString().slice(0,10):(r.deadline||"").slice(0,10),
+   createdAt:r.createdAt,group:r.group||"",area:r.hospital||"",donorName:"",source:"auto-request",count:1}));
+ const allDon=[...reportCache.donations,...autoDon];
+ const don=allDon.filter(d=>inRange(d.date||d.createdAt));
  const donCount=don.reduce((sum,d)=>sum+(parseInt(d.count,10)||1),0);
+ const autoCount=don.filter(d=>d.source==="auto-request"||d.source==="request")
+  .reduce((sum,d)=>sum+(parseInt(d.count,10)||1),0);
+ const manualCount=donCount-autoCount;
+ const fulfilledInRange=fulfilledAll.filter(r=>inRange(r.closedAt?new Date(r.closedAt):(r.deadline||r.createdAt))).length;
  const req=reportCache.requests.filter(r=>inRange(r.createdAt));
  const newDonors=reportCache.donors.filter(d=>inRange(d.createdAt));
  const byGroup={};GROUPS.forEach(g=>byGroup[g]=0);don.forEach(d=>{if(byGroup[d.group]!==undefined)byGroup[d.group]+=(parseInt(d.count,10)||1)});
  const label=reportPeriod==="year"?num(selY):num(start.toLocaleDateString(lang==="bn"?"bn-BD":"en-GB",{month:"long",year:"numeric"}));
- $("reportOut").innerHTML=`<div class="stats" style="grid-template-columns:repeat(3,1fr)">
+ $("reportOut").innerHTML=`<p class="muted small">🤖 ${t("repAutoNote")}</p>
+  <div class="stats" style="grid-template-columns:repeat(3,1fr)">
   <div class="stat"><b>${num(req.length)}</b><span>${t("totalReqs",{label})}</span></div>
   <div class="stat"><b>${num(donCount)}</b><span>${t("successfulDonations")}</span></div>
-  <div class="stat"><b>${num(newDonors.length)}</b><span>${t("newDonors")}</span></div></div>
+  <div class="stat"><b>${num(newDonors.length)}</b><span>${t("newDonors")}</span></div>
+  <div class="stat"><b>${num(fulfilledInRange)}</b><span>${t("repFulfilled")}</span></div>
+  <div class="stat"><b>${num(autoCount)}</b><span>${t("repAuto")}</span></div>
+  <div class="stat"><b>${num(manualCount)}</b><span>${t("repManual")}</span></div></div>
   <p style="margin-top:18px"><b>${t("byGroup")}</b></p>
   <canvas class="chart" id="chart" width="680" height="300"></canvas>
   <p class="row" style="margin-top:16px"><button type="button" class="btn sm" id="csvBtn">${t("csvDownload")}</button>

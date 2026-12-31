@@ -3238,6 +3238,247 @@ function renderBlog(){
  refreshSocial();if(!_socialLoaded)loadPostSocial()}
 
 
+/* ================= Feedback / bug report ================= */
+let _fbOpenedAt=0;
+function openFeedback(){$("fbModal").hidden=false;_fbOpenedAt=Date.now();$("fbMsgStatus").textContent="";requestAnimationFrame(()=>renderCaptcha("fb"));$("fbCat").focus()}
+function closeFeedback(){$("fbModal").hidden=true}
+$("footFeedback").onclick=e=>{e.preventDefault();openFeedback()};
+$("fbClose").onclick=closeFeedback;
+$("fbModal").addEventListener("click",e=>{if(e.target===$("fbModal"))closeFeedback()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("fbModal").hidden)closeFeedback()});
+$("fbSubmit").onclick=async()=>{
+ const st=$("fbMsgStatus");
+ if($("hp-fb").value||isObviousBot()||Date.now()-_fbOpenedAt<2000){st.textContent=t("waitTry");toast(t("waitTry"),true);return}
+ if(!captchaOk("fb")){st.textContent=t("captchaNeed");toast(t("captchaNeed"),true);return}
+ if(!val("fbMsg")){st.textContent=t("msgNeed");toast(t("msgNeed"),true);return}
+ const contact=val("fbContact");
+ if(contact&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(contact)&&!isBdMobile(contact)){st.textContent=t("phoneBad");toast(t("phoneBad"),true);return}
+ if(!rateOk("fb")){st.textContent=t("tooMany");toast(t("tooMany"),true);return}
+ if(await ipBanned()){st.textContent=t("banBlocked");toast(t("banBlocked"),true);return}
+ $("fbSubmit").disabled=true;
+ try{await addDoc(collection(db,"complaints"),{type:"feedback",category:val("fbCat"),name:val("fbName"),phone:contact,message:val("fbMsg"),page:location.hash||"#/home",resolved:false,createdAt:serverTimestamp()});
+ sheetBackup("Complaints",[val("fbName"),contact,"["+val("fbCat")+"] "+val("fbMsg")]);
+ st.textContent=t("fbDone");toast(t("fbDone"));$("fbMsg").value="";setTimeout(closeFeedback,1400)}
+ catch(e){st.textContent=t("msgFail");toast(t("msgFail"),true)}
+ resetCaptcha("fb");$("fbSubmit").disabled=false;
+};
+
+/* ================= Admin panel ================= */
+let isSuper=false,justLoggedIn=false;
+/* ===== Member account: Google sign-in + free Email OTP =====
+   NOTE: Email-link চালু করতে Firebase Console > Authentication > Sign-in method >
+   "Email/Password" provider Enable করে তার ভেতরে "Email link (passwordless
+   sign-in)" অপশনটাও Enable করতে হবে (project: ctg-blood-foundation), এবং
+   Authentication > Settings > Authorized domains-এ cbf-ctg.netlify.app থাকতে হবে।
+   ফোন OTP বাদ দেওয়া হয়েছে: Firebase ফ্রি (Spark) প্ল্যানে SMS লগইন চলে না
+   (auth/billing-not-enabled)।
+   Admin/mod access শুধু অনুমোদিত Gmail-ভিত্তিকই থাকবে। */
+const loginMsg=m=>{$("loginMsg").textContent=m||""};
+function openLogin(){$("loginModal").hidden=false;loginMsg("");$("tabGoogleBtn").focus()}
+function closeLogin(){$("loginModal").hidden=true;loginMsg("")}
+function loginTab(email){
+ $("tabGoogleBtn").classList.toggle("on",!email);$("tabEmailBtn").classList.toggle("on",email);
+ $("paneGoogle").hidden=email;$("paneEmail").hidden=!email;loginMsg("");
+ if(email)setTimeout(()=>$("loginEmail").focus(),60);
+}
+$("loginBtn").onclick=openLogin;
+const _maintBtn=$("maintLoginBtn");if(_maintBtn)_maintBtn.onclick=openLogin;
+$("headLoginBtn").onclick=openLogin;
+$("mobileLoginBtn").onclick=()=>{$("mobileNav").classList.remove("open");openLogin()};
+function renderAuthUI(u){
+ const dispEmail=u?(u.email||(u.isAnonymous?storedMemberEmail():"")):"";
+ const name=u?(u.displayName||(dispEmail?dispEmail.split("@")[0]:"")||num(u.phoneNumber||"")):"";
+ const sub=u?(dispEmail||num(u.phoneNumber||"")):"";
+ const mel=$("memberEmailLine");if(mel){mel.hidden=!dispEmail;mel.textContent=dispEmail?t("memberEmailIs",{email:dispEmail}):""}
+ const photo=u&&u.photoURL&&/^https:\/\//.test(u.photoURL)?u.photoURL:"";
+ const av=photo?`<img src="${esc(photo)}" alt="" referrerpolicy="no-referrer">`:esc((name||"👤").trim().charAt(0).toUpperCase()||"👤");
+ $("headLoginBtn").style.display=u?"none":"";
+ $("headProfile").style.display=u?"inline-flex":"none";
+ $("headLogoutBtn").style.display=u?"inline-block":"none";
+ $("headAvatar").innerHTML=av;$("headName").textContent=name;$("headProfile").title=name;
+ $("mobileLoginBtn").style.display=u?"none":"flex";
+ $("mobileProfile").style.display=u?"flex":"none";
+ $("mobileLogoutBtn").style.display=u?"block":"none";
+ $("mobileAvatar").innerHTML=av;$("mobileName").textContent=name;$("mobileSub").textContent=sub;
+}
+$("loginClose").onclick=closeLogin;
+$("loginModal").addEventListener("click",e=>{if(e.target===$("loginModal"))closeLogin()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("loginModal").hidden)closeLogin()});
+$("tabGoogleBtn").onclick=()=>loginTab(false);
+$("tabEmailBtn").onclick=()=>loginTab(true);
+const errCode=e=>(e&&e.code)?" ("+e.code+")":"";
+const loginErrText=e=>t("loginFail")+errCode(e);
+if(sessionStorage.getItem("cbfRedirectLogin")){sessionStorage.removeItem("cbfRedirectLogin")}
+getRedirectResult(auth).then(r=>{if(r&&r.user){closeLogin();toast(t("loginOk"));if(isStaffRole()){location.hash="#/admin";route()}else justLoggedIn=true}})
+ .catch(e=>{justLoggedIn=false;console.error("Google redirect login failed",e);loginMsg(loginErrText(e));toast(loginErrText(e),true)});
+$("googleLoginBtn").onclick=async()=>{
+ justLoggedIn=true;$("googleLoginBtn").disabled=true;
+ try{await signInWithPopup(auth,new GoogleAuthProvider());closeLogin()}
+ catch(e){
+  console.error("Google popup login failed",e);
+  if(["auth/popup-blocked","auth/operation-not-supported-in-this-environment"].includes(e&&e.code)){
+   try{sessionStorage.setItem("cbfRedirectLogin","1");await signInWithRedirect(auth,new GoogleAuthProvider());return}
+   catch(e2){sessionStorage.removeItem("cbfRedirectLogin");e=e2;console.error("Google redirect login failed",e)}
+  }
+  justLoggedIn=false;loginMsg(loginErrText(e));toast(loginErrText(e),true);
+ }
+ $("googleLoginBtn").disabled=false;
+};
+/* ===== Free email OTP (custom, no Firebase billing) =====
+   Flow: code generated in browser -> only SHA-256 hash stored in Firestore
+   emailOtps/{sha256(email)} -> plaintext code POSTed to Apps Script webhook
+   (MailApp.sendEmail) -> verify hash/expiry/attempts -> delete doc ->
+   signInAnonymously + cbf-member-email in localStorage.
+   UI ROLE: OTP is member-only. It never grants admin/mod (anonymous
+   session + localStorage email would be forgeable); staff access needs
+   Google sign-in with the authorized Gmail.
+   NOTE: Firebase Console > Authentication > Sign-in method > Anonymous
+   provider must be ENABLED, otherwise signInAnonymously fails. */
+const MEMBER_EMAIL_KEY="cbf-member-email";
+const storedMemberEmail=()=>{try{return localStorage.getItem(MEMBER_EMAIL_KEY)||""}catch(e){return""}};
+let otpEmail="",otpResendTimer=null,otpResendLeft=0;
+async function sha256Hex(str){
+ const buf=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(str));
+ return [...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,"0")).join("");
+}
+const otpDocRef=async email=>doc(db,"emailOtps",await sha256Hex(email));
+/* PBKDF2 (120k rounds) so the publicly-readable hash cannot be brute-forced
+   cheaply offline; output stays 64-hex so Firestore rules are unchanged. */
+async function otpHash(email,code){
+ const key=await crypto.subtle.importKey("raw",new TextEncoder().encode(code),"PBKDF2",false,["deriveBits"]);
+ const bits=await crypto.subtle.deriveBits({name:"PBKDF2",salt:new TextEncoder().encode("cbf-otp:"+email),iterations:120000,hash:"SHA-256"},key,256);
+ return [...new Uint8Array(bits)].map(b=>b.toString(16).padStart(2,"0")).join("");
+}
+function otpStep(code){
+ $("otpStepEmail").hidden=!!code;$("otpStepCode").hidden=!code;
+ if(code)setTimeout(()=>$("otpCode").focus(),60);else setTimeout(()=>$("loginEmail").focus(),60);
+}
+function startResendCountdown(){
+ otpResendLeft=60;const btn=$("resendOtpBtn");
+ clearInterval(otpResendTimer);
+ const tick=()=>{btn.disabled=otpResendLeft>0;
+  btn.textContent=otpResendLeft>0?t("resendWait",{n:num(otpResendLeft)}):t("resendOtp");
+  if(otpResendLeft>0)otpResendLeft--;else clearInterval(otpResendTimer)};
+ tick();otpResendTimer=setInterval(tick,1000);
+}
+async function sendEmailOtp(){
+ const email=(otpEmail||val("loginEmail")).toLowerCase();
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){loginMsg(t("emailBad"));toast(t("emailBad"),true);$("loginEmail").focus();return}
+ if(isDisposableEmail(email)){loginMsg(t("tempEmail"));toast(t("tempEmail"),true);$("loginEmail").focus();return}
+ if(($("hp-otp")&&$("hp-otp").value)||isObviousBot()){loginMsg(t("waitTry"));toast(t("waitTry"),true);return}
+ if(!rateOk("otp")){loginMsg(t("tooMany"));toast(t("tooMany"),true);return}
+ if(await isBanned("email",email)||await ipBanned()){loginMsg(t("banBlocked"));toast(t("banBlocked"),true);return}
+ const btn=$("sendOtpBtn");btn.disabled=true;btn.textContent=t("sendingOtp");loginMsg("");
+ try{
+  const code=String(100000+(crypto.getRandomValues(new Uint32Array(1))[0]%900000));
+  const now=Date.now();
+  await setDoc(await otpDocRef(email),{hash:await otpHash(email,code),exp:now+10*60*1000,attempts:0,at:now});
+  /* Apps Script webhook sends the email (MailApp); no-cors = fire-and-forget */
+  fetch(SHEET_WEBHOOK,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain"},
+   body:JSON.stringify({action:"otp",email,code,lang})}).catch(()=>{});
+  otpEmail=email;$("otpCode").value="";otpStep(true);startResendCountdown();
+  loginMsg(t("otpSent",{email}));toast(t("otpSent",{email}));
+ }catch(e){
+  console.error("Email OTP send failed",e);
+  loginMsg(loginErrText(e));toast(loginErrText(e),true);
+ }
+ btn.disabled=false;btn.textContent=t("sendEmailOtp");
+}
+async function verifyEmailOtp(){
+ const email=otpEmail||val("loginEmail").toLowerCase();
+ const code=enDigits(val("otpCode")).replace(/\D/g,"");
+ if(!/^\d{6}$/.test(code)){loginMsg(t("otpNeedCode"));toast(t("otpNeedCode"),true);$("otpCode").focus();return}
+ if(isDisposableEmail(email)){loginMsg(t("tempEmail"));toast(t("tempEmail"),true);return}
+ const btn=$("verifyOtpBtn");btn.disabled=true;btn.textContent=t("verifying");loginMsg("");
+ try{
+  const ref=await otpDocRef(email);const snap=await getDoc(ref);
+  const d=snap.exists()?snap.data():null;
+  if(!d||Date.now()>d.exp){
+   if(d)deleteDoc(ref).catch(()=>{});
+   loginMsg(t("otpExpired"));toast(t("otpExpired"),true);
+  }else if((d.attempts||0)>=5){
+   loginMsg(t("otpTooMany"));toast(t("otpTooMany"),true);
+  }else if(await otpHash(email,code)!==d.hash){
+   try{await updateDoc(ref,{attempts:increment(1)})}catch(e){}
+   const left=5-((d.attempts||0)+1);
+   loginMsg(left>0?t("otpBad"):t("otpTooMany"));toast(left>0?t("otpBad"):t("otpTooMany"),true);
+   $("otpCode").select();
+  }else{
+   try{await updateDoc(ref,{attempts:5})}catch(e){}
+   await deleteDoc(ref).catch(()=>{});
+   try{localStorage.setItem(MEMBER_EMAIL_KEY,email)}catch(e){}
+   justLoggedIn=true;
+   await signInAnonymously(auth); /* OTP session; UI role set in onAuthStateChanged */
+   closeLogin();toast(t("loginOk"));
+  }
+ }catch(e){
+  justLoggedIn=false;console.error("Email OTP verify failed",e);
+  loginMsg(loginErrText(e));toast(loginErrText(e),true);
+ }
+ btn.disabled=false;btn.textContent=t("verifyOtp");
+}
+$("sendOtpBtn").onclick=()=>{otpEmail="";sendEmailOtp()};
+$("resendOtpBtn").onclick=()=>{if(otpResendLeft<=0)sendEmailOtp()};
+$("verifyOtpBtn").onclick=verifyEmailOtp;
+$("changeEmailBtn").onclick=()=>{otpEmail="";clearInterval(otpResendTimer);otpStep(false);loginMsg("")};
+$("loginEmail").addEventListener("keydown",e=>{if(e.key==="Enter"){$("sendOtpBtn").click()}});
+$("otpCode").addEventListener("keydown",e=>{if(e.key==="Enter")verifyEmailOtp()});
+$("otpCode").addEventListener("input",e=>{e.target.value=enDigits(e.target.value).replace(/\D/g,"").slice(0,6)});
+const doLogout=async()=>{$("mobileNav").classList.remove("open");try{localStorage.removeItem(MEMBER_EMAIL_KEY)}catch(e){}const ab=$("adminBody");if(ab)ab.innerHTML="";stopCounterListeners();adminCurrentTab="donors";otpEmail="";clearInterval(otpResendTimer);try{await signOut(auth)}catch(e){toast(t("loginFail"),true)}};
+$("logoutBtn").onclick=doLogout;$("headLogoutBtn").onclick=doLogout;$("mobileLogoutBtn").onclick=doLogout;
+let authSeq=0;
+async function resolveStaffRole(u){
+ const email=(u.email||"").trim(),lower=email.toLowerCase();
+ if(lower===ADMIN)return "admin";
+ const ids=[...new Set([lower,email].filter(Boolean))];
+ for(let attempt=0;attempt<2;attempt++){
+  for(const id of ids){
+   try{const m=await getDoc(doc(db,"mods",id));
+    if(m.exists())return m.data().role==="admin"?"admin":"mod";
+   }catch(e){console.error("Moderator role lookup failed",e)}
+  }
+  /* one retry: covers a just-added moderator doc / transient network or
+     rules propagation, so a moderator is not stuck on Coming Soon */
+  if(attempt===0&&(MAINTENANCE||justLoggedIn))await new Promise(r=>setTimeout(r,900));else break;
+ }
+ return null;
+}
+onAuthStateChanged(auth,async u=>{
+ const seq=++authSeq;
+ if(u&&!u.isAnonymous&&u.email&&(u.email||"").toLowerCase()!==ADMIN&&await isBanned("email",(u.email||"").toLowerCase())){
+  /* banned staff check: mods are exempt so a ban can never lock out the team */
+  let staff=false;try{staff=(await getDoc(doc(db,"mods",(u.email||"").toLowerCase()))).exists()}catch(e){}
+  if(!staff){justLoggedIn=false;currentUser=null;role=null;isSuper=false;try{await signOut(auth)}catch(e){}loginMsg(t("banBlocked"));toast(t("banBlocked"),true);renderAuthUI(null);route();return}
+ }
+ if(u&&u.email&&isDisposableEmail(u.email)){justLoggedIn=false;currentUser=null;role=null;isSuper=false;try{await signOut(auth)}catch(e){}loginMsg(t("tempEmail"));toast(t("tempEmail"),true);renderAuthUI(null);route();return}
+ currentUser=u;role=null;isSuper=false;
+ const googleProvider=!!(u&&u.providerData&&u.providerData.some(x=>x.providerId==="google.com"));
+ if(u&&!u.isAnonymous&&u.email&&(u.emailVerified||googleProvider)){
+  /* admin/mod: Google sign-in with the authorized Gmail (rules enforce
+     the same server-side; google.com provider proves mailbox ownership
+     even if emailVerified is absent on the token) */
+  role=await resolveStaffRole(u);
+  if(seq!==authSeq)return; /* a newer auth event superseded this one */
+  isSuper=role==="admin"&&(u.email||"").toLowerCase()===ADMIN;
+ }
+ /* SECURITY: email-OTP sessions are anonymous Firebase users and the email
+    lives in localStorage, so anyone could forge it. OTP = member only,
+    never admin/mod and never maintenance bypass. Staff must use Google
+    sign-in with the authorized Gmail (rules enforce the same server-side). */
+ $("loginBtn").style.display=u?"none":"inline-block";renderAuthUI(u);
+ $("logoutBtn").style.display=u?"inline-block":"none";
+ const wf=$("whoFoot");wf.style.display=u?"inline":"none";wf.textContent=u?(u.email||(u.isAnonymous?storedMemberEmail():"")||num(u.phoneNumber||"")):"";
+ document.querySelectorAll(".adminNav").forEach(a=>a.style.display=role?"":"none");
+ if(role){startCounterListeners();buildAdminTabs()}else stopCounterListeners();
+ if(u)logLoginToSheet(u.email||storedMemberEmail(),u.isAnonymous?"email-otp":"google");
+ try{refreshSocial()}catch(e){}try{renderMemberPostForms();refreshDonorRequestBadge()}catch(e){}
+ if(justLoggedIn&&u){justLoggedIn=false;
+  if(isStaffRole()){toast(t("welcomeBack"));location.hash="#/admin"}
+  else{location.hash="#/donors";
+   if(MAINTENANCE)toast(t(u.isAnonymous?"maintStaffGoogle":"notStaff"),true)}}
+ route();
+});
+
 /* ===== v65: Admin find by blood group / volunteer ID / phone =====
    অ্যাডমিন প্যানেলের উপরে সবসময় দেখা যায় (ট্যাবের ভেতরে লুকানো নয়)।
    তিনটার যেকোনো একটা দিলেই খুঁজবে; একাধিক দিলে সব মিলতে হবে।

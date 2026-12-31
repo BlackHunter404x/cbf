@@ -220,6 +220,7 @@ html[data-theme="dark"] .secTitle{color:#e6efff}
 .secSub{color:var(--muted);margin:0 0 20px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(265px,1fr));gap:16px}
 .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:16px}
+.teamTop{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;max-width:880px;margin:0 auto 22px}.teamTop .card{padding:32px 24px}.teamTop .avatar{width:144px;height:144px}.teamTop .card h3{font-size:1.5rem}.teamTop .badge{font-size:.98rem;padding:5px 18px}@media(max-width:640px){.teamTop{gap:10px}.teamTop .card{padding:18px 10px}.teamTop .avatar{width:88px;height:88px}.teamTop .card h3{font-size:1.02rem}.teamTop .badge{font-size:.8rem;padding:3px 10px}.teamTop .bbActions .btn{flex:1 1 100%}}
 .card{border-radius:var(--radius);corner-shape:squircle;padding:22px;position:relative;
 transition:transform .45s var(--spring),box-shadow .3s,border-color .3s}
 .card.hover:hover{transform:translateY(-6px) scale(1.012);box-shadow:var(--specular),var(--shadowLg);border-color:rgba(255,255,255,.9)}
@@ -799,6 +800,7 @@ input[type=radio],input[type=checkbox]{width:auto}
 <div class="pageHead"><span class="kicker" data-i18n="navTeam">কমিটি</span>
 <h2 data-i18n="teamH">সাংগঠনিক কমিটি</h2>
 <p class="sub" data-i18n="teamSub">কার্যনির্বাহী কমিটির সদস্যবৃন্দ</p></div>
+<div id="teamTop" class="teamTop"></div>
 <div id="teamList" class="grid"><div class="skel"></div><div class="skel"></div><div class="skel"></div></div>
 </div></section>
 
@@ -1685,7 +1687,7 @@ async function loadTeam(){
 }
 function renderTeam(){
  const list=[...allTeam].sort((a,b)=>(a.order||99)-(b.order||99));
- $("teamList").innerHTML=list.length?list.map(m=>{
+ const card=m=>{
   const women=/নারী|women/i.test(m.role||"");
   const ph=normPhone(m.phone||"");const phOk=isBdMobile(ph);const wa=phOk?"880"+ph.slice(1):"";
   return `<div class="card hover ${women?"hl":""}" style="text-align:center">
@@ -1694,7 +1696,9 @@ function renderTeam(){
   <p class="muted small">${esc(loc(m,"cat"))}${m.tenure?" · "+t("tenure")+": "+esc(num(m.tenure)):""}</p>
   ${women&&S.womenContact?`<p class="small">${t("womenContactLbl")}: ${esc(S.womenContact)}</p>`:""}
   ${phOk?`<div class="bbActions" style="justify-content:center"><a class="btn green sm" target="_blank" rel="noopener" href="https://wa.me/${esc(wa)}">🟢 ${t("waConnect")}</a><a class="btn sm" href="tel:${esc(ph)}">📞 ${t("bbCall")}</a></div>`:""}</div>`;
- }).join(""):`<div class="empty"><span class="ic">👥</span>${t("noTeam")}</div>`;
+ };
+ $("teamTop").innerHTML=list.slice(0,2).map(card).join("");
+ $("teamList").innerHTML=list.length>2?list.slice(2).map(card).join(""):(list.length?"":`<div class="empty"><span class="ic">👥</span>${t("noTeam")}</div>`);
 }
 
 /* ================= Events ================= */

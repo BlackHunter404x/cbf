@@ -1506,7 +1506,7 @@ const ROUTES=["home","donors","urgent","join","about","team","events","contact",
 /* v41 MAINTENANCE / PRIVATE MODE: public visitors only see Coming Soon.
    Admin/mod (role) bypass after login so corrections can continue.
    To reopen the site publicly, set MAINTENANCE=false and publish. */
-const MAINTENANCE=true;
+const MAINTENANCE=false;
 /* v52: maintenance bypass is for BOTH staff roles — admin and moderator */
 const isStaffRole=()=>role==="admin"||role==="mod";
 let currentRoute="home",adminCurrentTab="donors";

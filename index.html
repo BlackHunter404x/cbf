@@ -11,7 +11,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2C12 2 5 10 5 15a7 7 0 0 0 14 0C19 10 12 2 12 2Z' fill='%23d81f36'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 /* ============================================================
    CBF — iOS 27 "Liquid Glass" design
@@ -56,7 +56,7 @@ html[data-theme="dark"]{
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;font-family:Inter,"Hind Siliguri","Noto Sans Bengali",system-ui,-apple-system,"SF Pro Text","Segoe UI",sans-serif;
+body{margin:0;font-family:"Hind Siliguri","Noto Sans Bengali",Inter,system-ui,-apple-system,"Segoe UI",sans-serif;font-feature-settings:normal;font-variant-numeric:normal;text-rendering:optimizeLegibility;
 background:var(--mesh);background-attachment:fixed;color:var(--text);line-height:1.65;
 -webkit-font-smoothing:antialiased;min-height:100vh;overflow-x:hidden}
 /* slow drifting colour blobs behind the glass (transform only — cheap) */
@@ -66,7 +66,10 @@ background:
  radial-gradient(500px 500px at 78% 68%,rgba(200,32,58,.26),transparent 65%);
 animation:drift 26s ease-in-out infinite alternate}
 @keyframes drift{from{transform:translate3d(-2.5%,-1.5%,0) scale(1)}to{transform:translate3d(2.5%,2%,0) scale(1.07)}}
-h1,h2,h3,.brandName,.stat b{font-family:Poppins,Inter,"Hind Siliguri","Noto Sans Bengali",sans-serif;letter-spacing:-.01em}
+h1,h2,h3,h4,.brandName,.stat b,.btn,label,summary{font-family:"Hind Siliguri","Noto Sans Bengali",Inter,system-ui,sans-serif;letter-spacing:normal}
+html[lang="en"] body,html[lang="en"] h1,html[lang="en"] h2,html[lang="en"] h3{font-family:Inter,"Hind Siliguri","Noto Sans Bengali",system-ui,sans-serif}
+input,select,textarea,button{font-family:"Hind Siliguri","Noto Sans Bengali",Inter,system-ui,sans-serif;font-feature-settings:normal}
+.bnNum{font-family:"Hind Siliguri","Noto Sans Bengali",sans-serif}
 a{color:var(--red);text-decoration:none}
 img{max-width:100%}
 .wrap{max-width:1180px;margin:auto;padding:0 18px}
@@ -367,6 +370,39 @@ footer{background:linear-gradient(180deg,#0a2450,#060f28)}
 }
 @media print{header,footer,.fab,.tabs,.mobileNav,#toastBox,button{display:none!important}body{background:#fff}body::before{display:none}.page{display:none!important}.page.active{display:block!important;animation:none}.card,.stat{backdrop-filter:none;-webkit-backdrop-filter:none;background:#fff}}
 .vBadge{display:inline-block;vertical-align:-2px;margin-left:5px;line-height:0}.vBadge svg{display:block;filter:drop-shadow(0 1px 2px rgba(29,155,240,.45))}.hero .vBadge{vertical-align:-3px}.vBadge.gold svg{filter:drop-shadow(0 1px 2px rgba(217,164,32,.55))}.vBadge{cursor:help}
+
+/* ===== v9: donor grid, filters, address blocks, share, polish ===== */
+.donorGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:980px){.donorGrid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){.donorGrid{grid-template-columns:1fr}}
+.donorCard{display:flex;flex-direction:column;gap:6px}
+.donorTop{display:flex;gap:12px;align-items:flex-start}
+.dAvatar{width:54px;height:54px;flex:0 0 54px;border-radius:50%;display:grid;place-items:center;font-size:1.45rem;font-weight:700;color:#fff;
+background:linear-gradient(145deg,#e8405a,#a80f26);border:2px solid rgba(255,255,255,.8);box-shadow:0 8px 20px rgba(216,31,54,.35)}
+.dGroup{margin-left:auto;font-size:1.35rem;font-weight:800;color:#fff;background:linear-gradient(180deg,#e82c46,#a80f26);
+border-radius:16px;padding:6px 14px;line-height:1.3;box-shadow:0 8px 20px rgba(216,31,54,.35);white-space:nowrap}
+.donorCard h3{margin:2px 0 0;font-size:1.12rem;line-height:1.45}
+.dMeta{color:var(--muted);margin:0;font-size:.95rem}
+.dActions{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:10px}
+.filterGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;align-items:end}
+@media(max-width:980px){.filterGrid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.filterGrid{grid-template-columns:1fr}}
+.filterOpts{display:flex;gap:18px;flex-wrap:wrap;align-items:center;margin-top:14px}
+.addrBlock{border:1.5px solid var(--glassBorder);border-radius:22px;padding:6px 18px 18px;margin-top:20px;background:var(--glassSoft)}
+.addrBlock>h4{margin:14px 0 2px;font-size:1.08rem;color:#a80f26}
+html[data-theme="dark"] .addrBlock>h4{color:#ff9db0}
+.formSec{margin-top:22px;font-size:1.08rem;color:#a80f26}
+html[data-theme="dark"] .formSec{color:#ff9db0}
+.shareRow{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.empty svg{width:64px;height:64px;margin:0 auto 10px;display:block;opacity:.85}
+.biglogo{position:relative}
+.biglogo::after{content:"";position:absolute;inset:-10px;border-radius:50%;border:2px solid rgba(255,255,255,.45);animation:ringPulse 2.6s ease-out infinite}
+@keyframes ringPulse{0%{transform:scale(.92);opacity:.9}70%{transform:scale(1.18);opacity:0}100%{opacity:0}}
+.hero{background-size:180% 180%;animation:heroShift 14s ease-in-out infinite alternate}
+@keyframes heroShift{from{background-position:0% 40%}to{background-position:100% 60%}}
+.secTitle{position:relative;padding-bottom:8px}
+.secTitle::after{content:"";position:absolute;left:0;bottom:0;width:64px;height:4px;border-radius:4px;background:linear-gradient(90deg,var(--red),var(--gold))}
+@media print{.donorGrid{grid-template-columns:repeat(2,1fr)}.filterGrid,.shareRow,.dActions{display:none!important}.card{break-inside:avoid}}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js" defer></script>
 </head>
@@ -478,15 +514,20 @@ footer{background:linear-gradient(180deg,#0a2450,#060f28)}
 <div class="pageHead"><span class="kicker" data-i18n="navDonors">রক্তদাতা খুঁজুন</span>
 <h2 data-i18n="donorsH">যাচাইকৃত রক্তদাতার তালিকা</h2>
 <p class="sub" data-i18n="donorsSub">শুধু যাচাইকৃত (অনুমোদিত) দাতাদের তালিকা দেখানো হয়। নারী দাতার নম্বর নিরাপত্তার জন্য প্রকাশ করা হয় না।</p></div>
-<div class="card"><div class="row">
+<div class="card"><div class="filterGrid">
 <div class="field"><label for="sg" data-i18n="fGroup">রক্তের গ্রুপ</label><select id="sg"><option value="" data-i18n="allGroups">সব গ্রুপ</option></select></div>
 <div class="field"><label for="sv" data-i18n="fDivision">বিভাগ</label><select id="sv"><option value="" data-i18n="allDivisions">সব বিভাগ</option></select></div>
 <div class="field"><label for="sd" data-i18n="fDistrict">জেলা</label><select id="sd"><option value="" data-i18n="allDistricts">সব জেলা</option></select></div>
-<div class="field"><label for="su" data-i18n="fUpazila">উপজেলা / থানা</label><input id="su" data-i18n-ph="phUpazila" placeholder="নাম লিখুন"></div>
+<div class="field"><label for="su" data-i18n="fUpazila">উপজেলা / থানা</label><input id="su" list="upaList" data-i18n-ph="phUpazila" placeholder="নাম লিখুন"><datalist id="upaList"></datalist></div>
+<div class="field"><label for="sa" data-i18n="fVillage">গ্রাম / এলাকা</label><input id="sa" list="areaList" data-i18n-ph="phVillage" placeholder="গ্রাম বা এলাকার নাম"><datalist id="areaList"></datalist></div>
+<div class="field"><label for="savail" data-i18n="fAvail">প্রস্তুতি</label><select id="savail"><option value="" data-i18n="availAll">সবাই</option><option value="ready" data-i18n="availReady">শুধু প্রস্তুত (১২০ দিন পার)</option><option value="resting" data-i18n="availResting">শুধু বিশ্রামে</option></select></div>
 <button class="btn" id="searchBtn" type="button">🔍 <span data-i18n="search">খুঁজুন</span></button>
-</div></div>
+<button class="btn ghost" id="clearSearch" type="button" data-i18n="clearFilters">ফিল্টার মুছুন</button>
+</div>
+<div class="filterOpts"><label class="check" style="margin-top:0"><input type="checkbox" id="scompat"> <span data-i18n="compatLbl">মিলিয়ে যাওয়া গ্রুপও দেখান (যারা এই গ্রুপকে রক্ত দিতে পারবেন)</span></label></div>
+</div>
 <p class="muted" id="donorCount" style="margin:18px 0 0;font-weight:600"></p>
-<div id="donorList" class="grid" style="margin-top:14px"><div class="skel"></div><div class="skel"></div><div class="skel"></div></div>
+<div id="donorList" class="donorGrid" style="margin-top:14px"><div class="skel"></div><div class="skel"></div><div class="skel"></div></div>
 </div></section>
 
 <!-- ============ URGENT ============ -->
@@ -520,6 +561,7 @@ footer{background:linear-gradient(180deg,#0a2450,#060f28)}
 <h2 data-i18n="joinH">রক্তদাতা হিসেবে নিবন্ধন</h2>
 <p class="sub" data-i18n="joinSub">যাচাইয়ের পর আপনার নাম তালিকায় আসবে। নারী দাতার নম্বর কখনো প্রকাশ হবে না।</p></div>
 <div class="card">
+<h4 class="formSec" data-i18n="personalInfo">ব্যক্তিগত তথ্য</h4>
 <div class="row">
 <div class="field"><label for="rn"><span data-i18n="fName">পূর্ণ নাম</span> *</label><input id="rn"></div>
 <div class="field"><label for="rp"><span data-i18n="fPhone">ফোন নম্বর</span> *</label><input id="rp" type="tel" placeholder="01XXXXXXXXX"></div>
@@ -527,14 +569,34 @@ footer{background:linear-gradient(180deg,#0a2450,#060f28)}
 <div class="field"><label for="rx"><span data-i18n="fGender">লিঙ্গ</span> *</label><select id="rx"><option value="m" data-i18n="male">পুরুষ</option><option value="f" data-i18n="female">নারী</option></select></div>
 </div>
 <div class="row">
+<div class="field"><label for="rdob" data-i18n="fDob">জন্মতারিখ</label><input id="rdob" type="date"></div>
 <div class="field"><label for="rl" data-i18n="fLast">শেষ রক্তদানের তারিখ</label><input id="rl" type="date"></div>
-<div class="field"><label for="rv" data-i18n="fDivision">বিভাগ</label><select id="rv"></select></div>
-<div class="field"><label for="rd" data-i18n="fDistrict">জেলা</label><select id="rd"></select></div>
-<div class="field"><label for="ru" data-i18n="fUpazila">উপজেলা / থানা</label><input id="ru"></div>
-</div>
-<div class="row">
-<div class="field"><label for="ra"><span data-i18n="fAddress">পূর্ণ ঠিকানা</span> *</label><input id="ra"></div>
+<div class="field"><label for="rocc" data-i18n="fOccupation">পেশা (ঐচ্ছিক)</label><input id="rocc"></div>
 <div class="field"><label for="rni"><span data-i18n="fNid">NID / জন্মনিবন্ধন নম্বর</span> *</label><input id="rni" inputmode="numeric"></div>
+</div>
+<div class="addrBlock"><h4 data-i18n="presentAddr">বর্তমান ঠিকানা</h4>
+<div class="row">
+<div class="field"><label for="pv"><span data-i18n="fDivision">বিভাগ</span> *</label><select id="pv"></select></div>
+<div class="field"><label for="pd"><span data-i18n="fDistrict">জেলা</span> *</label><select id="pd"></select></div>
+<div class="field"><label for="pu"><span data-i18n="fUpazila">উপজেলা / থানা</span> *</label><input id="pu"></div>
+<div class="field"><label for="pa"><span data-i18n="fVillage">গ্রাম / এলাকা</span> *</label><input id="pa"></div>
+</div>
+<div class="row"><div class="field"><label for="pl"><span data-i18n="fFullLine">পূর্ণ ঠিকানা (বাসা/হোল্ডিং, রোড, পোস্ট অফিসসহ)</span> *</label><input id="pl"></div></div>
+</div>
+<label class="check"><input type="checkbox" id="sameAddr"> <span data-i18n="sameAddr">স্থায়ী ঠিকানা বর্তমান ঠিকানার মতোই</span></label>
+<div class="addrBlock"><h4 data-i18n="permanentAddr">স্থায়ী ঠিকানা</h4>
+<div class="row">
+<div class="field"><label for="qv"><span data-i18n="fDivision">বিভাগ</span> *</label><select id="qv"></select></div>
+<div class="field"><label for="qd"><span data-i18n="fDistrict">জেলা</span> *</label><select id="qd"></select></div>
+<div class="field"><label for="qu"><span data-i18n="fUpazila">উপজেলা / থানা</span> *</label><input id="qu"></div>
+<div class="field"><label for="qa"><span data-i18n="fVillage">গ্রাম / এলাকা</span> *</label><input id="qa"></div>
+</div>
+<div class="row"><div class="field"><label for="ql"><span data-i18n="fFullLine">পূর্ণ ঠিকানা (বাসা/হোল্ডিং, রোড, পোস্ট অফিসসহ)</span> *</label><input id="ql"></div></div>
+</div>
+<h4 class="formSec" data-i18n="emergencyInfo">জরুরি যোগাযোগ (ঐচ্ছিক)</h4>
+<div class="row">
+<div class="field"><label for="remn" data-i18n="emName">জরুরি যোগাযোগের নাম</label><input id="remn"></div>
+<div class="field"><label for="remp" data-i18n="emPhone">জরুরি যোগাযোগের ফোন</label><input id="remp" type="tel" placeholder="01XXXXXXXXX"></div>
 </div>
 <p class="muted small">🔒 <span data-i18n="nidHint">ঠিকানা ও NID/জন্মনিবন্ধন শুধু যাচাইয়ের জন্য — কখনো প্রকাশ হবে না। যাচাই শেষে অনুমোদন পেলে আপনার নামের পাশে নীল verified badge দেখাবে।</span></p>
 <label class="check"><input type="checkbox" id="rh"> <span data-i18n="hidePhone">আমার ফোন নম্বর গোপন রাখুন</span></label>
@@ -719,25 +781,56 @@ const _formStart=Date.now();
 const safeImg=u=>/^(https:\/\/|data:image\/(png|jpe?g|gif|webp);)/i.test(String(u||""))?String(u):"";
 const _capWidgets={};
 function botBlocked(hpId){const hp=$(hpId);return (hp&&hp.value)||(Date.now()-_formStart<3000)}
-function captchaOk(k){if(!RECAPTCHA_SITE_KEY)return true;try{return !!grecaptcha.getResponse(_capWidgets[k])}catch(e){return false}}
+function captchaOk(k){if(!RECAPTCHA_SITE_KEY)return true;if(_capWidgets[k]===undefined){renderCaptcha(k);return false}try{return !!grecaptcha.getResponse(_capWidgets[k])}catch(e){return false}}
 function guardForm(hpId,capKey,msgId){
  if(botBlocked(hpId)){$(msgId).textContent=t("waitTry");toast(t("waitTry"),true);return false}
  if(!captchaOk(capKey)){$(msgId).textContent=t("captchaNeed");toast(t("captchaNeed"),true);return false}
  return true;
 }
-if(RECAPTCHA_SITE_KEY){
+/* reCAPTCHA: render lazily, only when the form's page is visible.
+   Rendering into a display:none page produces an empty/invisible widget,
+   and api.js script onload fires before grecaptcha is ready — the
+   ?onload= callback is the reliable ready signal. */
+let _capReady=false,_capLoading=false,_capRetries=0;
+function renderCaptcha(k){
+ if(!RECAPTCHA_SITE_KEY||_capWidgets[k]!==undefined)return;
+ const el=document.getElementById("cap-"+k);
+ if(!el||!el.getClientRects().length)return; /* page hidden — route() retries when shown */
+ if(!_capReady||!window.grecaptcha||!grecaptcha.render){loadCaptcha();return}
+ try{_capWidgets[k]=grecaptcha.render(el,{sitekey:RECAPTCHA_SITE_KEY,"expired-callback":()=>{try{grecaptcha.reset(_capWidgets[k])}catch(e){}}})}
+ catch(e){/* already rendered or transient — leave for next route() call */}
+}
+function renderVisibleCaptchas(){
+ if(!RECAPTCHA_SITE_KEY)return;
+ requestAnimationFrame(()=>{["req","reg","cmp"].forEach(renderCaptcha)});
+}
+window.__capReady=function(){_capReady=true;_capLoading=false;renderVisibleCaptchas()};
+function loadCaptcha(){
+ if(!RECAPTCHA_SITE_KEY||_capReady||_capLoading)return;
+ _capLoading=true;
  const sc=document.createElement("script");
- sc.src="https://www.google.com/recaptcha/api.js?render=explicit&hl="+(document.documentElement.lang==="en"?"en":"bn");
+ const hl=localStorage.getItem("cbf-lang")==="en"?"en":"bn";
+ sc.src="https://www.google.com/recaptcha/api.js?onload=__capReady&render=explicit&hl="+hl;
  sc.async=true;sc.defer=true;
- sc.onload=()=>{["req","reg","cmp"].forEach(k=>{const el=$("cap-"+k);if(el)_capWidgets[k]=grecaptcha.render(el,{sitekey:RECAPTCHA_SITE_KEY})})};
+ sc.onerror=()=>{_capLoading=false;sc.remove();if(++_capRetries<=3)setTimeout(loadCaptcha,3000)};
  document.head.appendChild(sc);
 }
+loadCaptcha();
 const app=initializeApp(firebaseConfig),db=getFirestore(app),auth=getAuth(app);
 
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const val=id=>$(id).value.trim();
 const GROUPS=["A+","A-","B+","B-","AB+","AB-","O+","O-"];
+const COMPAT={"O-":GROUPS,"O+":["O+","A+","B+","AB+"],"A-":["A-","A+","AB-","AB+"],"A+":["A+","AB+"],"B-":["B-","B+","AB-","AB+"],"B+":["B+","AB+"],"AB-":["AB-","AB+"],"AB+":["AB+"]};
+const enDigits=s=>String(s||"").replace(/[০-৯]/g,d=>"০১২৩৪৫৬৭৮৯".indexOf(d));
+const siteLink=hash=>location.origin+location.pathname+hash;
+async function shareText(text,hash){
+ const url=siteLink(hash);
+ try{if(navigator.share){await navigator.share({title:"CBF",text,url});return}}catch(e){if(e&&e.name==="AbortError")return}
+ try{await navigator.clipboard.writeText(text+" "+url);toast(t("copied"))}catch(e){toast(url)}
+}
+const emptySvg='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C12 2 5 10 5 15a7 7 0 0 0 14 0C19 10 12 2 12 2Z" fill="none" stroke="#d81f36" stroke-width="1.6"/><path d="M12 8v8M8.5 12h7" stroke="#d81f36" stroke-width="1.8" stroke-linecap="round"/></svg>';
 const DIVISIONS={"চট্টগ্রাম":["চট্টগ্রাম","কক্সবাজার","কুমিল্লা","ফেনী","নোয়াখালী","লক্ষ্মীপুর","চাঁদপুর","ব্রাহ্মণবাড়িয়া","রাঙামাটি","খাগড়াছড়ি","বান্দরবান"],"ঢাকা":["ঢাকা","গাজীপুর","নারায়ণগঞ্জ","টাঙ্গাইল","কিশোরগঞ্জ","মানিকগঞ্জ","মুন্সীগঞ্জ","নরসিংদী","ফরিদপুর","মাদারীপুর","গোপালগঞ্জ","রাজবাড়ী","শরীয়তপুর"],"খুলনা":["খুলনা","যশোর","কুষ্টিয়া","সাতক্ষীরা","বাগেরহাট","ঝিনাইদহ","মাগুরা","নড়াইল","চুয়াডাঙ্গা","মেহেরপুর"],"রাজশাহী":["রাজশাহী","বগুড়া","পাবনা","সিরাজগঞ্জ","নাটোর","নওগাঁ","জয়পুরহাট","চাঁপাইনবাবগঞ্জ"],"বরিশাল":["বরিশাল","পটুয়াখালী","ভোলা","পিরোজপুর","বরগুনা","ঝালকাঠি"],"সিলেট":["সিলেট","মৌলভীবাজার","হবিগঞ্জ","সুনামগঞ্জ"],"রংপুর":["রংপুর","দিনাজপুর","কুড়িগ্রাম","গাইবান্ধা","নীলফামারী","লালমনিরহাট","ঠাকুরগাঁও","পঞ্চগড়"],"ময়মনসিংহ":["ময়মনসিংহ","জামালপুর","নেত্রকোণা","শেরপুর"]};
 const PLACE_EN={"চট্টগ্রাম":"Chattogram","কক্সবাজার":"Cox's Bazar","কুমিল্লা":"Cumilla","ফেনী":"Feni","নোয়াখালী":"Noakhali","লক্ষ্মীপুর":"Lakshmipur","চাঁদপুর":"Chandpur","ব্রাহ্মণবাড়িয়া":"Brahmanbaria","রাঙামাটি":"Rangamati","খাগড়াছড়ি":"Khagrachhari","বান্দরবান":"Bandarban","ঢাকা":"Dhaka","গাজীপুর":"Gazipur","নারায়ণগঞ্জ":"Narayanganj","টাঙ্গাইল":"Tangail","কিশোরগঞ্জ":"Kishoreganj","মানিকগঞ্জ":"Manikganj","মুন্সীগঞ্জ":"Munshiganj","নরসিংদী":"Narsingdi","ফরিদপুর":"Faridpur","মাদারীপুর":"Madaripur","গোপালগঞ্জ":"Gopalganj","রাজবাড়ী":"Rajbari","শরীয়তপুর":"Shariatpur","খুলনা":"Khulna","যশোর":"Jashore","কুষ্টিয়া":"Kushtia","সাতক্ষীরা":"Satkhira","বাগেরহাট":"Bagerhat","ঝিনাইদহ":"Jhenaidah","মাগুরা":"Magura","নড়াইল":"Narail","চুয়াডাঙ্গা":"Chuadanga","মেহেরপুর":"Meherpur","রাজশাহী":"Rajshahi","বগুড়া":"Bogura","পাবনা":"Pabna","সিরাজগঞ্জ":"Sirajganj","নাটোর":"Natore","নওগাঁ":"Naogaon","জয়পুরহাট":"Joypurhat","চাঁপাইনবাবগঞ্জ":"Chapai Nawabganj","বরিশাল":"Barishal","পটুয়াখালী":"Patuakhali","ভোলা":"Bhola","পিরোজপুর":"Pirojpur","বরগুনা":"Barguna","ঝালকাঠি":"Jhalokati","সিলেট":"Sylhet","মৌলভীবাজার":"Moulvibazar","হবিগঞ্জ":"Habiganj","সুনামগঞ্জ":"Sunamganj","রংপুর":"Rangpur","দিনাজপুর":"Dinajpur","কুড়িগ্রাম":"Kurigram","গাইবান্ধা":"Gaibandha","নীলফামারী":"Nilphamari","লালমনিরহাট":"Lalmonirhat","ঠাকুরগাঁও":"Thakurgaon","পঞ্চগড়":"Panchagarh","ময়মনসিংহ":"Mymensingh","জামালপুর":"Jamalpur","নেত্রকোণা":"Netrokona","শেরপুর":"Sherpur"};
 let S={},role=null,currentUser=null,allDonors=[],allEvents=[],allRequests=[],eventFilter="all",statsCache={};
@@ -873,6 +966,9 @@ last7:"Last 7 days",lastMonth:"Last 1 month",lastYear:"Last 1 year",totalReqs:"T
 csvDate:"Date",csvGroup:"Blood Group",csvArea:"Area/Hospital",csvDonor:"Donor Name",csvSource:"Source",
 certTitle:"Blood Donation Certificate of Appreciation",certLine:"With heartfelt gratitude for voluntarily donating blood in the service of humanity",certGroup:"Blood Group",certDate:"Donation Date",certCode:"Verification Code",certDefault:"Blood Donor"}
 };
+
+Object.assign(T.bn,{fVillage:"গ্রাম / এলাকা",phVillage:"গ্রাম বা এলাকার নাম",fAvail:"প্রস্তুতি",availAll:"সবাই",availReady:"শুধু প্রস্তুত (১২০ দিন পার)",availResting:"শুধু বিশ্রামে",compatLbl:"মিলিয়ে যাওয়া গ্রুপও দেখান (যারা এই গ্রুপকে রক্ত দিতে পারবেন)",clearFilters:"ফিল্টার মুছুন",personalInfo:"ব্যক্তিগত তথ্য",presentAddr:"বর্তমান ঠিকানা",permanentAddr:"স্থায়ী ঠিকানা",sameAddr:"স্থায়ী ঠিকানা বর্তমান ঠিকানার মতোই",fFullLine:"পূর্ণ ঠিকানা (বাসা/হোল্ডিং, রোড, পোস্ট অফিসসহ)",fDob:"জন্মতারিখ",fOccupation:"পেশা (ঐচ্ছিক)",emergencyInfo:"জরুরি যোগাযোগ (ঐচ্ছিক)",emName:"জরুরি যোগাযোগের নাম",emPhone:"জরুরি যোগাযোগের ফোন",share:"শেয়ার করুন",copyLink:"লিংক কপি",copied:"কপি হয়েছে",waShare:"WhatsApp-এ শেয়ার",lastDonationLbl:"শেষ রক্তদান",neverDonated:"আগে রক্ত দেননি / তারিখ দেওয়া নেই",regNeedAll:"নাম, ফোন, NID এবং বর্তমান ও স্থায়ী ঠিকানার সব ঘর পূরণ করুন।",phoneBad:"সঠিক ১১ সংখ্যার ফোন নম্বর দিন (01 দিয়ে শুরু)।",dobLbl:"জন্মতারিখ",occupationLbl:"পেশা",emergencyLbl:"জরুরি যোগাযোগ",urgentShareText:"জরুরি রক্ত প্রয়োজন: {group}, {bags} ব্যাগ, {hospital}। যোগাযোগ: {contact} — CBF",donorShareText:"রক্তদাতা: {name} ({group}), {area} — CBF-এর মাধ্যমে যোগাযোগ করুন"});
+Object.assign(T.en,{fVillage:"Village / Area",phVillage:"Village or area name",fAvail:"Availability",availAll:"Everyone",availReady:"Only ready (120 days passed)",availResting:"Only resting",compatLbl:"Also show compatible groups (who can donate to this group)",clearFilters:"Clear filters",personalInfo:"Personal Information",presentAddr:"Present Address",permanentAddr:"Permanent Address",sameAddr:"Permanent address is the same as present address",fFullLine:"Full address (house/holding, road, post office)",fDob:"Date of Birth",fOccupation:"Occupation (optional)",emergencyInfo:"Emergency Contact (optional)",emName:"Emergency contact name",emPhone:"Emergency contact phone",share:"Share",copyLink:"Copy link",copied:"Copied",waShare:"Share on WhatsApp",lastDonationLbl:"Last donation",neverDonated:"No previous donation / date not given",regNeedAll:"Please fill name, phone, NID and every field of both present and permanent address.",phoneBad:"Please enter a valid 11-digit phone number (starting with 01).",dobLbl:"Date of birth",occupationLbl:"Occupation",emergencyLbl:"Emergency contact",urgentShareText:"Urgent blood needed: {group}, {bags} bag(s), {hospital}. Contact: {contact} — CBF",donorShareText:"Blood donor: {name} ({group}), {area} — contact via CBF"});
 let lang=localStorage.getItem("cbf-lang")==="en"?"en":"bn";
 const t=(k,v)=>{let s=(T[lang]&&T[lang][k])||T.bn[k]||k;if(v)for(const x in v)s=s.replaceAll("{"+x+"}",v[x]);return s};
 const num=n=>{if(n===null||n===undefined||n==="—")return "—";const s=String(n);return lang==="bn"?s.replace(/\d/g,d=>"০১২৩৪৫৬৭৮৯"[d]):s};
@@ -891,6 +987,7 @@ function route(){
  if(r==="admin"&&!role)r="home";
  currentRoute=r;
  document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id==="page-"+r));
+ renderVisibleCaptchas();
  document.querySelectorAll("[data-route]").forEach(a=>a.classList.toggle("active",a.dataset.route===r));
  $("mobileNav").classList.remove("open");
  window.scrollTo({top:0,behavior:"instant"});
@@ -911,22 +1008,26 @@ function fill(id,items,keepFirst){const el=$(id);const first=keepFirst?el.queryS
  el.innerHTML=first+items.map(x=>`<option value="${esc(x)}">${esc(place(x))}</option>`).join("")}
 function fillDistricts(divId,distId,keepFirst){const div=$(divId).value;const list=div?DIVISIONS[div]:Object.values(DIVISIONS).flat();fill(distId,list,keepFirst)}
 function buildDropdowns(){
- const keep={};["sg","sv","sd","ug","rg","rv","rd","cg","idGroup"].forEach(id=>keep[id]=$(id).value);
+ const keep={};["sg","sv","sd","ug","rg","pv","pd","qv","qd","cg","idGroup"].forEach(id=>keep[id]=$(id).value);
  ["sg","ug","rg","cg","idGroup"].forEach(id=>fill(id,GROUPS,id==="sg"));
- ["sv","rv"].forEach(id=>fill(id,Object.keys(DIVISIONS),id==="sv"));
- if(keep.sv)$("sv").value=keep.sv; if(keep.rv)$("rv").value=keep.rv;
- fillDistricts("sv","sd",true);fillDistricts("rv","rd",false);
- ["sg","sd","ug","rg","rd","cg","idGroup"].forEach(id=>{if(keep[id])$(id).value=keep[id]});
+ ["sv","pv","qv"].forEach(id=>fill(id,Object.keys(DIVISIONS),id==="sv"));
+ ["sv","pv","qv"].forEach(id=>{if(keep[id])$(id).value=keep[id]});
+ fillDistricts("sv","sd",true);fillDistricts("pv","pd",false);fillDistricts("qv","qd",false);
+ ["sg","sd","ug","rg","pd","qd","cg","idGroup"].forEach(id=>{if(keep[id])$(id).value=keep[id]});
 }
 $("sv").onchange=()=>{fillDistricts("sv","sd",true);renderDonors()};
-$("rv").onchange=()=>fillDistricts("rv","rd",false);
+$("pv").onchange=()=>fillDistricts("pv","pd",false);
+$("qv").onchange=()=>fillDistricts("qv","qd",false);
+$("sameAddr").onchange=()=>{if(!$("sameAddr").checked)return;
+ $("qv").value=$("pv").value;fillDistricts("qv","qd",false);$("qd").value=$("pd").value;
+ $("qu").value=$("pu").value;$("qa").value=$("pa").value;$("ql").value=$("pl").value};
 
 function applyLang(){
  document.documentElement.lang=lang;
  document.querySelectorAll("[data-i18n]").forEach(el=>el.textContent=t(el.dataset.i18n));
  document.querySelectorAll("[data-i18n-title]").forEach(el=>el.title=t(el.dataset.i18nTitle));
  document.querySelectorAll("[data-i18n-ph]").forEach(el=>el.placeholder=t(el.dataset.i18nPh));
- $("langBtn").textContent=lang==="bn"?"EN":"বাংলা";
+ $("langBtn").textContent=lang==="bn"?"EN":"বাংলা";$("yearNow").textContent=num(new Date().getFullYear());
  buildDropdowns();renderSettings();renderStats(false);renderDonors();renderRequests();renderTeam();renderEvents();match();restCalc();
  if(role)buildAdminTabs();
  route();
@@ -1012,9 +1113,20 @@ async function loadDonors(){
  catch(e){allDonors=[]}
  renderDonors();
 }
+function fillDatalists(){
+ const uniq=a=>[...new Set(a.filter(Boolean))].sort();
+ $("upaList").innerHTML=uniq(allDonors.map(x=>x.upazila)).map(x=>`<option value="${esc(x)}">`).join("");
+ $("areaList").innerHTML=uniq(allDonors.map(x=>x.area||x.village)).map(x=>`<option value="${esc(x)}">`).join("");
+}
 function renderDonors(){
- const g=val("sg"),v=val("sv"),d=val("sd"),u=val("su").toLowerCase();
- const list=allDonors.filter(x=>(!g||x.group===g)&&(!v||x.division===v)&&(!d||x.district===d)&&(!u||String(x.upazila||"").toLowerCase().includes(u)));
+ fillDatalists();
+ const g=val("sg"),v=val("sv"),d=val("sd"),u=val("su").toLowerCase(),a=val("sa").toLowerCase(),av=val("savail"),compat=$("scompat").checked;
+ const groupOk=x=>!g||x.group===g||(compat&&COMPAT[x.group]&&COMPAT[x.group].includes(g));
+ const list=allDonors.filter(x=>groupOk(x)&&(!v||x.division===v)&&(!d||x.district===d)
+  &&(!u||String(x.upazila||"").toLowerCase().includes(u))
+  &&(!a||String(x.area||x.village||"").toLowerCase().includes(a))
+  &&(!av||(av==="ready")===donorReady(x).ready))
+  .sort((x,y)=>(donorReady(y).ready-donorReady(x).ready)||String(x.name).localeCompare(String(y.name),"bn"));
  $("donorCount").textContent=t("donorCount",{n:num(list.length)});
  $("donorList").innerHTML=list.length?list.map(x=>{
   const r=donorReady(x);
@@ -1026,16 +1138,27 @@ function renderDonors(){
   }else{
    contact=`<span class="muted small">🔒 ${t("numberHidden")} ${S.womenContact?t("contactVia")+" "+esc(S.womenContact):t("contactOrg")}</span>`;
   }
-  const area=[x.upazila,x.district?place(x.district):"",x.division?place(x.division):""].filter(Boolean).join(", ");
-  return `<div class="card hover"><h3>${esc(x.name)}${vBadge("member",17)} <span class="badge red">${esc(x.group)}</span></h3>
-  <p class="muted">📍 ${esc(area)}</p><p>${badge}</p><p style="margin-bottom:0">${contact}</p></div>`;
- }).join(""):`<div class="empty"><span class="ic">🩸</span>${t("noDonors")}</div>`;
- $("donorList").querySelectorAll("[data-phone]").forEach(b=>b.onclick=()=>{const p=b.dataset.phone;
-  b.outerHTML=`<a class="btn sm" href="tel:${esc(p)}">📞 ${esc(num(p))}</a> <a class="btn green sm" target="_blank" rel="noopener" href="https://wa.me/${esc(p.replace(/\D/g,"").replace(/^0/,"880"))}">WhatsApp</a>`});
+  const area=[x.area||x.village,x.upazila,x.district?place(x.district):"",x.division?place(x.division):""].filter(Boolean).join(", ");
+  const initial=esc(String(x.name||"🩸").trim().charAt(0));
+  return `<div class="card hover donorCard"><div class="donorTop"><span class="dAvatar" aria-hidden="true">${initial}</span>
+  <h3>${esc(x.name)}${vBadge("member",17)}</h3><span class="dGroup">${esc(x.group)}</span></div>
+  <p class="dMeta">📍 ${esc(area)}</p>
+  <p class="dMeta">${t("lastDonationLbl")}: ${x.last?esc(fmtDate(x.last)):t("neverDonated")}</p>
+  <p style="margin:2px 0">${badge}</p>
+  <div class="dActions">${contact}<button type="button" class="btn ghost sm" data-share-donor="${esc(x.id)}">${t("share")}</button></div></div>`;
+ }).join(""):`<div class="empty">${emptySvg}${t("noDonors")}</div>`;
+ $("donorList").querySelectorAll("[data-phone]").forEach(b=>b.onclick=()=>{const ph=b.dataset.phone;
+  b.outerHTML=`<a class="btn sm" href="tel:${esc(ph)}">📞 ${esc(num(ph))}</a> <a class="btn green sm" target="_blank" rel="noopener" href="https://wa.me/${esc(ph.replace(/\D/g,"").replace(/^0/,"880"))}">WhatsApp</a>`});
+ $("donorList").querySelectorAll("[data-share-donor]").forEach(b=>b.onclick=()=>{const x=allDonors.find(y=>y.id===b.dataset.shareDonor);if(!x)return;
+  const area=[x.area||x.village,x.upazila,x.district?place(x.district):""].filter(Boolean).join(", ");
+  shareText(t("donorShareText",{name:x.name,group:x.group,area}),"#/donors")});
 }
 $("searchBtn").onclick=renderDonors;
-["sg","sd"].forEach(id=>$(id).onchange=renderDonors);
+["sg","sd","savail"].forEach(id=>$(id).onchange=renderDonors);
+$("scompat").onchange=renderDonors;
 $("su").oninput=renderDonors;
+$("sa").oninput=renderDonors;
+$("clearSearch").onclick=()=>{["sg","sv","savail"].forEach(id=>$(id).value="");fillDistricts("sv","sd",true);$("sd").value="";$("su").value="";$("sa").value="";$("scompat").checked=false;renderDonors()};
 
 /* ================= Urgent requests ================= */
 async function loadRequests(){
@@ -1048,15 +1171,19 @@ function reqCard(r,withClose){
   <p><span class="badge amber">🚨 ${t("ongoing")}</span></p>
   <p class="muted">🏥 ${esc(r.hospital||"")}${r.ward?" · "+t("ward")+": "+esc(r.ward):""}${r.deadline?"<br>⏰ "+t("deadline")+": "+esc(fmtDate(r.deadline)):""}</p>
   ${r.contact?`<a class="btn sm" href="tel:${esc(r.contact)}">📞 ${t("callNow")} ${esc(num(r.contact))}</a>`:""}
+  <div class="shareRow"><button type="button" class="btn ghost sm" data-share-req="${esc(r.id)}">${t("share")}</button>
+  <a class="btn green sm" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(t("urgentShareText",{group:r.group,bags:num(r.bags||1),hospital:r.hospital||"",contact:r.contact||""})+" "+siteLink("#/urgent"))}">${t("waShare")}</a></div>
   ${withClose?`<p class="small muted" style="margin-top:16px">${t("closeHint")}</p>
   <div class="row"><div class="field"><input id="code-${esc(r.id)}" placeholder="${t("codePh")}" maxlength="6" inputmode="numeric"></div>
   <button type="button" class="btn ghost sm" data-close="${esc(r.id)}">${t("closeReq")}</button></div>`:""}
  </div>`;
 }
 function renderRequests(){
- const empty=`<div class="empty"><span class="ic">❤️</span>${t("noRequests")}</div>`;
+ const empty=`<div class="empty">${emptySvg}${t("noRequests")}</div>`;
  $("reqList").innerHTML=allRequests.length?allRequests.map(r=>reqCard(r,true)).join(""):empty;
  $("homeReqList").innerHTML=allRequests.length?allRequests.slice(0,3).map(r=>reqCard(r,false)).join(""):empty;
+ document.querySelectorAll("[data-share-req]").forEach(b=>b.onclick=()=>{const r=allRequests.find(y=>y.id===b.dataset.shareReq);if(!r)return;
+  shareText(t("urgentShareText",{group:r.group,bags:num(r.bags||1),hospital:r.hospital||"",contact:r.contact||""}),"#/urgent")});
  $("reqList").querySelectorAll("[data-close]").forEach(b=>b.onclick=async()=>{
   const code=$("code-"+b.dataset.close).value.trim();
   if(!/^\d{6}$/.test(code)){toast(t("badCode"),true);return}
@@ -1082,13 +1209,26 @@ $("reqSubmit").onclick=async()=>{
 /* ================= Registration ================= */
 $("regSubmit").onclick=async()=>{
  if(!guardForm("hp-reg","reg","regMsg"))return;
- if(!val("rn")||!val("rp")||!val("ra")||!val("rni")){$("regMsg").textContent=t("regNeedFields");toast(t("regNeedFields"),true);return}
+ const phone=enDigits(val("rp")).replace(/[\s-]/g,"");
+ const addr=pre=>({division:val(pre+"v"),district:val(pre+"d"),upazila:val(pre+"u"),area:val(pre+"a"),line:val(pre+"l")});
+ const pres=addr("p"),perm=addr("q");
+ const addrOk=a=>a.division&&a.district&&a.upazila&&a.area&&a.line;
+ if(!val("rn")||!phone||!val("rni")||!addrOk(pres)||!addrOk(perm)){$("regMsg").textContent=t("regNeedAll");toast(t("regNeedAll"),true);return}
+ if(!/^01\d{9}$/.test(phone)){$("regMsg").textContent=t("phoneBad");toast(t("phoneBad"),true);return}
  if(!$("rc").checked){$("regMsg").textContent=t("regNeedConsent");toast(t("regNeedConsent"),true);return}
  $("regSubmit").disabled=true;
  try{
   const id=doc(collection(db,"donors")).id;
-  await setDoc(doc(db,"donors",id),{name:val("rn"),group:val("rg"),gender:val("rx"),hide:$("rh").checked,division:val("rv"),district:val("rd"),upazila:val("ru"),last:val("rl"),verified:false,createdAt:serverTimestamp()});
-  await setDoc(doc(db,"donorPrivate",id),{phone:val("rp"),address:val("ra"),nid:val("rni")});
+  /* প্রকাশ্য ডকুমেন্টে শুধু খোঁজার মতো তথ্য — ফোন/ঠিকানা/NID নয় */
+  await setDoc(doc(db,"donors",id),{name:val("rn"),group:val("rg"),gender:val("rx"),hide:$("rh").checked,
+   division:pres.division,district:pres.district,upazila:pres.upazila,area:pres.area,
+   last:val("rl"),verified:false,createdAt:serverTimestamp()});
+  const flat=(pre,a)=>({[pre+"Division"]:a.division,[pre+"District"]:a.district,[pre+"Upazila"]:a.upazila,[pre+"Area"]:a.area,[pre+"Line"]:a.line});
+  await setDoc(doc(db,"donorPrivate",id),{phone,nid:enDigits(val("rni")),
+   address:[pres.line,pres.area,pres.upazila,pres.district,pres.division].join(", "),
+   ...flat("present",pres),...flat("permanent",perm),
+   dob:val("rdob"),occupation:val("rocc"),emergencyName:val("remn"),
+   emergencyPhone:enDigits(val("remp")).replace(/[\s-]/g,"")});
   $("regMsg").textContent=t("regDone");toast(t("regDone"));
  }catch(e){$("regMsg").textContent=t("regFail");toast(t("regFail"),true)}
  $("regSubmit").disabled=false;
@@ -1143,7 +1283,7 @@ $("complaintSubmit").onclick=async()=>{
 };
 
 /* ================= Tools ================= */
-const CAN_GIVE={"O-":GROUPS,"O+":["O+","A+","B+","AB+"],"A-":["A-","A+","AB-","AB+"],"A+":["A+","AB+"],"B-":["B-","B+","AB-","AB+"],"B+":["B+","AB+"],"AB-":["AB-","AB+"],"AB+":["AB+"]};
+const CAN_GIVE=COMPAT;
 function match(){const g=val("cg")||"A+",mode=val("cmo");
  const list=mode==="g"?CAN_GIVE[g]:GROUPS.filter(x=>CAN_GIVE[x].includes(g));
  $("matchResult").innerHTML=list.map(x=>`<span class="badge red" style="margin:2px">${x}</span>`).join(" ")+`<div class="muted small" style="margin-top:8px">${t(mode==="g"?"matchGive":"matchTake",{g,list:list.join(", ")})}</div>`;}
@@ -1218,11 +1358,15 @@ async function adminTab(k){
   const sn=await getDocs(query(collection(db,"donors"),where("verified","==",false)));
   const rows=[];
   for(const d of sn.docs){let priv={};try{const p=await getDoc(doc(db,"donorPrivate",d.id));priv=p.exists()?p.data():{}}catch(e){}
-   rows.push({id:d.id,...d.data(),phone:priv.phone||"",address:priv.address||"",nid:priv.nid||""})}
+   rows.push({id:d.id,...d.data(),priv,phone:priv.phone||"",address:priv.address||"",nid:priv.nid||""})}
   body(rows.length?rows.map(d=>`<div class="card" style="margin-bottom:12px"><b>${esc(d.name)}</b> <span class="badge red">${esc(d.group)}</span>
    ${d.gender==="f"?`<span class="badge amber">${t("femaleHidden")}</span>`:""}${d.hide?`<span class="badge grey">${t("phoneHidden")}</span>`:""}
-   <div class="muted">${esc([d.upazila,d.district?place(d.district):"",d.division?place(d.division):""].filter(Boolean).join(", "))} · ${t("phone")}: ${esc(num(d.phone||"—"))} · ${t("lastDonation")}: ${esc(fmtDate(d.last)||"—")}</div>
-   <div class="muted small">🔒 ${t("privateInfo")}<br>${t("addressLbl")}: ${esc(d.address||"—")}<br>${t("nidLbl")}: ${esc(num(d.nid||"—"))}</div>
+   <div class="muted">${esc([d.area,d.upazila,d.district?place(d.district):"",d.division?place(d.division):""].filter(Boolean).join(", "))} · ${t("phone")}: ${esc(num(d.phone||"—"))} · ${t("lastDonation")}: ${esc(fmtDate(d.last)||"—")}</div>
+   <div class="muted small">🔒 ${t("privateInfo")}<br>${t("nidLbl")}: ${esc(num(d.nid||"—"))}
+   ${d.priv.dob?`<br>${t("dobLbl")}: ${esc(fmtDate(d.priv.dob))}`:""}${d.priv.occupation?`<br>${t("occupationLbl")}: ${esc(d.priv.occupation)}`:""}
+   <br><b>${t("presentAddr")}:</b> ${esc([d.priv.presentLine,d.priv.presentArea,d.priv.presentUpazila,d.priv.presentDistrict?place(d.priv.presentDistrict):"",d.priv.presentDivision?place(d.priv.presentDivision):""].filter(Boolean).join(", ")||d.address||"—")}
+   <br><b>${t("permanentAddr")}:</b> ${esc([d.priv.permanentLine,d.priv.permanentArea,d.priv.permanentUpazila,d.priv.permanentDistrict?place(d.priv.permanentDistrict):"",d.priv.permanentDivision?place(d.priv.permanentDivision):""].filter(Boolean).join(", ")||"—")}
+   ${(d.priv.emergencyName||d.priv.emergencyPhone)?`<br>${t("emergencyLbl")}: ${esc(d.priv.emergencyName||"")} ${esc(num(d.priv.emergencyPhone||""))}`:""}</div>
    <p class="row" style="margin-top:12px"><button type="button" class="btn green sm" data-ok="${esc(d.id)}">${t("approve")}</button>
    <button type="button" class="btn ghost sm" data-no="${esc(d.id)}">${t("reject")}</button></p></div>`).join("")
    :`<div class="empty">${t("noPendingDonors")}</div>`);

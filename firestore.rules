@@ -1,0 +1,764 @@
+rules_version = '2';
+// চট্টগ্রাম ব্লাড ফাউন্ডেশন (CBF) — প্রস্তাবিত Firestore নিরাপত্তা নিয়ম
+// ডিপ্লয় করার আগে Firebase কনসোলে Rules Playground-এ পরীক্ষা করে নিন।
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      // Google sign-in proves mailbox ownership even if the token lacks
+      // email_verified; anonymous/email-OTP sessions never qualify.
+      return request.auth != null
+        && (request.auth.token.email_verified == true
+            || request.auth.token.firebase.sign_in_provider == 'google.com');
+    }
+    function isSuperAdmin() {
+      return signedIn() && request.auth.token.email == 'alaminkhan46772@gmail.com';
+    }
+    function isMod() {
+      return signedIn() &&
+        exists(/databases/$(database)/documents/mods/$(request.auth.token.email));
+    }
+    // অ্যাডমিন: সুপার অ্যাডমিন অথবা mods তালিকায় role == 'admin' থাকা Gmail
+    function isAdmin() {
+      return isSuperAdmin() || (signedIn()
+        && exists(/databases/$(database)/documents/mods/$(request.auth.token.email))
+        && get(/databases/$(database)/documents/mods/$(request.auth.token.email)).data.get('role', 'mod') == 'admin');
+    }
+    function isStaff() { return isAdmin() || isMod(); }
+    // ব্যান তালিকা: bans/phone_01... / bans/email_... / bans/ip_...
+    function phoneBanned(phone) {
+      return exists(/databases/$(database)/documents/bans/$('phone_' + phone));
+    }
+
+    // রক্তদাতা: শুধু অনুমোদিত দাতা সবার জন্য; নিবন্ধন সবার জন্য (verified:false বাধ্যতামূলক)
+    // প্রকাশ্য ডকুমেন্টে ফোন/ঠিকানা/NID ঢোকানো যাবে না — শুধু খোঁজার মতো তথ্য
+    match /donors/{id} {
+      allow read: if resource.data.verified == true || isStaff();
+      allow create: if request.resource.data.verified == false
+                    && request.resource.data.keys().hasOnly(
+                         ['name', 'group', 'gender', 'hide', 'division', 'district',
+                          'upazila', 'area', 'last', 'platelet', 'lastPlatelet',
+                          'verified', 'createdAt'])
+                    && request.resource.data.name is string
+                    && request.resource.data.name.size() >= 1
+                    && request.resource.data.name.size() <= 80
+                    && request.resource.data.group in
+                         ['A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-']
+                    && request.resource.data.gender in ['m', 'f']
+                    && request.resource.data.hide is bool
+                    && request.resource.data.get('division', '') is string
+                    && request.resource.data.get('division', '').size() <= 60
+                    && request.resource.data.get('district', '') is string
+                    && request.resource.data.get('district', '').size() <= 60
+                    && request.resource.data.get('upazila', '') is string
+                    && request.resource.data.get('upazila', '').size() <= 80
+                    && request.resource.data.get('area', '') is string
+                    && request.resource.data.get('area', '').size() <= 120
+                    && request.resource.data.get('last', '') is string
+                    && request.resource.data.get('last', '').size() <= 10
+                    && request.resource.data.get('platelet', false) is bool
+                    && request.resource.data.get('lastPlatelet', '') is string
+                    && request.resource.data.get('lastPlatelet', '').size() <= 10;
+      allow update, delete: if isStaff();
+    }
+    // দাতার ব্যক্তিগত তথ্য (ফোন, বর্তমান ও স্থায়ী ঠিকানা, NID/জন্মনিবন্ধন, জন্মতারিখ,
+    // পেশা, জরুরি যোগাযোগ): জমা সবার জন্য, পড়া/মোছা শুধু স্টাফ — কখনো প্রকাশ নয়
+    match /donorPrivate/{id} {
+      function okStr(key, max) {
+        return request.resource.data.get(key, '') is string
+            && request.resource.data.get(key, '').size() <= max;
+      }
+      allow create: if (isStaff() || !phoneBanned(request.resource.data.phone))
+                    && request.resource.data.keys().hasOnly(
+                      ['phone', 'address', 'nid',
+                       'presentDivision', 'presentDistrict', 'presentUpazila',
+                       'presentArea', 'presentLine',
+                       'permanentDivision', 'permanentDistrict', 'permanentUpazila',
+                       'permanentArea', 'permanentLine',
+                       'dob', 'occupation', 'emergencyName', 'emergencyPhone',
+                       'plateletWeight', 'plateletVein'])
+                    && request.resource.data.phone is string
+                    && request.resource.data.phone.matches('01[3-9][0-9]{8}')
+                    && okStr('address', 500) && okStr('nid', 30)
+                    && okStr('presentDivision', 60) && okStr('presentDistrict', 60)
+                    && okStr('presentUpazila', 80) && okStr('presentArea', 120)
+                    && okStr('presentLine', 300)
+                    && okStr('permanentDivision', 60) && okStr('permanentDistrict', 60)
+                    && okStr('permanentUpazila', 80) && okStr('permanentArea', 120)
+                    && okStr('permanentLine', 300)
+                    && okStr('dob', 10) && okStr('occupation', 80)
+                    && okStr('emergencyName', 80) && okStr('emergencyPhone', 14)
+                    && okStr('plateletWeight', 10)
+                    && request.resource.data.get('plateletVein', false) is bool;
+      allow read, update, delete: if isStaff();
+    }
+    // আবেদনের গোপন কোড: তৈরি সবার জন্য, পড়া শুধু স্টাফ
+    match /secrets/{id} {
+      allow create: if request.resource.data.keys().hasOnly(['code'])
+                    && request.resource.data.code is string
+                    && request.resource.data.code.size() >= 6
+                    && request.resource.data.code.size() <= 8
+                    && request.resource.data.code.matches('[0-9]{6,8}');
+      allow read, update, delete: if isStaff();
+    }
+    // জরুরি আবেদন
+    match /requests/{id} {
+      allow read: if resource.data.approved == true || isStaff();
+      allow create: if !phoneBanned(request.resource.data.contact)
+                    && request.resource.data.approved == false
+                    && request.resource.data.closed == false
+                    && request.resource.data.keys().hasOnly(
+                         ['group', 'bags', 'got', 'hospital', 'ward', 'area',
+                          'urgency', 'deadline', 'contact', 'requesterEmail',
+                          'approved', 'closed', 'status', 'createdAt'])
+                    && request.resource.data.group in
+                         ['A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-']
+                    && request.resource.data.bags is int
+                    && request.resource.data.bags >= 1
+                    && request.resource.data.bags <= 20
+                    && request.resource.data.get('got', 0) == 0
+                    && request.resource.data.hospital is string
+                    && request.resource.data.hospital.size() >= 1
+                    && request.resource.data.hospital.size() <= 200
+                    && request.resource.data.get('ward', '') is string
+                    && request.resource.data.get('ward', '').size() <= 80
+                    && request.resource.data.get('deadline', '') is string
+                    && request.resource.data.get('deadline', '').size() <= 30
+                    && request.resource.data.contact is string
+                    && request.resource.data.contact.matches('01[3-9][0-9]{8}')
+                    && request.resource.data.get('status', 'pending') == 'pending'
+                    && request.resource.data.get('area', '') is string
+                    && request.resource.data.get('area', '').size() <= 80
+                    && request.resource.data.get('urgency', 'today')
+                         in ['critical', 'today', 'planned']
+                    && request.resource.data.get('requesterEmail', '') is string
+                    && request.resource.data.get('requesterEmail', '').size() <= 120;
+      // স্টাফ সব বদলাতে পারবেন; আবেদনকারী সঠিক গোপন কোড দিলে শুধু বন্ধ করতে পারবেন
+      allow update: if isStaff()
+        || (request.resource.data.diff(resource.data).affectedKeys()
+              .hasOnly(['closed', 'status', 'closeCode', 'viaCbf', 'closedAt'])
+            && request.resource.data.closed == true
+            && request.resource.data.status
+                 in ['awaiting-verification', 'completed']
+            && request.resource.data.get('viaCbf', false) is bool
+            && request.resource.data.get('closedAt', 0) is int
+            && exists(/databases/$(database)/documents/secrets/$(id))
+            && request.resource.data.closeCode ==
+               get(/databases/$(database)/documents/secrets/$(id)).data.code)
+        // বন্ধের পর public doc থেকে গোপন কোড মুছে ফেলা (শুধু ওই field-টাই)
+        || (resource.data.closed == true
+            && request.resource.data.diff(resource.data).affectedKeys()
+                 .hasOnly(['closeCode'])
+            && !('closeCode' in request.resource.data));
+      allow delete: if isStaff();
+    }
+    // সফল রক্তদান ও পরিসংখ্যান: সংখ্যা সবার জন্য, রেকর্ড শুধু স্টাফ
+    match /donations/{id} {
+      allow read, create, update, delete: if isStaff();
+    }
+    // অটো ভলান্টিয়ার আইডির সিরিয়াল কাউন্টার (counters/volunteer):
+    // শুধু স্টাফ পড়তে/লিখতে পারবেন; next অবশ্যই 2001+ পূর্ণসংখ্যা।
+    match /counters/{id} {
+      allow read, delete: if isStaff();
+      allow create, update: if isStaff()
+                    && request.resource.data.keys().hasOnly(['next', 'updatedAt'])
+                    && request.resource.data.next is int
+                    && request.resource.data.next >= 2001
+                    && request.resource.data.next <= 999999;
+    }
+    match /stats/{id} {
+      allow read: if true;
+      allow write: if isStaff();
+    }
+    // কমিটি, ইভেন্ট, সেটিংস: পড়া সবার জন্য, লেখা স্টাফ (সেটিংস শুধু অ্যাডমিন)
+    // কমিটির পাবলিক প্রোফাইল তথ্য — সবাই পড়তে পারবেন, লিখবেন শুধু স্টাফ।
+    // ভলান্টিয়ার আইডি এই পাবলিক ডকে কখনো বসানো যাবে না (ওটা committeePrivate-এ)।
+    match /committee/{id} {
+      allow read: if true;
+      allow create: if isStaff() && !('volunteerId' in request.resource.data);
+      allow update: if isStaff()
+                    && request.resource.data.get('volunteerId', '')
+                       == resource.data.get('volunteerId', '');
+      allow delete: if isStaff();
+    }
+    // কমিটির প্রাইভেট তথ্য (ভলান্টিয়ার আইডি): শুধু স্টাফ — কখনো প্রকাশ নয়
+    match /committeePrivate/{id} {
+      allow read, delete: if isStaff();
+      allow create, update: if isStaff()
+                    && request.resource.data.keys().hasOnly(['volunteerId'])
+                    && request.resource.data.volunteerId is string
+                    && request.resource.data.volunteerId.size() <= 30;
+    }
+    // ইভেন্ট পোস্ট (Facebook-স্টাইল: ক্যাপশন, তারিখ, একাধিক ছবি)।
+    // announce=true হলেই কেবল হাইলাইট ব্যানার + ব্রাউজার নোটিফিকেশন;
+    // সাধারণ পোস্টে (announce=false/নেই) কোনো নোটিফিকেশন নয়।
+    match /events/{id} {
+      // সদস্যের অনুমোদিত পোস্টে লেখকের নাম + সদস্য ব্যাজ থাকে (v75);
+      // status থাকলে শুধু approved পোস্টই সবার জন্য।
+      allow read: if !('status' in resource.data)
+                  || resource.data.status == 'approved' || isStaff();
+      allow delete: if isStaff();
+      allow create, update: if isStaff()
+                    && request.resource.data.keys().hasOnly(
+                         ['title', 'titleEn', 'date', 'place', 'type', 'category',
+                          'image', 'images', 'desc', 'descEn', 'announce',
+                          'authorName', 'authorEmail', 'authorBadge', 'status',
+                          'createdAt'])
+                    && request.resource.data.title is string
+                    && request.resource.data.title.size() >= 1
+                    && request.resource.data.title.size() <= 200
+                    && request.resource.data.get('titleEn', '') is string
+                    && request.resource.data.get('titleEn', '').size() <= 200
+                    && request.resource.data.get('date', '') is string
+                    && request.resource.data.get('date', '').size() <= 10
+                    && request.resource.data.get('place', '') is string
+                    && request.resource.data.get('place', '').size() <= 200
+                    && request.resource.data.get('type', '') is string
+                    && request.resource.data.get('type', '').size() <= 80
+                    && request.resource.data.get('image', '') is string
+                    && request.resource.data.get('image', '').size() <= 2000
+                    && (!('images' in request.resource.data)
+                        || (request.resource.data.images is list
+                            && request.resource.data.images.size() <= 10))
+                    && request.resource.data.get('desc', '') is string
+                    && request.resource.data.get('desc', '').size() <= 5000
+                    && request.resource.data.get('descEn', '') is string
+                    && request.resource.data.get('descEn', '').size() <= 5000
+                    && (!('category' in request.resource.data)
+                        || request.resource.data.category in
+                           ['story', 'experience', 'campaign', 'news',
+                            'donorfind', 'bloodcard', 'donation', 'platelet',
+                            'thalassemia', 'warning', 'event', 'notice'])
+                    && (!('announce' in request.resource.data)
+                        || request.resource.data.announce is bool)
+                    && request.resource.data.get('authorName', '') is string
+                    && request.resource.data.get('authorName', '').size() <= 120
+                    && request.resource.data.get('authorEmail', '') is string
+                    && request.resource.data.get('authorEmail', '').size() <= 120
+                    && request.resource.data.get('authorBadge', 'member')
+                       in ['member', 'committee']
+                    && request.resource.data.get('status', 'approved')
+                       in ['approved', 'pending', 'rejected'];
+    }
+    // ব্লাড ব্যাংক ডিরেক্টরি: পড়া সবার জন্য, লেখা শুধু স্টাফ
+    match /bloodbanks/{id} {
+      allow read: if true;
+      allow write: if isStaff();
+    }
+    // শপ পণ্য (v74): পড়া সবার জন্য, আপলোড/মোছা শুধু স্টাফ।
+    // শপ পেজ সাধারণ মানুষের কাছে লুকানো থাকে settings.showShop
+    // চালু না করা পর্যন্ত (ক্লায়েন্ট-সাইড গার্ড); পণ্যের তথ্য গোপন নয়।
+    match /shopItems/{id} {
+      allow read: if true;
+      allow delete: if isStaff();
+      allow create, update: if isStaff()
+                    && request.resource.data.keys().hasOnly(
+                         ['name', 'nameEn', 'price', 'desc', 'descEn',
+                          'image', 'order', 'createdAt'])
+                    && request.resource.data.name is string
+                    && request.resource.data.name.size() >= 1
+                    && request.resource.data.name.size() <= 120
+                    && request.resource.data.get('nameEn', '') is string
+                    && request.resource.data.get('nameEn', '').size() <= 120
+                    && request.resource.data.get('price', '') is string
+                    && request.resource.data.get('price', '').size() <= 40
+                    && request.resource.data.get('desc', '') is string
+                    && request.resource.data.get('desc', '').size() <= 500
+                    && request.resource.data.get('descEn', '') is string
+                    && request.resource.data.get('descEn', '').size() <= 500
+                    && request.resource.data.get('image', '') is string
+                    && request.resource.data.get('image', '').size() <= 2000
+                    && (!('order' in request.resource.data)
+                        || request.resource.data.order is int);
+    }
+    match /settings/{id} {
+      allow read: if true;
+      // maintenance (পাবলিক/প্রাইভেট টগল) থাকলে অবশ্যই boolean হতে হবে;
+      // field না থাকলে সাইট পাবলিক (default)। বদলাবেন শুধু অ্যাডমিন।
+      allow create, update: if isAdmin()
+                    && (!('maintenance' in request.resource.data)
+                        || request.resource.data.maintenance is bool)
+                    // নোটিশ/হাইলাইট ব্যানার ফিল্ড (v56)
+                    && (!('notice' in request.resource.data)
+                        || (request.resource.data.notice is string
+                            && request.resource.data.notice.size() <= 500))
+                    && (!('noticeEn' in request.resource.data)
+                        || (request.resource.data.noticeEn is string
+                            && request.resource.data.noticeEn.size() <= 500))
+                    && (!('noticeStyle' in request.resource.data)
+                        || request.resource.data.noticeStyle
+                           in ['normal', 'highlight', 'urgent'])
+                    && (!('noticeLink' in request.resource.data)
+                        || (request.resource.data.noticeLink is string
+                            && request.resource.data.noticeLink.size() <= 300))
+                    && (!('helpDesk' in request.resource.data)
+                        || (request.resource.data.helpDesk is string
+                            && request.resource.data.helpDesk.size() <= 3000))
+                    && (!('partners' in request.resource.data)
+                        || (request.resource.data.partners is string
+                            && request.resource.data.partners.size() <= 5000))
+                    && (!('showShop' in request.resource.data)
+                        || request.resource.data.showShop is bool)
+                    && (!('showBlog' in request.resource.data)
+                        || request.resource.data.showBlog is bool)
+                    && (!('noticeUpdatedAt' in request.resource.data)
+                        || request.resource.data.noticeUpdatedAt is int);
+      // স্টাফ (মডারেটরসহ) সরাসরি নোটিশ দিতে পারবেন — শুধু নোটিশ
+      // field বদলানো যাবে, বাকি সেটিংস অ্যাডমিনের হাতেই থাকবে (v75)।
+      allow update: if isStaff()
+                    && request.resource.data.diff(resource.data)
+                         .affectedKeys()
+                         .hasOnly(['notice', 'noticeEn', 'noticeStyle',
+                                   'noticeLink', 'noticeUpdatedAt'])
+                    && request.resource.data.get('notice', '') is string
+                    && request.resource.data.get('notice', '').size() <= 500
+                    && request.resource.data.get('noticeEn', '') is string
+                    && request.resource.data.get('noticeEn', '').size() <= 500
+                    && request.resource.data.get('noticeStyle', 'highlight')
+                       in ['normal', 'highlight', 'urgent']
+                    && request.resource.data.get('noticeLink', '') is string
+                    && request.resource.data.get('noticeLink', '').size() <= 300
+                    && request.resource.data.get('noticeUpdatedAt', 0) is int;
+      allow delete: if isAdmin();
+    }
+    // অভিযোগ: পাঠানো সবার জন্য, পড়া/সমাধান স্টাফ
+    match /complaints/{id} {
+      allow create: if !phoneBanned(request.resource.data.get('phone', ''))
+                    && request.resource.data.keys().hasOnly(
+                      ['type', 'category', 'name', 'phone', 'message', 'page',
+                       'resolved', 'createdAt'])
+                    && request.resource.data.resolved == false
+                    && request.resource.data.message is string
+                    && request.resource.data.message.size() >= 1
+                    && request.resource.data.message.size() <= 2000
+                    && request.resource.data.get('name', '') is string
+                    && request.resource.data.get('name', '').size() <= 80
+                    && request.resource.data.get('phone', '') is string
+                    && request.resource.data.get('phone', '').size() <= 80
+                    && request.resource.data.get('page', '') is string
+                    && request.resource.data.get('page', '').size() <= 60
+                    && request.resource.data.get('type', 'complaint') in
+                         ['complaint', 'feedback']
+                    && request.resource.data.get('category', 'other') in
+                         ['bug', 'suggestion', 'other', 'blood',
+                          'membership', 'complaint'];
+      allow read, update, delete: if isStaff();
+    }
+    // লাইভ চ্যাট সরানো হয়েছে (v43): নতুন চ্যাট/মেসেজ সম্পূর্ণ বন্ধ।
+    // পুরনো ডেটা শুধু স্টাফ দেখতে/মুছতে পারবেন (cleanup-এর জন্য)।
+    match /chats/{id} {
+      allow read, delete: if isStaff();
+      allow create, update: if false;
+      match /messages/{mid} {
+        allow read, delete: if isStaff();
+        allow create, update: if false;
+      }
+    }
+    // দাতার রেটিং/ফিডব্যাক: রক্ত পেয়ে আবেদন বন্ধ করার পর আবেদনকারী দেন।
+    // তৈরি সবার জন্য হলেও শর্ত কড়া: আবেদনটি বন্ধ থাকতে হবে এবং গোপন
+    // কোড মিলতে হবে; ডক আইডি = আবেদনের আইডি, তাই এক আবেদনে একটাই রেটিং।
+    // পড়া/মোছা শুধু স্টাফ — রেটিং কখনো প্রকাশ হবে না।
+    match /ratings/{id} {
+      allow create: if request.resource.data.keys().hasOnly(
+                      ['requestId', 'donorName', 'donorId', 'stars', 'behavior',
+                       'moneyAsked', 'feedback', 'closeCode', 'at'])
+                    && request.resource.data.requestId == id
+                    && request.resource.data.donorName is string
+                    && request.resource.data.donorName.size() >= 1
+                    && request.resource.data.donorName.size() <= 80
+                    && request.resource.data.get('donorId', '') is string
+                    && request.resource.data.get('donorId', '').size() <= 64
+                    && request.resource.data.stars is int
+                    && request.resource.data.stars >= 1
+                    && request.resource.data.stars <= 5
+                    && request.resource.data.behavior in
+                         ['polite', 'good', 'average', 'bad']
+                    && request.resource.data.moneyAsked is bool
+                    && request.resource.data.get('feedback', '') is string
+                    && request.resource.data.get('feedback', '').size() <= 1000
+                    && request.resource.data.at is timestamp
+                    && exists(/databases/$(database)/documents/requests/$(id))
+                    && get(/databases/$(database)/documents/requests/$(id)).data.closed == true
+                    && exists(/databases/$(database)/documents/secrets/$(id))
+                    && request.resource.data.closeCode ==
+                       get(/databases/$(database)/documents/secrets/$(id)).data.code;
+      allow read, delete: if isStaff();
+      allow update: if isStaff();
+    }
+    // ইমেইল OTP (ফ্রি, কাস্টম): ডক আইডি = sha256(email), ভেতরে শুধু
+    // sha256(email:code) হ্যাশ — আসল কোড কখনো ডাটাবেসে থাকে না।
+    // get সবার জন্য (হ্যাশ মাত্র), list বন্ধ। তৈরি/বদল/মোছা সবার জন্য
+    // হলেও কড়া শর্ত: keys/টাইপ/আকার নির্দিষ্ট, মেয়াদ সর্বোচ্চ ~১১ মিনিট,
+    // attempts শুধু এক এক করে বাড়বে, নতুন কোড অন্তত ৬০ সেকেন্ড পর।
+    // সতর্কতা: OTP দিয়ে কখনো অ্যাডমিন/মড পাওয়া যায় না — সেটা শুধু
+    // Google-যাচাইকৃত Gmail-এ (ক্লায়েন্ট + isStaff() দুই জায়গাতেই)।
+    match /emailOtps/{id} {
+      function otpShape() {
+        return request.resource.data.keys().hasOnly(['hash', 'exp', 'attempts', 'at'])
+            && request.resource.data.hash is string
+            && request.resource.data.hash.size() == 64
+            && request.resource.data.exp is int
+            && request.resource.data.at is int
+            && request.resource.data.exp > request.resource.data.at
+            && request.resource.data.exp <= request.resource.data.at + 660000
+            && request.resource.data.at <= request.time.toMillis() + 60000
+            && request.resource.data.attempts is int
+            && request.resource.data.attempts >= 0
+            && request.resource.data.attempts <= 5;
+      }
+      allow get: if true;
+      allow list: if false;
+      allow create: if otpShape() && request.resource.data.attempts == 0;
+      allow update: if otpShape() && (
+                      // ভুল চেষ্টা: শুধু attempts এক বাড়বে, বাকি সব একই
+                      (request.resource.data.hash == resource.data.hash
+                       && request.resource.data.exp == resource.data.exp
+                       && request.resource.data.at == resource.data.at
+                       && request.resource.data.attempts == resource.data.attempts + 1)
+                      // নতুন কোড: অন্তত ৬০ সেকেন্ড পর, attempts আবার ০
+                      || (request.resource.data.attempts == 0
+                          && request.resource.data.at >= resource.data.at + 60000)
+                      // সফল যাচাই: attempts পুড়িয়ে ৫ করা (তারপর delete)
+                      || (request.resource.data.hash == resource.data.hash
+                          && request.resource.data.exp == resource.data.exp
+                          && request.resource.data.at == resource.data.at
+                          && request.resource.data.attempts == 5)
+                    );
+      // delete শুধু মেয়াদ শেষ হলে বা attempts পুড়ে গেলে — যাতে কেউ
+      // অন্যের OTP মুছে ৬০ সেকেন্ডের resend সীমা bypass করতে না পারে
+      allow delete: if resource.data.attempts >= 5
+                    || resource.data.exp < request.time.toMillis();
+    }
+    // ব্যান তালিকা (প্রতারক/অপব্যবহার): ডক আইডি = type_value
+    // (phone_01..., email_..., ip_...)। একক get সবার জন্য — ক্লায়েন্ট
+    // লগইন/নিবন্ধন/আবেদনের আগে যাচাই করে; list শুধু স্টাফ (কারা ব্যান
+    // তা প্রকাশ হবে না), লেখা/মোছা শুধু অ্যাডমিন।
+    match /bans/{id} {
+      allow get: if true;
+      allow list: if isStaff();
+      allow create, update: if isAdmin()
+                    && request.resource.data.keys().hasOnly(
+                         ['type', 'value', 'reason', 'at', 'by'])
+                    && request.resource.data.type in ['email', 'phone', 'ip']
+                    && request.resource.data.value is string
+                    && request.resource.data.value.size() >= 3
+                    && request.resource.data.value.size() <= 100
+                    && id == request.resource.data.type + '_' + request.resource.data.value
+                    && request.resource.data.get('reason', '') is string
+                    && request.resource.data.get('reason', '').size() <= 200;
+      allow delete: if isAdmin();
+    }
+
+    // প্রোফাইল ভিজিট (v61): কে কার প্রোফাইল দেখেছেন। তৈরি সবার জন্য
+    // (অতিথিসহ, সীমিত field), পড়া শুধু স্টাফ অথবা প্রোফাইলের মালিক
+    // (targetEmail == নিজের verified/Google email)। মোছা শুধু স্টাফ।
+    match /profileVisits/{id} {
+      allow create: if request.resource.data.keys().hasOnly(
+                         ['targetType', 'targetId', 'targetName', 'targetEmail',
+                          'viewerEmail', 'viewerName', 'at'])
+                    && request.resource.data.targetType in ['committee', 'volunteer']
+                    && request.resource.data.targetId is string
+                    && request.resource.data.targetId.size() <= 80
+                    && request.resource.data.targetName is string
+                    && request.resource.data.targetName.size() <= 120
+                    && request.resource.data.targetEmail is string
+                    && request.resource.data.targetEmail.size() <= 120
+                    && request.resource.data.viewerEmail is string
+                    && request.resource.data.viewerEmail.size() <= 120
+                    && request.resource.data.viewerName is string
+                    && request.resource.data.viewerName.size() <= 120
+                    && request.resource.data.at is int;
+      allow read: if isStaff()
+                  || (signedIn() && resource.data.targetEmail != ''
+                      && resource.data.targetEmail == request.auth.token.email);
+      allow update: if false;
+      allow delete: if isStaff();
+    }
+    // প্রোফাইলে পাবলিক রেটিং/ফিডব্যাক (v61): পড়া সবার জন্য, লেখা শুধু
+    // লগইন করা সদস্য (anonymous/OTP-সহ, auth থাকলেই), মোছা শুধু স্টাফ।
+    match /profileRatings/{id} {
+      allow read: if true;
+      allow create: if request.auth != null
+                    && request.resource.data.keys().hasOnly(
+                         ['targetType', 'targetId', 'stars', 'feedback',
+                          'byEmail', 'byName', 'at'])
+                    && request.resource.data.targetType in ['committee', 'volunteer']
+                    && request.resource.data.targetId is string
+                    && request.resource.data.targetId.size() <= 80
+                    && request.resource.data.stars is int
+                    && request.resource.data.stars >= 1
+                    && request.resource.data.stars <= 5
+                    && request.resource.data.feedback is string
+                    && request.resource.data.feedback.size() >= 1
+                    && request.resource.data.feedback.size() <= 1000
+                    && request.resource.data.byEmail is string
+                    && request.resource.data.byEmail.size() <= 120
+                    && request.resource.data.byName is string
+                    && request.resource.data.byName.size() <= 120
+                    && request.resource.data.at is int;
+      allow update: if false;
+      allow delete: if isStaff();
+    }
+    // লগইন IP (প্রোফাইলে): পড়া শুধু স্টাফ (অ্যাডমিন/মডারেটর) —
+    // সাধারণ মানুষ বা প্রোফাইলের মালিকও পড়তে পারবেন না।
+    // লেখা: Google লগইনে নিজের email-এর doc; Email-OTP (anonymous)
+    // সেশনে email প্রমাণ করা যায় না, তাই সীমিত field-এ লেখা যায়
+    // (ভুয়া IP বসানো সম্ভব — ব্যানের আগে যাচাই করে নিন)।
+    match /loginIps/{email} {
+      allow read: if isStaff();
+      allow create, update: if request.resource.data.keys().hasOnly(
+                         ['email', 'ip', 'method', 'ua', 'name', 'phone',
+                          'volunteerId', 'at'])
+                    && request.resource.data.email == email
+                    && request.resource.data.ip is string
+                    && request.resource.data.ip.size() >= 3
+                    && request.resource.data.ip.size() <= 64
+                    && request.resource.data.method is string
+                    && request.resource.data.method.size() <= 20
+                    && request.resource.data.ua is string
+                    && request.resource.data.ua.size() <= 300
+                    && request.resource.data.name is string
+                    && request.resource.data.name.size() <= 120
+                    && request.resource.data.phone is string
+                    && request.resource.data.phone.size() <= 20
+                    && request.resource.data.volunteerId is string
+                    && request.resource.data.volunteerId.size() <= 30
+                    && request.resource.data.at is int
+                    && ((signedIn() && request.auth.token.email == email)
+                        || (request.auth != null
+                            && request.resource.data.method == 'email-otp'));
+      allow delete: if isStaff();
+    }
+
+    // ব্লগ/ইভেন্ট পোস্টে লাইক (v72): পড়া সবার জন্য, লাইক শুধু লগইন
+    // করা সদস্য; doc id = postId__uid তাই এক অ্যাকাউন্টে একটাই লাইক।
+    // নিজের লাইক নিজে তুলতে পারবেন, স্টাফ যেকোনো লাইক মুছতে পারবেন।
+    match /postLikes/{id} {
+      allow read: if true;
+      allow create: if request.auth != null
+                    && id == request.resource.data.postId + '__' + request.auth.uid
+                    && request.resource.data.keys().hasOnly(
+                         ['postId', 'uid', 'byEmail', 'byName', 'at'])
+                    && request.resource.data.postId is string
+                    && request.resource.data.postId.size() >= 1
+                    && request.resource.data.postId.size() <= 100
+                    && request.resource.data.uid == request.auth.uid
+                    && request.resource.data.byEmail is string
+                    && request.resource.data.byEmail.size() <= 120
+                    && request.resource.data.byName is string
+                    && request.resource.data.byName.size() <= 120
+                    && request.resource.data.at is int;
+      allow update: if false;
+      allow delete: if isStaff()
+                    || (request.auth != null
+                        && resource.data.uid == request.auth.uid);
+    }
+    // ব্লগ/ইভেন্ট পোস্টে কমেন্ট (v72): পড়া সবার জন্য, কমেন্ট শুধু
+    // লগইন করা সদস্য (সর্বোচ্চ ৫০০ অক্ষর), নিজের কমেন্ট নিজে বা
+    // স্টাফ মুছতে পারবেন। ব্যান যাচাই ওয়েবসাইটে হয়।
+    match /postComments/{id} {
+      allow read: if true;
+      allow create: if request.auth != null
+                    && request.resource.data.keys().hasOnly(
+                         ['postId', 'uid', 'byEmail', 'byName', 'text', 'at'])
+                    && request.resource.data.postId is string
+                    && request.resource.data.postId.size() >= 1
+                    && request.resource.data.postId.size() <= 100
+                    && request.resource.data.uid == request.auth.uid
+                    && request.resource.data.byEmail is string
+                    && request.resource.data.byEmail.size() <= 120
+                    && request.resource.data.byName is string
+                    && request.resource.data.byName.size() <= 120
+                    && request.resource.data.text is string
+                    && request.resource.data.text.size() >= 1
+                    && request.resource.data.text.size() <= 500
+                    && request.resource.data.at is int;
+      allow update: if false;
+      allow delete: if isStaff()
+                    || (request.auth != null
+                        && resource.data.uid == request.auth.uid);
+    }
+    // দাতা-নির্দিষ্ট রক্তের অনুরোধ (v75): লগইন করা সদস্য একজন
+    // দাতা/কমিটি সদস্যকে অনুরোধ পাঠান। পড়তে পারবেন শুধু পাঠানো
+    // ব্যক্তি (uid), যাঁকে পাঠানো হয়েছে (profile email, Google লগইন)
+    // অথবা স্টাফ। গ্রহণ/বাতিল: যাঁকে পাঠানো হয়েছে অথবা স্টাফ;
+    // নিজের অনুরোধ বাতিল: পাঠানো ব্যক্তি। নম্বর কখনো পাবলিক নয়।
+    match /donorRequests/{id} {
+      allow read: if isStaff()
+                  || (request.auth != null
+                      && resource.data.requesterUid == request.auth.uid)
+                  || (signedIn() && resource.data.targetEmail != ''
+                      && resource.data.targetEmail == request.auth.token.email);
+      allow create: if request.auth != null
+                    && request.resource.data.requesterUid == request.auth.uid
+                    && request.resource.data.status == 'pending'
+                    && request.resource.data.keys().hasOnly(
+                         ['targetType', 'targetId', 'targetName', 'targetGroup',
+                          'targetEmail', 'requesterUid', 'requesterEmail',
+                          'requesterName', 'requesterPhone', 'hospital',
+                          'date', 'message', 'status', 'at', 'createdAt'])
+                    && request.resource.data.targetType in ['committee', 'volunteer']
+                    && request.resource.data.targetId is string
+                    && request.resource.data.targetId.size() >= 1
+                    && request.resource.data.targetId.size() <= 80
+                    && request.resource.data.targetName is string
+                    && request.resource.data.targetName.size() <= 120
+                    && request.resource.data.get('targetGroup', '') is string
+                    && request.resource.data.get('targetGroup', '').size() <= 5
+                    && request.resource.data.get('targetEmail', '') is string
+                    && request.resource.data.get('targetEmail', '').size() <= 120
+                    && request.resource.data.requesterEmail is string
+                    && request.resource.data.requesterEmail.size() <= 120
+                    && request.resource.data.requesterName is string
+                    && request.resource.data.requesterName.size() >= 1
+                    && request.resource.data.requesterName.size() <= 80
+                    && request.resource.data.requesterPhone is string
+                    && request.resource.data.requesterPhone
+                         .matches('01[3-9][0-9]{8}')
+                    && !phoneBanned(request.resource.data.requesterPhone)
+                    && request.resource.data.hospital is string
+                    && request.resource.data.hospital.size() >= 1
+                    && request.resource.data.hospital.size() <= 200
+                    && request.resource.data.get('date', '') is string
+                    && request.resource.data.get('date', '').size() <= 10
+                    && request.resource.data.get('message', '') is string
+                    && request.resource.data.get('message', '').size() <= 500
+                    && request.resource.data.at is int;
+      allow update: if request.resource.data.diff(resource.data)
+                         .affectedKeys()
+                         .hasOnly(['status', 'respondedAt', 'respondedBy'])
+                    && request.resource.data.status
+                       in ['accepted', 'declined', 'cancelled']
+                    && resource.data.status == 'pending'
+                    && (isStaff()
+                        || (signedIn() && resource.data.targetEmail != ''
+                            && resource.data.targetEmail
+                               == request.auth.token.email
+                            && request.resource.data.status
+                               in ['accepted', 'declined'])
+                        || (request.auth != null
+                            && resource.data.requesterUid == request.auth.uid
+                            && request.resource.data.status == 'cancelled'));
+      allow delete: if isStaff();
+    }
+    // সদস্যের পোস্ট (v75): লগইন করা সদস্য পাঠান (pending), স্টাফ
+    // অনুমোদন করলে events-এ প্রকাশ হয় লেখকের নাম + সদস্য ব্যাজসহ।
+    // স্টাফ নিজেরা সরাসরি events-এ পোস্ট/নোটিশ দেন। announce সদস্য
+    // নিজে চালু করতে পারবেন না — অনুমোদনের সময় স্টাফ ঠিক করবেন।
+    match /memberPosts/{id} {
+      allow read: if isStaff()
+                  || (request.auth != null
+                      && resource.data.uid == request.auth.uid);
+      allow create: if request.auth != null
+                    && request.resource.data.uid == request.auth.uid
+                    && request.resource.data.status == 'pending'
+                    && request.resource.data.get('announce', false) == false
+                    && request.resource.data.keys().hasOnly(
+                         ['title', 'titleEn', 'date', 'place', 'type',
+                          'category', 'image', 'images', 'desc', 'descEn',
+                          'announce', 'uid', 'authorName', 'authorEmail',
+                          'authorBadge', 'status', 'at', 'createdAt'])
+                    && request.resource.data.title is string
+                    && request.resource.data.title.size() >= 1
+                    && request.resource.data.title.size() <= 200
+                    && request.resource.data.get('date', '') is string
+                    && request.resource.data.get('date', '').size() <= 10
+                    && request.resource.data.get('place', '') is string
+                    && request.resource.data.get('place', '').size() <= 200
+                    && request.resource.data.get('category', 'story')
+                       in ['story', 'experience', 'campaign', 'news',
+                           'donorfind', 'bloodcard', 'donation', 'platelet',
+                           'thalassemia', 'warning', 'event', 'notice']
+                    && request.resource.data.get('image', '') is string
+                    && request.resource.data.get('image', '').size() <= 2000
+                    && (!('images' in request.resource.data)
+                        || (request.resource.data.images is list
+                            && request.resource.data.images.size() <= 10))
+                    && request.resource.data.desc is string
+                    && request.resource.data.desc.size() >= 1
+                    && request.resource.data.desc.size() <= 5000
+                    && request.resource.data.authorName is string
+                    && request.resource.data.authorName.size() <= 120
+                    && request.resource.data.authorEmail is string
+                    && request.resource.data.authorEmail.size() <= 120
+                    && request.resource.data.get('authorBadge', 'member')
+                       == 'member'
+                    && request.resource.data.at is int;
+      allow update: if isStaff()
+                    && request.resource.data.diff(resource.data)
+                         .affectedKeys()
+                         .hasOnly(['status', 'reviewedAt', 'reviewedBy'])
+                    && request.resource.data.status
+                       in ['approved', 'rejected'];
+      allow delete: if isStaff()
+                    || (request.auth != null
+                        && resource.data.uid == request.auth.uid
+                        && resource.data.status == 'pending');
+    }
+
+    // ডুপ্লিকেট ফোন প্রতিরোধ: ডক আইডি = 11 ডিজিটের নম্বর।
+    // নিবন্ধনে transaction-এ donor+private+এই index একসাথে তৈরি হয়;
+    // একই নম্বরে দ্বিতীয় নিবন্ধন rules-এই আটকে যাবে।
+    // get সবার জন্য (নিবন্ধনের আগে যাচাই), list/update/delete শুধু স্টাফ।
+    match /phoneIndex/{phone} {
+      allow get: if phone.matches('01[3-9][0-9]{8}');
+      allow list, update, delete: if isStaff();
+      allow create: if phone.matches('01[3-9][0-9]{8}')
+                    && request.resource.data.keys().hasOnly(
+                         ['donorId', 'createdAt'])
+                    && request.resource.data.donorId is string
+                    && request.resource.data.donorId.size() >= 1
+                    && request.resource.data.donorId.size() <= 60;
+    }
+    // রিপোর্ট (ভুয়া অনুরোধ / টাকা দাবি / ভুল নম্বর / অসদাচরণ):
+    // তৈরি সবার জন্য শর্তসাপেক্ষে, পড়া/সমাধান/মোছা শুধু স্টাফ।
+    match /reports/{id} {
+      allow create: if request.resource.data.keys().hasOnly(
+                         ['targetType', 'targetId', 'targetLabel', 'reason',
+                          'note', 'reporterEmail', 'resolved', 'createdAt'])
+                    && request.resource.data.resolved == false
+                    && request.resource.data.targetType
+                         in ['request', 'donor', 'committee']
+                    && request.resource.data.targetId is string
+                    && request.resource.data.targetId.size() >= 1
+                    && request.resource.data.targetId.size() <= 80
+                    && request.resource.data.get('targetLabel', '') is string
+                    && request.resource.data.get('targetLabel', '').size() <= 160
+                    && request.resource.data.reason
+                         in ['fake', 'money', 'wrongphone', 'misconduct', 'other']
+                    && request.resource.data.get('note', '') is string
+                    && request.resource.data.get('note', '').size() <= 500
+                    && request.resource.data.get('reporterEmail', '') is string
+                    && request.resource.data.get('reporterEmail', '').size() <= 120;
+      allow read, update, delete: if isStaff();
+    }
+    // অ্যাডমিন কার্যক্রম লগ: শুধু স্টাফ যোগ করতে পারবেন এবং নিজের
+    // ইমেইলই actorEmail হতে হবে; কেউই (অ্যাডমিনও না) বদলাতে/মুছতে
+    // পারবেন না — append-only। পড়া শুধু স্টাফ।
+    match /adminLogs/{id} {
+      allow read: if isStaff();
+      allow create: if isStaff()
+                    && request.resource.data.keys().hasOnly(
+                         ['actorEmail', 'actorName', 'action', 'target',
+                          'detail', 'at'])
+                    && request.resource.data.actorEmail
+                         == request.auth.token.email
+                    && request.resource.data.get('actorName', '') is string
+                    && request.resource.data.get('actorName', '').size() <= 120
+                    && request.resource.data.action is string
+                    && request.resource.data.action.size() >= 1
+                    && request.resource.data.action.size() <= 80
+                    && request.resource.data.get('target', '') is string
+                    && request.resource.data.get('target', '').size() <= 160
+                    && request.resource.data.get('detail', '') is string
+                    && request.resource.data.get('detail', '').size() <= 500;
+      allow update, delete: if false;
+    }
+    // মডারেটর/অ্যাডমিন তালিকা: নিজেরটা নিজে দেখতে পারবেন, বদলাবেন শুধু অ্যাডমিন
+    match /mods/{email} {
+      allow read: if isAdmin()
+                  || (signedIn() && request.auth.token.email == email);
+      allow write: if isAdmin();
+    }
+  }
+}

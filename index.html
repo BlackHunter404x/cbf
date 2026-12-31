@@ -1290,11 +1290,10 @@ function sheetBackup(sheet,row){
    body:JSON.stringify({sheet,row:[new Date().toISOString(),...row]})}).catch(()=>{});
  }catch(e){}
 }
-/* Login IP: private Firestore loginIps/{email} — read by staff only
-   (rules), shown on the profile to admin/moderator only, never to the
-   public and no longer sent to the Google Sheet. Recorded on login and
-   on session restore (throttled to once per hour per email) so people
-   who are already logged in also get an IP on their profile. */
+/* Login IP: Google Sheet-এর LoginIP ট্যাবে যায় — প্রতি ব্যবহারকারী
+   এক সারি, তারিখ অনুযায়ী আলাদা কলামে IP (Apps Script: apps-script.gs)।
+   প্রোফাইলে IP দেখানো হয় না। Recorded on login and on session restore
+   (throttled to once per hour per email). */
 let loginLogSentFor="";
 async function logLoginToSheet(email,method){
  const em=String(email||"").trim().toLowerCase();if(!em)return;
@@ -1311,9 +1310,17 @@ async function logLoginToSheet(email,method){
   if(cm){name=cm.name||cm.nameEn||"";phone=cm.phone||""}
   const dn=(typeof allDonors!=="undefined"?allDonors:[]).find(x=>String(x.email||"").toLowerCase()===em);
   if(dn){name=name||dn.name||"";phone=phone||dn.phone||"";volId=dn.volunteerId||""}}catch(e){}
- try{await setDoc(doc(db,"loginIps",em),{email:em,ip,method:String(method||"").slice(0,20),
-  ua:String(navigator.userAgent||"").slice(0,300),name:String(name).slice(0,120),
-  phone:String(phone).replace(/\D/g,"").slice(-11),volunteerId:String(volId).slice(0,30),at:Date.now()},{merge:true})}catch(e){}
+ const now=new Date();
+ const date=now.toLocaleDateString("en-CA",{timeZone:"Asia/Dhaka"}); /* YYYY-MM-DD */
+ const time=now.toLocaleTimeString("en-GB",{timeZone:"Asia/Dhaka",hour12:false});
+ const payload={action:"loginIp",sheet:"LoginIP",email:em,name:String(name).slice(0,120),
+  phone:String(phone).replace(/\D/g,"").slice(-11),volunteerId:String(volId).slice(0,30),
+  method:String(method||"").slice(0,20),ip,date,time,
+  ua:String(navigator.userAgent||"").slice(0,300),
+  /* fallback row if the old Apps Script (generic append) is still deployed */
+  row:[em,String(name).slice(0,120),String(phone).replace(/\D/g,"").slice(-11),String(volId).slice(0,30),date,ip,time,String(method||"")]};
+ try{fetch(SHEET_WEBHOOK,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain"},
+  body:JSON.stringify(payload)}).catch(()=>{})}catch(e){}
 }
 const GROUPS=["A+","A-","B+","B-","AB+","AB-","O+","O-"];
 const COMPAT={"O-":GROUPS,"O+":["O+","A+","B+","AB+"],"A-":["A-","A+","AB-","AB+"],"A+":["A+","AB+"],"B-":["B-","B+","AB-","AB+"],"B+":["B+","AB+"],"AB-":["AB-","AB+"],"AB+":["AB+"]};
@@ -1354,6 +1361,7 @@ const UPAZILAS={
 const PLACE_EN={"চট্টগ্রাম":"Chattogram","কক্সবাজার":"Cox's Bazar","কুমিল্লা":"Cumilla","ফেনী":"Feni","নোয়াখালী":"Noakhali","লক্ষ্মীপুর":"Lakshmipur","চাঁদপুর":"Chandpur","ব্রাহ্মণবাড়িয়া":"Brahmanbaria","রাঙামাটি":"Rangamati","খাগড়াছড়ি":"Khagrachhari","বান্দরবান":"Bandarban","ঢাকা":"Dhaka","গাজীপুর":"Gazipur","নারায়ণগঞ্জ":"Narayanganj","টাঙ্গাইল":"Tangail","কিশোরগঞ্জ":"Kishoreganj","মানিকগঞ্জ":"Manikganj","মুন্সীগঞ্জ":"Munshiganj","নরসিংদী":"Narsingdi","ফরিদপুর":"Faridpur","মাদারীপুর":"Madaripur","গোপালগঞ্জ":"Gopalganj","রাজবাড়ী":"Rajbari","শরীয়তপুর":"Shariatpur","খুলনা":"Khulna","যশোর":"Jashore","কুষ্টিয়া":"Kushtia","সাতক্ষীরা":"Satkhira","বাগেরহাট":"Bagerhat","ঝিনাইদহ":"Jhenaidah","মাগুরা":"Magura","নড়াইল":"Narail","চুয়াডাঙ্গা":"Chuadanga","মেহেরপুর":"Meherpur","রাজশাহী":"Rajshahi","বগুড়া":"Bogura","পাবনা":"Pabna","সিরাজগঞ্জ":"Sirajganj","নাটোর":"Natore","নওগাঁ":"Naogaon","জয়পুরহাট":"Joypurhat","চাঁপাইনবাবগঞ্জ":"Chapai Nawabganj","বরিশাল":"Barishal","পটুয়াখালী":"Patuakhali","ভোলা":"Bhola","পিরোজপুর":"Pirojpur","বরগুনা":"Barguna","ঝালকাঠি":"Jhalokati","সিলেট":"Sylhet","মৌলভীবাজার":"Moulvibazar","হবিগঞ্জ":"Habiganj","সুনামগঞ্জ":"Sunamganj","রংপুর":"Rangpur","দিনাজপুর":"Dinajpur","কুড়িগ্রাম":"Kurigram","গাইবান্ধা":"Gaibandha","নীলফামারী":"Nilphamari","লালমনিরহাট":"Lalmonirhat","ঠাকুরগাঁও":"Thakurgaon","পঞ্চগড়":"Panchagarh","ময়মনসিংহ":"Mymensingh","জামালপুর":"Jamalpur","নেত্রকোণা":"Netrokona","শেরপুর":"Sherpur"};
 const DEFAULT_FB_PAGE="https://www.facebook.com/share/1JHr4XCpnv/";
 const DEFAULT_FB_GROUP="https://www.facebook.com/groups/633423752150098/";
+const DEFAULT_CONTACT_PHONE="01576712871"; /* যোগাযোগের ডিফল্ট নম্বর (সভাপতি); অ্যাডমিন Settings-এ hotline/WhatsApp দিলে সেটাই দেখাবে */
 function fbUrl(v,fallback){try{const u=new URL(String(v||"").trim());return (u.protocol==="https:"&&/(^|\.)facebook\.com$/i.test(u.hostname))?u.href:fallback}catch(e){return fallback}}
 let S={},role=null,currentUser=null,allDonors=[],allEvents=[],allRequests=[],eventFilter="all",statsCache={};
 
@@ -1507,8 +1515,8 @@ Object.assign(T.bn,{loginSub:"Google অথবা ইমেইল দিয়�
 Object.assign(T.en,{loginSub:"Create an account / log in with Google or email",tabEmail:"Email",emailLbl:"Email Address",emailPh:"you@example.com",sendEmailLink:"Send Login Link",sendingEmailLink:"Sending link…",emailLinkNote:"The login link will be sent to your email. Open the email and tap the link to log in — no password needed. Never share the link with anyone.",emailLinkSent:"✅ Login link sent to {email}. Please open your email (check spam too) and tap the link.",emailBad:"Please enter a valid email address.",emailPrompt:"Please enter your email address to complete sign-in:",emailLinkExpired:"The login link has expired or is invalid. Please send a new link.",emailNotEnabled:"Email login is not enabled yet. Please log in with Google."});
 Object.assign(T.bn,{sendEmailOtp:"OTP কোড পাঠান",sendingOtp:"কোড পাঠানো হচ্ছে…",emailOtpNote:"আপনার ইমেইলে ৬ সংখ্যার OTP কোড যাবে। কোডটি এখানে বসালেই লগইন হয়ে যাবে — পাসওয়ার্ড লাগবে না। কোড কারো সঙ্গে শেয়ার করবেন না।",otpCodeLbl:"ইমেইলে পাওয়া ৬ সংখ্যার কোড",otpCodePh:"৬ সংখ্যার কোড",verifyOtp:"কোড দিয়ে লগইন করুন",verifying:"যাচাই হচ্ছে…",resendOtp:"আবার কোড পাঠান",resendWait:"আবার পাঠানো যাবে {n} সেকেন্ড পর",changeEmail:"ইমেইল বদলান",otpExpiryNote:"কোডটি ১০ মিনিট পর্যন্ত চলবে। ইমেইল না পেলে স্প্যাম ফোল্ডার দেখুন।",otpSent:"✅ {email} ঠিকানায় OTP কোড পাঠানো হয়েছে। ইমেইল (স্প্যাম ফোল্ডারসহ) দেখে কোডটি বসান।",otpBad:"কোডটি সঠিক নয়। আবার দেখে বসান।",otpExpired:"কোডের মেয়াদ শেষ। আবার নতুন কোড পাঠান।",otpTooMany:"অনেকবার ভুল কোড দেওয়া হয়েছে। আবার নতুন কোড পাঠান।",otpNeedCode:"৬ সংখ্যার কোডটি বসান।",memberEmailIs:"লগইন করা ইমেইল: {email}"});
 Object.assign(T.en,{sendEmailOtp:"Send OTP Code",sendingOtp:"Sending code…",emailOtpNote:"A 6-digit OTP code will be sent to your email. Enter it here to log in — no password needed. Never share the code with anyone.",otpCodeLbl:"6-digit code from your email",otpCodePh:"6-digit code",verifyOtp:"Log in with Code",verifying:"Verifying…",resendOtp:"Resend Code",resendWait:"You can resend in {n} seconds",changeEmail:"Change Email",otpExpiryNote:"The code is valid for 10 minutes. Check your spam folder if you don't see the email.",otpSent:"✅ OTP code sent to {email}. Please open your email (check spam too) and enter the code.",otpBad:"That code is not correct. Please check and try again.",otpExpired:"The code has expired. Please send a new code.",otpTooMany:"Too many wrong attempts. Please send a new code.",otpNeedCode:"Please enter the 6-digit code.",memberEmailIs:"Logged in as: {email}"});
-Object.assign(T.bn,{tabBans:"🚫 ব্যান তালিকা",banTitle:"প্রতারক / ব্যান ব্যবস্থাপনা",banSub:"প্রতারক বা অপব্যবহারকারীর ইমেইল, মোবাইল নম্বর বা IP ব্যান করুন। ব্যান থাকলে ওই ইমেইল দিয়ে লগইন, ওই নম্বর দিয়ে রক্তদাতা নিবন্ধন ও জরুরি আবেদন করা যাবে না।",banType:"ধরন",banEmail:"ইমেইল",banPhone:"মোবাইল নম্বর",banIp:"IP ঠিকানা",banValue:"ইমেইল / নম্বর / IP",banReason:"কারণ (ঐচ্ছিক)",banAdd:"🚫 ব্যান করুন",banNone:"এখনো কাউকে ব্যান করা হয়নি।",banRemove:"ব্যান তুলুন",banAdded:"✅ ব্যান করা হয়েছে।",banRemoved:"ব্যান তুলে দেওয়া হয়েছে।",banBad:"সঠিক ইমেইল / বাংলাদেশি মোবাইল নম্বর / IP দিন।",banBlocked:"🚫 আপনার অ্যাকাউন্ট/নম্বরটি সংগঠন কর্তৃক ব্লক করা হয়েছে। সাহায্যের জন্য সংগঠনের সঙ্গে যোগাযোগ করুন।",banNote:"নোট: IP ব্যান ব্রাউজার থেকে যাচাই হয় — VPN বা মোবাইল ডেটা বদলালে IP বদলে যেতে পারে, তাই ইমেইল ও নম্বর ব্যান সবচেয়ে নির্ভরযোগ্য। IP পাবেন ওই ব্যক্তির প্রোফাইলে (শুধু অ্যাডমিন/মডারেটর দেখতে পাবেন)।"});
-Object.assign(T.en,{tabBans:"🚫 Ban List",banTitle:"Fraud / Ban Management",banSub:"Ban a fraudster's or abuser's email, mobile number or IP. A banned email cannot log in; a banned number cannot register as a donor or post an urgent request.",banType:"Type",banEmail:"Email",banPhone:"Mobile Number",banIp:"IP Address",banValue:"Email / Number / IP",banReason:"Reason (optional)",banAdd:"🚫 Ban",banNone:"Nobody has been banned yet.",banRemove:"Unban",banAdded:"✅ Banned.",banRemoved:"Ban removed.",banBad:"Enter a valid email / Bangladeshi mobile number / IP.",banBlocked:"🚫 Your account/number has been blocked by the organisation. Please contact the organisation for help.",banNote:"Note: IP bans are checked in the browser — VPN or mobile data can change the IP, so email and number bans are the most reliable. Find the IP on that person's profile (admin/moderator only)."});
+Object.assign(T.bn,{tabBans:"🚫 ব্যান তালিকা",banTitle:"প্রতারক / ব্যান ব্যবস্থাপনা",banSub:"প্রতারক বা অপব্যবহারকারীর ইমেইল, মোবাইল নম্বর বা IP ব্যান করুন। ব্যান থাকলে ওই ইমেইল দিয়ে লগইন, ওই নম্বর দিয়ে রক্তদাতা নিবন্ধন ও জরুরি আবেদন করা যাবে না।",banType:"ধরন",banEmail:"ইমেইল",banPhone:"মোবাইল নম্বর",banIp:"IP ঠিকানা",banValue:"ইমেইল / নম্বর / IP",banReason:"কারণ (ঐচ্ছিক)",banAdd:"🚫 ব্যান করুন",banNone:"এখনো কাউকে ব্যান করা হয়নি।",banRemove:"ব্যান তুলুন",banAdded:"✅ ব্যান করা হয়েছে।",banRemoved:"ব্যান তুলে দেওয়া হয়েছে।",banBad:"সঠিক ইমেইল / বাংলাদেশি মোবাইল নম্বর / IP দিন।",banBlocked:"🚫 আপনার অ্যাকাউন্ট/নম্বরটি সংগঠন কর্তৃক ব্লক করা হয়েছে। সাহায্যের জন্য সংগঠনের সঙ্গে যোগাযোগ করুন।",banNote:"নোট: IP ব্যান ব্রাউজার থেকে যাচাই হয় — VPN বা মোবাইল ডেটা বদলালে IP বদলে যেতে পারে, তাই ইমেইল ও নম্বর ব্যান সবচেয়ে নির্ভরযোগ্য। IP পাবেন Google Sheet-এর LoginIP ট্যাবে (প্রতি ব্যবহারকারী এক সারি, তারিখের কলামে IP)।"});
+Object.assign(T.en,{tabBans:"🚫 Ban List",banTitle:"Fraud / Ban Management",banSub:"Ban a fraudster's or abuser's email, mobile number or IP. A banned email cannot log in; a banned number cannot register as a donor or post an urgent request.",banType:"Type",banEmail:"Email",banPhone:"Mobile Number",banIp:"IP Address",banValue:"Email / Number / IP",banReason:"Reason (optional)",banAdd:"🚫 Ban",banNone:"Nobody has been banned yet.",banRemove:"Unban",banAdded:"✅ Banned.",banRemoved:"Ban removed.",banBad:"Enter a valid email / Bangladeshi mobile number / IP.",banBlocked:"🚫 Your account/number has been blocked by the organisation. Please contact the organisation for help.",banNote:"Note: IP bans are checked in the browser — VPN or mobile data can change the IP, so email and number bans are the most reliable. Find the IP in the Google Sheet LoginIP tab (one row per user, IP in date columns)."});
 Object.assign(T.en,{tabRatings:"Ratings/Feedback",rateTitle:"Rate the Blood Donor",rateSub:"Alhamdulillah, you received blood! Tell us about the donor — this stays with the CBF team only and is never published.",rateDonor:"Who donated the blood?",rateChoose:"Please choose",rateDonorFree:"Not in the list — I'll type the name",rateDonorNameLbl:"Type the donor's name",rateDonorNamePh:"Donor's name",rateStars:"Overall rating (stars)",rateBehavior:"How was their behaviour?",behPolite:"Polite",behGood:"Good",behAverage:"Average",behBad:"Bad",rateMoney:"Did they ask for any money for donating?",rateYes:"Yes",rateNo:"No",rateFeedback:"Your feedback (optional)",rateFeedbackPh:"Write anything you want to share…",rateSubmit:"Send Rating",rateSkip:"Not now, skip",rateNeed:"Please give the donor name, star rating, behaviour, and whether money was asked.",rateDone:"✅ Thank you! Your rating has reached the CBF team.",rateFail:"Could not send the rating, please try again.",rateMoneyWarn:"⚠️ Reported to have asked for money!",rateMoneyNo:"Did not ask for money",rateNone:"No ratings yet.",rateAvgSummary:"Average rating by donor",rateCount:"ratings",rateAvg:"Average"});
 Object.assign(T.en,{navBloodBanks:"Blood Banks",qaBloodBanks:"Blood banks and other sources where blood may be available — addresses and numbers",bloodBanksH:"Blood Banks & Blood Sources",bloodBanksSub:"If blood is not available with us, try these blood banks and sources",bbEmpty:"Information will be added soon.",bbSeeAll:"See All Blood Banks",bbCall:"Call",bbWhatsApp:"WhatsApp",tabBloodBanks:"Blood Banks",bbAdd:"Add Blood Bank",bbName:"Name",bbAddress:"Address",bbArea:"Area",bbDistrict:"District",bbPhone:"Phone Number",bbNote:"Note (optional)",bbNeedName:"Please enter the blood bank name.",bbSaved:"✅ Saved.",bbEdit:"Edit",bbCancelEdit:"Cancel",setEmail:"Email Address",ccEmail:"Email Us",ccEmailSub:"Send any question or information by email",ccWhatsApp:"Chat on WhatsApp",ccWhatsAppSub:"Message us directly on WhatsApp",ccCall:"Call Us",ccCallSub:"Call the helpline directly",ccChat:"Live Chat",ccChatSub:"Message us right now from this website",ccSoon:"Coming soon",ccFbPage:"Facebook Page",ccFbPageSub:"Follow our official Facebook Page",ccFbGroup:"Facebook Group",ccFbGroupSub:"Join our Facebook group",fbPageLbl:"Facebook Page",fbGroupLbl:"Facebook Group",setFbPage:"Facebook Page link (blank = default link)",setFbGroup:"Facebook Group link (blank = default link)"});
 Object.assign(T.bn,{mPhone:"ফোন / WhatsApp নম্বর (ঐচ্ছিক)",waConnect:"WhatsApp-এ যোগাযোগ",mEdit:"সম্পাদনা",mCancelEdit:"বাতিল"});
@@ -1519,12 +1527,14 @@ Object.assign(T.en,{maintTitle:"Coming Soon",maintSub:"Our website is under main
 Object.assign(T.bn,{evDescEn:"ক্যাপশন (English, ঐচ্ছিক)",evAnnounce:"📢 Announce / Highlight করুন — নোটিফিকেশন যাবে",evAnnounceHint:"শুধু এই অপশন চালু থাকলেই পোস্টটি উপরে হাইলাইট ব্যানারে দেখাবে এবং নোটিফিকেশন চালু করা ব্যবহারকারীদের ব্রাউজারে নোটিফিকেশন যাবে। সাধারণ পোস্টে কোনো নোটিফিকেশন যাবে না।",evAnnounced:"Announce / Highlight",evImageBad:"ছবির লিংক ঠিক নেই — https:// দিয়ে শুরু হওয়া সঠিক লিংক দিন (প্রতি লাইনে একটি)।",evShareText:"{title} — চট্টগ্রাম ব্লাড ফাউন্ডেশন (CBF)",evPhotoCount:"{n}টি ছবি",noticeBannerT:"ঘোষণা / নোটিশ",noticeEnLbl:"ব্যানার নোটিশ (English, ঐচ্ছিক)",noticeStyleLbl:"ব্যানারের ধরন",styleNormal:"সাধারণ (হলুদ)",styleHighlight:"Highlight (লাল)",styleUrgent:"জরুরি (গাঢ় লাল)",noticeLinkLbl:"বিস্তারিত লিংক (ঐচ্ছিক, https:// অথবা #/events)",noticeDetails:"বিস্তারিত দেখুন",setNoticeEn:"ব্যানার নোটিশ (English, ঐচ্ছিক)",notifyOn:"নোটিফিকেশন চালু করুন",notifyOff:"নোটিফিকেশন বন্ধ করুন",notifyHint:"নোটিফিকেশন চালু করলে নতুন Announce/Highlight পোস্ট ও নোটিশ বদলালে এই ব্রাউজারে জানানো হবে (সাইট খোলা থাকলে বা পরের বার ঢুকলে)। সাইট বন্ধ থাকলে পুশ নোটিফিকেশন যাবে না।",notifyGranted:"🔔 নোটিফিকেশন চালু হয়েছে। নতুন Announce/Highlight পোস্ট এলেই জানানো হবে।",notifyOffDone:"নোটিফিকেশন বন্ধ করা হয়েছে।",notifyDenied:"ব্রাউজার নোটিফিকেশনের অনুমতি দেওয়া হয়নি। ব্রাউজারের সেটিংস থেকে অনুমতি দিন।",notifyUnsupported:"এই ব্রাউজারে নোটিফিকেশন সাপোর্ট করে না।",notifyTestB:"নোটিফিকেশন চালু হয়েছে। নতুন Announce/Highlight পোস্ট ও নোটিশ এলেই এখানে জানানো হবে।",notifyAdminHint:"সৎ সীমা: এখন পুশ সার্ভার নেই, তাই সাইট বন্ধ থাকলে ফোনে নোটিফিকেশন যাবে না। নোটিফিকেশন চালু করা ব্যবহারকারী সাইট খোলা রাখলে (৫ মিনিট পরপর চেক) বা পরের বার ঢুকলে নতুন Announce/Highlight পোস্ট ও বদলানো নোটিশের নোটিফিকেশন পাবেন। সাধারণ পোস্টে নোটিফিকেশন যাবে না।"});
 Object.assign(T.en,{evDescEn:"Caption (English, optional)",evAnnounce:"📢 Announce / Highlight — send notification",evAnnounceHint:"Only with this option on will the post appear in the highlight banner at the top and notify users who turned notifications on. A normal post sends no notification.",evAnnounced:"Announce / Highlight",evImageBad:"Image link is not valid — enter a correct https:// link (one per line).",evShareText:"{title} — Chattogram Blood Foundation (CBF)",evPhotoCount:"{n} photos",noticeBannerT:"Announcement / Notice",noticeEnLbl:"Banner notice (English, optional)",noticeStyleLbl:"Banner style",styleNormal:"Normal (yellow)",styleHighlight:"Highlight (red)",styleUrgent:"Urgent (dark red)",noticeLinkLbl:"Details link (optional, https:// or #/events)",noticeDetails:"View details",setNoticeEn:"Banner notice (English, optional)",notifyOn:"Turn on notifications",notifyOff:"Turn off notifications",notifyHint:"With notifications on, this browser will be told about new Announce/Highlight posts and notice changes (while the site is open, or on your next visit). No push notification is sent while the site is closed.",notifyGranted:"🔔 Notifications are on. You will be told about new Announce/Highlight posts.",notifyOffDone:"Notifications turned off.",notifyDenied:"Browser notification permission was not granted. Please allow it in your browser settings.",notifyUnsupported:"This browser does not support notifications.",notifyTestB:"Notifications are on. New Announce/Highlight posts and notices will be announced here.",notifyAdminHint:"Honest limit: there is no push server yet, so no notification reaches the phone while the site is closed. Users who turned notifications on get notified about new Announce/Highlight posts and changed notices while the site is open (checked every 5 minutes) or on their next visit. Normal posts send no notification."});
 Object.assign(T.en,{urgentBloodKicker:"🚨 Urgent Blood Needed?",urgentBloodName:"Jannatul Ferdous",urgentBloodRole:"Blood Management Secretary",urgentBloodSub:"For urgent blood, call or WhatsApp directly — her number is highlighted here so anyone can reach her easily.",urgentBloodPhone:"01878-636169"});
-Object.assign(T.bn,{helpDeskT:"হেল্প ডেস্ক",helpDeskSub:"সাহায্যের জন্য সরাসরি দায়িত্বপ্রাপ্তদের কল বা WhatsApp করুন",setHelpDesk:"হেল্প ডেস্ক (প্রতি লাইনে: নাম | দায়িত্ব | মোবাইল নম্বর)",helpDeskSoon:"হেল্প ডেস্কের দায়িত্বপ্রাপ্তদের তথ্য শীঘ্রই যোগ হবে।",profVisits:"👀 প্রোফাইল ভিজিট",profVisitsNone:"এখনো কেউ প্রোফাইল দেখেননি।",profGuest:"অতিথি",tabVisits:"👀 প্রোফাইল ভিজিট",visitsTitle:"কে কার প্রোফাইল দেখেছেন",profRating:"⭐ রেটিং ও ফিডব্যাক",profRateNone:"এখনো কোনো রেটিং নেই।",profRateStars:"আপনার রেটিং (১–৫ তারা)",profRateFeedback:"ফিডব্যাক (রক্ত দেওয়ার সময় কেমন ছিল লিখুন)",profRateSubmit:"রেটিং পাঠান",profRateLogin:"রেটিং দিতে আগে সদস্য লগইন করুন।",profRateDone:"✅ ধন্যবাদ! আপনার রেটিং প্রোফাইলে যোগ হয়েছে।",profRateNeed:"তারা ও ফিডব্যাক দিন।",sheetTitle:"📊 Google Sheet (সদস্য তথ্য)",sheetSub:"নাম, ঠিকানা, ফোন, আইডিসহ সদস্য তথ্য এই Sheet-এ থাকে। লগইন IP প্রোফাইলে থাকে (শুধু অ্যাডমিন/মডারেটর)। অ্যাডমিন/মডারেটরদের Sheet-এ অ্যাক্সেস দেওয়া থাকলে সরাসরি খুলতে পারবেন।",sheetOpen:"Google Sheet খুলুন"});
-Object.assign(T.bn,{adminFindT:"🔍 সদস্য খুঁজুন (অ্যাডমিন)",adminFindSub:"তিনভাবে খুঁজতে পারবেন — রক্তের গ্রুপ, ভলান্টিয়ার আইডি অথবা ফোন নম্বর। যেকোনো একটা দিলেই হবে, সবগুলো পূরণ করা লাগবে না। কমিটি ও সব সদস্য/রক্তদাতা (যাচাই বাকিসহ) খোঁজা হবে।",adminFindGroup:"🩸 রক্তের গ্রুপ",adminFindGroupAny:"সব গ্রুপ",adminFindId:"🪪 ভলান্টিয়ার আইডি",adminFindIdPh:"যেমন: CBF-2001 বা 2001",adminFindPhone:"📱 ফোন নম্বর",adminFindPhonePh:"যেমন: 01XXXXXXXXX",adminFindBtn:"🔍 খুঁজুন",adminFindClear:"মুছুন",adminFindNeed:"রক্তের গ্রুপ, আইডি অথবা ফোন নম্বর — যেকোনো একটা দিন।",adminFindNone:"এই তথ্যে কাউকে পাওয়া যায়নি।",adminFindCount:"{n} জন পাওয়া গেছে",adminFindSearching:"খুঁজছি…",adminFindFail:"খোঁজা যায়নি — আবার চেষ্টা করুন।",adminFindCommittee:"কমিটি",adminFindMember:"সদস্য/রক্তদাতা",adminFindPending:"যাচাই বাকি",adminFindVerified:"যাচাইকৃত",adminIpOnly:"🔒 লগইন IP প্রোফাইলে থাকে — শুধু অ্যাডমিন/মডারেটর দেখতে পাবেন, সাধারণ মানুষ নয়। প্রোফাইল খুললেই IP দেখা যাবে।",adminIpSheet:"IP দেখতে প্রোফাইল খুলুন"});
+Object.assign(T.bn,{helpDeskT:"হেল্প ডেস্ক",helpDeskSub:"সাহায্যের জন্য সরাসরি দায়িত্বপ্রাপ্তদের কল বা WhatsApp করুন",setHelpDesk:"হেল্প ডেস্ক (প্রতি লাইনে: নাম | দায়িত্ব | মোবাইল নম্বর)",helpDeskSoon:"হেল্প ডেস্কের দায়িত্বপ্রাপ্তদের তথ্য শীঘ্রই যোগ হবে।",profVisits:"👀 প্রোফাইল ভিজিট",profVisitsNone:"এখনো কেউ প্রোফাইল দেখেননি।",profGuest:"অতিথি",tabVisits:"👀 প্রোফাইল ভিজিট",visitsTitle:"কে কার প্রোফাইল দেখেছেন",profRating:"⭐ রেটিং ও ফিডব্যাক",profRateNone:"এখনো কোনো রেটিং নেই।",profRateStars:"আপনার রেটিং (১–৫ তারা)",profRateFeedback:"ফিডব্যাক (রক্ত দেওয়ার সময় কেমন ছিল লিখুন)",profRateSubmit:"রেটিং পাঠান",profRateLogin:"রেটিং দিতে আগে সদস্য লগইন করুন।",profRateDone:"✅ ধন্যবাদ! আপনার রেটিং প্রোফাইলে যোগ হয়েছে।",profRateNeed:"তারা ও ফিডব্যাক দিন।",sheetTitle:"📊 Google Sheet (সদস্য তথ্য)",sheetSub:"নাম, ঠিকানা, ফোন, আইডিসহ সদস্য তথ্য এই Sheet-এ থাকে। লগইন IP এই Sheet-এর LoginIP ট্যাবে থাকে — প্রতি ব্যবহারকারী এক সারি, তারিখ অনুযায়ী আলাদা কলামে IP। প্রোফাইলে IP দেখানো হয় না। অ্যাডমিন/মডারেটরদের Sheet-এ অ্যাক্সেস দেওয়া থাকলে সরাসরি খুলতে পারবেন।",sheetOpen:"Google Sheet খুলুন"});
+Object.assign(T.bn,{adminFindT:"🔍 সদস্য খুঁজুন (অ্যাডমিন)",adminFindSub:"তিনভাবে খুঁজতে পারবেন — রক্তের গ্রুপ, ভলান্টিয়ার আইডি অথবা ফোন নম্বর। যেকোনো একটা দিলেই হবে, সবগুলো পূরণ করা লাগবে না। কমিটি ও সব সদস্য/রক্তদাতা (যাচাই বাকিসহ) খোঁজা হবে।",adminFindGroup:"🩸 রক্তের গ্রুপ",adminFindGroupAny:"সব গ্রুপ",adminFindId:"🪪 ভলান্টিয়ার আইডি",adminFindIdPh:"যেমন: CBF-2001 বা 2001",adminFindPhone:"📱 ফোন নম্বর",adminFindPhonePh:"যেমন: 01XXXXXXXXX",adminFindBtn:"🔍 খুঁজুন",adminFindClear:"মুছুন",adminFindNeed:"রক্তের গ্রুপ, আইডি অথবা ফোন নম্বর — যেকোনো একটা দিন।",adminFindNone:"এই তথ্যে কাউকে পাওয়া যায়নি।",adminFindCount:"{n} জন পাওয়া গেছে",adminFindSearching:"খুঁজছি…",adminFindFail:"খোঁজা যায়নি — আবার চেষ্টা করুন।",adminFindCommittee:"কমিটি",adminFindMember:"সদস্য/রক্তদাতা",adminFindPending:"যাচাই বাকি",adminFindVerified:"যাচাইকৃত",adminIpOnly:"🔒 লগইন IP Google Sheet-এর LoginIP ট্যাবে থাকে — প্রতি ব্যবহারকারী এক সারি, তারিখ অনুযায়ী কলামে IP। প্রোফাইলে IP নেই।",adminIpSheet:"IP দেখতে Sheet খুলুন"});
 Object.assign(T.bn,{profIpT:"🔒 লগইন IP (শুধু অ্যাডমিন/মডারেটর)",profIpNone:"এখনো IP পাওয়া যায়নি — এই ব্যক্তি এখনো লগইন করেননি, অথবা প্রোফাইলে ইমেইল/ফোন মেলেনি। পরের লগইনেই IP এখানে আসবে।",profIpLast:"সর্বশেষ লগইন",profIpMethod:"লগইন মাধ্যম",profIpBan:"🚫 এই IP ব্যান করুন",profIpBanConfirm:"এই IP ব্যান করবেন? এই IP থেকে নিবন্ধন/আবেদন করা যাবে না।",profIpBanned:"✅ IP ব্যান করা হয়েছে।"});
-Object.assign(T.en,{helpDeskT:"Help Desk",helpDeskSub:"Call or WhatsApp the responsible people directly for help",setHelpDesk:"Help desk (one per line: Name | Role | Mobile number)",helpDeskSoon:"Help desk contacts will be added soon.",profVisits:"👀 Profile Visits",profVisitsNone:"Nobody has viewed this profile yet.",profGuest:"Guest",tabVisits:"👀 Profile Visits",visitsTitle:"Who viewed whose profile",profRating:"⭐ Ratings & Feedback",profRateNone:"No ratings yet.",profRateStars:"Your rating (1-5 stars)",profRateFeedback:"Feedback (how was it during donation)",profRateSubmit:"Send Rating",profRateLogin:"Please log in as a member to rate.",profRateDone:"✅ Thank you! Your rating was added to the profile.",profRateNeed:"Please give stars and feedback.",sheetTitle:"📊 Google Sheet (Member Details)",sheetSub:"Name, address, phone and ID details are kept in this Sheet. Login IP is on the profile (admin/moderator only). Admins/moderators with Sheet access can open it directly.",sheetOpen:"Open Google Sheet"});
-Object.assign(T.en,{adminFindT:"🔍 Find Member (Admin)",adminFindSub:"Find in three ways — blood group, volunteer ID or phone number. Any one is enough; you do not need to fill all. Searches committee and all members/donors (including pending).",adminFindGroup:"🩸 Blood Group",adminFindGroupAny:"All groups",adminFindId:"🪪 Volunteer ID",adminFindIdPh:"e.g. CBF-2001 or 2001",adminFindPhone:"📱 Phone Number",adminFindPhonePh:"e.g. 01XXXXXXXXX",adminFindBtn:"🔍 Find",adminFindClear:"Clear",adminFindNeed:"Enter any one: blood group, ID or phone number.",adminFindNone:"Nobody found with this information.",adminFindCount:"{n} found",adminFindSearching:"Searching…",adminFindFail:"Search failed — please try again.",adminFindCommittee:"Committee",adminFindMember:"Member/Donor",adminFindPending:"Pending verification",adminFindVerified:"Verified",adminIpOnly:"🔒 Login IP is on the profile — only admin/moderator can see it, never the public. Open the profile to see the IP.",adminIpSheet:"Open profile to see IP"});
+Object.assign(T.en,{helpDeskT:"Help Desk",helpDeskSub:"Call or WhatsApp the responsible people directly for help",setHelpDesk:"Help desk (one per line: Name | Role | Mobile number)",helpDeskSoon:"Help desk contacts will be added soon.",profVisits:"👀 Profile Visits",profVisitsNone:"Nobody has viewed this profile yet.",profGuest:"Guest",tabVisits:"👀 Profile Visits",visitsTitle:"Who viewed whose profile",profRating:"⭐ Ratings & Feedback",profRateNone:"No ratings yet.",profRateStars:"Your rating (1-5 stars)",profRateFeedback:"Feedback (how was it during donation)",profRateSubmit:"Send Rating",profRateLogin:"Please log in as a member to rate.",profRateDone:"✅ Thank you! Your rating was added to the profile.",profRateNeed:"Please give stars and feedback.",sheetTitle:"📊 Google Sheet (Member Details)",sheetSub:"Name, address, phone and ID details are kept in this Sheet. Login IP is in this Sheet's LoginIP tab — one row per user, IP in separate date columns. IP is not shown on profiles. Admins/moderators with Sheet access can open it directly.",sheetOpen:"Open Google Sheet"});
+Object.assign(T.en,{adminFindT:"🔍 Find Member (Admin)",adminFindSub:"Find in three ways — blood group, volunteer ID or phone number. Any one is enough; you do not need to fill all. Searches committee and all members/donors (including pending).",adminFindGroup:"🩸 Blood Group",adminFindGroupAny:"All groups",adminFindId:"🪪 Volunteer ID",adminFindIdPh:"e.g. CBF-2001 or 2001",adminFindPhone:"📱 Phone Number",adminFindPhonePh:"e.g. 01XXXXXXXXX",adminFindBtn:"🔍 Find",adminFindClear:"Clear",adminFindNeed:"Enter any one: blood group, ID or phone number.",adminFindNone:"Nobody found with this information.",adminFindCount:"{n} found",adminFindSearching:"Searching…",adminFindFail:"Search failed — please try again.",adminFindCommittee:"Committee",adminFindMember:"Member/Donor",adminFindPending:"Pending verification",adminFindVerified:"Verified",adminIpOnly:"🔒 Login IP is in the Google Sheet LoginIP tab — one row per user, IP in date columns. No IP on profiles.",adminIpSheet:"Open Sheet to see IP"});
 Object.assign(T.en,{profIpT:"🔒 Login IP (admin/moderator only)",profIpNone:"No IP yet — this person has not logged in yet, or the profile email/phone did not match. The IP will appear here after their next login.",profIpLast:"Last login",profIpMethod:"Login method",profIpBan:"🚫 Ban this IP",profIpBanConfirm:"Ban this IP? Registration/requests from this IP will be blocked.",profIpBanned:"✅ IP banned."});
+Object.assign(T.bn,{profEditBtn:"✏️ প্রোফাইল এডিট",photoCardBtn:"🖼️ ফটোকার্ড বানান",profEditT:"✏️ প্রোফাইল এডিট ও ফটোকার্ড",profEditSub:"নাম, ছবি, রক্তের গ্রুপ, বর্তমান ঠিকানা, মোবাইল নম্বর ও শেষ রক্তদানের তারিখ ঠিক করে নিজের ফটোকার্ড বানিয়ে শেয়ার করুন — এতে সংগঠনের প্রচারণা হবে।",peName:"নাম",pePhoto:"ছবি (পাসপোর্ট সাইজ)",pePhotoUpload:"ছবি আপলোড করুন",peBlood:"রক্তের গ্রুপ",peAddress:"বর্তমান ঠিকানা",pePhone:"মোবাইল নম্বর",peLast:"শেষ রক্তদানের তারিখ ও সাল",peSave:"💾 সংরক্ষণ করুন",peSavedLocal:"✅ এই ডিভাইসে সংরক্ষণ হয়েছে। ফটোকার্ডে এই তথ্যই যাবে।",peSavedStaff:"✅ প্রোফাইল আপডেট হয়েছে।",pePhotoLocal:"আপলোড করা ছবি শুধু ফটোকার্ডে যাবে, ওয়েবসাইটে আপলোড হবে না।",pcDownload:"⬇️ ফটোকার্ড ডাউনলোড (PNG)",pcFail:"ফটোকার্ড বানানো যায়নি — আবার চেষ্টা করুন।",pcBlood:"রক্তের গ্রুপ",mLast:"শেষ রক্তদানের তারিখ (পাবলিক প্রোফাইলে দেখাবে, ঐচ্ছিক)"});
+Object.assign(T.en,{profEditBtn:"✏️ Edit Profile",photoCardBtn:"🖼️ Make Photo Card",profEditT:"✏️ Edit Profile & Photo Card",profEditSub:"Fix your name, photo, blood group, present address, mobile number and last donation date, then make and share your photo card — it promotes the organisation.",peName:"Name",pePhoto:"Photo (passport size)",pePhotoUpload:"Upload photo",peBlood:"Blood Group",peAddress:"Present Address",pePhone:"Mobile Number",peLast:"Last donation date & year",peSave:"💾 Save",peSavedLocal:"✅ Saved on this device. The photo card will use this information.",peSavedStaff:"✅ Profile updated.",pePhotoLocal:"An uploaded photo goes only into the photo card; it is not uploaded to the website.",pcDownload:"⬇️ Download Photo Card (PNG)",pcFail:"Could not make the photo card — please try again.",pcBlood:"Blood Group",mLast:"Last donation date (shown on public profile, optional)"});
 let lang=localStorage.getItem("cbf-lang")==="en"?"en":"bn";
 const t=(k,v)=>{let s=(T[lang]&&T[lang][k])||T.bn[k]||k;if(v)for(const x in v)s=s.replaceAll("{"+x+"}",v[x]);return s};
 const loc=(o,f)=>lang==="en"?((o&&o[f+"En"])||(o&&o[f])||""):((o&&o[f])||"");
@@ -1666,12 +1676,14 @@ function renderSettings(){
  $("aboutText").textContent=S.about||t("aboutDefault");
  $("aboutMeta").textContent=[S.address&&t("address")+": "+S.address,S.hotline&&t("helpline")+": "+num(S.hotline)].filter(Boolean).join(" · ");
  const lines=[];
- const hotDigits=String(S.hotline||"").replace(/[^\d+]/g,"");
- if(S.hotline)lines.push(`${t("hotline")}: <a href="tel:${esc(hotDigits)}">${esc(num(S.hotline))}</a>`);
+ const hotline=S.hotline||S.whatsapp||DEFAULT_CONTACT_PHONE;
+ const hotDigits=String(hotline).replace(/[^\d+]/g,"");
+ lines.push(`${t("hotline")}: <a href="tel:${esc(hotDigits)}">${esc(num(hotline))}</a>`);
  const mailOk=/^[^\s@<>"']+@[^\s@<>"']+\.[^\s@<>"']+$/.test(S.email||"");
  if(S.email)lines.push(mailOk?`Email: <a href="mailto:${esc(S.email)}">${esc(S.email)}</a>`:"Email: "+esc(S.email));
  if(S.address)lines.push(t("address")+": "+esc(S.address));
- if(S.whatsapp)lines.push(`WhatsApp: <a target="_blank" rel="noopener" href="https://wa.me/${esc(String(S.whatsapp).replace(/\D/g,""))}">${esc(num(S.whatsapp))}</a>`);
+ const waNum=S.whatsapp||DEFAULT_CONTACT_PHONE;
+ lines.push(`WhatsApp: <a target="_blank" rel="noopener" href="https://wa.me/${esc(String(waNum).replace(/\D/g,"").replace(/^0/,"880"))}">${esc(num(waNum))}</a>`);
  const msgr=/^[A-Za-z0-9._-]{1,64}$/.test(S.messenger||"")?S.messenger:"";
  if(msgr)lines.push(`Messenger: <a target="_blank" rel="noopener" href="https://m.me/${esc(msgr)}">${esc(msgr)}</a>`);
  lines.push(`${t("fbPageLbl")}: <a target="_blank" rel="noopener" href="${esc(fbUrl(S.fbPage,DEFAULT_FB_PAGE))}">facebook.com</a>`);
@@ -1696,12 +1708,13 @@ function renderSettings(){
  if(msgr){$("fm").href="https://m.me/"+msgr;$("fm").style.display="grid"}else{$("fm").style.display="none";$("fm").removeAttribute("href")}
 }
 function renderContactCards(){
- const wa=S.whatsapp?String(S.whatsapp).replace(/\D/g,""):"";
+ const waNum=S.whatsapp||DEFAULT_CONTACT_PHONE,hotline=S.hotline||waNum;
+ const wa=String(waNum).replace(/\D/g,"").replace(/^0/,"880");
  const card=(ic,title,sub,val,href,extra="")=>`<a class="card hover contactCard" ${href?`href="${esc(href)}"`:""} ${extra}><div class="ic">${ic}</div><h3>${t(title)}</h3><p class="muted small" style="margin:0 0 8px">${t(sub)}</p><div class="ccVal">${val?esc(val):t("ccSoon")}</div></a>`;
  $("contactCards").innerHTML=
   card("✉️","ccEmail","ccEmailSub",S.email||"",/^[^\s@<>"']+@[^\s@<>"']+\.[^\s@<>"']+$/.test(S.email||"")?"mailto:"+S.email:"")+
-  card("🟢","ccWhatsApp","ccWhatsAppSub",S.whatsapp?num(S.whatsapp):"",wa?"https://wa.me/"+wa:"",'target="_blank" rel="noopener"')+
-  card("📞","ccCall","ccCallSub",S.hotline?num(S.hotline):"",S.hotline?"tel:"+String(S.hotline).replace(/[^\d+]/g,""):"")+
+  card("🟢","ccWhatsApp","ccWhatsAppSub",num(waNum),"https://wa.me/"+wa,'target="_blank" rel="noopener"')+
+  card("📞","ccCall","ccCallSub",num(hotline),"tel:"+String(hotline).replace(/[^\d+]/g,""))+
   card("📘","ccFbPage","ccFbPageSub","facebook.com",fbUrl(S.fbPage,DEFAULT_FB_PAGE),'target="_blank" rel="noopener"')+
   card("👥","ccFbGroup","ccFbGroupSub","facebook.com/groups",fbUrl(S.fbGroup,DEFAULT_FB_GROUP),'target="_blank" rel="noopener"')+
   `<a class="card hover contactCard" href="#" id="ccFeedback"><div class="ic">🐞</div><h3>${t("fbLink")}</h3><p class="muted small" style="margin:0 0 8px">${t("fbCardSub")}</p><div class="ccVal">→</div></a>`;
@@ -1833,14 +1846,14 @@ function renderDonors(){
     was stripped in loadTeam and is never searched or shown here).
     Every filter is optional and any combination works (AND): committee
     matches an area filter only when its public area text contains it. */
- const team=(typeof allTeam!=="undefined"?allTeam:[])
+ const team=teamDisplayList(typeof allTeam!=="undefined"?allTeam:[])
   .filter(m=>{if(av)return false; /* readiness unknown for committee */
    const areaTxt=((m.area||"")+" "+(m.areaEn||"")).toLowerCase();
    const areaOk=(!v||areaTxt.includes(v.toLowerCase())||areaTxt.includes(String(place(v)).toLowerCase()))
     &&(!d||areaTxt.includes(d.toLowerCase())||areaTxt.includes(String(place(d)).toLowerCase()))
     &&(!u||areaTxt.includes(u.toLowerCase()));
    return areaOk&&groupOk(m.bloodGroup||"")&&qOk(m.name,m.nameEn,m.phone,"")})
-  .sort((a,b)=>(a.order||99)-(b.order||99));
+  ;
  const donorCard=x=>{
   const r=donorReady(x);
   const badge=r.ready?`<span class="badge green">${t("ready")}</span>`:`<span class="badge amber">${t("resting",{n:num(r.left)})}</span>`;
@@ -2029,8 +2042,20 @@ async function loadTeam(){
  teamLoaded=true;
  renderTeam();renderProfile();renderDonors();
 }
+/* Display order: 1 President, 2-3 Advisors, 4 Vice President (Sabbir),
+   then everyone else in saved order — regardless of saved order numbers. */
+function teamDisplayList(src){
+ const list=[...src].sort((a,b)=>(a.order||99)-(b.order||99));
+ const roleTxt=m=>((m.role||"")+" "+(m.roleEn||"")).toLowerCase();
+ const pres=list.find(m=>/সভাপতি|president/.test(roleTxt(m))&&!/সহ-সভাপতি|সহ সভাপতি|vice/.test(roleTxt(m)));
+ const vice=list.find(m=>/সহ-সভাপতি|সহ সভাপতি|vice/.test(roleTxt(m)));
+ const advs=list.filter(m=>/উপদেষ্টা|advisor/.test(roleTxt(m))).slice(0,2);
+ if(!(pres&&vice&&advs.length===2))return list;
+ const head=[pres,advs[0],advs[1],vice];
+ return [...head,...list.filter(m=>!head.includes(m))];
+}
 function renderTeam(){
- const list=[...allTeam].sort((a,b)=>(a.order||99)-(b.order||99));
+ const list=teamDisplayList(allTeam);
  const card=m=>{
   const women=/নারী|women/i.test(m.role||"");
   const ph=normPhone(m.phone||"");const phOk=isBdMobile(ph);const wa=phOk?"880"+ph.slice(1):"";
@@ -2045,12 +2070,7 @@ function renderTeam(){
  /* Top row: President | Advisor | Advisor | Vice President (sides).
     Picked by role when recognisable, else by saved order positions
     1,3,4,2. Everyone else follows below in saved order. */
- const roleTxt=m=>((m.role||"")+" "+(m.roleEn||"")).toLowerCase();
- const pres=list.find(m=>/সভাপতি|president/.test(roleTxt(m))&&!/সহ-সভাপতি|সহ সভাপতি|vice/.test(roleTxt(m)));
- const vice=list.find(m=>/সহ-সভাপতি|সহ সভাপতি|vice/.test(roleTxt(m)));
- const advs=list.filter(m=>/উপদেষ্টা|advisor/.test(roleTxt(m))).slice(0,2);
- let top=(pres&&vice&&advs.length===2)?[pres,advs[0],advs[1],vice]
-   :(list.length>=4?[list[0],list[2],list[3],list[1]]:list.slice(0,2));
+ let top=list.length>=4?list.slice(0,4):list.slice(0,2);
  top=[...new Set(top)];
  const rest=list.filter(m=>!top.includes(m));
  $("teamTop").innerHTML=top.map(card).join("");
@@ -2076,20 +2096,8 @@ function logProfileVisit(type,id,name,ownerEmail){
   viewerName:String((currentUser&&currentUser.displayName)||"").slice(0,120),at:Date.now()}).catch(()=>{})}catch(e){}
 }
 async function profileExtraHtml(type,id,ownerEmail,ownerPhone){
- let visitsHtml="",ratingHtml="",ipHtml="";
- /* লগইন IP: শুধু অ্যাডমিন/মডারেটর — সাধারণ মানুষ/মালিকও দেখবেন না */
- if(isStaffRole()){try{
-  let rec=null;const em=String(ownerEmail||"").trim().toLowerCase();
-  if(em){const sn=await getDoc(doc(db,"loginIps",em));if(sn.exists())rec=sn.data()}
-  if(!rec&&ownerPhone){const ph=String(ownerPhone).replace(/\D/g,"").slice(-11);
-   if(ph.length===11){const sn=await getDocs(query(collection(db,"loginIps"),where("phone","==",ph),limit(5)));
-    rec=sn.docs.map(d=>d.data()).sort((a,b)=>(b.at||0)-(a.at||0))[0]||null}}
-  ipHtml=`<div class="card profDetails"><h3>${t("profIpT")}</h3>`+
-   (rec&&rec.ip?`<div class="profRow"><b>IP</b><span><b>${esc(rec.ip)}</b></span></div>
-    <div class="profRow"><b>${t("profIpLast")}</b><span>${esc(new Date(rec.at||0).toLocaleString())}</span></div>
-    <div class="profRow"><b>${t("profIpMethod")}</b><span>${esc(rec.method||"")}${rec.email?" · "+esc(rec.email):""}</span></div>`+
-    (role==="admin"?`<p style="margin-top:12px"><button type="button" class="btn sm" data-ipban="${esc(rec.ip)}">${t("profIpBan")}</button></p>`:"")
-   :`<p class="muted">${t("profIpNone")}</p>`)+"</div>"}catch(e){}}
+ let visitsHtml="",ratingHtml="";
+ /* IP প্রোফাইলে নয় — Google Sheet-এর LoginIP ট্যাবে (সারি/তারিখ কলাম) */
  const canSeeVisits=isStaffRole()||(ownerEmail&&myEmail()===String(ownerEmail).toLowerCase());
  if(canSeeVisits){try{const sn=await getDocs(query(collection(db,"profileVisits"),where("targetId","==",String(id)),limit(50)));
   const list=sn.docs.map(d=>d.data()).filter(v=>v.targetType===type).sort((a,b)=>(b.at||0)-(a.at||0)).slice(0,20);
@@ -2106,21 +2114,143 @@ async function profileExtraHtml(type,id,ownerEmail,ownerPhone){
    <label>${t("profRateFeedback")}</label><textarea id="prFeedback" maxlength="1000"></textarea>
    <p style="margin-top:12px"><button type="button" class="btn sm" id="prSubmit">${t("profRateSubmit")}</button></p>`
    :`<p class="muted small">${t("profRateLogin")}</p>`)+"</div>"}catch(e){}
- return ipHtml+visitsHtml+ratingHtml;
+ return visitsHtml+ratingHtml;
 }
 function bindProfileRating(type,id){
- document.querySelectorAll("[data-ipban]").forEach(btn=>{btn.onclick=async()=>{
-  const ip=btn.dataset.ipban;if(!ip||role!=="admin")return;
-  if(!confirm(t("profIpBanConfirm")))return;
-  try{await setDoc(doc(db,"bans","ip_"+ip.toLowerCase()),{type:"ip",value:ip,reason:"",at:Date.now(),
-   by:(currentUser&&currentUser.email)||""});toast(t("profIpBanned"));btn.disabled=true}
-  catch(e){toast(t("rateFail"),true)}}});
  const b=$("prSubmit");if(!b)return;
  b.onclick=async()=>{const fb=val("prFeedback");if(!fb){toast(t("profRateNeed"),true);return}
   try{await addDoc(collection(db,"profileRatings"),{targetType:type,targetId:String(id).slice(0,80),
    stars:Math.max(1,Math.min(5,+val("prStars")||5)),feedback:fb.slice(0,1000),
    byEmail:myEmail().slice(0,120),byName:String((currentUser&&currentUser.displayName)||"").slice(0,120),at:Date.now()});
    toast(t("profRateDone"));renderProfile()}catch(e){toast(t("rateFail"),true)}};
+}
+/* ===== Profile edit + photo card (v68) =====
+   Fields (Raihan): name, photo, blood group, present address, mobile,
+   last donation date/year. Staff editing a committee profile saves to
+   Firestore; anyone else's edits are kept on this device and used for
+   the photo card (member identity linking comes with the later
+   login/registration redesign — login itself is unchanged). Uploaded
+   photos are never uploaded; they only go into the PNG photo card. */
+function profileEditHtml(p){
+ const saved=(()=>{try{return JSON.parse(localStorage.getItem("cbf-pe-"+p.type+"-"+p.id)||"{}")}catch(e){return{}}})();
+ const v=k=>esc(saved[k]!==undefined?saved[k]:(p[k]||""));
+ return `<div class="card profDetails"><h3>${t("profEditT")}</h3>
+ <p class="muted small">${t("profEditSub")}</p>
+ <p class="row"><button type="button" class="btn ghost sm" id="peToggle">${t("profEditBtn")}</button>
+ <button type="button" class="btn sm" id="pcMake">${t("photoCardBtn")}</button></p>
+ <div id="peForm" hidden>
+  <div class="row">
+   <div class="field"><label>${t("peName")}</label><input id="peName" maxlength="80" value="${v("name")}"></div>
+   <div class="field"><label>${t("peBlood")}</label><select id="peBlood"><option value="">—</option>${GROUPS.map(g=>`<option ${g===(saved.blood||p.blood)?"selected":""}>${g}</option>`).join("")}</select></div>
+   <div class="field"><label>${t("pePhone")}</label><input id="pePhone" inputmode="tel" maxlength="14" value="${v("phone")}"></div>
+   <div class="field"><label>${t("peLast")}</label><input id="peLast" type="date" value="${v("last")}"></div>
+  </div>
+  <label>${t("peAddress")}</label><input id="peAddress" maxlength="200" value="${v("address")}">
+  <label>${t("pePhoto")}</label>
+  <p class="row" style="align-items:center">${p.photo?`<img id="pePreview" class="avatar" style="width:80px;height:100px" src="${esc(safeImg(p.photo))}" alt="">`:`<img id="pePreview" class="avatar" style="width:80px;height:100px;display:none" alt="">`}
+  <input type="file" id="pePhotoFile" accept="image/*" aria-label="${t("pePhotoUpload")}"></p>
+  <p class="muted small">${t("pePhotoLocal")}</p>
+  <p class="row"><button type="button" class="btn sm" id="peSave">${t("peSave")}</button>
+  <button type="button" class="btn navy sm" id="pcDownload">${t("pcDownload")}</button></p>
+ </div></div>`;
+}
+let _pePhotoData="";
+function bindProfileEdit(p){
+ const tg=$("peToggle"),form=$("peForm");if(!tg||!form)return;
+ _pePhotoData="";
+ tg.onclick=()=>{form.hidden=!form.hidden;if(!form.hidden)$("peName").focus()};
+ const file=$("pePhotoFile");
+ if(file)file.onchange=()=>{const f=file.files&&file.files[0];if(!f)return;
+  const r=new FileReader();r.onload=()=>{_pePhotoData=String(r.result||"");
+   const im=$("pePreview");if(im){im.src=_pePhotoData;im.style.display=""}};r.readAsDataURL(f)};
+ const read=()=>({name:val("peName").slice(0,80),blood:GROUPS.includes(val("peBlood"))?val("peBlood"):"",
+  phone:normPhone(val("pePhone")),address:val("peAddress").slice(0,200),last:val("peLast")});
+ const save=async()=>{
+  const d=read();
+  if(d.phone&&!isBdMobile(d.phone)){toast(t("phoneBad"),true);return false}
+  try{localStorage.setItem("cbf-pe-"+p.type+"-"+p.id,JSON.stringify(d))}catch(e){}
+  if(p.type==="committee"&&isStaffRole()){
+   const upd={bloodGroup:d.blood,phone:d.phone,lastDonation:d.last};
+   if(lang==="en"){upd.nameEn=d.name;upd.areaEn=d.address}else{upd.name=d.name;upd.area=d.address}
+   try{await updateDoc(doc(db,"committee",p.id),upd);toast(t("peSavedStaff"));loadTeam();return true}
+   catch(e){toast(t("peSavedLocal"));return true}
+  }
+  toast(t("peSavedLocal"));return true;
+ };
+ $("peSave").onclick=save;
+ const make=async()=>{if(form.hidden){form.hidden=false}
+  const d=read();
+  if(d.phone&&!isBdMobile(d.phone)){toast(t("phoneBad"),true);return}
+  try{await makePhotoCard({...p,...d,photo:_pePhotoData||p.photo||""})}
+  catch(e){toast(t("pcFail"),true)}};
+ $("pcMake").onclick=make;
+ $("pcDownload").onclick=make;
+}
+async function makePhotoCard(d){
+ const cv=document.createElement("canvas");cv.width=1080;cv.height=1350;
+ const x=cv.getContext("2d");
+ const loadImg=src=>new Promise(res=>{if(!src)return res(null);
+  const im=new Image();if(/^https?:/i.test(src))im.crossOrigin="anonymous";
+  im.onload=()=>res(im);im.onerror=()=>res(null);im.src=src});
+ const [logo,photo]=await Promise.all([loadImg("logo.jpg"),loadImg(d.photo)]);
+ const draw=(withPhoto)=>{
+  const g=x.createLinearGradient(0,0,0,1350);g.addColorStop(0,"#fff5f6");g.addColorStop(1,"#ffe3e8");
+  x.fillStyle=g;x.fillRect(0,0,1080,1350);
+  x.fillStyle="#a80e2e";x.fillRect(0,0,1080,210);
+  x.strokeStyle="#d81f36";x.lineWidth=14;x.strokeRect(18,18,1044,1314);
+  x.textAlign="center";
+  if(logo){x.save();x.beginPath();x.arc(540,92,62,0,Math.PI*2);x.clip();
+   x.drawImage(logo,478,30,124,124);x.restore()}
+  x.fillStyle="#fff";x.font="bold 44px 'Noto Sans Bengali','Hind Siliguri',sans-serif";
+  x.fillText(t("orgName")+" (CBF)",540,192);
+  /* passport photo 480x600, cover-crop, head at top */
+  const px=300,py=245,pw=480,ph=600;
+  x.save();x.beginPath();
+  if(x.roundRect)x.roundRect(px,py,pw,ph,36);else x.rect(px,py,pw,ph);
+  x.clip();x.fillStyle="#fdeef1";x.fillRect(px,py,pw,ph);
+  if(withPhoto&&photo){
+   const sc=Math.max(pw/photo.width,ph/photo.height);
+   const w=photo.width*sc,h=photo.height*sc;
+   x.drawImage(photo,px+(pw-w)/2,py,w,h);
+  }else{x.font="220px sans-serif";x.fillText("🩸",540,py+390)}
+  x.restore();
+  x.strokeStyle="#d81f36";x.lineWidth=8;x.beginPath();
+  if(x.roundRect)x.roundRect(px,py,pw,ph,36);else x.rect(px,py,pw,ph);x.stroke();
+  let y=925;
+  x.fillStyle="#7a0a20";x.font="bold 58px 'Noto Sans Bengali','Hind Siliguri',sans-serif";
+  y=wrapCanvasText(x,d.name||"—",540,y,960,66,2);
+  if(d.blood){x.fillStyle="#d81f36";const label="🩸 "+t("pcBlood")+": "+d.blood;
+   x.font="bold 46px 'Noto Sans Bengali','Hind Siliguri',sans-serif";
+   const w=x.measureText(label).width+70;
+   x.beginPath();if(x.roundRect)x.roundRect(540-w/2,y-52,w,74,37);else x.rect(540-w/2,y-52,w,74);x.fill();
+   x.fillStyle="#fff";x.fillText(label,540,y);y+=58}
+  x.fillStyle="#333";x.font="38px 'Noto Sans Bengali','Hind Siliguri',sans-serif";
+  if(d.address)y=wrapCanvasText(x,"📍 "+d.address,540,y+18,940,48,2);
+  if(d.phone){x.fillText("📱 "+num(d.phone),540,y+18);y+=58}
+  if(d.last){x.fillText(t("lastDonationLbl")+": "+fmtDate(d.last),540,y+18);y+=58}
+  x.fillStyle="#a80e2e";x.font="bold 36px 'Noto Sans Bengali','Hind Siliguri',sans-serif";
+  x.fillText(t("slogan"),540,1288);
+ };
+ draw(true);
+ const blob=await new Promise(res=>{try{cv.toBlob(res,"image/png")}catch(e){res(null)}});
+ let out=blob;
+ if(!out){draw(false);out=await new Promise(res=>{try{cv.toBlob(res,"image/png")}catch(e){res(null)}})}
+ if(!out)throw new Error("canvas");
+ const a=document.createElement("a");a.href=URL.createObjectURL(out);
+ a.download="cbf-photocard-"+String(d.name||"member").replace(/[^\w\u0980-\u09FF -]/g,"").slice(0,50)+".png";
+ a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+}
+function wrapCanvasText(x,text,cx,y,maxW,lineH,maxLines){
+ const words=String(text).split(/\s+/);let line="",lines=0;
+ for(const w of words){
+  const test=line?line+" "+w:w;
+  if(x.measureText(test).width>maxW&&line){
+   x.fillText(line,cx,y);y+=lineH;lines++;line=w;
+   if(lines>=maxLines-1)break;
+  }else line=test;
+ }
+ if(line&&lines<maxLines){x.fillText(line,cx,y);y+=lineH}
+ return y;
 }
 function renderProfile(){
  const box=$("profileBox");if(!box)return;
@@ -2134,7 +2264,8 @@ function renderProfile(){
   const area=[d.area||d.village,d.upazila,d.district?place(d.district):"",d.division?place(d.division):""].filter(Boolean).join(", ");
   const rows=[];const row=(k,v)=>{if(v)rows.push(`<div class="profRow"><b>${t(k)}</b><span>${v}</span></div>`)};
   row("volIdLbl",d.volunteerId?`<b>🪪 ${esc(num(d.volunteerId))}</b>`:"");
-  row("profBlood",esc(d.group||""));row("profArea",esc(area));
+  row("profBlood",esc(d.group||""));row("presentAddr",esc(area));
+  if(d.phone&&d.gender!=="f"&&!d.hide)row("profPhone",esc(num(normPhone(d.phone))));
   row("lastDonationLbl",d.last?esc(fmtDate(d.last)):t("neverDonated"));
   row("profRest",r.ready?t("ready"):t("resting",{n:num(r.left)}));
   if(d.last&&!r.ready){const nd=new Date(d.last);if(!isNaN(nd)){nd.setDate(nd.getDate()+120);row("nextEligible",esc(fmtDate(nd.toISOString().slice(0,10))))}}
@@ -2145,7 +2276,9 @@ function renderProfile(){
    <p><span class="badge ${r.ready?"green":"amber"}">${r.ready?t("ready"):t("resting",{n:num(r.left)})}</span> <span class="badge red">${esc(d.group||"")}</span></p>
    <div class="bbActions" style="justify-content:center"><button type="button" class="btn ghost sm" id="profShare">🔗 ${t("profShare")}</button></div>
   </div>
-  ${rows.length?`<div class="card profDetails"><h3>${t("profDetails")}</h3>${rows.join("")}</div>`:""}`;
+  ${rows.length?`<div class="card profDetails"><h3>${t("profDetails")}</h3>${rows.join("")}</div>`:""}
+  ${profileEditHtml({type:"volunteer",id:d.id,name:d.name,blood:d.group||"",address:area,phone:(d.phone&&d.gender!=="f"&&!d.hide)?normPhone(d.phone):"",last:d.last||"",photo:d.photo||""})}`;
+  bindProfileEdit({type:"volunteer",id:d.id,photo:d.photo||""});
   document.title=d.name+" — "+t("orgName")+" (CBF)";
   logProfileVisit("volunteer",d.id,d.name,d.email||"");
   profileExtraHtml("volunteer",d.id,d.email||"",d.phone||"").then(h=>{if(h&&currentProfileId==="vol:"+d.id){box.insertAdjacentHTML("beforeend",h);bindProfileRating("volunteer",d.id)}});
@@ -2166,7 +2299,8 @@ function renderProfile(){
  row("profCat",esc(loc(m,"cat")));
  row("tenure",m.tenure?esc(num(m.tenure)):"");
  row("profBlood",GROUPS.includes(m.bloodGroup)?esc(m.bloodGroup):"");
- row("profArea",esc(loc(m,"area")));
+ row("presentAddr",esc(loc(m,"area")));
+ row("lastDonationLbl",m.lastDonation?esc(fmtDate(m.lastDonation)):"");
  row("profPhone",phOk?esc(num(ph)):"");
  row("profEmail",/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)?`<a href="mailto:${esc(email)}">${esc(email)}</a>`:"");
  row("profFacebook",fb?`<a target="_blank" rel="noopener" href="${esc(fb)}">facebook.com</a>`:"");
@@ -2178,7 +2312,9 @@ function renderProfile(){
   ${women&&S.womenContact?`<p class="small">${t("womenContactLbl")}: ${esc(S.womenContact)}</p>`:""}
   <div class="bbActions" style="justify-content:center">${phOk?`<a class="btn green sm" target="_blank" rel="noopener" href="https://wa.me/${esc(wa)}">🟢 ${t("waConnect")}</a><a class="btn sm" href="tel:${esc(ph)}">📞 ${t("bbCall")}</a>`:""}<button type="button" class="btn ghost sm" id="profShare">🔗 ${t("profShare")}</button></div>
  </div>
- ${rows.length?`<div class="card profDetails"><h3>${t("profDetails")}</h3>${rows.join("")}</div>`:""}`;
+ ${rows.length?`<div class="card profDetails"><h3>${t("profDetails")}</h3>${rows.join("")}</div>`:""}
+ ${profileEditHtml({type:"committee",id:m.id,name:loc(m,"name"),blood:m.bloodGroup||"",address:loc(m,"area"),phone:phOk?ph:"",last:m.lastDonation||"",photo:m.photo||""})}`;
+ bindProfileEdit({type:"committee",id:m.id,photo:m.photo||""});
  document.title=loc(m,"name")+" — "+t("orgName")+" (CBF)";
  logProfileVisit("committee",m.id,loc(m,"name"),m.email||"");
  profileExtraHtml("committee",m.id,m.email||"",m.phone||"").then(h=>{if(h&&currentProfileId===m.id){box.insertAdjacentHTML("beforeend",h);bindProfileRating("committee",m.id)}});
@@ -2850,6 +2986,7 @@ async function adminTab(k){
    <div class="field"><label>${t("mAreaEn")}</label><input id="mareaEn" maxlength="200"></div>
    <div class="field"><label>${t("mEmail")}</label><input id="memail" type="email" maxlength="120"></div>
    <div class="field"><label>${t("mFb")}</label><input id="mfb" placeholder="https://www.facebook.com/…" maxlength="300"></div>
+   <div class="field"><label>${t("mLast")}</label><input id="mlast" type="date"></div>
    <div class="field"><label>${t("mBio")}</label><textarea id="mbio" rows="3" maxlength="2000"></textarea></div>
    <div class="field"><label>${t("mBioEn")}</label><textarea id="mbioEn" rows="3" maxlength="2000"></textarea></div>
    <div class="field"><label>${t("badgeType")}</label><select id="mb"><option value="committee">${t("badgeCommittee")}</option><option value="member">${t("badgeMember")}</option><option value="blue">${t("badgeBlue")}</option><option value="none">${t("badgeNone")}</option></select></div></div>
@@ -2858,7 +2995,7 @@ async function adminTab(k){
    +(list.length?list.map(m=>`<div class="card" style="margin-top:12px"><b>${esc(loc(m,"name"))}</b>${m.badge==="none"?"":vBadge(m.badge==="member"?"member":m.badge==="blue"?"blue":"committee",15)} — ${esc(loc(m,"role"))} <span class="muted small">${esc(loc(m,"cat"))} · ${t("orderLbl")} ${num(m.order||99)}${m.phone?" · 📞 "+esc(num(m.phone)):""}${m.volunteerId?" · 🪪 "+t("volIdLbl")+": "+esc(num(m.volunteerId)):""}</span>
      <span style="float:right"><a class="btn ghost sm" href="#/profile/${esc(encodeURIComponent(m.id))}">👤 ${t("profView")}</a> <button type="button" class="btn ghost sm" data-medit="${esc(m.id)}">${t("mEdit")}</button> <button type="button" class="btn ghost sm" data-mdel="${esc(m.id)}">${t("del")}</button></span></div>`).join(""):`<div class="empty" style="margin-top:14px">${t("noMembers")}</div>`));
   let mEditId=null;
-  const mClear=()=>{mEditId=null;["mn","mne","mr","mre","mc","mce","mt","mp","mph","mvid","marea","mareaEn","memail","mfb","mbio","mbioEn"].forEach(id=>$(id).value="");$("mo").value=99;$("mb").value="committee";$("mblood").value="";
+  const mClear=()=>{mEditId=null;["mn","mne","mr","mre","mc","mce","mt","mp","mph","mvid","marea","mareaEn","memail","mfb","mbio","mbioEn","mlast"].forEach(id=>$(id).value="");$("mo").value=99;$("mb").value="committee";$("mblood").value="";
    $("mFormTitle").textContent=t("addMember");$("madd").textContent=t("add");$("mCancel").style.display="none"};
   $("mCancel").onclick=mClear;
   $("madd").onclick=async()=>{if(!val("mn")){toast(t("needName"),true);return}
@@ -2867,7 +3004,7 @@ async function adminTab(k){
    const mfb=val("mfb").trim();if(mfb&&!fbUrl(mfb,"")){toast(t("profFbBad"),true);return}
    const data={name:val("mn"),nameEn:val("mne"),role:val("mr"),roleEn:val("mre"),cat:val("mc"),catEn:val("mce"),order:+val("mo")||99,tenure:val("mt"),photo:val("mp"),phone:mph,badge:val("mb")||"committee",
     bloodGroup:GROUPS.includes(val("mblood"))?val("mblood"):"",area:val("marea").slice(0,200),areaEn:val("mareaEn").slice(0,200),
-    email:memail.slice(0,120),facebook:mfb?fbUrl(mfb,""):"",bio:val("mbio").slice(0,2000),bioEn:val("mbioEn").slice(0,2000)};
+    email:memail.slice(0,120),facebook:mfb?fbUrl(mfb,""):"",bio:val("mbio").slice(0,2000),bioEn:val("mbioEn").slice(0,2000),lastDonation:val("mlast")};
    let mid=mEditId;
    if(mEditId)await updateDoc(doc(db,"committee",mEditId),data);
    else{const ref=await addDoc(collection(db,"committee"),data);mid=ref.id}
@@ -2878,7 +3015,7 @@ async function adminTab(k){
    $("mc").value=x.cat||"";$("mce").value=x.catEn||"";$("mo").value=x.order??99;$("mt").value=x.tenure||"";
    $("mp").value=x.photo||"";$("mph").value=x.phone||"";$("mvid").value=x.volunteerId||"";
    $("mblood").value=GROUPS.includes(x.bloodGroup)?x.bloodGroup:"";$("marea").value=x.area||"";$("mareaEn").value=x.areaEn||"";
-   $("memail").value=x.email||"";$("mfb").value=x.facebook||"";$("mbio").value=x.bio||"";$("mbioEn").value=x.bioEn||"";$("mb").value=(x.badge==="gold"?"committee":x.badge)||"committee";
+   $("memail").value=x.email||"";$("mfb").value=x.facebook||"";$("mlast").value=x.lastDonation||"";$("mbio").value=x.bio||"";$("mbioEn").value=x.bioEn||"";$("mb").value=(x.badge==="gold"?"committee":x.badge)||"committee";
    $("mFormTitle").textContent=t("mEdit")+": "+(loc(x,"name")||"");$("madd").textContent=t("save");$("mCancel").style.display="";
    $("mFormTitle").scrollIntoView({behavior:"smooth",block:"start"});$("mn").focus()});
   $("adminBody").querySelectorAll("[data-mdel]").forEach(b=>b.onclick=async()=>{if(confirm(t("confirmDelete"))){await deleteDoc(doc(db,"committee",b.dataset.mdel));try{await deleteDoc(doc(db,"committeePrivate",b.dataset.mdel))}catch(e){}adminTab("team");loadTeam()}});

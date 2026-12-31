@@ -249,7 +249,7 @@ html[data-theme="dark"] .secTitle{color:#e6efff}
 .profileCard{max-width:760px;margin:0 auto;text-align:center;padding:36px 26px}.profileCard .avatar{width:160px;height:200px}.profileCard h2{font-size:clamp(1.6rem,4vw,2.2rem);margin:.35em 0 .2em}
 .profDetails{max-width:760px;margin:18px auto 0;text-align:left}.profRow{display:flex;justify-content:space-between;gap:18px;padding:12px 4px;border-bottom:1px solid var(--line)}.profRow:last-child{border-bottom:0}.profRow b{color:var(--muted);font-weight:600}.profRow span{text-align:right;overflow-wrap:anywhere}
 @media(max-width:640px){.profileCard{padding:24px 14px}.profileCard .avatar{width:120px;height:150px}.profRow{flex-direction:column;gap:2px}.profRow span{text-align:left}}
-.teamTop{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;max-width:880px;margin:0 auto 22px}.teamTop .card{padding:32px 24px}.teamTop .avatar{width:132px;height:165px}.teamTop .card h3{font-size:1.5rem}.teamTop .badge{font-size:.98rem;padding:5px 18px}@media(max-width:640px){.teamTop{gap:10px}.teamTop .card{padding:18px 10px}.teamTop .avatar{width:80px;height:100px}.teamTop .card h3{font-size:1.02rem}.teamTop .badge{font-size:.8rem;padding:3px 10px}.teamTop .bbActions .btn{flex:1 1 100%}}
+.teamTop{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:0 auto 22px}.teamTop .card{padding:26px 14px}.teamTop .avatar{width:118px;height:148px}.teamTop .card h3{font-size:1.22rem}.teamTop .badge{font-size:.9rem;padding:5px 14px}@media(max-width:900px){.teamTop{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:640px){.teamTop{gap:10px}.teamTop .card{padding:16px 8px}.teamTop .avatar{width:80px;height:100px}.teamTop .card h3{font-size:1.02rem}.teamTop .badge{font-size:.8rem;padding:3px 10px}.teamTop .bbActions .btn{flex:1 1 100%}}
 .card{border-radius:var(--radius);corner-shape:squircle;padding:22px;position:relative;
 transition:transform .45s var(--spring),box-shadow .3s,border-color .3s}
 .card.hover:hover{transform:translateY(-6px) scale(1.012);box-shadow:var(--specular),var(--shadowLg);border-color:rgba(255,255,255,.9)}
@@ -2014,8 +2014,19 @@ function renderTeam(){
   ${women&&S.womenContact?`<p class="small">${t("womenContactLbl")}: ${esc(S.womenContact)}</p>`:""}
   <div class="bbActions" style="justify-content:center"><a class="btn ghost sm" href="${esc(prof)}">👤 ${t("profView")}</a>${phOk?`<a class="btn green sm" target="_blank" rel="noopener" href="https://wa.me/${esc(wa)}">🟢 ${t("waConnect")}</a><a class="btn sm" href="tel:${esc(ph)}">📞 ${t("bbCall")}</a>`:""}</div></div>`;
  };
- $("teamTop").innerHTML=list.slice(0,2).map(card).join("");
- $("teamList").innerHTML=list.length>2?list.slice(2).map(card).join(""):(list.length?"":`<div class="empty"><span class="ic">👥</span>${t("noTeam")}</div>`);
+ /* Top row: President | Advisor | Advisor | Vice President (sides).
+    Picked by role when recognisable, else by saved order positions
+    1,3,4,2. Everyone else follows below in saved order. */
+ const roleTxt=m=>((m.role||"")+" "+(m.roleEn||"")).toLowerCase();
+ const pres=list.find(m=>/সভাপতি|president/.test(roleTxt(m))&&!/সহ-সভাপতি|সহ সভাপতি|vice/.test(roleTxt(m)));
+ const vice=list.find(m=>/সহ-সভাপতি|সহ সভাপতি|vice/.test(roleTxt(m)));
+ const advs=list.filter(m=>/উপদেষ্টা|advisor/.test(roleTxt(m))).slice(0,2);
+ let top=(pres&&vice&&advs.length===2)?[pres,advs[0],advs[1],vice]
+   :(list.length>=4?[list[0],list[2],list[3],list[1]]:list.slice(0,2));
+ top=[...new Set(top)];
+ const rest=list.filter(m=>!top.includes(m));
+ $("teamTop").innerHTML=top.map(card).join("");
+ $("teamList").innerHTML=rest.length?rest.map(card).join(""):(list.length?"":`<div class="empty"><span class="ic">👥</span>${t("noTeam")}</div>`);
 }
 
 /* ===== Public profile page for each committee member (#/profile/<id>) =====

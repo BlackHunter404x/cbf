@@ -371,7 +371,7 @@ footer{background:linear-gradient(180deg,#0a2450,#060f28)}
  html{scroll-behavior:auto}
  body::before{animation:none}
 }
-/* ---------- Member login modal (Google + Phone OTP) ---------- */
+/* ---------- Member login modal (Google + Email link) ---------- */
 #loginModal,#rateModal{position:fixed;inset:0;z-index:300;display:grid;place-items:center;padding:16px;
 background:rgba(40,4,14,.48);backdrop-filter:blur(8px) saturate(150%);-webkit-backdrop-filter:blur(8px) saturate(150%)}
 #loginModal[hidden],#rateModal[hidden]{display:none}
@@ -390,7 +390,6 @@ border:1px solid var(--glassBorder);background:var(--glassSoft);color:var(--text
 .loginPane .btn{width:100%;justify-content:center;margin-top:14px}
 .loginPane .btn.ghost{margin-top:10px}
 .loginNote{color:var(--muted);font-size:.9rem;margin:12px 0 0;text-align:center}
-#loginOtp{letter-spacing:6px;text-align:center;font-size:1.25rem;font-weight:700}
 @media print{header,footer,.fab,.tabs,.mobileNav,#toastBox,#loginModal,#rateModal,button{display:none!important}body{background:#fff}body::before{display:none}.page{display:none!important}.page.active{display:block!important;animation:none}.card,.stat{backdrop-filter:none;-webkit-backdrop-filter:none;background:#fff}}
 .starRow{display:flex;gap:6px;margin:4px 0 2px}
 .starRow button{font-size:1.9rem;line-height:1;background:none;border:none;cursor:pointer;color:#c9c9d4;padding:2px 4px}
@@ -928,28 +927,20 @@ nav.mainNav a{font-size:13.5px;padding:6px 7px}
 <div class="loginCard" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
 <button class="loginClose" id="loginClose" type="button" aria-label="Close">✕</button>
 <h3 id="loginTitle" data-i18n="memberLogin">সদস্য লগইন</h3>
-<p class="sub" data-i18n="loginSub">Google অথবা ফোন নম্বর দিয়ে অ্যাকাউন্ট খুলুন / লগইন করুন</p>
+<p class="sub" data-i18n="loginSub">Google অথবা ইমেইল দিয়ে অ্যাকাউন্ট খুলুন / লগইন করুন</p>
 <div class="tabs" role="tablist">
 <button type="button" id="tabGoogleBtn" class="on" data-i18n="tabGoogle">Google</button>
-<button type="button" id="tabPhoneBtn" data-i18n="tabPhone">ফোন নম্বর</button>
+<button type="button" id="tabEmailBtn" data-i18n="tabEmail">ইমেইল</button>
 </div>
 <div class="loginPane" id="paneGoogle">
-<button class="btn white" id="googleLoginBtn" type="button"><span aria-hidden="true" style="font-weight:800;color:#4285f4">G</span> <span data-i18n="googleLogin">Google দিয়ে অ্যাকাউন্ট খুলুন / লগইন</span></button>
+<button class="btn white" id="googleLoginBtn" type="button"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 48 48" style="flex:0 0 20px;vertical-align:-4px"><path fill="#FFC107" d="M43.611 20.083H42V20H24v8h11.303c-1.649 4.657-6.08 8-11.303 8-6.627 0-12-5.373-12-12s5.373-12 12-12c3.059 0 5.842 1.154 7.961 3.039l5.657-5.657C34.046 6.053 29.268 4 24 4 12.955 4 4 12.955 4 24s8.955 20 20 20 20-8.955 20-20c0-1.341-.138-2.65-.389-3.917z"/><path fill="#FF3D00" d="M6.306 14.691l6.571 4.819C14.655 15.108 18.961 12 24 12c3.059 0 5.842 1.154 7.961 3.039l5.657-5.657C34.046 6.053 29.268 4 24 4 16.318 4 9.656 8.337 6.306 14.691z"/><path fill="#4CAF50" d="M24 44c5.166 0 9.86-1.977 13.409-5.192l-6.19-5.238C29.211 35.091 26.715 36 24 36c-5.202 0-9.619-3.317-11.283-7.946l-6.522 5.025C9.505 39.556 16.227 44 24 44z"/><path fill="#1976D2" d="M43.611 20.083H42V20H24v8h11.303c-.792 2.237-2.231 4.166-4.087 5.571.001-.001.002-.001.003-.002l6.19 5.238C36.971 39.205 44 34 44 24c0-1.341-.138-2.65-.389-3.917z"/></svg> <span data-i18n="googleLogin">Google দিয়ে অ্যাকাউন্ট খুলুন / লগইন</span></button>
 <p class="loginNote" data-i18n="googleNote">আপনার Gmail দিয়ে এক ক্লিকেই হয়ে যাবে — আলাদা পাসওয়ার্ড লাগবে না।</p>
 </div>
-<div class="loginPane" id="panePhone" hidden>
-<div class="field"><label for="loginPhone" data-i18n="fPhone">ফোন নম্বর</label>
-<input id="loginPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="01XXXXXXXXX"></div>
-<div id="phoneRecaptcha"></div>
-<button class="btn" id="sendOtpBtn" type="button" data-i18n="sendOtp">OTP কোড পাঠান</button>
-<div id="otpBox" hidden>
-<div class="field"><label for="loginOtp" data-i18n="otpLbl">SMS-এ পাওয়া ৬ সংখ্যার কোড</label>
-<input id="loginOtp" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" data-i18n-ph="otpPh" placeholder="৬ সংখ্যার কোড"></div>
-<button class="btn green" id="verifyOtpBtn" type="button" data-i18n="verifyOtp">কোড দিয়ে লগইন করুন</button>
-<button class="btn ghost sm" id="resendOtpBtn" type="button" data-i18n="resendOtp">আবার কোড পাঠান</button>
-<button class="btn ghost sm" id="changeNumBtn" type="button" data-i18n="changeNumber">নম্বর বদলান</button>
-</div>
-<p class="loginNote" data-i18n="phoneLoginNote">আপনার মোবাইলে SMS-এ ৬ সংখ্যার কোড যাবে। কোড কারো সঙ্গে শেয়ার করবেন না।</p>
+<div class="loginPane" id="paneEmail" hidden>
+<div class="field"><label for="loginEmail" data-i18n="emailLbl">ইমেইল ঠিকানা</label>
+<input id="loginEmail" type="email" inputmode="email" autocomplete="email" data-i18n-ph="emailPh" placeholder="you@example.com"></div>
+<button class="btn" id="sendEmailLinkBtn" type="button" data-i18n="sendEmailLink">লগইন লিংক পাঠান</button>
+<p class="loginNote" data-i18n="emailLinkNote">লগইন লিংক ইমেইলে যাবে। ইমেইল খুলে লিংকে চাপ দিলেই লগইন হয়ে যাবে — পাসওয়ার্ড লাগবে না। লিংক কারো সঙ্গে শেয়ার করবেন না।</p>
 </div>
 <p class="msg" id="loginMsg" aria-live="polite"></p>
 </div>
@@ -1005,7 +996,7 @@ nav.mainNav a{font-size:13.5px;padding:6px 7px}
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import {getFirestore,collection,doc,getDoc,getDocs,setDoc,addDoc,updateDoc,deleteDoc,query,where,serverTimestamp,getCountFromServer,increment,onSnapshot,orderBy,limit} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-import {getAuth,GoogleAuthProvider,signInWithPopup,signInWithRedirect,getRedirectResult,signOut,onAuthStateChanged,RecaptchaVerifier,signInWithPhoneNumber} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import {getAuth,GoogleAuthProvider,signInWithPopup,signInWithRedirect,getRedirectResult,signOut,onAuthStateChanged,sendSignInLinkToEmail,isSignInWithEmailLink,signInWithEmailLink} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
 const firebaseConfig={apiKey:"AIzaSyCqzjTSNZeTxgC43deO05vzD0oQzSYdsjU",authDomain:"ctg-blood-foundation.firebaseapp.com",projectId:"ctg-blood-foundation",storageBucket:"ctg-blood-foundation.firebasestorage.app",messagingSenderId:"584263330070",appId:"1:584263330070:web:61de89d12ead8006eb4837",databaseURL:"https://ctg-blood-foundation-default-rtdb.asia-southeast1.firebasedatabase.app"};
 const ADMIN="alaminkhan46772@gmail.com";
@@ -1220,6 +1211,8 @@ Object.assign(T.bn,{navBloodBanks:"ব্লাড ব্যাংক",qaBloodBa
 Object.assign(T.bn,{tempEmail:"অস্থায়ী (temp) ইমেইল ব্যবহার করা যাবে না। আসল ইমেইল দিন।"});
 Object.assign(T.bn,{tabRatings:"রেটিং/ফিডব্যাক",rateTitle:"রক্তদাতাকে রেটিং দিন",rateSub:"আলহামদুলিল্লাহ, রক্ত পেয়েছেন! যিনি রক্ত দিয়েছেন তাঁর সম্পর্কে জানান — এটা শুধু CBF টিমের কাছে থাকবে, প্রকাশ হবে না।",rateDonor:"কে রক্ত দিয়েছেন?",rateChoose:"বেছে নিন",rateDonorFree:"তালিকায় নেই — নাম লিখব",rateDonorNameLbl:"দাতার নাম লিখুন",rateDonorNamePh:"দাতার নাম",rateStars:"সার্বিক রেটিং (তারকা)",rateBehavior:"তাঁর ব্যবহার কেমন ছিল?",behPolite:"বিনয়ী",behGood:"ভালো",behAverage:"সাধারণ",behBad:"খারাপ",rateMoney:"রক্ত দেওয়ার জন্য তিনি কি টাকা-পয়সা চেয়েছেন?",rateYes:"হ্যাঁ",rateNo:"না",rateFeedback:"আপনার মতামত / ফিডব্যাক (ঐচ্ছিক)",rateFeedbackPh:"কিছু বলতে চাইলে লিখুন…",rateSubmit:"রেটিং পাঠান",rateSkip:"এখন নয়, বাদ দিন",rateNeed:"দাতার নাম, তারকা রেটিং, ব্যবহার আর টাকা চেয়েছেন কিনা — সবগুলো দিন।",rateDone:"✅ ধন্যবাদ! আপনার রেটিং CBF টিমের কাছে পৌঁছেছে।",rateFail:"রেটিং পাঠানো যায়নি, আবার চেষ্টা করুন।",rateMoneyWarn:"⚠️ টাকা চেয়েছেন বলে জানানো হয়েছে!",rateMoneyNo:"টাকা চাননি",rateNone:"এখনো কোনো রেটিং আসেনি।",rateAvgSummary:"দাতা অনুযায়ী গড় রেটিং",rateCount:"টি রেটিং",rateAvg:"গড়"});
 Object.assign(T.en,{tempEmail:"Disposable (temp) email is not allowed. Please use a real email."});
+Object.assign(T.bn,{loginSub:"Google অথবা ইমেইল দিয়ে অ্যাকাউন্ট খুলুন / লগইন করুন",tabEmail:"ইমেইল",emailLbl:"ইমেইল ঠিকানা",emailPh:"you@example.com",sendEmailLink:"লগইন লিংক পাঠান",sendingEmailLink:"লিংক পাঠানো হচ্ছে…",emailLinkNote:"লগইন লিংক ইমেইলে যাবে। ইমেইল খুলে লিংকে চাপ দিলেই লগইন হয়ে যাবে — পাসওয়ার্ড লাগবে না। লিংক কারো সঙ্গে শেয়ার করবেন না।",emailLinkSent:"✅ {email} ঠিকানায় লগইন লিংক পাঠানো হয়েছে। ইমেইল (স্প্যাম ফোল্ডারসহ) দেখে লিংকে চাপ দিন।",emailBad:"সঠিক ইমেইল ঠিকানা দিন।",emailPrompt:"লগইন সম্পূর্ণ করতে আপনার ইমেইল ঠিকানাটি লিখুন:",emailLinkExpired:"লগইন লিংকের মেয়াদ শেষ বা লিংকটি সঠিক নয়। আবার নতুন লিংক পাঠান।",emailNotEnabled:"ইমেইল লগইন এখনো চালু হয়নি। Google দিয়ে লগইন করুন।"});
+Object.assign(T.en,{loginSub:"Create an account / log in with Google or email",tabEmail:"Email",emailLbl:"Email Address",emailPh:"you@example.com",sendEmailLink:"Send Login Link",sendingEmailLink:"Sending link…",emailLinkNote:"The login link will be sent to your email. Open the email and tap the link to log in — no password needed. Never share the link with anyone.",emailLinkSent:"✅ Login link sent to {email}. Please open your email (check spam too) and tap the link.",emailBad:"Please enter a valid email address.",emailPrompt:"Please enter your email address to complete sign-in:",emailLinkExpired:"The login link has expired or is invalid. Please send a new link.",emailNotEnabled:"Email login is not enabled yet. Please log in with Google."});
 Object.assign(T.en,{tabRatings:"Ratings/Feedback",rateTitle:"Rate the Blood Donor",rateSub:"Alhamdulillah, you received blood! Tell us about the donor — this stays with the CBF team only and is never published.",rateDonor:"Who donated the blood?",rateChoose:"Please choose",rateDonorFree:"Not in the list — I'll type the name",rateDonorNameLbl:"Type the donor's name",rateDonorNamePh:"Donor's name",rateStars:"Overall rating (stars)",rateBehavior:"How was their behaviour?",behPolite:"Polite",behGood:"Good",behAverage:"Average",behBad:"Bad",rateMoney:"Did they ask for any money for donating?",rateYes:"Yes",rateNo:"No",rateFeedback:"Your feedback (optional)",rateFeedbackPh:"Write anything you want to share…",rateSubmit:"Send Rating",rateSkip:"Not now, skip",rateNeed:"Please give the donor name, star rating, behaviour, and whether money was asked.",rateDone:"✅ Thank you! Your rating has reached the CBF team.",rateFail:"Could not send the rating, please try again.",rateMoneyWarn:"⚠️ Reported to have asked for money!",rateMoneyNo:"Did not ask for money",rateNone:"No ratings yet.",rateAvgSummary:"Average rating by donor",rateCount:"ratings",rateAvg:"Average"});
 Object.assign(T.en,{navBloodBanks:"Blood Banks",qaBloodBanks:"Blood banks and other sources where blood may be available — addresses and numbers",bloodBanksH:"Blood Banks & Blood Sources",bloodBanksSub:"If blood is not available with us, try these blood banks and sources",bbEmpty:"Information will be added soon.",bbSeeAll:"See All Blood Banks",bbCall:"Call",bbWhatsApp:"WhatsApp",tabBloodBanks:"Blood Banks",bbAdd:"Add Blood Bank",bbName:"Name",bbAddress:"Address",bbArea:"Area",bbDistrict:"District",bbPhone:"Phone Number",bbNote:"Note (optional)",bbNeedName:"Please enter the blood bank name.",bbSaved:"✅ Saved.",bbEdit:"Edit",bbCancelEdit:"Cancel",setEmail:"Email Address",ccEmail:"Email Us",ccEmailSub:"Send any question or information by email",ccWhatsApp:"Chat on WhatsApp",ccWhatsAppSub:"Message us directly on WhatsApp",ccCall:"Call Us",ccCallSub:"Call the helpline directly",ccChat:"Live Chat",ccChatSub:"Message us right now from this website",ccSoon:"Coming soon"});
 let lang=localStorage.getItem("cbf-lang")==="en"?"en":"bn";
@@ -1679,19 +1672,21 @@ $("idPrint").onclick=()=>window.print();
 
 /* ================= Admin panel ================= */
 let isSuper=false,justLoggedIn=false;
-/* ===== Member account: Google sign-in + Phone OTP =====
-   NOTE: Phone OTP চালু করতে Firebase Console > Authentication > Sign-in method >
-   "Phone" provider Enable করতে হবে (project: ctg-blood-foundation), এবং
-   Authentication > Settings > Authorized domains-এ সাইটের ডোমেইন থাকতে হবে।
-   Admin/mod access শুধু Gmail-ভিত্তিকই থাকবে — ফোন লগইনে কখনো admin হবে না। */
-let confirmationResult=null,phoneVerifier=null,resendTimer=null;
+/* ===== Member account: Google sign-in + Email link (passwordless) =====
+   NOTE: Email-link চালু করতে Firebase Console > Authentication > Sign-in method >
+   "Email/Password" provider Enable করে তার ভেতরে "Email link (passwordless
+   sign-in)" অপশনটাও Enable করতে হবে (project: ctg-blood-foundation), এবং
+   Authentication > Settings > Authorized domains-এ cbf-ctg.netlify.app থাকতে হবে।
+   ফোন OTP বাদ দেওয়া হয়েছে: Firebase ফ্রি (Spark) প্ল্যানে SMS লগইন চলে না
+   (auth/billing-not-enabled)।
+   Admin/mod access শুধু অনুমোদিত Gmail-ভিত্তিকই থাকবে। */
 const loginMsg=m=>{$("loginMsg").textContent=m||""};
 function openLogin(){$("loginModal").hidden=false;loginMsg("");$("tabGoogleBtn").focus()}
 function closeLogin(){$("loginModal").hidden=true;loginMsg("")}
-function loginTab(phone){
- $("tabGoogleBtn").classList.toggle("on",!phone);$("tabPhoneBtn").classList.toggle("on",phone);
- $("paneGoogle").hidden=phone;$("panePhone").hidden=!phone;loginMsg("");
- if(phone)setTimeout(()=>$("loginPhone").focus(),60);
+function loginTab(email){
+ $("tabGoogleBtn").classList.toggle("on",!email);$("tabEmailBtn").classList.toggle("on",email);
+ $("paneGoogle").hidden=email;$("paneEmail").hidden=!email;loginMsg("");
+ if(email)setTimeout(()=>$("loginEmail").focus(),60);
 }
 $("loginBtn").onclick=openLogin;
 $("headLoginBtn").onclick=openLogin;
@@ -1714,7 +1709,7 @@ $("loginClose").onclick=closeLogin;
 $("loginModal").addEventListener("click",e=>{if(e.target===$("loginModal"))closeLogin()});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("loginModal").hidden)closeLogin()});
 $("tabGoogleBtn").onclick=()=>loginTab(false);
-$("tabPhoneBtn").onclick=()=>loginTab(true);
+$("tabEmailBtn").onclick=()=>loginTab(true);
 const errCode=e=>(e&&e.code)?" ("+e.code+")":"";
 const loginErrText=e=>t("loginFail")+errCode(e);
 if(sessionStorage.getItem("cbfRedirectLogin")){sessionStorage.removeItem("cbfRedirectLogin");justLoggedIn=true}
@@ -1733,71 +1728,54 @@ $("googleLoginBtn").onclick=async()=>{
  }
  $("googleLoginBtn").disabled=false;
 };
-function phoneErr(e){
+function emailErr(e){
  const c=(e&&e.code)||"";
- if(c==="auth/invalid-phone-number"||c==="auth/missing-phone-number")return t("phoneBad")+errCode(e);
+ if(c==="auth/invalid-email"||c==="auth/missing-email")return t("emailBad")+errCode(e);
+ if(c==="auth/operation-not-allowed")return t("emailNotEnabled")+errCode(e);
+ if(c==="auth/invalid-action-code"||c==="auth/expired-action-code")return t("emailLinkExpired")+errCode(e);
  if(c==="auth/too-many-requests")return t("tooMany")+errCode(e);
- if(c==="auth/quota-exceeded")return t("phoneQuota")+errCode(e);
- if(c==="auth/operation-not-allowed")return t("phoneNotEnabled")+errCode(e);
- if(c==="auth/captcha-check-failed"||c==="auth/missing-app-credential"||c==="auth/invalid-app-credential")return t("captchaFail")+errCode(e);
  if(c==="auth/network-request-failed")return t("netFail")+errCode(e);
- if(c==="auth/invalid-verification-code"||c==="auth/missing-verification-code")return t("otpBad")+errCode(e);
- if(c==="auth/code-expired"||c==="auth/session-expired")return t("otpExpired")+errCode(e);
+ if(c==="auth/quota-exceeded")return t("tooMany")+errCode(e);
  return t("loginFail")+errCode(e);
 }
-function resetVerifier(){
- try{if(phoneVerifier)phoneVerifier.clear()}catch(e){}
- phoneVerifier=null;$("phoneRecaptcha").innerHTML="";
-}
-function bdPhone(){
- let v=enDigits(val("loginPhone")).replace(/[\s\-()]/g,"");
- if(v.startsWith("+880"))v="0"+v.slice(4);
- else if(v.startsWith("880"))v="0"+v.slice(3);
- return /^01[3-9]\d{8}$/.test(v)?v:"";
-}
-async function sendOtp(){
- const phone=bdPhone();
- if(!phone){loginMsg(t("phoneBad"));toast(t("phoneBad"),true);$("loginPhone").focus();return}
- const btn=$("sendOtpBtn"),rb=$("resendOtpBtn");
- btn.disabled=true;rb.disabled=true;btn.textContent=t("sendingOtp");loginMsg("");
+const EMAIL_KEY="cbf-emailForSignIn";
+async function sendEmailLink(){
+ const email=val("loginEmail").toLowerCase();
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){loginMsg(t("emailBad"));toast(t("emailBad"),true);$("loginEmail").focus();return}
+ if(isDisposableEmail(email)){loginMsg(t("tempEmail"));toast(t("tempEmail"),true);$("loginEmail").focus();return}
+ const btn=$("sendEmailLinkBtn");btn.disabled=true;btn.textContent=t("sendingEmailLink");loginMsg("");
  try{
-  if(!phoneVerifier){phoneVerifier=new RecaptchaVerifier(auth,"phoneRecaptcha",{size:"invisible",
-   "expired-callback":()=>resetVerifier()});await phoneVerifier.render()}
   auth.languageCode=lang==="bn"?"bn":"en";
-  confirmationResult=await signInWithPhoneNumber(auth,"+880"+phone.slice(1),phoneVerifier);
-  $("otpBox").hidden=false;btn.style.display="none";
-  loginMsg(t("otpSent",{phone:num(phone)}));toast(t("otpSent",{phone:num(phone)}));
-  $("loginOtp").value="";$("loginOtp").focus();
-  let left=60;rb.disabled=true;rb.textContent=t("resendWait",{n:num(left)});
-  clearInterval(resendTimer);
-  resendTimer=setInterval(()=>{left--;
-   if(left<=0){clearInterval(resendTimer);rb.disabled=false;rb.textContent=t("resendOtp")}
-   else rb.textContent=t("resendWait",{n:num(left)})},1000);
+  await sendSignInLinkToEmail(auth,email,{url:"https://cbf-ctg.netlify.app/",handleCodeInApp:true});
+  try{localStorage.setItem(EMAIL_KEY,email)}catch(e){}
+  loginMsg(t("emailLinkSent",{email}));toast(t("emailLinkSent",{email}));
  }catch(e){
-  resetVerifier();confirmationResult=null;
-  loginMsg(phoneErr(e));toast(phoneErr(e),true);rb.disabled=false;rb.textContent=t("resendOtp");
+  console.error("Email link send failed",e);
+  loginMsg(emailErr(e));toast(emailErr(e),true);
  }
- btn.disabled=false;btn.textContent=t("sendOtp");
+ btn.disabled=false;btn.textContent=t("sendEmailLink");
 }
-$("sendOtpBtn").onclick=sendOtp;
-$("resendOtpBtn").onclick=sendOtp;
-$("changeNumBtn").onclick=()=>{
- confirmationResult=null;$("otpBox").hidden=true;$("sendOtpBtn").style.display="";
- clearInterval(resendTimer);$("resendOtpBtn").disabled=false;$("resendOtpBtn").textContent=t("resendOtp");
- loginMsg("");$("loginPhone").focus();
-};
-$("verifyOtpBtn").onclick=async()=>{
- const code=enDigits(val("loginOtp")).replace(/\D/g,"");
- if(!/^\d{6}$/.test(code)||!confirmationResult){loginMsg(t("otpBad"));toast(t("otpBad"),true);return}
- const btn=$("verifyOtpBtn");btn.disabled=true;btn.textContent=t("verifying");justLoggedIn=true;
+$("sendEmailLinkBtn").onclick=sendEmailLink;
+$("loginEmail").addEventListener("keydown",e=>{if(e.key==="Enter")sendEmailLink()});
+/* ইমেইলের লিংকে চাপ দিয়ে ফিরে এলে লগইন সম্পূর্ণ করা */
+async function completeEmailLink(){
+ if(!isSignInWithEmailLink(auth,location.href))return;
+ let email="";try{email=localStorage.getItem(EMAIL_KEY)||""}catch(e){}
+ if(!email)email=(window.prompt(t("emailPrompt"))||"").trim().toLowerCase();
+ if(!email)return;
+ if(isDisposableEmail(email)){loginMsg(t("tempEmail"));toast(t("tempEmail"),true);return}
+ justLoggedIn=true;
  try{
-  await confirmationResult.confirm(code);
-  confirmationResult=null;closeLogin();toast(t("loginOk"));
- }catch(e){justLoggedIn=false;loginMsg(phoneErr(e));toast(phoneErr(e),true)}
- btn.disabled=false;btn.textContent=t("verifyOtp");
-};
-$("loginOtp").addEventListener("keydown",e=>{if(e.key==="Enter")$("verifyOtpBtn").click()});
-$("loginPhone").addEventListener("keydown",e=>{if(e.key==="Enter")sendOtp()});
+  await signInWithEmailLink(auth,email,location.href);
+  try{localStorage.removeItem(EMAIL_KEY)}catch(e){}
+  try{history.replaceState(null,"",location.pathname+(location.hash||""))}catch(e){}
+  closeLogin();toast(t("loginOk"));
+ }catch(e){
+  justLoggedIn=false;console.error("Email link sign-in failed",e);
+  loginMsg(emailErr(e));toast(emailErr(e),true);
+ }
+}
+completeEmailLink();
 const doLogout=()=>{$("mobileNav").classList.remove("open");signOut(auth)};
 $("logoutBtn").onclick=doLogout;$("headLogoutBtn").onclick=doLogout;$("mobileLogoutBtn").onclick=doLogout;
 onAuthStateChanged(auth,async u=>{
@@ -1813,7 +1791,7 @@ onAuthStateChanged(auth,async u=>{
  if(u&&u.phoneNumber&&$("dashPhone")&&!$("dashPhone").value)$("dashPhone").value=u.phoneNumber.replace(/^\+880/,"0");
  document.querySelectorAll(".adminNav").forEach(a=>a.style.display=role?"":"none");
  if(role)buildAdminTabs();
- if(justLoggedIn&&u){justLoggedIn=false;if(role){toast(t("welcomeBack"));location.hash="#/admin"}else if(u.phoneNumber){location.hash="#/member"}}
+ if(justLoggedIn&&u){justLoggedIn=false;if(role){toast(t("welcomeBack"));location.hash="#/admin"}else{location.hash="#/member"}}
  route();
 });
 function buildAdminTabs(){

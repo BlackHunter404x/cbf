@@ -1233,7 +1233,7 @@ border-radius:16px;padding:13px 15px;margin-top:14px;cursor:pointer}
 
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import {getFirestore,collection,doc,getDoc,getDocs,setDoc,addDoc,updateDoc,deleteDoc,query,where,serverTimestamp,getCountFromServer,increment,onSnapshot,orderBy,limit,deleteField} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import {getFirestore,collection,doc,getDoc,getDocs,setDoc,addDoc,updateDoc,deleteDoc,query,where,serverTimestamp,getCountFromServer,increment,onSnapshot,orderBy,limit,deleteField,runTransaction} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 import {getAuth,GoogleAuthProvider,signInWithPopup,signInWithRedirect,getRedirectResult,signOut,onAuthStateChanged,signInAnonymously} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
 const firebaseConfig={apiKey:"AIzaSyCqzjTSNZeTxgC43deO05vzD0oQzSYdsjU",authDomain:"ctg-blood-foundation.firebaseapp.com",projectId:"ctg-blood-foundation",storageBucket:"ctg-blood-foundation.firebasestorage.app",messagingSenderId:"584263330070",appId:"1:584263330070:web:61de89d12ead8006eb4837",databaseURL:"https://ctg-blood-foundation-default-rtdb.asia-southeast1.firebasedatabase.app"};
@@ -1503,8 +1503,8 @@ Object.assign(T.bn,{allUpazilas:"সব উপজেলা",fVillageOpt:"গ্�
 Object.assign(T.en,{allUpazilas:"All Upazilas",fVillageOpt:"Village / Area (optional)",fVillage:"Village / Area",phVillage:"Village or area name",fAvail:"Availability",availAll:"Everyone",availReady:"Only ready (120 days passed)",availResting:"Only resting",compatLbl:"Also show compatible groups (who can donate to this group)",clearFilters:"Clear filters",personalInfo:"Personal Information",presentAddr:"Present Address",permanentAddr:"Permanent Address",sameAddr:"Permanent address is the same as present address",fFullLine:"Full address (house/holding, road, post office)",fDob:"Date of Birth",fOccupation:"Occupation (optional)",emergencyInfo:"Emergency Contact (optional)",emName:"Emergency contact name",emPhone:"Emergency contact phone",share:"Share",copyLink:"Copy link",copied:"Copied",waShare:"Share on WhatsApp",lastDonationLbl:"Last donation",neverDonated:"No previous donation / date not given",regNeedAll:"Please fill name, phone, NID and the required fields of both present and permanent address (village/area is optional).",phoneBad:"Please enter a valid Bangladeshi mobile number (starting 013-019, 11 digits). Virtual/temp numbers are not allowed.",dobLbl:"Date of birth",occupationLbl:"Occupation",emergencyLbl:"Emergency contact",urgentShareText:"Urgent blood needed: {group}, {bags} bag(s), {hospital}. Contact: {contact} — CBF",donorShareText:"Blood donor: {name} ({group}), {area} — contact via CBF"});
 Object.assign(T.bn,{mdTitle:"ম্যানুয়ালি দাতা যোগ করুন",mdSub:"আবেদন ছাড়াই সরাসরি দাতা যোগ করে যাচাইকৃত ব্যাজ দিয়ে দিন।",mdDistrict:"জেলা",mdUpazila:"উপজেলা / থানা",mdArea:"গ্রাম / এলাকা",mdVerified:"যাচাইকৃত (verified) হিসেবে যোগ করুন",mdAdd:"দাতা যোগ করুন",mdNeed:"নাম ও সঠিক ফোন নম্বর দিন।",mdDone:"✅ দাতা যোগ হয়েছে।",mdFail:"যোগ করা যায়নি, আবার চেষ্টা করুন।",csvTitle:"CSV থেকে দাতা ইমপোর্ট",csvSub:"কলাম: name, phone, group, gender, district, upazila, area, badge (red/blue/committee/none)। সবাই যাচাইকৃত হিসেবে যোগ হবে।",csvSample:"নমুনা CSV ডাউনলোড",csvImport:"ইমপোর্ট করুন",csvPreview:"{n} জন দাতা পাওয়া গেছে ({ok} জন ঠিক, {bad} জন ভুল)।",csvNoFile:"আগে CSV ফাইল বেছে নিন।",csvDone:"✅ ইমপোর্ট শেষ: {ok} জন সফল, {bad} জন ব্যর্থ।",csvWorking:"ইমপোর্ট হচ্ছে… {n}/{total}",pendingTitle:"যাচাইয়ের অপেক্ষায় আবেদন"});
 Object.assign(T.en,{mdTitle:"Add Donor Manually",mdSub:"Add a donor directly without an application and give a verified badge.",mdDistrict:"District",mdUpazila:"Upazila / Thana",mdArea:"Village / Area",mdVerified:"Add as verified",mdAdd:"Add Donor",mdNeed:"Please enter a name and valid phone number.",mdDone:"✅ Donor added.",mdFail:"Could not add, please try again.",csvTitle:"Import Donors from CSV",csvSub:"Columns: name, phone, group, gender, district, upazila, area, badge (red/blue/committee/none). Everyone is imported as verified.",csvSample:"Download Sample CSV",csvImport:"Import",csvPreview:"{n} donor(s) found ({ok} valid, {bad} invalid).",csvNoFile:"Please choose a CSV file first.",csvDone:"✅ Import finished: {ok} succeeded, {bad} failed.",csvWorking:"Importing… {n}/{total}",pendingTitle:"Applications Awaiting Verification"});
-Object.assign(T.bn,{mVolId:"ভলান্টিয়ার আইডি (প্রাইভেট — শুধু অ্যাডমিন/মডারেটর দেখবেন)",volIdLbl:"ভলান্টিয়ার আইডি"});
-Object.assign(T.en,{mVolId:"Volunteer ID (private — admin/moderator only)",volIdLbl:"Volunteer ID"});
+Object.assign(T.bn,{approvedId:"অনুমোদিত হয়েছে — ভলান্টিয়ার আইডি: {id}",vidBackfill:"🪪 পুরনো অনুমোদিত সদস্যদের অটো আইডি দিন",vidBackfillDone:"{n} জন সদস্যের ভলান্টিয়ার আইডি তৈরি হয়েছে।",vidBackfillNone:"সব অনুমোদিত সদস্যের আইডি আগেই আছে।",mVolId:"ভলান্টিয়ার আইডি (প্রাইভেট — শুধু অ্যাডমিন/মডারেটর দেখবেন)",volIdLbl:"ভলান্টিয়ার আইডি"});
+Object.assign(T.en,{approvedId:"Approved — Volunteer ID: {id}",vidBackfill:"🪪 Auto-assign IDs to existing approved members",vidBackfillDone:"Volunteer IDs created for {n} member(s).",vidBackfillNone:"All approved members already have an ID.",mVolId:"Volunteer ID (private — admin/moderator only)",volIdLbl:"Volunteer ID"});
 Object.assign(T.bn,{profView:"প্রোফাইল দেখুন",profBack:"কমিটিতে ফিরুন",profNotFound:"এই সদস্যের প্রোফাইল পাওয়া যায়নি।",profDetails:"সদস্যের তথ্য",profRole:"পদবি",profCat:"কমিটি / বিভাগ",profBlood:"রক্তের গ্রুপ",profArea:"এলাকা / ঠিকানা",profBio:"পরিচিতি",profEmail:"ইমেইল",profPhone:"ফোন / WhatsApp",profFacebook:"Facebook প্রোফাইল",profShare:"প্রোফাইল শেয়ার করুন",mBlood:"রক্তের গ্রুপ (পাবলিক প্রোফাইলে দেখাবে)",mArea:"এলাকা / ঠিকানা (বাংলা, পাবলিক)",mAreaEn:"এলাকা / ঠিকানা (English, ঐচ্ছিক)",mBio:"পরিচিতি (বাংলা, পাবলিক)",mBioEn:"পরিচিতি (English, ঐচ্ছিক)",mEmail:"ইমেইল (পাবলিক প্রোফাইলে দেখাবে, ঐচ্ছিক)",mFb:"Facebook প্রোফাইল লিংক (পাবলিক, ঐচ্ছিক)",profPublicNote:"নিচের রক্তের গ্রুপ, এলাকা, পরিচিতি, ইমেইল ও Facebook — এগুলো সদস্যের পাবলিক প্রোফাইলে সবাই দেখতে পারবেন। শুধু ভলান্টিয়ার আইডি প্রাইভেট — ওটা কখনো প্রকাশ হবে না।",profFbBad:"Facebook লিংক ঠিক নেই — https://www.facebook.com/ দিয়ে শুরু হওয়া লিংক দিন।"});
 Object.assign(T.en,{profView:"View Profile",profBack:"Back to Committee",profNotFound:"This member's profile was not found.",profDetails:"Member Details",profRole:"Role",profCat:"Committee / Category",profBlood:"Blood Group",profArea:"Area / Address",profBio:"About",profEmail:"Email",profPhone:"Phone / WhatsApp",profFacebook:"Facebook Profile",profShare:"Share Profile",mBlood:"Blood Group (shown on public profile)",mArea:"Area / Address (Bangla, public)",mAreaEn:"Area / Address (English, optional)",mBio:"About (Bangla, public)",mBioEn:"About (English, optional)",mEmail:"Email (shown on public profile, optional)",mFb:"Facebook profile link (public, optional)",profPublicNote:"Blood group, area, about, email and Facebook below will be visible to everyone on the member's public profile. Only the Volunteer ID is private — it is never published.",profFbBad:"Facebook link is not valid — enter a link starting with https://www.facebook.com/"});
 Object.assign(T.bn,{loginSub:"Google অথবা ফোন নম্বর দিয়ে অ্যাকাউন্ট খুলুন / লগইন করুন",tabGoogle:"Google",tabPhone:"ফোন নম্বর",googleLogin:"Google দিয়ে অ্যাকাউন্ট খুলুন / লগইন",googleNote:"আপনার Gmail দিয়ে এক ক্লিকেই হয়ে যাবে — আলাদা পাসওয়ার্ড লাগবে না।",phoneLoginNote:"আপনার মোবাইলে SMS-এ ৬ সংখ্যার কোড যাবে। কোড কারো সঙ্গে শেয়ার করবেন না।",sendOtp:"OTP কোড পাঠান",sendingOtp:"কোড পাঠানো হচ্ছে…",otpLbl:"SMS-এ পাওয়া ৬ সংখ্যার কোড",otpPh:"৬ সংখ্যার কোড",verifyOtp:"কোড দিয়ে লগইন করুন",verifying:"যাচাই হচ্ছে…",otpSent:"✅ {phone} নম্বরে কোড পাঠানো হয়েছে। SMS দেখে কোডটি বসান।",otpBad:"কোডটি সঠিক নয়। আবার দেখে বসান।",otpExpired:"কোডের মেয়াদ শেষ। আবার কোড পাঠান।",resendOtp:"আবার কোড পাঠান",resendWait:"আবার পাঠানো যাবে {n} সেকেন্ড পর",changeNumber:"নম্বর বদলান",phoneQuota:"আজকের SMS সীমা শেষ হয়ে গেছে। পরে আবার চেষ্টা করুন অথবা Google দিয়ে লগইন করুন।",phoneNotEnabled:"ফোন লগইন এখনো চালু হয়নি। Google দিয়ে লগইন করুন।",tooMany:"অনেকবার চেষ্টা হয়েছে। কিছুক্ষণ অপেক্ষা করে আবার চেষ্টা করুন।",captchaFail:"নিরাপত্তা যাচাই হয়নি। পেজটি রিফ্রেশ করে আবার চেষ্টা করুন।",netFail:"ইন্টারনেট সংযোগ পাওয়া যাচ্ছে না। আবার চেষ্টা করুন।",loginOk:"✅ লগইন হয়েছে। স্বাগতম!"});
@@ -1588,7 +1588,8 @@ let currentRoute="home",adminCurrentTab="donors",currentProfileId="";
 function route(){
  const parts=(location.hash||"").replace(/^#\/?/,"").split("?")[0].split("/");
  let r=parts[0];
- try{currentProfileId=r==="profile"?decodeURIComponent(parts.slice(1).join("/")||""):""}catch(e){currentProfileId=""}
+ try{currentProfileId=r==="profile"?decodeURIComponent(parts.slice(1).join("/")||""):r==="volunteer"?"vol:"+decodeURIComponent(parts.slice(1).join("/")||""):""}catch(e){currentProfileId=""}
+ if(r==="volunteer")r="profile";
  const legacy={search:"donors",tools:"member",dashboard:"member"};
  if(legacy[r])r=legacy[r];
  if(!ROUTES.includes(r))r="home";
@@ -1600,7 +1601,7 @@ function route(){
  currentRoute=r;
  document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id==="page-"+r));
  renderVisibleCaptchas();
- document.querySelectorAll("[data-route]").forEach(a=>a.classList.toggle("active",a.dataset.route===r||(r==="profile"&&a.dataset.route==="team")));
+ document.querySelectorAll("[data-route]").forEach(a=>a.classList.toggle("active",a.dataset.route===r||(r==="profile"&&a.dataset.route===(currentProfileId.startsWith("vol:")?"donors":"team"))));
  if(r==="profile")renderProfile();
  $("mobileNav").classList.remove("open");
  window.scrollTo({top:0,behavior:"instant"});
@@ -1800,7 +1801,7 @@ function donorReady(d){if(!d.last)return{ready:true};const ts=new Date(d.last).g
 async function loadDonors(){
  try{const sn=await getDocs(query(collection(db,"donors"),where("verified","==",true),limit(1000)));allDonors=sn.docs.map(d=>({id:d.id,...d.data()}))}
  catch(e){allDonors=[]}
- renderDonors();
+ renderDonors();if(currentProfileId.startsWith("vol:"))renderProfile();
 }
 function renderDonors(){
  fillUpazilas();
@@ -1826,9 +1827,10 @@ function renderDonors(){
   return `<div class="card hover donorCard"><div class="donorTop"><span class="dAvatar" aria-hidden="true">${initial}</span>
   <h3>${esc(x.name)}${x.badge==="none"?"":vBadge((x.badge==="committee"||x.badge==="gold")?"committee":x.badge==="blue"?"blue":"member",17)}</h3><span class="dGroup">${esc(x.group)}</span></div>
   <p class="dMeta">📍 ${esc(area)}</p>
+  ${x.volunteerId?`<p class="dMeta">🪪 ${t("volIdLbl")}: <b>${esc(num(x.volunteerId))}</b></p>`:""}
   <p class="dMeta">${t("lastDonationLbl")}: ${x.last?esc(fmtDate(x.last)):t("neverDonated")}</p>
   <p style="margin:2px 0">${badge}</p>
-  <div class="dActions">${contact}<button type="button" class="btn ghost sm" data-share-donor="${esc(x.id)}">${t("share")}</button></div></div>`;
+  <div class="dActions">${contact}<a class="btn ghost sm" href="#/volunteer/${esc(encodeURIComponent(x.id))}">👤 ${t("profView")}</a><button type="button" class="btn ghost sm" data-share-donor="${esc(x.id)}">${t("share")}</button></div></div>`;
  }).join(""):`<div class="empty">${emptySvg}${t("noDonors")}</div>`;
  $("donorList").querySelectorAll("[data-phone]").forEach(b=>b.onclick=()=>{const ph=b.dataset.phone;
   b.outerHTML=`<a class="btn sm" href="tel:${esc(ph.replace(/[^\d+]/g,""))}">📞 ${esc(num(ph))}</a> <a class="btn green sm" target="_blank" rel="noopener" href="https://wa.me/${esc(ph.replace(/\D/g,"").replace(/^0/,"880"))}">WhatsApp</a>`});
@@ -2007,6 +2009,30 @@ function renderTeam(){
    committeePrivate (staff-only rules) and is never read or shown here. */
 function renderProfile(){
  const box=$("profileBox");if(!box)return;
+ /* সাধারণ ভলান্টিয়ার/সদস্যের পাবলিক প্রোফাইল (#/volunteer/<id>):
+    অটো ভলান্টিয়ার আইডি এখানে সবাই দেখতে পাবেন। কমিটির ম্যানুয়াল
+    প্রাইভেট আইডি (committeePrivate) এখানেও কখনো দেখানো হয় না। */
+ if(currentProfileId.startsWith("vol:")){
+  const d=allDonors.find(x=>x.id===currentProfileId.slice(4));
+  if(!d){box.innerHTML=allDonors.length?`<div class="empty"><span class="ic">👤</span>${t("profNotFound")}</div>`:'<div class="skel"></div>';return}
+  const r=donorReady(d);
+  const area=[d.area||d.village,d.upazila,d.district?place(d.district):"",d.division?place(d.division):""].filter(Boolean).join(", ");
+  const rows=[];const row=(k,v)=>{if(v)rows.push(`<div class="profRow"><b>${t(k)}</b><span>${v}</span></div>`)};
+  row("volIdLbl",d.volunteerId?`<b>🪪 ${esc(num(d.volunteerId))}</b>`:"");
+  row("profBlood",esc(d.group||""));row("profArea",esc(area));
+  row("lastDonationLbl",d.last?esc(fmtDate(d.last)):t("neverDonated"));
+  box.innerHTML=`<div class="card profileCard">
+   <div class="avatar" style="display:grid;place-items:center;font-size:3.4rem">🩸</div>
+   <h2>${esc(d.name)}${d.badge==="none"?"":vBadge((d.badge==="committee"||d.badge==="gold")?"committee":d.badge==="blue"?"blue":"member",20)}</h2>
+   ${d.volunteerId?`<p><span class="badge red">🪪 ${t("volIdLbl")}: ${esc(num(d.volunteerId))}</span></p>`:""}
+   <p><span class="badge ${r.ready?"green":"amber"}">${r.ready?t("ready"):t("resting",{n:num(r.left)})}</span> <span class="badge red">${esc(d.group||"")}</span></p>
+   <div class="bbActions" style="justify-content:center"><button type="button" class="btn ghost sm" id="profShare">🔗 ${t("profShare")}</button></div>
+  </div>
+  ${rows.length?`<div class="card profDetails"><h3>${t("profDetails")}</h3>${rows.join("")}</div>`:""}`;
+  document.title=d.name+" — "+t("orgName")+" (CBF)";
+  const sb=$("profShare");if(sb)sb.onclick=()=>shareText(d.name+(d.volunteerId?" ("+d.volunteerId+")":"")+" — "+t("orgName"),"#/volunteer/"+encodeURIComponent(d.id));
+  return;
+ }
  if(!teamLoaded){box.innerHTML='<div class="skel"></div>';return}
  const m=allTeam.find(x=>x.id===currentProfileId);
  if(!m){box.innerHTML=`<div class="empty"><span class="ic">👤</span>${t("profNotFound")}</div>`;return}
@@ -2224,7 +2250,8 @@ $("dashBtn").onclick=async()=>{
   let total="—";
   try{total=(await getCountFromServer(query(collection(db,"donations"),where("donorName","==",d.name)))).data().count}catch(e){}
   const area=[d.upazila,d.district?place(d.district):""].filter(Boolean).join(", ");
-  $("dashResult").innerHTML=`<b>${esc(d.name)}</b> · ${t("groupLbl")} ${esc(d.group)} · ${esc(area)}<br>
+  if(d.volunteerId){$("idCode").value=d.volunteerId;$("idName").value=d.name||"";if(GROUPS.includes(d.group))$("idGroup").value=d.group}
+  $("dashResult").innerHTML=`<b>${esc(d.name)}</b> · ${t("groupLbl")} ${esc(d.group)} · ${esc(area)}${d.volunteerId?`<br>🪪 ${t("volIdLbl")}: <b>${esc(num(d.volunteerId))}</b>`:""}<br>
   ${t("dashStatus")}: ${r.ready?t("dashReady"):t("dashResting")} · ${t("dashTotal")}: ${num(total)}`;
  }catch(e){$("dashResult").textContent=t("dashFail")}
 };
@@ -2468,6 +2495,32 @@ function buildAdminTabs(){
 }
 const body=html=>$("adminBody").innerHTML=html;
 /* ================= Manual donor add + CSV import ================= */
+/* ===== Auto Volunteer ID (v58) =====
+   সাধারণ সদস্য/ভলান্টিয়ার অনুমোদিত (verified) হলেই অটোমেটিক সিরিয়াল
+   আইডি তৈরি হয় — CBF-2001, CBF-2002, ... (কমিটির ম্যানুয়াল প্রাইভেট
+   আইডি 11xx সিরিজের সঙ্গে সংঘর্ষ এড়াতে 2001 থেকে শুরু; কমিটির আইডি
+   পরে ম্যানুয়ালি committeePrivate-এ বসবে, আগের মতোই প্রাইভেট)।
+   Counter: counters/volunteer {next} — transaction-এ বাড়ে, তাই দুজন
+   একসঙ্গে অনুমোদিত হলেও একই নম্বর দুবার হবে না। আইডি একবার বসলে
+   আর বদলায় না (আবার অনুমোদনে একই আইডি থাকে)। পাবলিক donor ডকে
+   থাকে বলে কার্ড/প্রোফাইল/ড্যাশবোর্ডে সবাই দেখতে পাবেন; সাধারণ
+   ব্যবহারকারী নিজে আইডি বসাতে পারবেন না (create whitelist-এ নেই,
+   update শুধু স্টাফ)। */
+async function assignVolunteerId(donorId,extra){
+ return runTransaction(db,async tx=>{
+  const dRef=doc(db,"donors",donorId),cRef=doc(db,"counters","volunteer");
+  const ds=await tx.get(dRef);if(!ds.exists())throw new Error("donor-missing");
+  const cur=ds.data().volunteerId;
+  if(cur){if(extra&&Object.keys(extra).length)tx.update(dRef,extra);return cur}
+  const cs=await tx.get(cRef);
+  let next=(cs.exists()&&Number.isInteger(cs.data().next))?cs.data().next:2001;
+  if(next<2001)next=2001;
+  const vid="CBF-"+String(next).padStart(4,"0");
+  tx.set(cRef,{next:next+1,updatedAt:serverTimestamp()},{merge:true});
+  tx.update(dRef,Object.assign({},extra||{},{volunteerId:vid,volunteerIdAt:serverTimestamp()}));
+  return vid;
+ });
+}
 async function saveManualDonor(d){
  const id=doc(collection(db,"donors")).id;
  /* create rule: verified=false + নির্দিষ্ট keys; পরে staff update-এ verified/badge/phone */
@@ -2476,9 +2529,10 @@ async function saveManualDonor(d){
   last:d.last||"",verified:false,createdAt:serverTimestamp()});
  await setDoc(doc(db,"donorPrivate",id),{phone:d.phone,
   address:[d.area,d.upazila,d.district].filter(Boolean).join(", ")});
- await updateDoc(doc(db,"donors",id),{verified:!!d.verified,badge:d.badge||"member",
-  phone:(d.verified&&d.gender==="m")?d.phone:""});
- return id;
+ if(d.verified)return assignVolunteerId(id,{verified:true,badge:d.badge||"member",
+  phone:d.gender==="m"?d.phone:""});
+ await updateDoc(doc(db,"donors",id),{verified:false,badge:d.badge||"member",phone:""});
+ return "";
 }
 function parseCsv(text){
  const rows=[];let row=[],cell="",q=false;
@@ -2519,7 +2573,9 @@ function manualDonorHtml(){
   <div class="field"><label><input type="checkbox" id="mdVerified" checked style="width:auto"> ${t("mdVerified")}</label></div>
  </div>
  <p class="row"><button type="button" class="btn green sm" id="mdAddBtn">${t("mdAdd")}</button></p>
- <p class="muted small" id="mdMsg" role="status"></p></div>
+ <p class="muted small" id="mdMsg" role="status"></p>
+ <p class="row"><button type="button" class="btn ghost sm" id="vidBackfillBtn">${t("vidBackfill")}</button></p>
+ <p class="muted small" id="vidMsg" role="status"></p></div>
  <div class="card" style="margin-bottom:16px"><h3>📥 ${t("csvTitle")}</h3><p class="muted small">${t("csvSub")}</p>
  <p class="row"><input type="file" id="csvFile" accept=".csv,text/csv" style="max-width:100%">
  <button type="button" class="btn ghost sm" id="csvSampleBtn">${t("csvSample")}</button>
@@ -2528,6 +2584,15 @@ function manualDonorHtml(){
  <h3>${t("pendingTitle")}</h3>`;
 }
 function wireManualDonor(){
+ $("vidBackfillBtn").onclick=async()=>{
+  $("vidBackfillBtn").disabled=true;let n=0;
+  try{const sn=await getDocs(query(collection(db,"donors"),where("verified","==",true),limit(1000)));
+   for(const d of sn.docs){if(!d.data().volunteerId){await assignVolunteerId(d.id);n++}}
+   $("vidMsg").textContent=n?t("vidBackfillDone",{n:num(n)}):t("vidBackfillNone");
+   toast($("vidMsg").textContent);loadDonors();
+  }catch(e){$("vidMsg").textContent=t("mdFail");toast(t("mdFail"),true)}
+  $("vidBackfillBtn").disabled=false;
+ };
  $("mdAddBtn").onclick=async()=>{
   const d={name:val("mdName"),phone:normPhone(val("mdPhone")),group:val("mdGroup"),gender:val("mdGender"),
    district:val("mdDistrict"),upazila:val("mdUpazila"),area:val("mdArea"),last:val("mdLast"),
@@ -2585,8 +2650,10 @@ async function adminTab(k){
    :`<div class="empty">${t("noPendingDonors")}</div>`));
   wireManualDonor();
   $("adminBody").querySelectorAll("[data-ok]").forEach(b=>b.onclick=async()=>{const d=rows.find(x=>x.id===b.dataset.ok);
-   await updateDoc(doc(db,"donors",d.id),{verified:true,phone:(d.gender==="m"&&!d.hide)?d.phone:""});
-   adminTab("donors");loadDonors();loadStats()});
+   b.disabled=true;
+   try{const vid=await assignVolunteerId(d.id,{verified:true,phone:(d.gender==="m"&&!d.hide)?d.phone:""});
+    toast(t("approvedId",{id:num(vid)}));adminTab("donors");loadDonors();loadStats()}
+   catch(e){toast(t("mdFail"),true);b.disabled=false}});
   $("adminBody").querySelectorAll("[data-no]").forEach(b=>b.onclick=async()=>{if(!confirm(t("confirmReject")))return;
    await deleteDoc(doc(db,"donors",b.dataset.no));await deleteDoc(doc(db,"donorPrivate",b.dataset.no)).catch(()=>{});adminTab("donors")});
  }

@@ -574,6 +574,30 @@ nav.mainNav a{flex:0 1 auto;overflow:hidden;text-overflow:ellipsis}
 @media(max-width:1400px){.brand{flex-basis:175px;max-width:175px}.brandSub{display:none}nav.mainNav a{font-size:12.5px;padding:6px 5px}}
 @media(max-width:1180px){nav.mainNav{display:none}#burger{display:block}.brand{flex:0 1 auto;max-width:min(46vw,300px)}.brandName{font-size:14px}}
 @media(max-width:768px){.brand{max-width:44vw}.brandName{white-space:nowrap;font-size:13.5px}.headBtns{gap:5px}.pillBtn{padding:5px 9px}}
+/* ===== v45 header nav: bigger + bolder (Home..Admin Panel), no overlap =====
+   Worst case = English labels + Admin Panel visible + logged-in profile/logout.
+   Bengali labels are shorter, so BN gets a larger size than EN at each tier;
+   below 1180px the burger menu takes over (v43 rule) so nothing can overlap. */
+.brand{flex-basis:190px;max-width:190px}
+.headProfile{max-width:120px}
+nav.mainNav a{font-weight:700;font-size:16px;padding:8px 9px;line-height:1.35}
+nav.mainNav a.active{font-weight:800}
+html[lang="en"] nav.mainNav a{font-size:15px;padding:8px 7px;letter-spacing:-.2px}
+.mobileNav a{font-size:1.12rem;font-weight:700}
+.mobileNav a.active{font-weight:800}
+@media(max-width:1400px){
+ .brand{flex-basis:155px;max-width:155px}
+ .headProfile{max-width:95px}
+ .pillBtn{padding:6px 10px}
+ nav.mainNav a{font-size:15.5px;padding:7px 7px}
+ html[lang="en"] nav.mainNav a{font-size:14px;padding:7px 5px}
+}
+@media(max-width:1280px){
+ .brand{flex-basis:140px;max-width:140px}
+ nav.mainNav a{font-size:14.5px;padding:6px 5px}
+ html[lang="en"] nav.mainNav a{font-size:13px;padding:6px 4px}
+}
+@media(max-width:1180px){nav.mainNav{display:none}#burger{display:block}.brand{flex:0 1 auto;max-width:min(46vw,300px)}}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js" defer></script>
 </head>

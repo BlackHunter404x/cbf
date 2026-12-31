@@ -763,6 +763,41 @@ input[type=range]{width:100%;accent-color:#d81f36}
 .authorLine{display:inline-flex;align-items:center;gap:5px;flex-wrap:wrap}
 @media(max-width:860px){.peGrid{grid-template-columns:1fr}.pcPreviewWrap{order:-1}}
 @media print{#burger,.mobileNav,.subNav{display:none!important}}
+
+/* ===== v81: one hamburger menu for everything + profile on top + frozen header.
+   Previous balanced navy/red glass design restored (not all light-red).
+   No duplicate navigation rows: main/sub rows removed, menu list is unique. ===== */
+:root{--bg:#f3f6fb;--text:#17233f;--muted:#5d6b86;--line:rgba(10,36,80,.12);
+--glass:rgba(255,255,255,.72);--glassStrong:rgba(255,255,255,.92);--glassSoft:rgba(255,255,255,.55);
+--glassBorder:rgba(255,255,255,.82);--shadow:0 10px 28px rgba(10,36,80,.13);--shadowLg:0 20px 48px rgba(10,36,80,.20);
+--mesh:radial-gradient(760px 560px at 8% -6%,rgba(224,36,77,.20),transparent 62%),radial-gradient(820px 600px at 96% 4%,rgba(18,58,125,.20),transparent 62%),radial-gradient(680px 540px at 88% 88%,rgba(224,36,77,.14),transparent 62%),radial-gradient(700px 560px at 4% 96%,rgba(18,58,125,.14),transparent 62%),linear-gradient(160deg,#f7f9fd 0%,#eef3fb 52%,#fff5f7 100%)}
+html[data-theme="dark"]{--bg:#081426;--text:#eef4ff;--muted:#b8c6df;--glass:rgba(16,34,68,.62);--glassStrong:rgba(20,42,82,.82);--glassSoft:rgba(16,34,68,.45);--glassBorder:rgba(255,255,255,.20);
+--mesh:radial-gradient(760px 560px at 8% -6%,rgba(190,25,50,.42),transparent 62%),radial-gradient(820px 600px at 96% 4%,rgba(18,58,125,.55),transparent 62%),linear-gradient(160deg,#071224 0%,#0a1d3d 52%,#160812 100%)}
+header{position:sticky;top:8px;z-index:120;background:linear-gradient(115deg,rgba(10,36,80,.88),rgba(18,58,125,.84) 52%,rgba(140,10,32,.88));box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 16px 40px rgba(10,36,80,.34)}
+.hero{background:radial-gradient(560px 300px at 85% -80px,rgba(245,179,1,.28),transparent 60%),radial-gradient(720px 400px at 8% 115%,rgba(224,36,77,.42),transparent 60%),linear-gradient(135deg,rgba(8,28,66,.88) 0%,rgba(18,58,125,.84) 48%,rgba(140,10,32,.88) 115%)}
+footer{background:linear-gradient(180deg,rgba(10,36,80,.94),rgba(6,15,40,.97))}
+.footGrid{grid-template-columns:1.5fr 1fr}
+.bar{max-width:1180px;gap:10px}
+.brand{flex:0 1 auto;max-width:min(42vw,340px)}
+.headBtns{margin-left:auto;flex:0 0 auto}
+#burger{display:inline-grid!important;place-items:center;width:46px;height:42px;padding:0;font-size:1.55rem;font-weight:800}
+body.maintenance #burger{display:none!important}
+.mobileNav{left:auto;right:12px;width:min(430px,calc(100vw - 24px));inset:auto;top:calc(var(--headerH) + 24px);max-height:calc(100dvh - var(--headerH) - 36px);overflow-y:auto;background:linear-gradient(165deg,rgba(10,36,80,.94),rgba(18,58,125,.92) 55%,rgba(125,10,32,.94))}
+.mobileNav.open{display:grid;grid-template-columns:1fr 1fr;gap:4px 8px}
+.mobileNav .mobileLoginBtn,.mobileNav .mobileProfile,.mobileNav .mobileLogoutBtn{grid-column:1/-1}
+.mobileNav a{font-size:1rem;padding:11px 10px}
+.mobileProfile{text-decoration:none}
+@media(max-width:1020px){.loginTopBtn{display:inline-flex}.headProfile{display:none}.headLogoutBtn{display:none!important}}
+@media(max-width:640px){header{top:6px;margin:6px 8px 0}.mobileNav{right:8px;top:calc(var(--headerH) + 18px);width:calc(100vw - 16px)}.brand{max-width:34vw}.brandName{font-size:12.5px}.logo{width:38px;height:38px;flex-basis:38px}.headBtns{gap:4px}.pillBtn{padding:5px 8px;font-size:.8rem}.loginTopBtn span{max-width:74px;overflow:hidden;text-overflow:ellipsis}.headProfile{max-width:92px}.headProfile .nm{max-width:52px}#burger{width:42px;height:40px}.footGrid{grid-template-columns:1fr}}
+@media(max-width:430px){.mobileNav.open{grid-template-columns:1fr}.brand{max-width:29vw}.loginTopBtn span{display:none}.loginTopBtn{padding:7px 9px}.headProfile .nm{display:none}.headProfile{max-width:38px}}
+html.perf-lite{--glass:rgba(255,255,255,.96);--glassStrong:rgba(255,255,255,.99);--glassSoft:rgba(255,255,255,.92)}
+html.perf-lite[data-theme="dark"]{--glass:rgba(16,34,68,.97);--glassStrong:rgba(20,42,82,.99);--glassSoft:rgba(16,34,68,.94)}
+html.perf-lite header{background:linear-gradient(115deg,#0a2450,#123a7d 52%,#8c0a20)}
+html.perf-lite .mobileNav{background:linear-gradient(165deg,#0a2450,#123a7d 55%,#7d0a20)}
+html.perf-lite footer{background:linear-gradient(180deg,#0a2450,#060f28)}
+html.perf-lite .hero{background:linear-gradient(135deg,#081c42,#123a7d 48%,#8c0a20)}
+@media(max-width:768px){body{background:linear-gradient(165deg,#f7f9fd,#eef3fb 55%,#fff5f7)}html[data-theme="dark"] body{background:linear-gradient(165deg,#071224,#0a1d3d 60%,#160812)}header{background:linear-gradient(115deg,#0a2450,#123a7d 52%,#8c0a20)}.mobileNav{background:linear-gradient(165deg,#0a2450,#123a7d 55%,#7d0a20)}footer{background:linear-gradient(180deg,#0a2450,#060f28)}.hero{background:linear-gradient(135deg,#081c42,#123a7d 48%,#8c0a20)}:root{--glass:rgba(255,255,255,.96);--glassStrong:rgba(255,255,255,.99);--glassSoft:rgba(255,255,255,.92)}html[data-theme="dark"]{--glass:rgba(16,34,68,.97);--glassStrong:rgba(20,42,82,.99);--glassSoft:rgba(16,34,68,.94)}}
+@media print{#burger,.mobileNav{display:none!important}}
 </style>
 </head>
 <body class="maintenance">
@@ -771,17 +806,6 @@ input[type=range]{width:100%;accent-color:#d81f36}
 <span class="logo"><img src="logo.jpg" alt="চট্টগ্রাম ব্লাড ফাউন্ডেশন (CBF) লোগো / Chattogram Blood Foundation logo" width="46" height="46" decoding="async"></span>
 <span class="brandText"><span class="brandName" title="চট্টগ্রাম ব্লাড ফাউন্ডেশন (CBF) — Chattogram Blood Foundation" data-i18n="orgName">চট্টগ্রাম ব্লাড ফাউন্ডেশন</span><span class="brandSub">CHATTOGRAM BLOOD FOUNDATION · CBF</span></span>
 </a>
-<nav class="mainNav" id="mainNav">
-<a href="#/home" data-route="home" data-i18n="navHome">হোম</a>
-<a href="#/donors" data-route="donors" data-i18n="navDonors">সদস্য ও রক্তদাতা</a>
-<a href="#/urgent" data-route="urgent" data-i18n="navUrgent">জরুরি আবেদন</a>
-<a href="#/join" data-route="join" data-i18n="navJoin">রক্তদাতা হন</a>
-<a href="#/about" data-route="about" data-i18n="navAbout">সংগঠন</a>
-<a href="#/team" data-route="team" data-i18n="navTeam">কমিটি</a>
-<a href="#/events" data-route="events" data-i18n="navEvents">ইভেন্ট</a>
-<a href="#/contact" data-route="contact" data-i18n="navContact">সাহায্য</a>
-<a href="#/admin" data-route="admin" class="adminNav" style="display:none" data-i18n="adminH">অ্যাডমিন প্যানেল</a>
-</nav>
 <div class="headBtns">
 <button class="pillBtn loginTopBtn" id="headLoginBtn" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="currentColor"/><path d="M4 20c1.2-3.4 4.2-5 8-5s6.8 1.6 8 5" fill="currentColor"/></svg><span data-i18n="memberLogin">সদস্য লগইন</span></button>
 <a class="headProfile" id="headProfile" href="#/donors"><span class="av" id="headAvatar">👤</span><span class="nm" id="headName"></span></a>
@@ -791,18 +815,9 @@ input[type=range]{width:100%;accent-color:#d81f36}
 <button id="burger" type="button" aria-label="Menu" aria-controls="mobileNav" aria-expanded="false">☰</button>
 </div>
 </div></header>
-<nav class="subNav" id="subNav">
-<a href="#/myrequests" data-route="myrequests" data-i18n="navMyRequests">আমার অনুরোধ</a>
-<a href="#/bloodbanks" data-route="bloodbanks" data-i18n="navBloodBanks">ব্লাড ব্যাংক</a>
-<a href="#/bloodcard" data-route="bloodcard" data-i18n="navBloodCard">🪪 ব্লাড কার্ড</a>
-<a href="#/thalassemia" data-route="thalassemia" data-i18n="navThalassemia">থ্যালাসেমিয়া</a>
-<a href="#/volunteers" data-route="volunteers" data-i18n="navVolunteers">ভলান্টিয়ার</a>
-<a href="#/partners" data-route="partners" data-i18n="navPartners">সহযোগী সংগঠন</a>
-<a href="#/blog" data-route="blog" data-vis="showBlog" data-i18n="navBlog">ব্লগ</a>
-</nav>
 <nav class="mobileNav" id="mobileNav">
 <button class="mobileLoginBtn" id="mobileLoginBtn" type="button"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="currentColor"/><path d="M4 20c1.2-3.4 4.2-5 8-5s6.8 1.6 8 5" fill="currentColor"/></svg><span data-i18n="memberLogin">সদস্য লগইন</span></button>
-<div class="mobileProfile" id="mobileProfile"><span class="av" id="mobileAvatar">👤</span><span class="who"><b id="mobileName"></b><small id="mobileSub"></small></span></div>
+<a class="mobileProfile" id="mobileProfile" href="#/donors"><span class="av" id="mobileAvatar">👤</span><span class="who"><b id="mobileName"></b><small id="mobileSub"></small></span></a>
 <button class="mobileLogoutBtn" id="mobileLogoutBtn" type="button">🚪 <span data-i18n="logout">লগআউট</span></button>
 <a href="#/home" data-route="home" data-i18n="navHome">হোম</a>
 <a href="#/donors" data-route="donors" data-i18n="navDonors">সদস্য ও রক্তদাতা</a>
@@ -874,21 +889,6 @@ input[type=range]{width:100%;accent-color:#d81f36}
 <div class="stats" style="grid-template-columns:repeat(2,1fr)">
 <div class="stat"><div class="ic">🩸</div><b id="stDonors">—</b><span data-i18n="stDonors">মোট অনুমোদিত রক্তদাতা</span></div>
 <div class="stat"><div class="ic">❤️</div><b id="stDonations">—</b><span data-i18n="stDonations">মোট সফল রক্তদান / উপকৃত মানুষ</span></div>
-</div>
-
-<h2 class="secTitle" data-i18n="qaTitle">দ্রুত সেবা</h2>
-<p class="secSub" data-i18n="qaSub">এক ক্লিকেই আপনার প্রয়োজনীয় সেবায় পৌঁছে যান</p>
-<div class="grid">
-<a class="card hover qa" href="#/donors"><div class="ic">🔍</div><h3 data-i18n="navDonors">সদস্য ও রক্তদাতা</h3><p class="muted" data-i18n="qaDonors">গ্রুপ ও এলাকা অনুযায়ী যাচাইকৃত দাতা খুঁজে সরাসরি কল করুন</p></a>
-<a class="card hover qa navyQ" href="#/urgent"><div class="ic">🚨</div><h3 data-i18n="navUrgent">জরুরি আবেদন</h3><p class="muted" data-i18n="qaUrgent">জরুরি রক্ত লাগলে আবেদন করুন, চলমান আবেদন দেখুন</p></a>
-<a class="card hover qa greenQ" href="#/join"><div class="ic">🩸</div><h3 data-i18n="navJoin">রক্তদাতা হন</h3><p class="muted" data-i18n="qaJoin">রক্তদাতা হিসেবে নিবন্ধন করে মানবতার পাশে দাঁড়ান</p></a>
-<a class="card hover qa" href="#/bloodbanks"><div class="ic">🏥</div><h3 data-i18n="navBloodBanks">ব্লাড ব্যাংক</h3><p class="muted" data-i18n="qaBloodBanks">যেসব ব্লাড ব্যাংক ও উৎসে রক্ত পাওয়া যেতে পারে — ঠিকানা ও নম্বর</p></a>
-<a class="card hover qa goldQ" href="#/contact"><div class="ic">📞</div><h3 data-i18n="navContact">সাহায্য</h3><p class="muted" data-i18n="qaContact">হেল্পলাইন, অ্যাম্বুলেন্স ও ব্লাড ব্যাংকের নম্বর</p></a>
-<a class="card hover qa" href="#/bloodcard"><div class="ic">🪪</div><h3 data-i18n="navBloodCard">ব্লাড কার্ড</h3><p class="muted" data-i18n="qaBloodCard">নিজের ডিজিটাল ব্লাড কার্ড ও ফটোকার্ড বানিয়ে শেয়ার করুন</p></a>
-<a class="card hover qa" href="#/thalassemia"><div class="ic">🧬</div><h3 data-i18n="navThalassemia">থ্যালাসেমিয়া</h3><p class="muted" data-i18n="qaThalassemia">থ্যালাসেমিয়া রোগীর নিয়মিত রক্তের প্রয়োজনে পাশে দাঁড়ান</p></a>
-<a class="card hover qa" href="#/volunteers"><div class="ic">🤝</div><h3 data-i18n="navVolunteers">ভলান্টিয়ার</h3><p class="muted" data-i18n="qaVolunteers">কমিটি ও যাচাইকৃত ভলান্টিয়ারদের প্রোফাইল দেখুন</p></a>
-<a class="card hover qa" href="#/partners"><div class="ic">🏢</div><h3 data-i18n="navPartners">সহযোগী সংগঠন</h3><p class="muted" data-i18n="qaPartners">আমাদের সহযোগী সংগঠনগুলোর তালিকা</p></a>
-<a class="card hover qa" href="#/blog" data-vis="showBlog" style="display:none"><div class="ic">📰</div><h3 data-i18n="navBlog">ব্লগ</h3><p class="muted" data-i18n="qaBlog">রক্তদান ও স্বাস্থ্য সচেতনতামূলক লেখা</p></a>
 </div>
 
 <h2 class="secTitle" data-i18n="howTitle">কীভাবে কাজ করে?</h2>
@@ -1292,25 +1292,9 @@ input[type=range]{width:100%;accent-color:#d81f36}
 <p class="small" data-i18n="orgMeta">অরাজনৈতিক ও অলাভজনক সংগঠন · প্রতিষ্ঠিত ১৩ আগস্ট ২০২৪</p>
 <p class="small" style="color:#ffb3bf;font-weight:600">⚠️ <span data-i18n="warning">রক্তের জন্য কাউকে টাকা দেবেন না। রক্ত কেনাবেচা অপরাধ।</span></p>
 </div>
-<div><h4 data-i18n="footServices">সেবা</h4>
-<a href="#/donors" data-i18n="navDonors">সদস্য ও রক্তদাতা</a>
-<a href="#/urgent" data-i18n="navUrgent">জরুরি আবেদন</a>
-<a href="#/join" data-i18n="navJoin">রক্তদাতা হন</a>
-<a href="#/bloodbanks" data-i18n="navBloodBanks">ব্লাড ব্যাংক</a>
-<a href="#/bloodcard" data-i18n="navBloodCard">ব্লাড কার্ড</a>
-<a href="#/thalassemia" data-i18n="navThalassemia">থ্যালাসেমিয়া</a>
-</div>
-<div><h4 data-i18n="footOrg">সংগঠন</h4>
-<a href="#/about" data-i18n="navAbout">সংগঠন</a>
-<a href="#/team" data-i18n="navTeam">কমিটি</a>
-<a href="#/events" data-i18n="eventsH">ইভেন্ট ও গ্যালারি</a>
-<a href="#/contact" data-i18n="navContact">সাহায্য</a>
-<a href="#/volunteers" data-i18n="navVolunteers">ভলান্টিয়ার</a>
-<a href="#/partners" data-i18n="navPartners">সহযোগী সংগঠন</a>
-<a href="#/blog" data-vis="showBlog" data-i18n="navBlog">ব্লগ</a>
-<a href="#" id="footFeedback" data-i18n="fbLink">মতামত / সমস্যা জানান</a></div>
 <div><h4 data-i18n="officialContact">অফিশিয়াল যোগাযোগ</h4>
 <div id="footContact" class="small">…</div>
+<a href="#" id="footFeedback" data-i18n="fbLink">মতামত / সমস্যা জানান</a>
 <p style="margin-top:16px">
 <span id="whoFoot" class="small" style="display:none"></span> <button class="pillBtn" id="loginBtn" type="button" data-i18n="memberLogin">সদস্য লগইন</button>
 <button class="pillBtn" id="notifyBtnFoot" type="button" aria-pressed="false">🔕 <span data-i18n="notifyOn">নোটিফিকেশন চালু করুন</span></button>
@@ -1892,7 +1876,7 @@ function setSideNav(open){const nav=$("mobileNav"),btn=$("burger");if(!nav||!btn
 $("burger").onclick=e=>{e.stopPropagation();setSideNav(!$("mobileNav").classList.contains("open"))};
 $("mobileNav").addEventListener("click",e=>{if(e.target.closest("a"))setSideNav(false)});
 document.addEventListener("click",e=>{if($("mobileNav").classList.contains("open")&&!e.target.closest("#mobileNav,#burger"))setSideNav(false)});
-/* previous format: burger toggles the dropdown menu; new options stay in the row below the header */
+/* v81: burger (three lines) contains every option once; profile/login stays on top */
 
 /* ================= Theme & language ================= */
 const savedTheme=localStorage.getItem("cbf-theme");

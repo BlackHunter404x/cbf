@@ -726,16 +726,29 @@ border-radius:16px;padding:13px 15px;margin-top:14px;cursor:pointer}
 .bloodCardMock .bcTop{display:flex;gap:14px;align-items:center}.bloodCardMock img{width:58px;height:58px;border-radius:50%;object-fit:cover;background:#fff}
 .bloodCardMock .bcGroup{font-size:2.4rem;font-weight:900;line-height:1}.shopPrice{font-size:1.25rem;font-weight:900;color:var(--red)}
 
-/* v75: top menu options hidden; bottom-side arrow opens the side panel */
+/* v76: two-row header — row 1 brand + profile/login (original place) + arrow,
+   row 2 all menu options visible; arrow in the headline hides/shows row 2 */
 .mainNav{display:none!important}
-#burger{position:fixed!important;left:16px;bottom:18px;z-index:130;width:56px;height:56px;border-radius:50%;display:grid!important;place-items:center;background:linear-gradient(135deg,#d81f36,#a80e2e);color:#fff;border:2px solid rgba(255,255,255,.75);box-shadow:0 14px 34px rgba(168,14,46,.42);font-size:28px;line-height:1;cursor:pointer}
-#burger .navArrow{display:block;transition:transform .25s ease;transform:translateY(-2px)}
+header{height:auto!important}
+.bar{flex-wrap:wrap;height:auto!important;padding-top:10px;padding-bottom:8px;row-gap:8px}
+.brand{order:1}.headBtns{order:2;margin-left:auto}
+#burger{position:static!important;flex:0 0 auto;height:44px;padding:0 16px;border-radius:999px;display:inline-flex!important;align-items:center;gap:6px;background:linear-gradient(135deg,#d81f36,#a80e2e);color:#fff;border:2px solid rgba(255,255,255,.75);box-shadow:0 8px 22px rgba(168,14,46,.38);font:inherit;font-weight:800;font-size:15px;line-height:1;cursor:pointer}
+#burger .navArrow{display:block;font-size:22px;transition:transform .25s ease;transform:translateY(-2px)}
 #burger.open .navArrow{transform:rotate(180deg) translateY(-2px)}
 #burger:focus-visible{outline:3px solid var(--focus,#ffb3bf);outline-offset:3px}
-.mobileNav{position:fixed!important;left:14px!important;right:auto!important;bottom:86px!important;top:auto!important;width:min(340px,calc(100vw - 28px));max-height:min(74vh,660px);overflow:auto;z-index:129;border-radius:24px;padding:14px;box-shadow:0 24px 60px rgba(0,0,0,.28);opacity:0;pointer-events:none;transform:translateY(18px) scale(.98);transform-origin:bottom left;transition:opacity .22s ease,transform .22s ease}
-.mobileNav.open{opacity:1;pointer-events:auto;transform:none}
-.mobileNav a{display:block}
-body.maintenance .mobileNav a{display:none!important}
+.mobileNav{order:3;flex:1 1 100%;position:static!important;display:none;width:100%;max-height:none;overflow-x:auto;overflow-y:hidden;z-index:auto;border-radius:18px;padding:6px;box-shadow:none;background:rgba(255,255,255,.12);opacity:1;pointer-events:auto;transform:none;scrollbar-width:none}
+.mobileNav::-webkit-scrollbar{display:none}
+.mobileNav.open{display:flex;gap:4px;align-items:center}
+.mobileNav a{flex:0 0 auto;border-bottom:0!important;padding:9px 14px;font-size:15px;font-weight:700;border-radius:999px;white-space:nowrap}
+.mobileNav .mobileLoginBtn,.mobileNav .mobileProfile,.mobileNav .mobileLogoutBtn{display:none!important}
+body.maintenance .mobileNav{display:none!important}
+@media(max-width:640px){#burger{height:40px;padding:0 12px;font-size:14px}.mobileNav a{font-size:14px;padding:8px 12px}}
+/* Facebook-style profile view: cover banner + overlapping photo */
+.profileCard{padding-top:0;overflow:hidden}
+.fbCover{height:150px;margin:0 -26px;background:linear-gradient(120deg,#0a2450,#123a7d 45%,#a80e2e);position:relative}
+.fbCover::after{content:"";position:absolute;inset:0;background:url("logo.jpg") center/110px no-repeat;opacity:.28}
+.profileCard .avatar{position:relative;margin-top:-75px;border:5px solid #fff;box-shadow:0 14px 34px rgba(0,0,0,.28);background:#fff5f6}
+@media(max-width:640px){.fbCover{height:118px;margin:0 -14px}.profileCard .avatar{margin-top:-60px}}
 .peGrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,340px);gap:20px;align-items:start}
 .pcPreviewWrap{text-align:center}
 #pcPreview{width:100%;max-width:340px;height:auto;aspect-ratio:4/5;border-radius:20px;box-shadow:0 18px 42px rgba(168,14,46,.28);background:#fff5f6}
@@ -757,10 +770,9 @@ body.maintenance .mobileNav a{display:none!important}
 <button class="pillBtn headLogoutBtn" id="headLogoutBtn" type="button" data-i18n="logout">লগআউট</button>
 <button class="pillBtn" id="langBtn" type="button" aria-label="Language">EN</button>
 <button class="pillBtn" id="themeBtn" type="button">🌙</button>
-<button id="burger" type="button" aria-label="মেনু দেখান" aria-controls="mobileNav" aria-expanded="false"><span class="navArrow" aria-hidden="true">⌃</span></button>
+<button id="burger" class="open" type="button" aria-label="মেনু দেখান" aria-controls="mobileNav" aria-expanded="true"><span data-i18n="navMenu">মেনু</span><span class="navArrow" aria-hidden="true">⌄</span></button>
 </div>
-</div></header>
-<nav class="mobileNav" id="mobileNav">
+<nav class="mobileNav open" id="mobileNav">
 <button class="mobileLoginBtn" id="mobileLoginBtn" type="button"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="currentColor"/><path d="M4 20c1.2-3.4 4.2-5 8-5s6.8 1.6 8 5" fill="currentColor"/></svg><span data-i18n="memberLogin">সদস্য লগইন</span></button>
 <div class="mobileProfile" id="mobileProfile"><span class="av" id="mobileAvatar">👤</span><span class="who"><b id="mobileName"></b><small id="mobileSub"></small></span></div>
 <button class="mobileLogoutBtn" id="mobileLogoutBtn" type="button">🚪 <span data-i18n="logout">লগআউট</span></button>
@@ -782,6 +794,7 @@ body.maintenance .mobileNav a{display:none!important}
 <a href="#/shop" data-route="shop" data-vis="showShop" style="display:none" data-i18n="navShop">শপ</a>
 <a href="#/admin" data-route="admin" class="adminNav" style="display:none" data-i18n="adminH">অ্যাডমিন প্যানেল</a>
 </nav>
+</div></header>
 <div id="noticeBanner" class="noticeBanner highlight" hidden role="status" aria-live="polite"><div class="nbInner">
 <span class="nbIcon" id="nbIcon" aria-hidden="true">📢</span>
 <div class="nbTx"><b id="nbTitle"></b><span id="nbText"></span><small data-i18n="notifyHint">নোটিফিকেশন চালু করলে নতুন Announce/Highlight পোস্ট ও নোটিশ বদলালে এই ব্রাউজারে জানানো হবে (সাইট খোলা থাকলে বা পরের বার ঢুকলে)। সাইট বন্ধ থাকলে পুশ নোটিফিকেশন যাবে না।</small></div>
@@ -1550,7 +1563,7 @@ let S={},role=null,currentUser=null,allDonors=[],allEvents=[],allRequests=[],eve
 /* ================= i18n ================= */
 const T={
 bn:{verifiedMember:"যাচাইকৃত সদস্য",committeeMember:"কমিটি সদস্য",fAddress:"পূর্ণ ঠিকানা",fNid:"NID / জন্মনিবন্ধন নম্বর",nidHint:"ঠিকানা ও NID/জন্মনিবন্ধন শুধু যাচাইয়ের জন্য — কখনো প্রকাশ হবে না। যাচাই শেষে অনুমোদন পেলে আপনার নামের পাশে লাল verified badge দেখাবে।",addressLbl:"ঠিকানা",nidLbl:"NID/জন্মনিবন্ধন",privateInfo:"যাচাইয়ের তথ্য (শুধু স্টাফ দেখতে পাবেন)",badgeType:"ব্যাজের ধরন",badgeCommittee:"লাল (মুকুট) — কমিটি সদস্য",badgeMember:"লাল — সাধারণ যাচাইকৃত সদস্য",badgeBlue:"নীল — যাচাইকৃত সদস্য",badgeNone:"ব্যাজ নেই",orgName:"চট্টগ্রাম ব্লাড ফাউন্ডেশন",slogan:"রক্তদানে আমরা গর্বিত, মানবতায় আমরা ঐক্যবদ্ধ",orgMeta:"অরাজনৈতিক ও অলাভজনক সংগঠন · প্রতিষ্ঠিত ১৩ আগস্ট ২০২৪",warning:"রক্তের জন্য কাউকে টাকা দেবেন না। রক্ত কেনাবেচা অপরাধ।",
-navHome:"হোম",navDonors:"সদস্য ও রক্তদাতা",navUrgent:"জরুরি আবেদন",navJoin:"রক্তদাতা হন",navAbout:"সংগঠন",navTeam:"কমিটি",navEvents:"ইভেন্ট",navContact:"সাহায্য",navMember:"সদস্য",
+navHome:"হোম",navMenu:"মেনু",navDonors:"সদস্য ও রক্তদাতা",navUrgent:"জরুরি আবেদন",navJoin:"রক্তদাতা হন",navAbout:"সংগঠন",navTeam:"কমিটি",navEvents:"ইভেন্ট",navContact:"সাহায্য",navMember:"সদস্য",
 urgentCta:"জরুরি আবেদন করুন",stDonors:"মোট অনুমোদিত রক্তদাতা",stDonations:"মোট সফল রক্তদান / উপকৃত মানুষ",stVisitors:"মোট ভিজিটর",stOnline:"এখন অনলাইন",
 qaTitle:"দ্রুত সেবা",qaSub:"এক ক্লিকেই আপনার প্রয়োজনীয় সেবায় পৌঁছে যান",qaDonors:"গ্রুপ ও এলাকা অনুযায়ী যাচাইকৃত দাতা খুঁজে সরাসরি কল করুন",qaUrgent:"জরুরি রক্ত লাগলে আবেদন করুন, চলমান আবেদন দেখুন",qaJoin:"রক্তদাতা হিসেবে নিবন্ধন করে মানবতার পাশে দাঁড়ান",qaContact:"হেল্পলাইন, অ্যাম্বুলেন্স ও ব্লাড ব্যাংকের নম্বর",
 howTitle:"কীভাবে কাজ করে?",howSub:"মাত্র তিনটি সহজ ধাপে রক্ত পৌঁছে যায় রোগীর কাছে",how1t:"আবেদন বা অনুসন্ধান",how1:"রোগীর স্বজন জরুরি আবেদন করেন অথবা তালিকা থেকে দাতা খোঁজেন।",how2t:"যাচাই ও মিলিয়ে দেওয়া",how2:"আমাদের টিম আবেদন যাচাই করে উপযুক্ত ও প্রস্তুত দাতার সঙ্গে যোগাযোগ করিয়ে দেয়।",how3t:"রক্তদান সম্পন্ন",how3:"দাতা হাসপাতালে রক্ত দেন — একটি জীবন বাঁচে, হিসাবেও যোগ হয় সফল রক্তদান।",
@@ -1613,7 +1626,7 @@ lastMonth:"এই মাস",lastYear:"এই বছর",totalReqs:"মোট �
 csvDate:"তারিখ",csvGroup:"রক্তের গ্রুপ",csvArea:"এলাকা/হাসপাতাল",csvDonor:"দাতার নাম",csvSource:"উৎস",
 certTitle:"রক্তদান প্রশংসাপত্র",certLine:"মানবতার সেবায় স্বেচ্ছায় রক্তদানের জন্য আন্তরিক কৃতজ্ঞতা জানানো হচ্ছে",certGroup:"রক্তের গ্রুপ",certDate:"রক্তদানের তারিখ",certCode:"যাচাই কোড",certDefault:"রক্তদাতা"},
 en:{verifiedMember:"Verified Member",committeeMember:"Committee Member",fAddress:"Full Address",fNid:"NID / Birth Registration No.",nidHint:"Address and NID/birth registration are only for verification — never published. Once approved, a red verified badge will appear beside your name.",addressLbl:"Address",nidLbl:"NID/Birth Reg.",privateInfo:"Verification info (staff only)",badgeType:"Badge Type",badgeCommittee:"Red (Crown) — Committee Member",badgeMember:"Red — General Verified Member",badgeBlue:"Blue — Verified Member",badgeNone:"No badge",orgName:"Chattogram Blood Foundation",slogan:"Proud to donate blood, united in humanity",orgMeta:"Non-political & non-profit organisation · Founded 13 August 2024",warning:"Never pay anyone for blood. Buying and selling blood is a crime.",
-navHome:"Home",navDonors:"Members & Donors",navUrgent:"Urgent Requests",navJoin:"Become a Donor",navAbout:"Organisation",navTeam:"Committee",navEvents:"Events",navContact:"Help",navMember:"Member",
+navHome:"Home",navMenu:"Menu",navDonors:"Members & Donors",navUrgent:"Urgent Requests",navJoin:"Become a Donor",navAbout:"Organisation",navTeam:"Committee",navEvents:"Events",navContact:"Help",navMember:"Member",
 urgentCta:"Post Urgent Request",stDonors:"Total Approved Donors",stDonations:"Successful Donations / People Helped",stVisitors:"Total Visitors",stOnline:"Online Now",
 qaTitle:"Quick Services",qaSub:"Reach the service you need in one click",qaDonors:"Find verified donors by group and area and call them directly",qaUrgent:"Post an urgent request and see ongoing requests",qaJoin:"Register as a blood donor and stand with humanity",qaContact:"Helpline, ambulance and blood bank numbers",
 howTitle:"How It Works",howSub:"Blood reaches the patient in just three simple steps",how1t:"Request or Search",how1:"The patient's family posts an urgent request or searches the donor list.",how2t:"Verification & Matching",how2:"Our team verifies the request and connects a suitable, ready donor.",how3t:"Donation Completed",how3:"The donor gives blood at the hospital — a life is saved and counted.",
@@ -1701,9 +1714,9 @@ Object.assign(T.bn,{tabBans:"🚫 ব্যান তালিকা",banTitle:"
 Object.assign(T.en,{tabBans:"🚫 Ban List",banTitle:"Fraud / Ban Management",banSub:"Ban a fraudster's or abuser's email, mobile number or IP. A banned email cannot log in; a banned number cannot register as a donor or post an urgent request.",banType:"Type",banEmail:"Email",banPhone:"Mobile Number",banIp:"IP Address",banValue:"Email / Number / IP",banReason:"Reason (optional)",banAdd:"🚫 Ban",banNone:"Nobody has been banned yet.",banRemove:"Unban",banAdded:"✅ Banned.",banRemoved:"Ban removed.",banBad:"Enter a valid email / Bangladeshi mobile number / IP.",banBlocked:"🚫 Your account/number has been blocked by the organisation. Please contact the organisation for help.",banNote:"Note: IP bans are checked in the browser — VPN or mobile data can change the IP, so email and number bans are the most reliable. Find the IP in the Google Sheet LoginIP tab (one row per user, IP in date columns)."});
 Object.assign(T.en,{tabRatings:"Ratings/Feedback",rateTitle:"Rate the Blood Donor",rateSub:"Alhamdulillah, you received blood! Tell us about the donor — this stays with the CBF team only and is never published.",rateDonor:"Who donated the blood?",rateChoose:"Please choose",rateDonorFree:"Not in the list — I'll type the name",rateDonorNameLbl:"Type the donor's name",rateDonorNamePh:"Donor's name",rateStars:"Overall rating (stars)",rateBehavior:"How was their behaviour?",behPolite:"Polite",behGood:"Good",behAverage:"Average",behBad:"Bad",rateMoney:"Did they ask for any money for donating?",rateYes:"Yes",rateNo:"No",rateFeedback:"Your feedback (optional)",rateFeedbackPh:"Write anything you want to share…",rateSubmit:"Send Rating",rateSkip:"Not now, skip",rateNeed:"Please give the donor name, star rating, behaviour, and whether money was asked.",rateDone:"✅ Thank you! Your rating has reached the CBF team.",rateFail:"Could not send the rating, please try again.",rateMoneyWarn:"⚠️ Reported to have asked for money!",rateMoneyNo:"Did not ask for money",rateNone:"No ratings yet.",rateAvgSummary:"Average rating by donor",rateCount:"ratings",rateAvg:"Average"});
 Object.assign(T.en,{navBloodBanks:"Blood Banks",qaBloodBanks:"Blood banks and other sources where blood may be available — addresses and numbers",bloodBanksH:"Blood Banks & Blood Sources",bloodBanksSub:"If blood is not available with us, try these blood banks and sources",bbEmpty:"Information will be added soon.",bbSeeAll:"See All Blood Banks",bbCall:"Call",bbWhatsApp:"WhatsApp",tabBloodBanks:"Blood Banks",bbAdd:"Add Blood Bank",bbName:"Name",bbAddress:"Address",bbArea:"Area",bbDistrict:"District",bbPhone:"Phone Number",bbNote:"Note (optional)",bbNeedName:"Please enter the blood bank name.",bbSaved:"✅ Saved.",bbEdit:"Edit",bbCancelEdit:"Cancel",setEmail:"Email Address",ccEmail:"Email Us",ccEmailSub:"Send any question or information by email",ccWhatsApp:"Chat on WhatsApp",ccWhatsAppSub:"Message us directly on WhatsApp",ccCall:"Call Us",ccCallSub:"Call the helpline directly",ccChat:"Live Chat",ccChatSub:"Message us right now from this website",ccSoon:"Coming soon",ccFbPage:"Facebook Page",ccFbPageSub:"Follow our official Facebook Page",ccFbGroup:"Facebook Group",ccFbGroupSub:"Join our Facebook group",fbPageLbl:"Facebook Page",fbGroupLbl:"Facebook Group",setFbPage:"Facebook Page link (blank = default link)",setFbGroup:"Facebook Group link (blank = default link)"});
-Object.assign(T.bn,{mPhone:"ফোন / WhatsApp নম্বর (ঐচ্ছিক)",waConnect:"WhatsApp-এ যোগাযোগ",mEdit:"সম্পাদনা",mCancelEdit:"বাতিল"});
+Object.assign(T.bn,{mPhone:"ফোন / WhatsApp নম্বর (ঐচ্ছিক)",waConnect:"WhatsApp-এ যোগাযোগ",fbViewProfile:"Facebook প্রোফাইল দেখুন",mEdit:"সম্পাদনা",mCancelEdit:"বাতিল"});
 Object.assign(T.bn,{urgentBloodKicker:"🚨 জরুরি রক্তের প্রয়োজন",urgentBloodName:"জান্নাতুল ফেরদৌস",urgentBloodRole:"রক্ত ব্যবস্থাপনা সম্পাদক",urgentBloodSub:"জরুরি প্রয়োজনে সরাসরি কল বা WhatsApp করুন — সহজে পৌঁছানোর জন্য নম্বরটি এখানে দেওয়া হলো।",urgentBloodPhone:"০১৮৭৮-৬৩৬১৬৯"});
-Object.assign(T.en,{mPhone:"Phone / WhatsApp Number (optional)",waConnect:"Chat on WhatsApp",mEdit:"Edit",mCancelEdit:"Cancel"});
+Object.assign(T.en,{mPhone:"Phone / WhatsApp Number (optional)",waConnect:"Chat on WhatsApp",fbViewProfile:"View Facebook Profile",mEdit:"Edit",mCancelEdit:"Cancel"});
 Object.assign(T.bn,{maintTitle:"শীঘ্রই আসছে",maintSub:"ওয়েবসাইটের কাজ চলছে। খুব শীঘ্রই আমরা নতুনভাবে আসছি, ইনশাআল্লাহ।",maintNote:"সদস্য লগইন করুন",notStaff:"এই Gmail অ্যাডমিন/মডারেটর তালিকায় নেই — তাই মূল পেজ খুলবে না। সঠিক Gmail দিয়ে Google লগইন করুন।",maintStaffGoogle:"মডারেটর/অ্যাডমিন হলে Email OTP নয়, Google দিয়ে লগইন করুন — তাহলেই মূল পেজ খুলবে।",siteVis:"ওয়েবসাইট পাবলিক / প্রাইভেট",siteVisSub:"প্রাইভেট করলে সাধারণ মানুষ শুধু ‘শীঘ্রই আসছে’ পেজ দেখবেন। অ্যাডমিন/মডারেটর Google লগইন করে আগের মতোই সব দেখতে ও কাজ করতে পারবেন।",sitePublic:"🌐 পাবলিক — সবার জন্য খোলা",sitePrivate:"🔒 প্রাইভেট — শুধু অ্যাডমিন/মডারেটর",siteMakePublic:"পাবলিক করুন",siteMakePrivate:"প্রাইভেট করুন",sitePrivateConfirm:"ওয়েবসাইট প্রাইভেট করবেন? সাধারণ মানুষ আর মূল পেজ দেখতে পারবেন না।",siteVisSaved:"ওয়েবসাইটের অবস্থা বদলে গেছে"});
 Object.assign(T.en,{maintTitle:"Coming Soon",maintSub:"Our website is under maintenance. We will be back very soon, In Sha Allah.",maintNote:"Please log in as a member",notStaff:"This Gmail is not in the admin/moderator list, so the main site will not open. Please sign in with Google using the correct Gmail.",maintStaffGoogle:"Moderators/admins must sign in with Google, not Email OTP, to open the main site.",siteVis:"Website Public / Private",siteVisSub:"When private, the public only sees the Coming Soon page. Admins/moderators signed in with Google can still see and manage everything as usual.",sitePublic:"🌐 Public — open to everyone",sitePrivate:"🔒 Private — admin/moderator only",siteMakePublic:"Make Public",siteMakePrivate:"Make Private",sitePrivateConfirm:"Make the website private? The public will no longer see the main site.",siteVisSaved:"Website visibility updated"});
 Object.assign(T.bn,{evDescEn:"ক্যাপশন (English, ঐচ্ছিক)",evAnnounce:"📢 Announce / Highlight করুন — নোটিফিকেশন যাবে",evAnnounceHint:"শুধু এই অপশন চালু থাকলেই পোস্টটি উপরে হাইলাইট ব্যানারে দেখাবে এবং নোটিফিকেশন চালু করা ব্যবহারকারীদের ব্রাউজারে নোটিফিকেশন যাবে। সাধারণ পোস্টে কোনো নোটিফিকেশন যাবে না।",evAnnounced:"Announce / Highlight",evImageBad:"ছবির লিংক ঠিক নেই — https:// দিয়ে শুরু হওয়া সঠিক লিংক দিন (প্রতি লাইনে একটি)।",evShareText:"{title} — চট্টগ্রাম ব্লাড ফাউন্ডেশন (CBF)",evPhotoCount:"{n}টি ছবি",noticeBannerT:"ঘোষণা / নোটিশ",noticeEnLbl:"ব্যানার নোটিশ (English, ঐচ্ছিক)",noticeStyleLbl:"ব্যানারের ধরন",styleNormal:"সাধারণ (হলুদ)",styleHighlight:"Highlight (লাল)",styleUrgent:"জরুরি (গাঢ় লাল)",noticeLinkLbl:"বিস্তারিত লিংক (ঐচ্ছিক, https:// অথবা #/events)",noticeDetails:"বিস্তারিত দেখুন",setNoticeEn:"ব্যানার নোটিশ (English, ঐচ্ছিক)",notifyOn:"নোটিফিকেশন চালু করুন",notifyOff:"নোটিফিকেশন বন্ধ করুন",notifyHint:"নোটিফিকেশন চালু করলে নতুন Announce/Highlight পোস্ট ও নোটিশ বদলালে এই ব্রাউজারে জানানো হবে (সাইট খোলা থাকলে বা পরের বার ঢুকলে)। সাইট বন্ধ থাকলে পুশ নোটিফিকেশন যাবে না।",notifyGranted:"🔔 নোটিফিকেশন চালু হয়েছে। নতুন Announce/Highlight পোস্ট এলেই জানানো হবে।",notifyOffDone:"নোটিফিকেশন বন্ধ করা হয়েছে।",notifyDenied:"ব্রাউজার নোটিফিকেশনের অনুমতি দেওয়া হয়নি। ব্রাউজারের সেটিংস থেকে অনুমতি দিন।",notifyUnsupported:"এই ব্রাউজারে নোটিফিকেশন সাপোর্ট করে না।",notifyTestB:"নোটিফিকেশন চালু হয়েছে। নতুন Announce/Highlight পোস্ট ও নোটিশ এলেই এখানে জানানো হবে।",notifyAdminHint:"সৎ সীমা: এখন পুশ সার্ভার নেই, তাই সাইট বন্ধ থাকলে ফোনে নোটিফিকেশন যাবে না। নোটিফিকেশন চালু করা ব্যবহারকারী সাইট খোলা রাখলে (৫ মিনিট পরপর চেক) বা পরের বার ঢুকলে নতুন Announce/Highlight পোস্ট ও বদলানো নোটিশের নোটিফিকেশন পাবেন। সাধারণ পোস্টে নোটিফিকেশন যাবে না।"});
@@ -1848,7 +1861,6 @@ function route(){
  if(r==="partners")renderPartners();
  if(r==="blog")renderBlog();
  if(r==="shop")renderShop();
- setSideNav(false);
  window.scrollTo({top:0,behavior:"instant"});
  document.title=t("orgName")+" (CBF) — "+t({home:"navHome",donors:"navDonors",urgent:"navUrgent",join:"navJoin",about:"navAbout",team:"navTeam",profile:"navTeam",events:"navEvents",contact:"navContact",myrequests:"navMyRequests",bloodbanks:"navBloodBanks",bloodcard:"navBloodCard",thalassemia:"navThalassemia",volunteers:"navVolunteers",partners:"navPartners",blog:"navBlog",shop:"navShop",admin:"adminH",maintenance:"maintTitle"}[r]);
 }
@@ -1858,9 +1870,7 @@ function setSideNav(open){const nav=$("mobileNav"),btn=$("burger");if(!nav||!btn
  btn.setAttribute("aria-expanded",open?"true":"false");
  btn.setAttribute("aria-label",t(open?"navMenuHide":"navMenuShow"));btn.title=t(open?"navMenuHide":"navMenuShow")}
 $("burger").onclick=e=>{e.stopPropagation();setSideNav(!$("mobileNav").classList.contains("open"))};
-document.addEventListener("click",e=>{const nav=$("mobileNav");
- if(nav&&nav.classList.contains("open")&&!nav.contains(e.target)&&e.target!==$("burger"))setSideNav(false)});
-document.addEventListener("keydown",e=>{if(e.key==="Escape")setSideNav(false)});
+/* two-row header: menu row stays visible; only the header arrow toggles it */
 
 /* ================= Theme & language ================= */
 const savedTheme=localStorage.getItem("cbf-theme");
@@ -2324,7 +2334,7 @@ function renderTeam(){
   <p class="muted small">${esc(loc(m,"cat"))}${m.tenure?" · "+t("tenure")+": "+esc(num(m.tenure)):""}</p>
   ${profilePlace(m)?`<p class="muted small">📍 ${esc(profilePlace(m))}</p>`:""}
   ${women&&S.womenContact?`<p class="small">${t("womenContactLbl")}: ${esc(S.womenContact)}</p>`:""}
-  <div class="bbActions" style="justify-content:center"><a class="btn ghost sm" href="${esc(prof)}">👤 ${t("profView")}</a>${phOk?`<a class="btn green sm" target="_blank" rel="noopener" href="https://wa.me/${esc(wa)}">🟢 ${t("waConnect")}</a><a class="btn sm" href="tel:${esc(ph)}">📞 ${t("bbCall")}</a>`:""}</div></div>`;
+  <div class="bbActions" style="justify-content:center"><a class="btn ghost sm" href="${esc(prof)}">👤 ${t("profView")}</a>${phOk?`<a class="btn green sm" target="_blank" rel="noopener" href="https://wa.me/${esc(wa)}">🟢 ${t("waConnect")}</a><a class="btn sm" href="tel:${esc(ph)}">📞 ${t("bbCall")}</a>`:""}${fb?`<a class="btn navy sm" target="_blank" rel="noopener" href="${esc(fb)}">f ${t("fbViewProfile")}</a>`:""}</div></div>`;
  };
  /* Top row: President | Advisor | Advisor | Vice President (sides).
     Picked by role when recognisable, else by saved order positions
@@ -2560,7 +2570,7 @@ function renderProfile(){
   if(d.last&&!r.ready){const nd=new Date(d.last);if(!isNaN(nd)){nd.setDate(nd.getDate()+120);row("nextEligible",esc(fmtDate(nd.toISOString().slice(0,10))))}}
   if(d.platelet){const pr=plateletReady(d);row("plateletAdmin",t("plateletBadge"));row("lastPlateletLbl",d.lastPlatelet?esc(fmtDate(d.lastPlatelet)):t("neverPlatelet"));row("profRest",pr.ready?t("plateletReady"):t("plateletResting",{n:num(pr.left)}));
    if(d.lastPlatelet&&!pr.ready){const nd=new Date(d.lastPlatelet);if(!isNaN(nd)){nd.setDate(nd.getDate()+30);row("nextPlatelet",esc(fmtDate(nd.toISOString().slice(0,10))))}}}
-  box.innerHTML=`<div class="card profileCard">
+  box.innerHTML=`<div class="card profileCard"><div class="fbCover" aria-hidden="true"></div>
    <div class="avatar" style="display:grid;place-items:center;font-size:3.4rem">🩸</div>
    <h2>${esc(d.name)}${d.badge==="none"?"":vBadge((d.badge==="committee"||d.badge==="gold")?"committee":d.badge==="blue"?"blue":"member",20)}</h2>
    ${d.volunteerId?`<p><span class="badge red">🪪 ${t("volIdLbl")}: ${esc(num(d.volunteerId))}</span></p>`:""}
@@ -2596,7 +2606,7 @@ function renderProfile(){
  row("profPhone",phOk?esc(num(ph)):"");
  row("profEmail",/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)?`<a href="mailto:${esc(email)}">${esc(email)}</a>`:"");
  row("profFacebook",fb?`<a target="_blank" rel="noopener" href="${esc(fb)}">facebook.com</a>`:"");
- box.innerHTML=`<div class="card profileCard">
+ box.innerHTML=`<div class="card profileCard"><div class="fbCover" aria-hidden="true"></div>
   ${m.photo?`<img class="avatar" src="${esc(safeImg(m.photo))}" alt="${esc(loc(m,"name"))}">`:`<div class="avatar" style="display:grid;place-items:center;font-size:3.4rem">🩸</div>`}
   <h2>${esc(loc(m,"name"))}${m.badge==="none"?"":vBadge(m.badge==="member"?"member":m.badge==="blue"?"blue":"committee",20)}</h2>
   <p><span class="badge ${women?"red":""}">${esc(loc(m,"role"))}</span></p>

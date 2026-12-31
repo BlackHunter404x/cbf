@@ -542,6 +542,11 @@ nav.mainNav a{font-size:13.5px;padding:6px 7px}
 @media(max-width:1180px){nav.mainNav a{font-size:12.5px;padding:6px 5px}.headProfile{max-width:110px}.pillBtn{padding:6px 9px;font-size:.82rem}}
 @media(max-width:1020px){.brandName{font-size:14px}}
 @media(max-width:768px){.logo{width:40px;height:40px;flex-basis:40px}.brandName{white-space:normal;max-width:44vw;line-height:1.2}}
+input[type=radio],input[type=checkbox]{width:auto}
+.card{overflow-wrap:anywhere}.donorTop h3{flex:1;min-width:0}
+.mobileNav{max-height:calc(100dvh - 70px);overflow-y:auto}
+@media(max-width:640px){.grid,.grid2{grid-template-columns:1fr}}
+@media(max-width:380px){#cap-req,#cap-reg,#cap-cmp,#cap-fb{transform:scale(.82);transform-origin:left top;height:64px}}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js" defer></script>
 </head>
@@ -590,7 +595,7 @@ nav.mainNav a{font-size:13.5px;padding:6px 7px}
 
 <main>
 <!-- ============ HOME ============ -->
-<section class="page" id="page-home"><div class="wrap">
+<section class="page active" id="page-home"><div class="wrap">
 <div class="hero">
 <div class="biglogo"><img src="logo.jpg" alt="চট্টগ্রাম ব্লাড ফাউন্ডেশন (CBF) লোগো / Chattogram Blood Foundation logo" width="112" height="112" decoding="async"></div>
 <h1><span data-i18n="orgName">চট্টগ্রাম ব্লাড ফাউন্ডেশন</span></h1>
@@ -664,8 +669,7 @@ nav.mainNav a{font-size:13.5px;padding:6px 7px}
 <div class="field"><label for="sg" data-i18n="fGroup">রক্তের গ্রুপ</label><select id="sg"><option value="" data-i18n="allGroups">সব গ্রুপ</option></select></div>
 <div class="field"><label for="sv" data-i18n="fDivision">বিভাগ</label><select id="sv"><option value="" data-i18n="allDivisions">সব বিভাগ</option></select></div>
 <div class="field"><label for="sd" data-i18n="fDistrict">জেলা</label><select id="sd"><option value="" data-i18n="allDistricts">সব জেলা</option></select></div>
-<div class="field"><label for="su" data-i18n="fUpazila">উপজেলা / থানা</label><input id="su" list="upaList" data-i18n-ph="phUpazila" placeholder="নাম লিখুন"><datalist id="upaList"></datalist></div>
-<div class="field"><label for="sa" data-i18n="fVillage">গ্রাম / এলাকা</label><input id="sa" list="areaList" data-i18n-ph="phVillage" placeholder="গ্রাম বা এলাকার নাম"><datalist id="areaList"></datalist></div>
+<div class="field"><label for="su" data-i18n="fUpazila">উপজেলা / থানা</label><select id="su"><option value="" data-i18n="allUpazilas">সব উপজেলা</option></select></div>
 <div class="field"><label for="savail" data-i18n="fAvail">প্রস্তুতি</label><select id="savail"><option value="" data-i18n="availAll">সবাই</option><option value="ready" data-i18n="availReady">শুধু প্রস্তুত (১২০ দিন পার)</option><option value="resting" data-i18n="availResting">শুধু বিশ্রামে</option></select></div>
 <button class="btn" id="searchBtn" type="button">🔍 <span data-i18n="search">খুঁজুন</span></button>
 <button class="btn ghost" id="clearSearch" type="button" data-i18n="clearFilters">ফিল্টার মুছুন</button>
@@ -725,7 +729,7 @@ nav.mainNav a{font-size:13.5px;padding:6px 7px}
 <div class="field"><label for="pv"><span data-i18n="fDivision">বিভাগ</span> *</label><select id="pv"></select></div>
 <div class="field"><label for="pd"><span data-i18n="fDistrict">জেলা</span> *</label><select id="pd"></select></div>
 <div class="field"><label for="pu"><span data-i18n="fUpazila">উপজেলা / থানা</span> *</label><input id="pu"></div>
-<div class="field"><label for="pa"><span data-i18n="fVillage">গ্রাম / এলাকা</span> *</label><input id="pa"></div>
+<div class="field"><label for="pa" data-i18n="fVillageOpt">গ্রাম / এলাকা (ঐচ্ছিক)</label><input id="pa"></div>
 </div>
 <div class="row"><div class="field"><label for="pl"><span data-i18n="fFullLine">পূর্ণ ঠিকানা (বাসা/হোল্ডিং, রোড, পোস্ট অফিসসহ)</span> *</label><input id="pl"></div></div>
 </div>
@@ -735,7 +739,7 @@ nav.mainNav a{font-size:13.5px;padding:6px 7px}
 <div class="field"><label for="qv"><span data-i18n="fDivision">বিভাগ</span> *</label><select id="qv"></select></div>
 <div class="field"><label for="qd"><span data-i18n="fDistrict">জেলা</span> *</label><select id="qd"></select></div>
 <div class="field"><label for="qu"><span data-i18n="fUpazila">উপজেলা / থানা</span> *</label><input id="qu"></div>
-<div class="field"><label for="qa"><span data-i18n="fVillage">গ্রাম / এলাকা</span> *</label><input id="qa"></div>
+<div class="field"><label for="qa" data-i18n="fVillageOpt">গ্রাম / এলাকা (ঐচ্ছিক)</label><input id="qa"></div>
 </div>
 <div class="row"><div class="field"><label for="ql"><span data-i18n="fFullLine">পূর্ণ ঠিকানা (বাসা/হোল্ডিং, রোড, পোস্ট অফিসসহ)</span> *</label><input id="ql"></div></div>
 </div>
@@ -944,6 +948,7 @@ nav.mainNav a{font-size:13.5px;padding:6px 7px}
 <div id="otpStepEmail">
 <div class="field"><label for="loginEmail" data-i18n="emailLbl">ইমেইল ঠিকানা</label>
 <input id="loginEmail" type="email" inputmode="email" autocomplete="email" data-i18n-ph="emailPh" placeholder="you@example.com"></div>
+<input id="hp-otp" name="website-otp" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;top:-9999px;width:1px;height:1px;opacity:0">
 <button class="btn" id="sendOtpBtn" type="button" data-i18n="sendEmailOtp">OTP কোড পাঠান</button>
 <p class="loginNote" data-i18n="emailOtpNote">আপনার ইমেইলে ৬ সংখ্যার OTP কোড যাবে। কোডটি এখানে বসালেই লগইন হয়ে যাবে — পাসওয়ার্ড লাগবে না। কোড কারো সঙ্গে শেয়ার করবেন না।</p>
 </div>
@@ -1044,8 +1049,24 @@ const safeImg=u=>/^(https:\/\/|data:image\/(png|jpe?g|gif|webp);)/i.test(String(
 const _capWidgets={};
 function botBlocked(hpId){const hp=$(hpId);return (hp&&hp.value)||(Date.now()-_formStart<3000)}
 function captchaOk(k){if(!RECAPTCHA_SITE_KEY)return true;if(_capWidgets[k]===undefined){renderCaptcha(k);return false}try{return !!grecaptcha.getResponse(_capWidgets[k])}catch(e){return false}}
+function resetCaptcha(k){try{if(_capWidgets[k]!==undefined)grecaptcha.reset(_capWidgets[k])}catch(e){}}
+function isObviousBot(){
+ try{return navigator.webdriver===true||/HeadlessChrome|PhantomJS/i.test(navigator.userAgent||"")}catch(e){return false}
+}
+/* ক্লায়েন্ট রেট-লিমিট: একই ব্রাউজার থেকে স্প্যাম/বট জমা ঠেকাতে।
+   আসল সুরক্ষা Firestore rules + reCAPTCHA; এটা অতিরিক্ত স্তর মাত্র। */
+const RATE_LIMITS={reg:{min:60000,max:3},req:{min:30000,max:5},cmp:{min:30000,max:5},fb:{min:30000,max:5},otp:{min:60000,max:5},rate:{min:30000,max:3}};
+function rateOk(key){
+ const lim=RATE_LIMITS[key];if(!lim)return true;
+ const now=Date.now();let hits=[];
+ try{hits=JSON.parse(localStorage.getItem("cbf-rl-"+key)||"[]").filter(x=>now-x<3600000)}catch(e){hits=[]}
+ if(hits.length>=lim.max||(hits.length&&now-hits[hits.length-1]<lim.min))return false;
+ hits.push(now);
+ try{localStorage.setItem("cbf-rl-"+key,JSON.stringify(hits))}catch(e){}
+ return true;
+}
 function guardForm(hpId,capKey,msgId){
- if(botBlocked(hpId)){$(msgId).textContent=t("waitTry");toast(t("waitTry"),true);return false}
+ if(isObviousBot()||botBlocked(hpId)){$(msgId).textContent=t("waitTry");toast(t("waitTry"),true);return false}
  if(!captchaOk(capKey)){$(msgId).textContent=t("captchaNeed");toast(t("captchaNeed"),true);return false}
  return true;
 }
@@ -1102,6 +1123,31 @@ async function shareText(text,hash){
 }
 const emptySvg='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C12 2 5 10 5 15a7 7 0 0 0 14 0C19 10 12 2 12 2Z" fill="none" stroke="#d81f36" stroke-width="1.6"/><path d="M12 8v8M8.5 12h7" stroke="#d81f36" stroke-width="1.8" stroke-linecap="round"/></svg>';
 const DIVISIONS={"চট্টগ্রাম":["চট্টগ্রাম","কক্সবাজার","কুমিল্লা","ফেনী","নোয়াখালী","লক্ষ্মীপুর","চাঁদপুর","ব্রাহ্মণবাড়িয়া","রাঙামাটি","খাগড়াছড়ি","বান্দরবান"],"ঢাকা":["ঢাকা","গাজীপুর","নারায়ণগঞ্জ","টাঙ্গাইল","কিশোরগঞ্জ","মানিকগঞ্জ","মুন্সীগঞ্জ","নরসিংদী","ফরিদপুর","মাদারীপুর","গোপালগঞ্জ","রাজবাড়ী","শরীয়তপুর"],"খুলনা":["খুলনা","যশোর","কুষ্টিয়া","সাতক্ষীরা","বাগেরহাট","ঝিনাইদহ","মাগুরা","নড়াইল","চুয়াডাঙ্গা","মেহেরপুর"],"রাজশাহী":["রাজশাহী","বগুড়া","পাবনা","সিরাজগঞ্জ","নাটোর","নওগাঁ","জয়পুরহাট","চাঁপাইনবাবগঞ্জ"],"বরিশাল":["বরিশাল","পটুয়াখালী","ভোলা","পিরোজপুর","বরগুনা","ঝালকাঠি"],"সিলেট":["সিলেট","মৌলভীবাজার","হবিগঞ্জ","সুনামগঞ্জ"],"রংপুর":["রংপুর","দিনাজপুর","কুড়িগ্রাম","গাইবান্ধা","নীলফামারী","লালমনিরহাট","ঠাকুরগাঁও","পঞ্চগড়"],"ময়মনসিংহ":["ময়মনসিংহ","জামালপুর","নেত্রকোণা","শেরপুর"]};
+const UPAZILAS={
+"চট্টগ্রাম":["আনোয়ারা","বাঁশখালী","বোয়ালখালী","চন্দনাইশ","ফটিকছড়ি","হাটহাজারী","লোহাগাড়া","মীরসরাই","পটিয়া","রাঙ্গুনিয়া","রাউজান","সন্দ্বীপ","সাতকানিয়া","সীতাকুণ্ড","কর্ণফুলী","হালিশহর","পতেঙ্গা","পাঁচলাইশ","খুলশী","কোতোয়ালী","চকবাজার","বন্দর","ডবলমুরিং","বাকলিয়া","চান্দগাঁও","বায়েজিদ বোস্তামী","আকবরশাহ","পাহাড়তলী","সদরঘাট","ইপিজেড"],
+"কক্সবাজার":["কক্সবাজার সদর","চকরিয়া","কুতুবদিয়া","উখিয়া","মহেশখালী","পেকুয়া","রামু","টেকনাফ","ঈদগাঁও"],
+"কুমিল্লা":["বরুড়া","ব্রাহ্মণপাড়া","বুড়িচং","চান্দিনা","চৌদ্দগ্রাম","দাউদকান্দি","দেবিদ্বার","হোমনা","কুমিল্লা সদর","কুমিল্লা সদর দক্ষিণ","লাকসাম","মনোহরগঞ্জ","মেঘনা","মুরাদনগর","নাঙ্গলকোট","তিতাস","লালমাই"],
+"ফেনী":["ছাগলনাইয়া","দাগনভূঞা","ফেনী সদর","ফুলগাজী","পরশুরাম","সোনাগাজী"],
+"নোয়াখালী":["বেগমগঞ্জ","চাটখিল","কোম্পানীগঞ্জ","হাতিয়া","সেনবাগ","সোনাইমুড়ী","সুবর্ণচর","নোয়াখালী সদর","কবিরহাট"],
+"লক্ষ্মীপুর":["লক্ষ্মীপুর সদর","রায়পুর","রামগঞ্জ","রামগতি","কমলনগর"],
+"চাঁদপুর":["চাঁদপুর সদর","ফরিদগঞ্জ","হাইমচর","হাজীগঞ্জ","কচুয়া","মতলব উত্তর","মতলব দক্ষিণ","শাহরাস্তি"],
+"ব্রাহ্মণবাড়িয়া":["আখাউড়া","বাঞ্ছারামপুর","ব্রাহ্মণবাড়িয়া সদর","কসবা","নবীনগর","নাসিরনগর","সরাইল","আশুগঞ্জ","বিজয়নগর"],
+"রাঙামাটি":["বাঘাইছড়ি","বরকল","কাউখালী","বেলাইছড়ি","কাপ্তাই","জুরাছড়ি","লংগদু","নানিয়ারচর","রাজস্থলী","রাঙামাটি সদর"],
+"খাগড়াছড়ি":["দীঘিনালা","খাগড়াছড়ি সদর","লক্ষ্মীছড়ি","মহালছড়ি","মানিকছড়ি","মাটিরাঙ্গা","পানছড়ি","রামগড়","গুইমারা"],
+"বান্দরবান":["আলীকদম","বান্দরবান সদর","লামা","নাইক্ষ্যংছড়ি","রোয়াংছড়ি","রুমা","থানচি"],
+"ঢাকা":["ধামরাই","দোহার","কেরানীগঞ্জ","নবাবগঞ্জ","সাভার","মিরপুর","উত্তরা","ধানমন্ডি","মোহাম্মদপুর","গুলশান","বনানী","মতিঝিল","যাত্রাবাড়ী","ডেমরা","বাড্ডা","রামপুরা","খিলগাঁও","লালবাগ","কোতোয়ালী","তেজগাঁও","পল্লবী","কাফরুল","শাহবাগ","রমনা","হাজারীবাগ","কামরাঙ্গীরচর","সূত্রাপুর","ওয়ারী","গেন্ডারিয়া","শ্যামপুর","কদমতলী","সবুজবাগ","মুগদা","খিলক্ষেত","বিমানবন্দর","দক্ষিণখান","উত্তরখান","তুরাগ","বংশাল","চকবাজার","নিউমার্কেট","কলাবাগান","শেরেবাংলা নগর","আদাবর","দারুসসালাম","শাহ আলী","ভাষানটেক","ক্যান্টনমেন্ট","পল্টন","হাতিরঝিল"],
+"গাজীপুর":["গাজীপুর সদর","কালীগঞ্জ","কালিয়াকৈর","কাপাসিয়া","শ্রীপুর"],
+"নারায়ণগঞ্জ":["আড়াইহাজার","বন্দর","নারায়ণগঞ্জ সদর","রূপগঞ্জ","সোনারগাঁও"],
+"খুলনা":["বটিয়াঘাটা","দাকোপ","ডুমুরিয়া","দিঘলিয়া","কয়রা","পাইকগাছা","ফুলতলা","রূপসা","তেরখাদা","সোনাডাঙ্গা","খুলনা সদর"],
+"রাজশাহী":["বাঘা","বাগমারা","চারঘাট","দুর্গাপুর","গোদাগাড়ী","মোহনপুর","পবা","পুঠিয়া","তানোর"],
+"বরিশাল":["আগৈলঝাড়া","বাবুগঞ্জ","বাকেরগঞ্জ","বানারীপাড়া","গৌরনদী","হিজলা","মেহেন্দীগঞ্জ","মুলাদী","বরিশাল সদর","উজিরপুর"],
+"সিলেট":["বালাগঞ্জ","বিয়ানীবাজার","বিশ্বনাথ","কোম্পানীগঞ্জ","ফেঞ্চুগঞ্জ","গোলাপগঞ্জ","গোয়াইনঘাট","জৈন্তাপুর","কানাইঘাট","সিলেট সদর","জকিগঞ্জ","দক্ষিণ সুরমা","ওসমানীনগর"],
+"রংপুর":["বদরগঞ্জ","গঙ্গাচড়া","কাউনিয়া","মিঠাপুকুর","পীরগাছা","পীরগঞ্জ","রংপুর সদর","তারাগঞ্জ"],
+"ময়মনসিংহ":["ভালুকা","ধোবাউড়া","ফুলবাড়িয়া","গফরগাঁও","গৌরীপুর","হালুয়াঘাট","ঈশ্বরগঞ্জ","ময়মনসিংহ সদর","মুক্তাগাছা","নান্দাইল","ফুলপুর","ত্রিশাল","তারাকান্দা"],
+"শেরপুর":["ঝিনাইগাতী","নকলা","নালিতাবাড়ী","শেরপুর সদর","শ্রীবরদী"],
+"জামালপুর":["বকশীগঞ্জ","দেওয়ানগঞ্জ","ইসলামপুর","জামালপুর সদর","মাদারগঞ্জ","মেলান্দহ","সরিষাবাড়ী"],
+"বগুড়া":["আদমদীঘি","বগুড়া সদর","ধুনট","ধুপচাঁচিয়া","গাবতলী","কাহালু","নন্দীগ্রাম","সারিয়াকান্দি","শেরপুর","শিবগঞ্জ","সোনাতলা","শাজাহানপুর"],
+"যশোর":["অভয়নগর","বাঘারপাড়া","চৌগাছা","ঝিকরগাছা","কেশবপুর","যশোর সদর","মণিরামপুর","শার্শা"]};
 const PLACE_EN={"চট্টগ্রাম":"Chattogram","কক্সবাজার":"Cox's Bazar","কুমিল্লা":"Cumilla","ফেনী":"Feni","নোয়াখালী":"Noakhali","লক্ষ্মীপুর":"Lakshmipur","চাঁদপুর":"Chandpur","ব্রাহ্মণবাড়িয়া":"Brahmanbaria","রাঙামাটি":"Rangamati","খাগড়াছড়ি":"Khagrachhari","বান্দরবান":"Bandarban","ঢাকা":"Dhaka","গাজীপুর":"Gazipur","নারায়ণগঞ্জ":"Narayanganj","টাঙ্গাইল":"Tangail","কিশোরগঞ্জ":"Kishoreganj","মানিকগঞ্জ":"Manikganj","মুন্সীগঞ্জ":"Munshiganj","নরসিংদী":"Narsingdi","ফরিদপুর":"Faridpur","মাদারীপুর":"Madaripur","গোপালগঞ্জ":"Gopalganj","রাজবাড়ী":"Rajbari","শরীয়তপুর":"Shariatpur","খুলনা":"Khulna","যশোর":"Jashore","কুষ্টিয়া":"Kushtia","সাতক্ষীরা":"Satkhira","বাগেরহাট":"Bagerhat","ঝিনাইদহ":"Jhenaidah","মাগুরা":"Magura","নড়াইল":"Narail","চুয়াডাঙ্গা":"Chuadanga","মেহেরপুর":"Meherpur","রাজশাহী":"Rajshahi","বগুড়া":"Bogura","পাবনা":"Pabna","সিরাজগঞ্জ":"Sirajganj","নাটোর":"Natore","নওগাঁ":"Naogaon","জয়পুরহাট":"Joypurhat","চাঁপাইনবাবগঞ্জ":"Chapai Nawabganj","বরিশাল":"Barishal","পটুয়াখালী":"Patuakhali","ভোলা":"Bhola","পিরোজপুর":"Pirojpur","বরগুনা":"Barguna","ঝালকাঠি":"Jhalokati","সিলেট":"Sylhet","মৌলভীবাজার":"Moulvibazar","হবিগঞ্জ":"Habiganj","সুনামগঞ্জ":"Sunamganj","রংপুর":"Rangpur","দিনাজপুর":"Dinajpur","কুড়িগ্রাম":"Kurigram","গাইবান্ধা":"Gaibandha","নীলফামারী":"Nilphamari","লালমনিরহাট":"Lalmonirhat","ঠাকুরগাঁও":"Thakurgaon","পঞ্চগড়":"Panchagarh","ময়মনসিংহ":"Mymensingh","জামালপুর":"Jamalpur","নেত্রকোণা":"Netrokona","শেরপুর":"Sherpur"};
 let S={},role=null,currentUser=null,allDonors=[],allEvents=[],allRequests=[],eventFilter="all",statsCache={};
 
@@ -1239,8 +1285,8 @@ csvDate:"Date",csvGroup:"Blood Group",csvArea:"Area/Hospital",csvDonor:"Donor Na
 certTitle:"Blood Donation Certificate of Appreciation",certLine:"With heartfelt gratitude for voluntarily donating blood in the service of humanity",certGroup:"Blood Group",certDate:"Donation Date",certCode:"Verification Code",certDefault:"Blood Donor"}
 };
 
-Object.assign(T.bn,{fVillage:"গ্রাম / এলাকা",phVillage:"গ্রাম বা এলাকার নাম",fAvail:"প্রস্তুতি",availAll:"সবাই",availReady:"শুধু প্রস্তুত (১২০ দিন পার)",availResting:"শুধু বিশ্রামে",compatLbl:"মিলিয়ে যাওয়া গ্রুপও দেখান (যারা এই গ্রুপকে রক্ত দিতে পারবেন)",clearFilters:"ফিল্টার মুছুন",personalInfo:"ব্যক্তিগত তথ্য",presentAddr:"বর্তমান ঠিকানা",permanentAddr:"স্থায়ী ঠিকানা",sameAddr:"স্থায়ী ঠিকানা বর্তমান ঠিকানার মতোই",fFullLine:"পূর্ণ ঠিকানা (বাসা/হোল্ডিং, রোড, পোস্ট অফিসসহ)",fDob:"জন্মতারিখ",fOccupation:"পেশা (ঐচ্ছিক)",emergencyInfo:"জরুরি যোগাযোগ (ঐচ্ছিক)",emName:"জরুরি যোগাযোগের নাম",emPhone:"জরুরি যোগাযোগের ফোন",share:"শেয়ার করুন",copyLink:"লিংক কপি",copied:"কপি হয়েছে",waShare:"WhatsApp-এ শেয়ার",lastDonationLbl:"শেষ রক্তদান",neverDonated:"আগে রক্ত দেননি / তারিখ দেওয়া নেই",regNeedAll:"নাম, ফোন, NID এবং বর্তমান ও স্থায়ী ঠিকানার সব ঘর পূরণ করুন।",phoneBad:"সঠিক বাংলাদেশি মোবাইল নম্বর দিন (013–019 দিয়ে শুরু, ১১ সংখ্যা)। ভার্চুয়াল/টেম্প নম্বর চলবে না।",dobLbl:"জন্মতারিখ",occupationLbl:"পেশা",emergencyLbl:"জরুরি যোগাযোগ",urgentShareText:"জরুরি রক্ত প্রয়োজন: {group}, {bags} ব্যাগ, {hospital}। যোগাযোগ: {contact} — CBF",donorShareText:"রক্তদাতা: {name} ({group}), {area} — CBF-এর মাধ্যমে যোগাযোগ করুন"});
-Object.assign(T.en,{fVillage:"Village / Area",phVillage:"Village or area name",fAvail:"Availability",availAll:"Everyone",availReady:"Only ready (120 days passed)",availResting:"Only resting",compatLbl:"Also show compatible groups (who can donate to this group)",clearFilters:"Clear filters",personalInfo:"Personal Information",presentAddr:"Present Address",permanentAddr:"Permanent Address",sameAddr:"Permanent address is the same as present address",fFullLine:"Full address (house/holding, road, post office)",fDob:"Date of Birth",fOccupation:"Occupation (optional)",emergencyInfo:"Emergency Contact (optional)",emName:"Emergency contact name",emPhone:"Emergency contact phone",share:"Share",copyLink:"Copy link",copied:"Copied",waShare:"Share on WhatsApp",lastDonationLbl:"Last donation",neverDonated:"No previous donation / date not given",regNeedAll:"Please fill name, phone, NID and every field of both present and permanent address.",phoneBad:"Please enter a valid Bangladeshi mobile number (starting 013-019, 11 digits). Virtual/temp numbers are not allowed.",dobLbl:"Date of birth",occupationLbl:"Occupation",emergencyLbl:"Emergency contact",urgentShareText:"Urgent blood needed: {group}, {bags} bag(s), {hospital}. Contact: {contact} — CBF",donorShareText:"Blood donor: {name} ({group}), {area} — contact via CBF"});
+Object.assign(T.bn,{allUpazilas:"সব উপজেলা",fVillageOpt:"গ্রাম / এলাকা (ঐচ্ছিক)",fVillage:"গ্রাম / এলাকা",phVillage:"গ্রাম বা এলাকার নাম",fAvail:"প্রস্তুতি",availAll:"সবাই",availReady:"শুধু প্রস্তুত (১২০ দিন পার)",availResting:"শুধু বিশ্রামে",compatLbl:"মিলিয়ে যাওয়া গ্রুপও দেখান (যারা এই গ্রুপকে রক্ত দিতে পারবেন)",clearFilters:"ফিল্টার মুছুন",personalInfo:"ব্যক্তিগত তথ্য",presentAddr:"বর্তমান ঠিকানা",permanentAddr:"স্থায়ী ঠিকানা",sameAddr:"স্থায়ী ঠিকানা বর্তমান ঠিকানার মতোই",fFullLine:"পূর্ণ ঠিকানা (বাসা/হোল্ডিং, রোড, পোস্ট অফিসসহ)",fDob:"জন্মতারিখ",fOccupation:"পেশা (ঐচ্ছিক)",emergencyInfo:"জরুরি যোগাযোগ (ঐচ্ছিক)",emName:"জরুরি যোগাযোগের নাম",emPhone:"জরুরি যোগাযোগের ফোন",share:"শেয়ার করুন",copyLink:"লিংক কপি",copied:"কপি হয়েছে",waShare:"WhatsApp-এ শেয়ার",lastDonationLbl:"শেষ রক্তদান",neverDonated:"আগে রক্ত দেননি / তারিখ দেওয়া নেই",regNeedAll:"নাম, ফোন, NID এবং বর্তমান ও স্থায়ী ঠিকানার বাধ্যতামূলক ঘরগুলো পূরণ করুন (গ্রাম/এলাকা ঐচ্ছিক)।",phoneBad:"সঠিক বাংলাদেশি মোবাইল নম্বর দিন (013–019 দিয়ে শুরু, ১১ সংখ্যা)। ভার্চুয়াল/টেম্প নম্বর চলবে না।",dobLbl:"জন্মতারিখ",occupationLbl:"পেশা",emergencyLbl:"জরুরি যোগাযোগ",urgentShareText:"জরুরি রক্ত প্রয়োজন: {group}, {bags} ব্যাগ, {hospital}। যোগাযোগ: {contact} — CBF",donorShareText:"রক্তদাতা: {name} ({group}), {area} — CBF-এর মাধ্যমে যোগাযোগ করুন"});
+Object.assign(T.en,{allUpazilas:"All Upazilas",fVillageOpt:"Village / Area (optional)",fVillage:"Village / Area",phVillage:"Village or area name",fAvail:"Availability",availAll:"Everyone",availReady:"Only ready (120 days passed)",availResting:"Only resting",compatLbl:"Also show compatible groups (who can donate to this group)",clearFilters:"Clear filters",personalInfo:"Personal Information",presentAddr:"Present Address",permanentAddr:"Permanent Address",sameAddr:"Permanent address is the same as present address",fFullLine:"Full address (house/holding, road, post office)",fDob:"Date of Birth",fOccupation:"Occupation (optional)",emergencyInfo:"Emergency Contact (optional)",emName:"Emergency contact name",emPhone:"Emergency contact phone",share:"Share",copyLink:"Copy link",copied:"Copied",waShare:"Share on WhatsApp",lastDonationLbl:"Last donation",neverDonated:"No previous donation / date not given",regNeedAll:"Please fill name, phone, NID and the required fields of both present and permanent address (village/area is optional).",phoneBad:"Please enter a valid Bangladeshi mobile number (starting 013-019, 11 digits). Virtual/temp numbers are not allowed.",dobLbl:"Date of birth",occupationLbl:"Occupation",emergencyLbl:"Emergency contact",urgentShareText:"Urgent blood needed: {group}, {bags} bag(s), {hospital}. Contact: {contact} — CBF",donorShareText:"Blood donor: {name} ({group}), {area} — contact via CBF"});
 Object.assign(T.bn,{mdTitle:"ম্যানুয়ালি দাতা যোগ করুন",mdSub:"আবেদন ছাড়াই সরাসরি দাতা যোগ করে যাচাইকৃত ব্যাজ দিয়ে দিন।",mdDistrict:"জেলা",mdUpazila:"উপজেলা / থানা",mdArea:"গ্রাম / এলাকা",mdVerified:"যাচাইকৃত (verified) হিসেবে যোগ করুন",mdAdd:"দাতা যোগ করুন",mdNeed:"নাম ও সঠিক ফোন নম্বর দিন।",mdDone:"✅ দাতা যোগ হয়েছে।",mdFail:"যোগ করা যায়নি, আবার চেষ্টা করুন।",csvTitle:"CSV থেকে দাতা ইমপোর্ট",csvSub:"কলাম: name, phone, group, gender, district, upazila, area, badge (blue/gold/none)। সবাই যাচাইকৃত হিসেবে যোগ হবে।",csvSample:"নমুনা CSV ডাউনলোড",csvImport:"ইমপোর্ট করুন",csvPreview:"{n} জন দাতা পাওয়া গেছে ({ok} জন ঠিক, {bad} জন ভুল)।",csvNoFile:"আগে CSV ফাইল বেছে নিন।",csvDone:"✅ ইমপোর্ট শেষ: {ok} জন সফল, {bad} জন ব্যর্থ।",csvWorking:"ইমপোর্ট হচ্ছে… {n}/{total}",pendingTitle:"যাচাইয়ের অপেক্ষায় আবেদন"});
 Object.assign(T.en,{mdTitle:"Add Donor Manually",mdSub:"Add a donor directly without an application and give a verified badge.",mdDistrict:"District",mdUpazila:"Upazila / Thana",mdArea:"Village / Area",mdVerified:"Add as verified",mdAdd:"Add Donor",mdNeed:"Please enter a name and valid phone number.",mdDone:"✅ Donor added.",mdFail:"Could not add, please try again.",csvTitle:"Import Donors from CSV",csvSub:"Columns: name, phone, group, gender, district, upazila, area, badge (blue/gold/none). Everyone is imported as verified.",csvSample:"Download Sample CSV",csvImport:"Import",csvPreview:"{n} donor(s) found ({ok} valid, {bad} invalid).",csvNoFile:"Please choose a CSV file first.",csvDone:"✅ Import finished: {ok} succeeded, {bad} failed.",csvWorking:"Importing… {n}/{total}",pendingTitle:"Applications Awaiting Verification"});
 Object.assign(T.bn,{loginSub:"Google অথবা ফোন নম্বর দিয়ে অ্যাকাউন্ট খুলুন / লগইন করুন",tabGoogle:"Google",tabPhone:"ফোন নম্বর",googleLogin:"Google দিয়ে অ্যাকাউন্ট খুলুন / লগইন",googleNote:"আপনার Gmail দিয়ে এক ক্লিকেই হয়ে যাবে — আলাদা পাসওয়ার্ড লাগবে না।",phoneLoginNote:"আপনার মোবাইলে SMS-এ ৬ সংখ্যার কোড যাবে। কোড কারো সঙ্গে শেয়ার করবেন না।",sendOtp:"OTP কোড পাঠান",sendingOtp:"কোড পাঠানো হচ্ছে…",otpLbl:"SMS-এ পাওয়া ৬ সংখ্যার কোড",otpPh:"৬ সংখ্যার কোড",verifyOtp:"কোড দিয়ে লগইন করুন",verifying:"যাচাই হচ্ছে…",otpSent:"✅ {phone} নম্বরে কোড পাঠানো হয়েছে। SMS দেখে কোডটি বসান।",otpBad:"কোডটি সঠিক নয়। আবার দেখে বসান।",otpExpired:"কোডের মেয়াদ শেষ। আবার কোড পাঠান।",resendOtp:"আবার কোড পাঠান",resendWait:"আবার পাঠানো যাবে {n} সেকেন্ড পর",changeNumber:"নম্বর বদলান",phoneQuota:"আজকের SMS সীমা শেষ হয়ে গেছে। পরে আবার চেষ্টা করুন অথবা Google দিয়ে লগইন করুন।",phoneNotEnabled:"ফোন লগইন এখনো চালু হয়নি। Google দিয়ে লগইন করুন।",tooMany:"অনেকবার চেষ্টা হয়েছে। কিছুক্ষণ অপেক্ষা করে আবার চেষ্টা করুন।",captchaFail:"নিরাপত্তা যাচাই হয়নি। পেজটি রিফ্রেশ করে আবার চেষ্টা করুন।",netFail:"ইন্টারনেট সংযোগ পাওয়া যাচ্ছে না। আবার চেষ্টা করুন।",loginOk:"✅ লগইন হয়েছে। স্বাগতম!"});
@@ -1271,6 +1317,7 @@ function isDisposableEmail(email){
  for(let i=1;i<parts.length-1;i++)if(DISPOSABLE_DOMAINS.has(parts.slice(i).join(".")))return true;
  return DISPOSABLE_PATTERNS.some(r=>r.test(d));
 }
+const normPhone=v=>enDigits(String(v||"")).replace(/[\s\-()]/g,"").replace(/^\+880/,"0").replace(/^880(?=1)/,"0");
 const isBdMobile=v=>/^01[3-9]\d{8}$/.test(enDigits(String(v||"")).replace(/[\s\-()]/g,"").replace(/^\+880/,"0").replace(/^880(?=1)/,"0"));
 
 const num=n=>{if(n===null||n===undefined||n==="—")return "—";const s=String(n);return lang==="bn"?s.replace(/\d/g,d=>"০১২৩৪৫৬৭৮৯"[d]):s};
@@ -1309,6 +1356,12 @@ $("yearNow").textContent=new Date().getFullYear();
 function fill(id,items,keepFirst){const el=$(id);const first=keepFirst?el.querySelector("option").outerHTML:"";
  el.innerHTML=first+items.map(x=>`<option value="${esc(x)}">${esc(place(x))}</option>`).join("")}
 function fillDistricts(divId,distId,keepFirst){const div=$(divId).value;const list=div?DIVISIONS[div]:Object.values(DIVISIONS).flat();fill(distId,list,keepFirst)}
+function fillUpazilas(){const el=$("su");if(!el)return;const keep=el.value,dist=$("sd").value;
+ const base=dist?(UPAZILAS[dist]||[]):Object.values(UPAZILAS).flat();
+ const fromDonors=(typeof allDonors!=="undefined"?allDonors:[]).filter(x=>!dist||x.district===dist).map(x=>x.upazila);
+ const list=[...new Set([...base,...fromDonors].filter(Boolean))].sort((a,b)=>String(a).localeCompare(String(b),"bn"));
+ el.innerHTML=`<option value="">${esc(t("allUpazilas"))}</option>`+list.map(x=>`<option value="${esc(x)}">${esc(x)}</option>`).join("");
+ if(keep&&list.includes(keep))el.value=keep}
 function buildDropdowns(){
  const keep={};["sg","sv","sd","ug","rg","pv","pd","qv","qd","cg","idGroup"].forEach(id=>keep[id]=$(id).value);
  ["sg","ug","rg","cg","idGroup"].forEach(id=>fill(id,GROUPS,id==="sg"));
@@ -1316,8 +1369,10 @@ function buildDropdowns(){
  ["sv","pv","qv"].forEach(id=>{if(keep[id])$(id).value=keep[id]});
  fillDistricts("sv","sd",true);fillDistricts("pv","pd",false);fillDistricts("qv","qd",false);
  ["sg","sd","ug","rg","pd","qd","cg","idGroup"].forEach(id=>{if(keep[id])$(id).value=keep[id]});
+ fillUpazilas();
 }
-$("sv").onchange=()=>{fillDistricts("sv","sd",true);renderDonors()};
+$("sv").onchange=()=>{fillDistricts("sv","sd",true);fillUpazilas();renderDonors()};
+$("sd").onchange=()=>{fillUpazilas();renderDonors()};
 $("pv").onchange=()=>fillDistricts("pv","pd",false);
 $("qv").onchange=()=>fillDistricts("qv","qd",false);
 $("sameAddr").onchange=()=>{if(!$("sameAddr").checked)return;
@@ -1445,24 +1500,18 @@ async function initPresence(){
 /* ================= Verified badges ================= */
 const vBadge=(kind,size)=>{const gold=kind==="committee";return `<span class="vBadge${gold?" gold":""}" title="${t(gold?"committeeMember":"verifiedMember")}" role="img" aria-label="${t(gold?"committeeMember":"verifiedMember")}"><svg width="${size||16}" height="${size||16}" viewBox="0 0 24 24"><path fill="${gold?"#e0a81c":"#1d9bf0"}" d="M12 1.6l2.4 2 3.1-.3 1 3 3 1.2-1.3 2.9 1.3 2.9-3 1.2-1 3-3.1-.3-2.4 2-2.4-2-3.1.3-1-3-3-1.2L3.8 10.4 2.5 7.5l3-1.2 1-3 3.1.3z"/>${gold?'<path fill="#8a5a00" d="M12 6.2l1.7 3.5 3.8.5-2.8 2.7.7 3.8-3.4-1.8-3.4 1.8.7-3.8-2.8-2.7 3.8-.5z"/>':'<path fill="#fff" d="M10.7 15.8l-3.1-3.1 1.4-1.4 1.7 1.7 4.3-4.3 1.4 1.4z"/>'}</svg></span>`};
 /* ================= Donors ================= */
-function donorReady(d){if(!d.last)return{ready:true};const days=Math.floor((Date.now()-new Date(d.last).getTime())/86400000);return{ready:days>=120,left:120-days}}
+function donorReady(d){if(!d.last)return{ready:true};const ts=new Date(d.last).getTime();if(isNaN(ts))return{ready:true};const days=Math.max(0,Math.floor((Date.now()-ts)/86400000));return{ready:days>=120,left:Math.max(0,120-days)}}
 async function loadDonors(){
  try{const sn=await getDocs(query(collection(db,"donors"),where("verified","==",true)));allDonors=sn.docs.map(d=>({id:d.id,...d.data()}))}
  catch(e){allDonors=[]}
  renderDonors();
 }
-function fillDatalists(){
- const uniq=a=>[...new Set(a.filter(Boolean))].sort();
- $("upaList").innerHTML=uniq(allDonors.map(x=>x.upazila)).map(x=>`<option value="${esc(x)}">`).join("");
- $("areaList").innerHTML=uniq(allDonors.map(x=>x.area||x.village)).map(x=>`<option value="${esc(x)}">`).join("");
-}
 function renderDonors(){
- fillDatalists();
- const g=val("sg"),v=val("sv"),d=val("sd"),u=val("su").toLowerCase(),a=val("sa").toLowerCase(),av=val("savail"),compat=$("scompat").checked;
+ fillUpazilas();
+ const g=val("sg"),v=val("sv"),d=val("sd"),u=val("su"),av=val("savail"),compat=$("scompat").checked;
  const groupOk=x=>!g||x.group===g||(compat&&COMPAT[x.group]&&COMPAT[x.group].includes(g));
  const list=allDonors.filter(x=>groupOk(x)&&(!v||x.division===v)&&(!d||x.district===d)
-  &&(!u||String(x.upazila||"").toLowerCase().includes(u))
-  &&(!a||String(x.area||x.village||"").toLowerCase().includes(a))
+  &&(!u||String(x.upazila||"")===u)
   &&(!av||(av==="ready")===donorReady(x).ready))
   .sort((x,y)=>(donorReady(y).ready-donorReady(x).ready)||String(x.name).localeCompare(String(y.name),"bn"));
  $("donorCount").textContent=t("donorCount",{n:num(list.length)});
@@ -1471,7 +1520,7 @@ function renderDonors(){
   const badge=r.ready?`<span class="badge green">${t("ready")}</span>`:`<span class="badge amber">${t("resting",{n:num(r.left)})}</span>`;
   let contact;
   if(x.phone&&x.gender!=="f"&&!x.hide){
-   const masked=x.phone.slice(0,5)+"••••••";
+   const masked=String(x.phone).slice(0,5)+"••••••";
    contact=`<button type="button" class="btn ghost sm" data-phone="${esc(x.phone)}">📞 ${esc(num(masked))} — ${t("showNumber")}</button>`;
   }else{
    contact=`<span class="muted small">🔒 ${t("numberHidden")} ${S.womenContact?t("contactVia")+" "+esc(S.womenContact):t("contactOrg")}</span>`;
@@ -1492,11 +1541,9 @@ function renderDonors(){
   shareText(t("donorShareText",{name:x.name,group:x.group,area}),"#/donors")});
 }
 $("searchBtn").onclick=renderDonors;
-["sg","sd","savail"].forEach(id=>$(id).onchange=renderDonors);
+["sg","su","savail"].forEach(id=>$(id).onchange=renderDonors);
 $("scompat").onchange=renderDonors;
-$("su").oninput=renderDonors;
-$("sa").oninput=renderDonors;
-$("clearSearch").onclick=()=>{["sg","sv","savail"].forEach(id=>$(id).value="");fillDistricts("sv","sd",true);$("sd").value="";$("su").value="";$("sa").value="";$("scompat").checked=false;renderDonors()};
+$("clearSearch").onclick=()=>{["sg","sv","savail"].forEach(id=>$(id).value="");fillDistricts("sv","sd",true);$("sd").value="";fillUpazilas();$("su").value="";$("scompat").checked=false;renderDonors()};
 
 /* ================= Urgent requests ================= */
 async function loadRequests(){
@@ -1525,25 +1572,27 @@ function renderRequests(){
  $("reqList").querySelectorAll("[data-close]").forEach(b=>b.onclick=async()=>{
   const code=$("code-"+b.dataset.close).value.trim();
   if(!/^\d{6}$/.test(code)){toast(t("badCode"),true);return}
+  b.disabled=true;
   try{await updateDoc(doc(db,"requests",b.dataset.close),{closed:true,status:"completed",closeCode:code});toast(t("closedOk"));loadRequests();openRate(b.dataset.close,code)}
-  catch(e){toast(t("codeMismatch"),true)}
+  catch(e){b.disabled=false;toast(t("codeMismatch"),true)}
  });
 }
 $("reqSubmit").onclick=async()=>{
  if(!guardForm("hp-req","req","reqMsg"))return;
  if(!val("uh")||!val("uc")){$("reqMsg").textContent=t("reqNeedFields");toast(t("reqNeedFields"),true);return}
  if(!isBdMobile(val("uc"))){$("reqMsg").textContent=t("phoneBad");toast(t("phoneBad"),true);return}
+ if(!rateOk("req")){$("reqMsg").textContent=t("tooMany");toast(t("tooMany"),true);return}
  $("reqSubmit").disabled=true;
  try{
   const id=doc(collection(db,"requests")).id;
-  const code=String(Math.floor(100000+Math.random()*900000));
+  const code=String(100000+(crypto.getRandomValues(new Uint32Array(1))[0]%900000));
   await setDoc(doc(db,"secrets",id),{code});
-  await setDoc(doc(db,"requests",id),{group:val("ug"),bags:+val("ub")||1,got:0,hospital:val("uh"),ward:val("uw"),deadline:val("ut"),contact:val("uc"),approved:false,closed:false,status:"pending",createdAt:serverTimestamp()});
-  sheetBackup("Requests",["",val("ug"),+val("ub")||1,val("uh"),"",val("uc")]);
+  await setDoc(doc(db,"requests",id),{group:val("ug"),bags:Math.min(20,Math.max(1,parseInt(val("ub"))||1)),got:0,hospital:val("uh"),ward:val("uw"),deadline:val("ut"),contact:normPhone(val("uc")),approved:false,closed:false,status:"pending",createdAt:serverTimestamp()});
+  sheetBackup("Requests",["",val("ug"),Math.min(20,Math.max(1,parseInt(val("ub"))||1)),val("uh"),"",normPhone(val("uc"))]);
   $("reqMsg").innerHTML=t("reqDone",{code:"<b>"+num(code)+"</b>"});
   toast(t("reqDone",{code:num(code)}));
  }catch(e){$("reqMsg").textContent=t("reqFail");toast(t("reqFail"),true)}
- $("reqSubmit").disabled=false;
+ resetCaptcha("req");$("reqSubmit").disabled=false;
 };
 
 
@@ -1571,13 +1620,14 @@ $("rateDonorSel").onchange=()=>{$("rateDonorFreeBox").hidden=$("rateDonorSel").v
  if(!$("rateDonorFreeBox").hidden)$("rateDonorName").focus()};
 $("rateStars").querySelectorAll("button").forEach(b=>b.onclick=()=>{rateState.stars=+b.dataset.star;paintStars()});
 $("rateSubmit").onclick=async()=>{
- if($("rateHp").value){closeRate();return}
+ if($("rateHp").value||isObviousBot()){closeRate();return}
  const selVal=$("rateDonorSel").value;
  const donor=selVal&&selVal!=="__free"?allDonors.find(d=>d.id===selVal):null;
- const donorName=donor?(donor.name||""):val("rateDonorName");
+ const donorName=(donor?(donor.name||""):val("rateDonorName")).slice(0,80);
  const money=document.querySelector('input[name="rateMoney"]:checked');
  if(!donorName||!rateState.stars||!val("rateBehavior")||!money){
   $("rateMsg").textContent=t("rateNeed");toast(t("rateNeed"),true);return}
+ if(!rateOk("rate")){$("rateMsg").textContent=t("tooMany");toast(t("tooMany"),true);return}
  $("rateSubmit").disabled=true;
  try{
   const data={requestId:rateState.reqId,donorName,stars:rateState.stars,
@@ -1595,32 +1645,33 @@ $("rateSubmit").onclick=async()=>{
 /* ================= Registration ================= */
 $("regSubmit").onclick=async()=>{
  if(!guardForm("hp-reg","reg","regMsg"))return;
- const phone=enDigits(val("rp")).replace(/[\s-]/g,"");
+ const phone=normPhone(val("rp"));
  const addr=pre=>({division:val(pre+"v"),district:val(pre+"d"),upazila:val(pre+"u"),area:val(pre+"a"),line:val(pre+"l")});
  const pres=addr("p"),perm=addr("q");
- const addrOk=a=>a.division&&a.district&&a.upazila&&a.area&&a.line;
+ const addrOk=a=>a.division&&a.district&&a.upazila&&a.line;
  if(!val("rn")||!phone||!val("rni")||!addrOk(pres)||!addrOk(perm)){$("regMsg").textContent=t("regNeedAll");toast(t("regNeedAll"),true);return}
  if(!isBdMobile(phone)){$("regMsg").textContent=t("phoneBad");toast(t("phoneBad"),true);return}
- const emPhone=enDigits(val("remp")).replace(/[\s-]/g,"");
+ const emPhone=normPhone(val("remp"));
  if(emPhone&&!isBdMobile(emPhone)){$("regMsg").textContent=t("phoneBad");toast(t("phoneBad"),true);return}
  if(!$("rc").checked){$("regMsg").textContent=t("regNeedConsent");toast(t("regNeedConsent"),true);return}
+ if(!rateOk("reg")){$("regMsg").textContent=t("tooMany");toast(t("tooMany"),true);return}
  $("regSubmit").disabled=true;
  try{
   const id=doc(collection(db,"donors")).id;
   /* প্রকাশ্য ডকুমেন্টে শুধু খোঁজার মতো তথ্য — ফোন/ঠিকানা/NID নয় */
-  await setDoc(doc(db,"donors",id),{name:val("rn"),group:val("rg"),gender:val("rx"),hide:$("rh").checked,
+  await setDoc(doc(db,"donors",id),{name:val("rn").slice(0,80),group:val("rg"),gender:val("rx"),hide:$("rh").checked,
    division:pres.division,district:pres.district,upazila:pres.upazila,area:pres.area,
    last:val("rl"),verified:false,createdAt:serverTimestamp()});
   const flat=(pre,a)=>({[pre+"Division"]:a.division,[pre+"District"]:a.district,[pre+"Upazila"]:a.upazila,[pre+"Area"]:a.area,[pre+"Line"]:a.line});
   await setDoc(doc(db,"donorPrivate",id),{phone,nid:enDigits(val("rni")),
-   address:[pres.line,pres.area,pres.upazila,pres.district,pres.division].join(", "),
+   address:[pres.line,pres.area,pres.upazila,pres.district,pres.division].filter(Boolean).join(", ").slice(0,500),
    ...flat("present",pres),...flat("permanent",perm),
    dob:val("rdob"),occupation:val("rocc"),emergencyName:val("remn"),
-   emergencyPhone:enDigits(val("remp")).replace(/[\s-]/g,"")});
+   emergencyPhone:normPhone(val("remp"))});
   sheetBackup("Donors",[val("rn"),phone,val("rg"),val("rx"),pres.district,pres.upazila]);
   $("regMsg").textContent=t("regDone");toast(t("regDone"));
  }catch(e){$("regMsg").textContent=t("regFail");toast(t("regFail"),true)}
- $("regSubmit").disabled=false;
+ resetCaptcha("reg");$("regSubmit").disabled=false;
 };
 
 /* ================= Committee ================= */
@@ -1665,12 +1716,13 @@ $("complaintSubmit").onclick=async()=>{
  if(!guardForm("hp-cmp","cmp","complaintMsg"))return;
  if(!val("cm")){$("complaintMsg").textContent=t("msgNeed");toast(t("msgNeed"),true);return}
  if(val("cp")&&!isBdMobile(val("cp"))){$("complaintMsg").textContent=t("phoneBad");toast(t("phoneBad"),true);return}
+ if(!rateOk("cmp")){$("complaintMsg").textContent=t("tooMany");toast(t("tooMany"),true);return}
  $("complaintSubmit").disabled=true;
  try{await addDoc(collection(db,"complaints"),{name:val("cn"),phone:val("cp"),message:val("cm"),resolved:false,createdAt:serverTimestamp()});
  sheetBackup("Complaints",[val("cn"),val("cp"),val("cm")]);
  $("complaintMsg").textContent=t("msgDone");toast(t("msgDone"));$("cm").value=""}
  catch(e){$("complaintMsg").textContent=t("msgFail");toast(t("msgFail"),true)}
- $("complaintSubmit").disabled=false;
+ resetCaptcha("cmp");$("complaintSubmit").disabled=false;
 };
 
 /* ================= Feedback / bug report ================= */
@@ -1683,17 +1735,18 @@ $("fbModal").addEventListener("click",e=>{if(e.target===$("fbModal"))closeFeedba
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("fbModal").hidden)closeFeedback()});
 $("fbSubmit").onclick=async()=>{
  const st=$("fbMsgStatus");
- if($("hp-fb").value||Date.now()-_fbOpenedAt<2000){st.textContent=t("waitTry");toast(t("waitTry"),true);return}
+ if($("hp-fb").value||isObviousBot()||Date.now()-_fbOpenedAt<2000){st.textContent=t("waitTry");toast(t("waitTry"),true);return}
  if(!captchaOk("fb")){st.textContent=t("captchaNeed");toast(t("captchaNeed"),true);return}
  if(!val("fbMsg")){st.textContent=t("msgNeed");toast(t("msgNeed"),true);return}
  const contact=val("fbContact");
  if(contact&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(contact)&&!isBdMobile(contact)){st.textContent=t("phoneBad");toast(t("phoneBad"),true);return}
+ if(!rateOk("fb")){st.textContent=t("tooMany");toast(t("tooMany"),true);return}
  $("fbSubmit").disabled=true;
  try{await addDoc(collection(db,"complaints"),{type:"feedback",category:val("fbCat"),name:val("fbName"),phone:contact,message:val("fbMsg"),page:location.hash||"#/home",resolved:false,createdAt:serverTimestamp()});
  sheetBackup("Complaints",[val("fbName"),contact,"["+val("fbCat")+"] "+val("fbMsg")]);
  st.textContent=t("fbDone");toast(t("fbDone"));$("fbMsg").value="";setTimeout(closeFeedback,1400)}
  catch(e){st.textContent=t("msgFail");toast(t("msgFail"),true)}
- $("fbSubmit").disabled=false;
+ resetCaptcha("fb");$("fbSubmit").disabled=false;
 };
 
 /* ================= Tools ================= */
@@ -1709,10 +1762,10 @@ function restCalc(){const v=val("restDate");if(!v){$("restResult").textContent=t
  $("restResult").innerHTML=days<=0?t("restReady",{date:ds}):t("restWait",{date:"<b>"+ds+"</b>",n:num(days)});}
 $("restDate").onchange=restCalc;
 $("dashBtn").onclick=async()=>{
- const phone=val("dashPhone");if(!phone){$("dashResult").textContent=t("dashNeed");return}
+ const phone=normPhone(val("dashPhone"));if(!phone){$("dashResult").textContent=t("dashNeed");return}
  $("dashResult").textContent=t("dashSearching");
  try{
-  const sn=await getDocs(query(collection(db,"donors"),where("phone","==",phone)));
+  const sn=await getDocs(query(collection(db,"donors"),where("phone","==",phone),where("verified","==",true)));
   if(sn.empty){$("dashResult").textContent=t("dashNone");return}
   const d=sn.docs[0].data();const r=donorReady(d);
   let total="—";
@@ -1781,7 +1834,7 @@ $("tabGoogleBtn").onclick=()=>loginTab(false);
 $("tabEmailBtn").onclick=()=>loginTab(true);
 const errCode=e=>(e&&e.code)?" ("+e.code+")":"";
 const loginErrText=e=>t("loginFail")+errCode(e);
-if(sessionStorage.getItem("cbfRedirectLogin")){sessionStorage.removeItem("cbfRedirectLogin");justLoggedIn=true}
+if(sessionStorage.getItem("cbfRedirectLogin")){sessionStorage.removeItem("cbfRedirectLogin")}
 getRedirectResult(auth).then(r=>{if(r&&r.user){justLoggedIn=true;closeLogin();toast(t("loginOk"))}})
  .catch(e=>{justLoggedIn=false;console.error("Google redirect login failed",e);loginMsg(loginErrText(e));toast(loginErrText(e),true)});
 $("googleLoginBtn").onclick=async()=>{
@@ -1789,7 +1842,7 @@ $("googleLoginBtn").onclick=async()=>{
  try{await signInWithPopup(auth,new GoogleAuthProvider());closeLogin()}
  catch(e){
   console.error("Google popup login failed",e);
-  if(["auth/popup-blocked","auth/popup-closed-by-user","auth/cancelled-popup-request"].includes(e&&e.code)){
+  if(["auth/popup-blocked","auth/operation-not-supported-in-this-environment"].includes(e&&e.code)){
    try{sessionStorage.setItem("cbfRedirectLogin","1");await signInWithRedirect(auth,new GoogleAuthProvider());return}
    catch(e2){sessionStorage.removeItem("cbfRedirectLogin");e=e2;console.error("Google redirect login failed",e)}
   }
@@ -1832,6 +1885,8 @@ async function sendEmailOtp(){
  const email=(otpEmail||val("loginEmail")).toLowerCase();
  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){loginMsg(t("emailBad"));toast(t("emailBad"),true);$("loginEmail").focus();return}
  if(isDisposableEmail(email)){loginMsg(t("tempEmail"));toast(t("tempEmail"),true);$("loginEmail").focus();return}
+ if(($("hp-otp")&&$("hp-otp").value)||isObviousBot()){loginMsg(t("waitTry"));toast(t("waitTry"),true);return}
+ if(!rateOk("otp")){loginMsg(t("tooMany"));toast(t("tooMany"),true);return}
  const btn=$("sendOtpBtn");btn.disabled=true;btn.textContent=t("sendingOtp");loginMsg("");
  try{
   const code=String(100000+(crypto.getRandomValues(new Uint32Array(1))[0]%900000));
@@ -1887,14 +1942,14 @@ $("changeEmailBtn").onclick=()=>{otpEmail="";clearInterval(otpResendTimer);otpSt
 $("loginEmail").addEventListener("keydown",e=>{if(e.key==="Enter"){$("sendOtpBtn").click()}});
 $("otpCode").addEventListener("keydown",e=>{if(e.key==="Enter")verifyEmailOtp()});
 $("otpCode").addEventListener("input",e=>{e.target.value=enDigits(e.target.value).replace(/\D/g,"").slice(0,6)});
-const doLogout=()=>{$("mobileNav").classList.remove("open");try{localStorage.removeItem(MEMBER_EMAIL_KEY)}catch(e){}signOut(auth)};
+const doLogout=async()=>{$("mobileNav").classList.remove("open");try{localStorage.removeItem(MEMBER_EMAIL_KEY)}catch(e){}const ab=$("adminBody");if(ab)ab.innerHTML="";adminCurrentTab="donors";otpEmail="";clearInterval(otpResendTimer);try{await signOut(auth)}catch(e){toast(t("loginFail"),true)}};
 $("logoutBtn").onclick=doLogout;$("headLogoutBtn").onclick=doLogout;$("mobileLogoutBtn").onclick=doLogout;
 onAuthStateChanged(auth,async u=>{
  if(u&&u.email&&isDisposableEmail(u.email)){justLoggedIn=false;currentUser=null;role=null;isSuper=false;try{await signOut(auth)}catch(e){}loginMsg(t("tempEmail"));toast(t("tempEmail"),true);renderAuthUI(null);route();return}
  currentUser=u;role=null;isSuper=false;
  if(u&&!u.isAnonymous&&u.emailVerified){ /* admin/mod: Google verified email only, never OTP */
-  if(u.email===ADMIN){role="admin";isSuper=true}
-  else{try{const m=await getDoc(doc(db,"mods",u.email));if(m.exists())role=m.data().role==="admin"?"admin":"mod"}catch(e){}}
+  if((u.email||"").toLowerCase()===ADMIN){role="admin";isSuper=true}
+  else{try{const m=await getDoc(doc(db,"mods",(u.email||"").toLowerCase()));if(m.exists())role=m.data().role==="admin"?"admin":"mod"}catch(e){}}
  }
  $("loginBtn").style.display=u?"none":"inline-block";renderAuthUI(u);
  $("logoutBtn").style.display=u?"inline-block":"none";
@@ -1916,7 +1971,6 @@ function buildAdminTabs(){
 }
 const body=html=>$("adminBody").innerHTML=html;
 /* ================= Manual donor add + CSV import ================= */
-const normPhone=v=>enDigits(String(v||"")).replace(/[\s\-()]/g,"").replace(/^\+880/,"0").replace(/^880(?=1)/,"0");
 async function saveManualDonor(d){
  const id=doc(collection(db,"donors")).id;
  /* create rule: verified=false + নির্দিষ্ট keys; পরে staff update-এ verified/badge/phone */
@@ -1944,12 +1998,12 @@ function parseCsv(text){
  return rows.slice(1).map(r=>{const o={};head.forEach((h,i)=>o[h]=(r[i]||"").trim());return o});
 }
 function csvDonor(r){
- const gender=/^(f|female|নারী|মহিলা)$/i.test(r.gender||"")?"f":"m";
+ const gRaw=String(r.gender||"").trim();const gender=/^(f|female|নারী|মহিলা)$/i.test(gRaw)?"f":(/^(m|male|পুরুষ)$/i.test(gRaw)?"m":"");
  const b=String(r.badge||"blue").toLowerCase();
  const badge=(b==="gold"||b==="committee")?"committee":(b==="none"?"none":"member");
  const d={name:(r.name||"").trim(),phone:normPhone(r.phone),group:String(r.group||"").toUpperCase().replace(/\s/g,""),
   gender,district:r.district||"",upazila:r.upazila||"",area:r.area||"",last:r.lastdonation||r.last||"",badge,verified:true};
- d.ok=!!d.name&&isBdMobile(d.phone)&&GROUPS.includes(d.group);
+ d.ok=!!d.name&&!!d.gender&&isBdMobile(d.phone)&&GROUPS.includes(d.group);
  return d;
 }
 let csvRows=[];
@@ -2013,6 +2067,7 @@ function wireManualDonor(){
  };
 }
 async function adminTab(k){
+ if(!role)return;if((k==="set"||k==="mods")&&role!=="admin"){k="donors";adminCurrentTab="donors"}
  adminChatUnsubs.forEach(u=>{try{u()}catch(e){}});adminChatUnsubs=[];
  body(`<div class="skel"></div>`);
  try{
@@ -2046,9 +2101,9 @@ async function adminTab(k){
    <div class="muted">🏥 ${esc(r.hospital||"")}${r.ward?" · "+esc(r.ward):""} · ${t("contactLbl")}: ${esc(num(r.contact||""))}${r.deadline?" · "+t("deadline")+": "+esc(fmtDate(r.deadline)):""}</div>
    <p class="row" style="margin-top:12px">${actions}</p></div>`;
   body(`<h3>${t("pendingReqs")}</h3>`+(pend.empty?`<div class="empty">${t("noPendingReqs")}</div>`
-    :pend.docs.map(d=>card({id:d.id,...d.data()},`<button type="button" class="btn green sm" data-rok="${d.id}">${t("approveShort")}</button><button type="button" class="btn ghost sm" data-rdel="${d.id}">${t("del")}</button>`)).join(""))
+    :pend.docs.map(d=>card({id:d.id,...d.data()},`<button type="button" class="btn green sm" data-rok="${esc(d.id)}">${t("approveShort")}</button><button type="button" class="btn ghost sm" data-rdel="${esc(d.id)}">${t("del")}</button>`)).join(""))
    +`<h3 style="margin-top:26px">${t("liveReqs")}</h3>`+(live.empty?`<div class="empty">${t("noLiveReqs")}</div>`
-    :live.docs.map(d=>card({id:d.id,...d.data()},`<button type="button" class="btn green sm" data-done="${d.id}">${t("doneBtn")}</button><button type="button" class="btn ghost sm" data-cancel="${d.id}">${t("cancelBtn")}</button>`)).join("")));
+    :live.docs.map(d=>card({id:d.id,...d.data()},`<button type="button" class="btn green sm" data-done="${esc(d.id)}">${t("doneBtn")}</button><button type="button" class="btn ghost sm" data-cancel="${esc(d.id)}">${t("cancelBtn")}</button>`)).join("")));
   const refresh=()=>{adminTab("reqs");loadRequests()};
   $("adminBody").querySelectorAll("[data-rok]").forEach(b=>b.onclick=async()=>{await updateDoc(doc(db,"requests",b.dataset.rok),{approved:true,status:"open"});refresh()});
   $("adminBody").querySelectorAll("[data-rdel]").forEach(b=>b.onclick=async()=>{if(confirm(t("confirmDelete"))){await deleteDoc(doc(db,"requests",b.dataset.rdel));refresh()}});
@@ -2078,7 +2133,7 @@ async function adminTab(k){
    <div class="field"><label>${t("badgeType")}</label><select id="mb"><option value="committee">${t("badgeCommittee")}</option><option value="member">${t("badgeMember")}</option><option value="none">${t("badgeNone")}</option></select></div></div>
    <p style="margin-top:14px"><button type="button" class="btn sm" id="madd">${t("add")}</button></p></div>`
    +(list.length?list.map(m=>`<div class="card" style="margin-top:12px"><b>${esc(m.name)}</b>${m.badge==="none"?"":vBadge(m.badge==="member"?"member":"committee",15)} — ${esc(m.role||"")} <span class="muted small">(${esc(m.cat||"")}, ${t("orderLbl")} ${num(m.order||99)})</span>
-     <button type="button" class="btn ghost sm" data-mdel="${m.id}" style="float:right">${t("del")}</button></div>`).join(""):`<div class="empty" style="margin-top:14px">${t("noMembers")}</div>`));
+     <button type="button" class="btn ghost sm" data-mdel="${esc(m.id)}" style="float:right">${t("del")}</button></div>`).join(""):`<div class="empty" style="margin-top:14px">${t("noMembers")}</div>`));
   $("madd").onclick=async()=>{if(!val("mn")){toast(t("needName"),true);return}
    await addDoc(collection(db,"committee"),{name:val("mn"),role:val("mr"),cat:val("mc"),order:+val("mo")||99,tenure:val("mt"),photo:val("mp"),badge:val("mb")||"committee"});
    adminTab("team");loadTeam()};
@@ -2097,16 +2152,16 @@ async function adminTab(k){
    <div class="field"><label>${t("modRoleLbl")}</label><select id="mr2"><option value="mod">${t("moderator")}</option><option value="admin">${t("adminRole")}</option></select></div>
    <button type="button" class="btn sm" id="modAdd">${t("modAdd")}</button></div></div>`
    +sn.docs.map(d=>`<div class="card" style="margin-top:12px">${esc(d.id)} <span class="badge ${d.data().role==="admin"?"red":""}">${d.data().role==="admin"?t("adminRole"):t("moderator")}</span> <button type="button" class="btn ghost sm" data-moddel="${esc(d.id)}" style="float:right">${t("modRemove")}</button></div>`).join(""));
-  $("modAdd").onclick=async()=>{const e=val("me").toLowerCase();if(e&&isDisposableEmail(e)){toast(t("tempEmail"),true);return}if(e){await setDoc(doc(db,"mods",e),{role:val("mr2")==="admin"?"admin":"mod",at:Date.now()});adminTab("mods")}};
+  $("modAdd").onclick=async()=>{const e=val("me").toLowerCase();if(e&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e)){toast(t("loginFail"),true);return}if(e&&isDisposableEmail(e)){toast(t("tempEmail"),true);return}if(e){await setDoc(doc(db,"mods",e),{role:val("mr2")==="admin"?"admin":"mod",at:Date.now()});adminTab("mods")}};
   $("adminBody").querySelectorAll("[data-moddel]").forEach(b=>b.onclick=async()=>{await deleteDoc(doc(db,"mods",b.dataset.moddel));adminTab("mods")});
  }
  if(k==="report")renderReport();
  if(k==="events"){
   const sn=await getDocs(collection(db,"events"));
-  body(`<div class="card"><h3>${t("noticeT")}</h3><label for="noticeEdit">${t("noticeLbl")}</label>
+  body((role==="admin"?`<div class="card"><h3>${t("noticeT")}</h3><label for="noticeEdit">${t("noticeLbl")}</label>
    <textarea id="noticeEdit">${esc(S.notice||"")}</textarea>
-   <p style="margin-top:14px"><button type="button" class="btn sm" id="noticeSave">${t("noticeSave")}</button></p></div>
-   <div class="card" style="margin-top:16px"><h3>${t("newEvent")}</h3><div class="row">
+   <p style="margin-top:14px"><button type="button" class="btn sm" id="noticeSave">${t("noticeSave")}</button></p></div>`:"")
+   +`<div class="card" style="margin-top:16px"><h3>${t("newEvent")}</h3><div class="row">
    <div class="field"><label>${t("evTitle")}</label><input id="et"></div>
    <div class="field"><label>${t("evDate")}</label><input id="ed" type="date"></div>
    <div class="field"><label>${t("evPlace")}</label><input id="ep"></div>
@@ -2115,8 +2170,8 @@ async function adminTab(k){
    <label>${t("evDesc")}</label><textarea id="ex"></textarea>
    <p style="margin-top:14px"><button type="button" class="btn sm" id="eadd">${t("evPublish")}</button></p></div>`
    +sn.docs.map(d=>{const e=d.data();return `<div class="card" style="margin-top:12px"><b>${esc(e.title)}</b> <span class="muted small">${esc(fmtDate(e.date))} · ${esc(e.place||"")}</span>
-     <button type="button" class="btn ghost sm" data-edel="${d.id}" style="float:right">${t("del")}</button></div>`}).join(""));
-  $("noticeSave").onclick=async()=>{await setDoc(doc(db,"settings","site"),{notice:val("noticeEdit")},{merge:true});await loadSettings();toast(t("noticeSaved"))};
+     <button type="button" class="btn ghost sm" data-edel="${esc(d.id)}" style="float:right">${t("del")}</button></div>`}).join(""));
+  $("noticeSave")&&($("noticeSave").onclick=async()=>{await setDoc(doc(db,"settings","site"),{notice:val("noticeEdit")},{merge:true});await loadSettings();toast(t("noticeSaved"))});
   $("eadd").onclick=async()=>{if(!val("et")){toast(t("needTitle"),true);return}
    await addDoc(collection(db,"events"),{title:val("et"),date:val("ed"),place:val("ep"),type:val("ey"),image:val("ei"),desc:val("ex"),createdAt:serverTimestamp()});
    adminTab("events");loadEvents()};
@@ -2132,8 +2187,8 @@ async function adminTab(k){
    ${c.type==="feedback"?`<span class="badge red">🐞 ${t("fbBadgeFeedback")}</span> <span class="badge amber">${t(catLbl[c.category]||"fbCatOther")}</span>${c.page?` <span class="muted small">${esc(c.page)}</span>`:""}`:""}
    ${c.resolved?`<span class="badge green">${t("resolved")}</span>`:`<span class="badge amber">${t("unresolved")}</span>`}
    <p>${esc(c.message||"")}</p><p class="row">
-   ${c.resolved?"":`<button type="button" class="btn green sm" data-resolve="${c.id}">${t("markResolved")}</button>`}
-   <button type="button" class="btn ghost sm" data-cdel="${c.id}">${t("del")}</button></p></div>`).join("")
+   ${c.resolved?"":`<button type="button" class="btn green sm" data-resolve="${esc(c.id)}">${t("markResolved")}</button>`}
+   <button type="button" class="btn ghost sm" data-cdel="${esc(c.id)}">${t("del")}</button></p></div>`).join("")
    :`<div class="empty">${t("noComplaints")}</div>`);
   $("adminBody").querySelectorAll("[data-resolve]").forEach(b=>b.onclick=async()=>{await updateDoc(doc(db,"complaints",b.dataset.resolve),{resolved:true});adminTab("complaints")});
   $("adminBody").querySelectorAll("[data-cdel]").forEach(b=>b.onclick=async()=>{if(confirm(t("confirmDelete"))){await deleteDoc(doc(db,"complaints",b.dataset.cdel));adminTab("complaints")}});

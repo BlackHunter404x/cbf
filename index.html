@@ -181,6 +181,27 @@ box-shadow:inset 0 1px 0 #fff,var(--shadow);backdrop-filter:var(--blur);-webkit-
 html[data-theme="dark"] .notice{background:linear-gradient(180deg,rgba(80,62,14,.72),rgba(60,46,10,.58));color:#f5d67a;border-color:rgba(255,255,255,.22)}
 .heroBtns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:26px}
 
+/* ===== Urgent blood management secretary highlight (home) ===== */
+.urgentBlood{margin-top:22px;display:flex;align-items:center;gap:22px;padding:24px 28px;border-radius:var(--radius);corner-shape:squircle;color:#fff;position:relative;overflow:hidden;
+background:linear-gradient(120deg,rgba(140,10,32,.96),rgba(216,31,54,.94) 52%,rgba(168,15,38,.96));border:2px solid rgba(245,179,1,.85);
+box-shadow:0 0 0 4px rgba(216,31,54,.16),0 18px 42px rgba(180,20,50,.42),inset 0 1px 0 rgba(255,255,255,.45);animation:urgentGlow 2.2s ease-in-out infinite}
+@keyframes urgentGlow{0%,100%{box-shadow:0 0 0 4px rgba(216,31,54,.14),0 18px 42px rgba(180,20,50,.40),inset 0 1px 0 rgba(255,255,255,.45)}50%{box-shadow:0 0 0 9px rgba(216,31,54,.26),0 20px 48px rgba(180,20,50,.55),inset 0 1px 0 rgba(255,255,255,.45)}}
+.urgentBlood::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(120deg,rgba(255,255,255,.20),transparent 45%)}
+.urgentBlood>*{position:relative;z-index:1}
+.urgentBlood img.ph{width:96px;height:96px;flex:0 0 96px;border-radius:50%;object-fit:cover;object-position:top center;border:3px solid #fff;box-shadow:0 8px 22px rgba(0,0,0,.35)}
+.urgentBlood .tx{flex:1;min-width:0}
+.urgentBlood .kick{display:inline-block;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.5);border-radius:999px;padding:4px 14px;font-weight:800;font-size:.92rem}
+.urgentBlood h2{margin:.35em 0 0;font-size:clamp(1.35rem,3.4vw,1.8rem);line-height:1.25;text-shadow:0 3px 14px rgba(0,0,0,.35)}
+.urgentBlood h2 img{width:22px;height:22px;vertical-align:-3px;margin-left:6px;object-fit:contain;filter:drop-shadow(0 1px 3px rgba(0,0,0,.5))}
+.urgentBlood .role{font-weight:700;color:#ffe3a3;margin-top:2px}
+.urgentBlood .sub{margin:.45em 0 0;color:rgba(255,240,243,.94)}
+.urgentBlood .phone{display:inline-block;margin-top:8px;color:#fff;font-size:clamp(1.45rem,4.5vw,2rem);font-weight:800;letter-spacing:.5px;text-decoration:none;text-shadow:0 3px 14px rgba(0,0,0,.4)}
+.urgentBlood .acts{display:flex;flex-direction:column;gap:12px;flex:0 0 auto}
+.urgentBlood .acts .btn{justify-content:center;font-size:1.05rem;padding:15px 30px}
+@media(max-width:760px){.urgentBlood{flex-direction:column;text-align:center;padding:22px 18px;gap:14px}.urgentBlood img.ph{width:88px;height:88px;flex-basis:88px}.urgentBlood .acts{flex-direction:row;width:100%}.urgentBlood .acts .btn{flex:1;padding:14px 10px}}
+html.perf-lite .urgentBlood{animation:none}
+@media(prefers-reduced-motion:reduce){.urgentBlood{animation:none}}
+
 /* ---------- Glass buttons ---------- */
 .btn{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(255,255,255,.42);border-radius:999px;padding:13px 26px;
 background:linear-gradient(180deg,rgba(232,44,70,.88),rgba(168,15,38,.86));color:#fff;font:inherit;font-weight:700;cursor:pointer;text-align:center;
@@ -608,6 +629,21 @@ input[type=radio],input[type=checkbox]{width:auto}
 <a class="btn white" href="#/donors">🔍 <span data-i18n="navDonors">রক্তদাতা খুঁজুন</span></a>
 <a class="btn" href="#/urgent">🚨 <span data-i18n="urgentCta">জরুরি আবেদন করুন</span></a>
 <a class="btn navy" href="#/join">🩸 <span data-i18n="navJoin">রক্তদাতা হন</span></a>
+</div>
+</div>
+
+<div class="urgentBlood">
+<img class="ph" src="jannatul.jpg" alt="জান্নাতুল ফেরদৌস / Jannatul Ferdous" width="96" height="96" loading="lazy" decoding="async">
+<div class="tx">
+<span class="kick" data-i18n="urgentBloodKicker">🚨 জরুরি রক্ত প্রয়োজন?</span>
+<h2><span data-i18n="urgentBloodName">জান্নাতুল ফেরদৌস</span><img src="badge-red.png" alt="" aria-hidden="true"></h2>
+<div class="role" data-i18n="urgentBloodRole">রক্ত ব্যবস্থাপনা সম্পাদক</div>
+<p class="sub" data-i18n="urgentBloodSub">জরুরি প্রয়োজনে সরাসরি কল বা WhatsApp করুন — সহজে পৌঁছানোর জন্য নম্বরটি এখানে দেওয়া হলো।</p>
+<a class="phone" href="tel:01878636169">📞 <span data-i18n="urgentBloodPhone">০১৮৭৮-৬৩৬১৬৯</span></a>
+</div>
+<div class="acts">
+<a class="btn white" href="tel:01878636169">📞 <span data-i18n="bbCall">কল করুন</span></a>
+<a class="btn green" target="_blank" rel="noopener" href="https://wa.me/8801878636169">🟢 <span data-i18n="waConnect">WhatsApp-এ যোগাযোগ</span></a>
 </div>
 </div>
 
@@ -1306,7 +1342,9 @@ Object.assign(T.en,{sendEmailOtp:"Send OTP Code",sendingOtp:"Sending code…",em
 Object.assign(T.en,{tabRatings:"Ratings/Feedback",rateTitle:"Rate the Blood Donor",rateSub:"Alhamdulillah, you received blood! Tell us about the donor — this stays with the CBF team only and is never published.",rateDonor:"Who donated the blood?",rateChoose:"Please choose",rateDonorFree:"Not in the list — I'll type the name",rateDonorNameLbl:"Type the donor's name",rateDonorNamePh:"Donor's name",rateStars:"Overall rating (stars)",rateBehavior:"How was their behaviour?",behPolite:"Polite",behGood:"Good",behAverage:"Average",behBad:"Bad",rateMoney:"Did they ask for any money for donating?",rateYes:"Yes",rateNo:"No",rateFeedback:"Your feedback (optional)",rateFeedbackPh:"Write anything you want to share…",rateSubmit:"Send Rating",rateSkip:"Not now, skip",rateNeed:"Please give the donor name, star rating, behaviour, and whether money was asked.",rateDone:"✅ Thank you! Your rating has reached the CBF team.",rateFail:"Could not send the rating, please try again.",rateMoneyWarn:"⚠️ Reported to have asked for money!",rateMoneyNo:"Did not ask for money",rateNone:"No ratings yet.",rateAvgSummary:"Average rating by donor",rateCount:"ratings",rateAvg:"Average"});
 Object.assign(T.en,{navBloodBanks:"Blood Banks",qaBloodBanks:"Blood banks and other sources where blood may be available — addresses and numbers",bloodBanksH:"Blood Banks & Blood Sources",bloodBanksSub:"If blood is not available with us, try these blood banks and sources",bbEmpty:"Information will be added soon.",bbSeeAll:"See All Blood Banks",bbCall:"Call",bbWhatsApp:"WhatsApp",tabBloodBanks:"Blood Banks",bbAdd:"Add Blood Bank",bbName:"Name",bbAddress:"Address",bbArea:"Area",bbDistrict:"District",bbPhone:"Phone Number",bbNote:"Note (optional)",bbNeedName:"Please enter the blood bank name.",bbSaved:"✅ Saved.",bbEdit:"Edit",bbCancelEdit:"Cancel",setEmail:"Email Address",ccEmail:"Email Us",ccEmailSub:"Send any question or information by email",ccWhatsApp:"Chat on WhatsApp",ccWhatsAppSub:"Message us directly on WhatsApp",ccCall:"Call Us",ccCallSub:"Call the helpline directly",ccChat:"Live Chat",ccChatSub:"Message us right now from this website",ccSoon:"Coming soon"});
 Object.assign(T.bn,{mPhone:"ফোন / WhatsApp নম্বর (ঐচ্ছিক)",waConnect:"WhatsApp-এ যোগাযোগ",mEdit:"সম্পাদনা",mCancelEdit:"বাতিল"});
+Object.assign(T.bn,{urgentBloodKicker:"🚨 জরুরি রক্ত প্রয়োজন?",urgentBloodName:"জান্নাতুল ফেরদৌস",urgentBloodRole:"রক্ত ব্যবস্থাপনা সম্পাদক",urgentBloodSub:"জরুরি প্রয়োজনে সরাসরি কল বা WhatsApp করুন — সহজে পৌঁছানোর জন্য নম্বরটি এখানে দেওয়া হলো।",urgentBloodPhone:"০১৮৭৮-৬৩৬১৬৯"});
 Object.assign(T.en,{mPhone:"Phone / WhatsApp Number (optional)",waConnect:"Chat on WhatsApp",mEdit:"Edit",mCancelEdit:"Cancel"});
+Object.assign(T.en,{urgentBloodKicker:"🚨 Urgent Blood Needed?",urgentBloodName:"Jannatul Ferdous",urgentBloodRole:"Blood Management Secretary",urgentBloodSub:"For urgent blood, call or WhatsApp directly — her number is highlighted here so anyone can reach her easily.",urgentBloodPhone:"01878-636169"});
 let lang=localStorage.getItem("cbf-lang")==="en"?"en":"bn";
 const t=(k,v)=>{let s=(T[lang]&&T[lang][k])||T.bn[k]||k;if(v)for(const x in v)s=s.replaceAll("{"+x+"}",v[x]);return s};
 const loc=(o,f)=>lang==="en"?((o&&o[f+"En"])||(o&&o[f])||""):((o&&o[f])||"");

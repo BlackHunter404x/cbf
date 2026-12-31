@@ -2507,12 +2507,33 @@ const TEAM_FALLBACK=[
 {id:"fb-faruq",name:"ফারুক হোসেন",nameEn:"Faruq Hossain",role:"তথ্য ও প্রচার সম্পাদক",roleEn:"Information & Publicity Secretary",phone:"01328170579",photo:"faruq.jpg",order:14,badge:"committee",bloodGroup:"O+",area:"কাপ্তাই রাস্তার মাথা, চট্টগ্রাম",areaEn:"Kaptai Rastar Matha, Chattogram"},
 {id:"fb-ashraful",name:"মোঃ আশরাফুল ইসলাম",nameEn:"Md Asraful Islam",role:"যুগ্ম তথ্য ও প্রচার সম্পাদক",roleEn:"Joint Information & Publicity Secretary",phone:"01933693863",photo:"ashraful.jpg",order:15,badge:"committee",bloodGroup:"AB+",area:"হালিশহর বি-ব্লক, চট্টগ্রাম",areaEn:"Halishahar B-block, Chattogram"},
 {id:"fb-mahathir",name:"মাহাথির ইব্রাহিম অর্ক",nameEn:"Mahathir Ibrahim Orko",role:"পরিবেশ ও জলবায়ু বিষয়ক সম্পাদক",roleEn:"Environment & Climate Secretary",phone:"01836297107",photo:"mahathir.jpg",order:16,badge:"committee"}];
-let allTeam=[],teamLoaded=false;
+/* Seed with the fallback immediately: the committee (16 members, photos,
+   profiles) is visible from first paint — no skeleton, no empty list —
+   while Firestore loads in the background. */
+let allTeam=TEAM_FALLBACK.map(m=>({...m})),teamLoaded=false;
 async function loadTeam(){
  /* Public committee docs only. committeePrivate (Volunteer ID) is never
-    read here, and any stray volunteerId on a public doc is stripped. */
- try{const sn=await getDocs(query(collection(db,"committee"),limit(100)));allTeam=sn.docs.map(d=>{const x={id:d.id,...d.data()};delete x.volunteerId;return x})}catch(e){allTeam=[]}
- if(!allTeam.length)allTeam=TEAM_FALLBACK.map(m=>({...m}));
+    read here, and any stray volunteerId on a public doc is stripped.
+    Firestore, when it returns members, replaces the fallback (so admin
+    edits/deletions are respected); empty, error or a slow network keeps
+    the fallback on screen instead of an empty committee. */
+ try{
+  const sn=await Promise.race([
+   getDocs(query(collection(db,"committee"),limit(100))),
+   new Promise((_,rej)=>setTimeout(()=>rej(new Error("team-timeout")),8000))]);
+  const live=sn.docs.map(d=>{const x={id:d.id,...d.data()};delete x.volunteerId;return x})
+   .filter(m=>m&&(m.name||m.nameEn));
+  if(live.length){
+   /* Fill any blank photo/role/phone from the matching fallback member
+      (matched by phone, then name) so a half-filled doc never shows a
+      broken card. */
+   live.forEach(m=>{
+    const f=TEAM_FALLBACK.find(x=>(m.phone&&x.phone===m.phone)||x.name===m.name||(m.nameEn&&x.nameEn===m.nameEn));
+    if(f)["name","nameEn","role","roleEn","phone","photo","badge","order"].forEach(k=>{if(!m[k]&&f[k])m[k]=f[k]});
+   });
+   allTeam=live;
+  }
+ }catch(e){/* keep fallback already on screen */}
  teamLoaded=true;
  renderTeam();renderProfile();renderDonors();renderVolunteers();if(currentRoute==="me")renderMyProfile();
 }

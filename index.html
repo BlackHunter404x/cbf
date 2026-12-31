@@ -19,40 +19,40 @@
    shining through the glass. Logic / i18n / routing untouched.
    ============================================================ */
 :root{
---bg:#eef1fa;--text:#101a33;--muted:#4c5878;--line:rgba(16,26,51,.10);
+--bg:#fdf0f2;--text:#2a0d16;--muted:#6d4350;--line:rgba(16,26,51,.10);
 --red:#d81f36;--red2:#a80f26;--redSoft:rgba(216,31,54,.13);--navy:#0a2450;--navy2:#123a7d;
 --green:#0e8a5f;--gold:#f5b301;--amberBg:rgba(245,179,1,.20);--amberTx:#7a5800;
 /* glass tokens */
---glass:rgba(255,255,255,.52);--glassStrong:rgba(255,255,255,.72);--glassSoft:rgba(255,255,255,.34);
---glassBorder:rgba(255,255,255,.68);--glassEdge:rgba(255,255,255,.92);
+--glass:rgba(255,238,241,.55);--glassStrong:rgba(255,244,246,.76);--glassSoft:rgba(255,226,232,.38);
+--glassBorder:rgba(255,205,214,.72);--glassEdge:rgba(255,255,255,.92);
 --specular:inset 0 1px 0 var(--glassEdge),inset 0 -1px 0 rgba(255,255,255,.28),inset 1px 0 0 rgba(255,255,255,.35);
 --card:var(--glass);
---shadow:0 12px 34px rgba(10,36,80,.14);--shadowLg:0 26px 60px rgba(10,36,80,.22);
+--shadow:0 12px 34px rgba(140,12,36,.16);--shadowLg:0 26px 60px rgba(140,12,36,.26);
 --radius:26px;--headerH:68px;
 --blur:blur(16px) saturate(175%);
 --spring:cubic-bezier(.34,1.45,.64,1);
 --mesh:
- radial-gradient(720px 520px at 8% -6%,rgba(216,31,54,.20),transparent 62%),
- radial-gradient(820px 600px at 96% 4%,rgba(90,150,235,.34),transparent 62%),
- radial-gradient(640px 520px at 88% 88%,rgba(255,140,160,.20),transparent 62%),
- radial-gradient(700px 560px at 4% 96%,rgba(245,200,90,.18),transparent 62%),
- radial-gradient(560px 460px at 52% 46%,rgba(150,180,245,.20),transparent 64%),
- linear-gradient(160deg,#f4f8ff 0%,#fff7f8 48%,#eef4ff 100%);
+ radial-gradient(760px 560px at 8% -6%,rgba(200,16,46,.42),transparent 62%),
+ radial-gradient(820px 600px at 96% 4%,rgba(255,105,135,.36),transparent 62%),
+ radial-gradient(680px 540px at 88% 88%,rgba(168,15,38,.34),transparent 62%),
+ radial-gradient(700px 560px at 4% 96%,rgba(255,150,120,.26),transparent 62%),
+ radial-gradient(600px 480px at 52% 46%,rgba(255,180,195,.30),transparent 64%),
+ linear-gradient(160deg,#fff1f3 0%,#ffe4e9 48%,#fff6f1 100%);
 }
 html[data-theme="dark"]{
 --bg:#070c1a;--text:#f2f5ff;--muted:#aebadd;--line:rgba(255,255,255,.12);
 --redSoft:rgba(216,31,54,.24);--amberBg:rgba(245,179,1,.16);--amberTx:#f5d67a;
---glass:rgba(22,32,60,.46);--glassStrong:rgba(28,40,72,.66);--glassSoft:rgba(22,32,60,.30);
+--glass:rgba(52,14,28,.50);--glassStrong:rgba(66,18,34,.70);--glassSoft:rgba(52,14,28,.34);
 --glassBorder:rgba(255,255,255,.20);--glassEdge:rgba(255,255,255,.38);
 --specular:inset 0 1px 0 rgba(255,255,255,.34),inset 0 -1px 0 rgba(255,255,255,.08),inset 1px 0 0 rgba(255,255,255,.14);
 --shadow:0 12px 34px rgba(0,0,0,.42);--shadowLg:0 26px 60px rgba(0,0,0,.55);
 --mesh:
- radial-gradient(720px 520px at 8% -6%,rgba(190,25,50,.26),transparent 62%),
- radial-gradient(820px 600px at 96% 4%,rgba(24,72,160,.55),transparent 62%),
- radial-gradient(640px 520px at 88% 88%,rgba(160,30,60,.20),transparent 62%),
- radial-gradient(700px 560px at 4% 96%,rgba(150,100,10,.16),transparent 62%),
- radial-gradient(560px 460px at 52% 46%,rgba(90,60,200,.28),transparent 64%),
- linear-gradient(160deg,#0a1226 0%,#140d22 52%,#081226 100%);
+ radial-gradient(760px 560px at 8% -6%,rgba(190,25,50,.50),transparent 62%),
+ radial-gradient(820px 600px at 96% 4%,rgba(120,18,48,.48),transparent 62%),
+ radial-gradient(680px 540px at 88% 88%,rgba(200,32,58,.36),transparent 62%),
+ radial-gradient(700px 560px at 4% 96%,rgba(90,16,60,.34),transparent 62%),
+ radial-gradient(600px 480px at 52% 46%,rgba(150,30,60,.30),transparent 64%),
+ linear-gradient(160deg,#1c0712 0%,#240a18 52%,#12060f 100%);
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -62,8 +62,8 @@ background:var(--mesh);background-attachment:fixed;color:var(--text);line-height
 /* slow drifting colour blobs behind the glass (transform only — cheap) */
 body::before{content:"";position:fixed;inset:-18%;z-index:-1;pointer-events:none;
 background:
- radial-gradient(420px 420px at 22% 30%,rgba(255,110,135,.17),transparent 65%),
- radial-gradient(480px 480px at 78% 68%,rgba(90,150,255,.20),transparent 65%);
+ radial-gradient(460px 460px at 22% 30%,rgba(255,80,110,.28),transparent 65%),
+ radial-gradient(500px 500px at 78% 68%,rgba(200,32,58,.26),transparent 65%);
 animation:drift 26s ease-in-out infinite alternate}
 @keyframes drift{from{transform:translate3d(-2.5%,-1.5%,0) scale(1)}to{transform:translate3d(2.5%,2%,0) scale(1.07)}}
 h1,h2,h3,.brandName,.stat b{font-family:Poppins,Inter,"Hind Siliguri","Noto Sans Bengali",sans-serif;letter-spacing:-.01em}
@@ -80,9 +80,9 @@ backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur)}
 
 /* ---------- Floating glass header ---------- */
 header{position:sticky;top:10px;z-index:100;height:var(--headerH);margin:10px 12px 0;border-radius:28px;corner-shape:squircle;
-background:linear-gradient(115deg,rgba(10,36,80,.46),rgba(24,64,140,.38) 52%,rgba(150,14,38,.42));
+background:linear-gradient(115deg,rgba(120,10,32,.58),rgba(190,22,48,.50) 52%,rgba(90,8,28,.58));
 border:1px solid rgba(255,255,255,.38);
-box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -1px 0 rgba(255,255,255,.14),0 18px 44px rgba(8,28,66,.34);
+box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -1px 0 rgba(255,255,255,.14),0 18px 44px rgba(120,10,32,.40);
 backdrop-filter:blur(22px) saturate(190%);-webkit-backdrop-filter:blur(22px) saturate(190%);color:#fff}
 .bar{max-width:1180px;margin:auto;height:100%;display:flex;align-items:center;gap:14px;padding:0 16px}
 /* LOGO: সংগঠনের আসল লোগো পেলে নিচের .logo-এর ভেতরের SVG বদলে <img src="logo.png" alt="CBF"> বসালেই হবে (হেডার ও হিরো—দুই জায়গায়)। / To use the official logo, replace the inline SVG inside .logo / .biglogo with an <img>. */
@@ -111,7 +111,7 @@ transition:background .3s,color .3s,transform .35s var(--spring)}
 padding:2px 12px;line-height:1.5;border-radius:999px;box-shadow:inset 0 1px 0 rgba(255,255,255,.5);transition:transform .35s var(--spring)}
 #burger:active{transform:scale(.9)}
 .mobileNav{display:none;position:fixed;inset:calc(var(--headerH) + 26px) 12px auto 12px;z-index:99;border-radius:28px;corner-shape:squircle;
-background:linear-gradient(165deg,rgba(10,36,80,.52),rgba(130,12,34,.44));border:1px solid rgba(255,255,255,.38);
+background:linear-gradient(165deg,rgba(130,12,36,.60),rgba(90,8,28,.56));border:1px solid rgba(255,255,255,.38);
 box-shadow:inset 0 1px 0 rgba(255,255,255,.5),var(--shadowLg);
 backdrop-filter:blur(26px) saturate(190%);-webkit-backdrop-filter:blur(26px) saturate(190%);padding:14px 18px 20px}
 .mobileNav.open{display:block;animation:glassDrop .45s var(--spring) both;transform-origin:top center}
@@ -137,7 +137,7 @@ main{min-height:70vh;position:relative}
 padding:5px 15px;border-radius:999px;text-transform:uppercase;border:1px solid var(--glassBorder);
 box-shadow:var(--specular);backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur)}
 html[data-theme="dark"] .pageHead .kicker{color:#ff9db0}
-.pageHead h2{font-size:clamp(1.7rem,4.5vw,2.4rem);margin:10px 0 4px;color:var(--navy);line-height:1.3}
+.pageHead h2{font-size:clamp(1.7rem,4.5vw,2.4rem);margin:10px 0 4px;color:#7d0a20;line-height:1.3}
 html[data-theme="dark"] .pageHead h2{color:#e6efff}
 .pageHead h2::after{content:"";display:block;width:72px;height:5px;border-radius:5px;background:linear-gradient(90deg,var(--red),var(--gold));margin-top:10px;box-shadow:0 4px 14px rgba(216,31,54,.4)}
 .sub{color:var(--muted);margin:8px 0 0;font-size:1.02rem}
@@ -146,9 +146,9 @@ html[data-theme="dark"] .pageHead h2{color:#e6efff}
 .hero{position:relative;overflow:hidden;border-radius:38px;corner-shape:squircle;color:#fff;text-align:center;
 padding:56px 22px 46px;border:1px solid rgba(255,255,255,.42);
 background:
- radial-gradient(560px 300px at 85% -80px,rgba(245,200,90,.24),transparent 60%),
- radial-gradient(700px 380px at 8% 115%,rgba(200,30,55,.38),transparent 60%),
- linear-gradient(135deg,rgba(10,34,78,.50) 0%,rgba(26,70,150,.40) 48%,rgba(145,14,38,.46) 115%);
+ radial-gradient(560px 300px at 85% -80px,rgba(255,170,150,.30),transparent 60%),
+ radial-gradient(720px 400px at 8% 115%,rgba(255,90,115,.42),transparent 60%),
+ linear-gradient(135deg,rgba(140,12,36,.62) 0%,rgba(200,24,52,.54) 48%,rgba(100,8,30,.62) 115%);
 box-shadow:inset 0 1px 0 rgba(255,255,255,.6),inset 0 -1px 0 rgba(255,255,255,.16),var(--shadowLg);
 backdrop-filter:blur(22px) saturate(190%);-webkit-backdrop-filter:blur(22px) saturate(190%)}
 .hero::before{content:"";position:absolute;inset:0;opacity:.13;pointer-events:none;
@@ -202,14 +202,14 @@ transition:transform .45s var(--spring),box-shadow .3s}
 .stat::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(120deg,rgba(255,255,255,.28),transparent 42%)}
 .stat:hover{transform:translateY(-5px) scale(1.015);box-shadow:var(--specular),var(--shadowLg)}
 .stat .ic{font-size:1.5rem;line-height:1;position:relative;z-index:1}
-.stat b{font-size:2.15rem;display:block;color:var(--navy);line-height:1.25;position:relative;z-index:1}
+.stat b{font-size:2.15rem;display:block;color:#a80f26;line-height:1.25;position:relative;z-index:1}
 html[data-theme="dark"] .stat b{color:#fff}
 .stat span{color:var(--muted);font-size:.94rem;font-weight:500;position:relative;z-index:1}
 .liveDot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#22c55e;margin-right:5px;animation:pulse 1.6s infinite}
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(34,197,94,.55)}70%{box-shadow:0 0 0 9px rgba(34,197,94,0)}100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}}
 
 /* ---------- Cards / grids ---------- */
-.secTitle{font-size:clamp(1.35rem,3.5vw,1.8rem);color:var(--navy);margin:44px 0 6px}
+.secTitle{font-size:clamp(1.35rem,3.5vw,1.8rem);color:#7d0a20;margin:44px 0 6px}
 html[data-theme="dark"] .secTitle{color:#e6efff}
 .secSub{color:var(--muted);margin:0 0 20px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(265px,1fr));gap:16px}
@@ -257,7 +257,7 @@ background:linear-gradient(100deg,var(--glassSoft) 40%,var(--glassStrong) 50%,va
 .cta{margin-top:48px;border-radius:34px;corner-shape:squircle;padding:40px 26px;text-align:center;color:#fff;
 border:1px solid rgba(255,255,255,.42);
 background:radial-gradient(500px 240px at 90% -60px,rgba(245,200,90,.26),transparent 60%),
-linear-gradient(120deg,rgba(140,12,36,.52),rgba(200,32,58,.46) 55%,rgba(18,58,125,.50) 130%);
+linear-gradient(120deg,rgba(150,12,38,.64),rgba(216,31,54,.58) 55%,rgba(110,10,34,.64) 130%);
 box-shadow:inset 0 1px 0 rgba(255,255,255,.55),var(--shadowLg);
 backdrop-filter:blur(20px) saturate(185%);-webkit-backdrop-filter:blur(20px) saturate(185%)}
 .cta h3{font-size:clamp(1.4rem,4vw,2rem);margin:0 0 8px}
@@ -288,7 +288,7 @@ details p{margin:10px 0 2px;color:var(--muted)}
 canvas.chart{width:100%;max-width:700px;background:var(--glass);border:1px solid var(--glassBorder);border-radius:20px;
 box-shadow:var(--specular),var(--shadow);backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur)}
 .idcard{width:min(440px,100%);color:#fff;border-radius:28px;corner-shape:squircle;padding:24px;
-background:linear-gradient(135deg,rgba(10,36,80,.72),rgba(23,68,143,.62) 60%,rgba(140,12,36,.64) 135%);
+background:linear-gradient(135deg,rgba(120,10,32,.76),rgba(190,22,48,.68) 60%,rgba(90,8,28,.72) 135%);
 border:1px solid rgba(255,255,255,.42);
 box-shadow:inset 0 1px 0 rgba(255,255,255,.55),var(--shadowLg);
 backdrop-filter:blur(20px) saturate(185%);-webkit-backdrop-filter:blur(20px) saturate(185%)}
@@ -296,7 +296,7 @@ backdrop-filter:blur(20px) saturate(185%);-webkit-backdrop-filter:blur(20px) sat
 
 /* ---------- Floating glass footer ---------- */
 footer{margin:8px 12px 14px;border-radius:34px;corner-shape:squircle;color:rgba(215,229,255,.94);
-background:linear-gradient(180deg,rgba(10,36,80,.60),rgba(6,15,40,.68));
+background:linear-gradient(180deg,rgba(110,10,30,.66),rgba(50,5,18,.74));
 border:1px solid rgba(255,255,255,.32);
 box-shadow:inset 0 1px 0 rgba(255,255,255,.45),var(--shadowLg);
 backdrop-filter:blur(22px) saturate(185%);-webkit-backdrop-filter:blur(22px) saturate(185%)}
@@ -366,7 +366,7 @@ footer{background:linear-gradient(180deg,#0a2450,#060f28)}
  body::before{animation:none}
 }
 @media print{header,footer,.fab,.tabs,.mobileNav,#toastBox,button{display:none!important}body{background:#fff}body::before{display:none}.page{display:none!important}.page.active{display:block!important;animation:none}.card,.stat{backdrop-filter:none;-webkit-backdrop-filter:none;background:#fff}}
-.vBadge{display:inline-block;vertical-align:-2px;margin-left:5px;line-height:0}.vBadge svg{display:block;filter:drop-shadow(0 1px 2px rgba(29,155,240,.45))}.hero .vBadge{vertical-align:-3px}
+.vBadge{display:inline-block;vertical-align:-2px;margin-left:5px;line-height:0}.vBadge svg{display:block;filter:drop-shadow(0 1px 2px rgba(29,155,240,.45))}.hero .vBadge{vertical-align:-3px}.vBadge.gold svg{filter:drop-shadow(0 1px 2px rgba(217,164,32,.55))}.vBadge{cursor:help}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js" defer></script>
 </head>
@@ -374,7 +374,7 @@ footer{background:linear-gradient(180deg,#0a2450,#060f28)}
 <header><div class="bar">
 <a class="brand" href="#/home">
 <span class="logo" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24"><path d="M12 2C12 2 5 10 5 15a7 7 0 0 0 14 0C19 10 12 2 12 2Z" fill="#d81f36"/><path d="M12 8v8M8.5 12h7" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg></span>
-<span><span class="brandName" data-i18n="orgName">চট্টগ্রাম ব্লাড ফাউন্ডেশন</span><span class="vBadge " data-i18n-title="verifiedOrg" title="যাচাইকৃত সংগঠন" role="img" aria-label="Verified"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="#1d9bf0" d="M12 1.6l2.4 2 3.1-.3 1 3 3 1.2-1.3 2.9 1.3 2.9-3 1.2-1 3-3.1-.3-2.4 2-2.4-2-3.1.3-1-3-3-1.2L3.8 10.4 2.5 7.5l3-1.2 1-3 3.1.3z"/><path fill="#fff" d="M10.7 15.8l-3.1-3.1 1.4-1.4 1.7 1.7 4.3-4.3 1.4 1.4z"/></svg></span><br><span class="brandSub">CHATTOGRAM BLOOD FOUNDATION · CBF</span></span>
+<span><span class="brandName" data-i18n="orgName">চট্টগ্রাম ব্লাড ফাউন্ডেশন</span><br><span class="brandSub">CHATTOGRAM BLOOD FOUNDATION · CBF</span></span>
 </a>
 <nav class="mainNav" id="mainNav">
 <a href="#/home" data-route="home" data-i18n="navHome">হোম</a>
@@ -412,7 +412,7 @@ footer{background:linear-gradient(180deg,#0a2450,#060f28)}
 <section class="page" id="page-home"><div class="wrap">
 <div class="hero">
 <div class="biglogo" aria-hidden="true"><svg width="66" height="66" viewBox="0 0 24 24"><path d="M12 2C12 2 5 10 5 15a7 7 0 0 0 14 0C19 10 12 2 12 2Z" fill="#d81f36"/><path d="M12 8v8M8.5 12h7" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg></div>
-<h1><span data-i18n="orgName">চট্টগ্রাম ব্লাড ফাউন্ডেশন</span><span class="vBadge " data-i18n-title="verifiedOrg" title="যাচাইকৃত সংগঠন" role="img" aria-label="Verified"><svg width="28" height="28" viewBox="0 0 24 24"><path fill="#1d9bf0" d="M12 1.6l2.4 2 3.1-.3 1 3 3 1.2-1.3 2.9 1.3 2.9-3 1.2-1 3-3.1-.3-2.4 2-2.4-2-3.1.3-1-3-3-1.2L3.8 10.4 2.5 7.5l3-1.2 1-3 3.1.3z"/><path fill="#fff" d="M10.7 15.8l-3.1-3.1 1.4-1.4 1.7 1.7 4.3-4.3 1.4 1.4z"/></svg></span></h1>
+<h1><span data-i18n="orgName">চট্টগ্রাম ব্লাড ফাউন্ডেশন</span></h1>
 <div class="slogan" data-i18n="slogan">রক্তদানে আমরা গর্বিত, মানবতায় আমরা ঐক্যবদ্ধ</div>
 <p class="heroMeta" data-i18n="orgMeta">অরাজনৈতিক ও অলাভজনক সংগঠন · প্রতিষ্ঠিত ১৩ আগস্ট ২০২৪</p>
 <div><span class="warn">⚠️ <span data-i18n="warning">রক্তের জন্য কাউকে টাকা দেবেন না। রক্ত কেনাবেচা অপরাধ।</span></span></div>
@@ -531,6 +531,11 @@ footer{background:linear-gradient(180deg,#0a2450,#060f28)}
 <div class="field"><label for="rd" data-i18n="fDistrict">জেলা</label><select id="rd"></select></div>
 <div class="field"><label for="ru" data-i18n="fUpazila">উপজেলা / থানা</label><input id="ru"></div>
 </div>
+<div class="row">
+<div class="field"><label for="ra"><span data-i18n="fAddress">পূর্ণ ঠিকানা</span> *</label><input id="ra"></div>
+<div class="field"><label for="rni"><span data-i18n="fNid">NID / জন্মনিবন্ধন নম্বর</span> *</label><input id="rni" inputmode="numeric"></div>
+</div>
+<p class="muted small">🔒 <span data-i18n="nidHint">ঠিকানা ও NID/জন্মনিবন্ধন শুধু যাচাইয়ের জন্য — কখনো প্রকাশ হবে না। যাচাই শেষে অনুমোদন পেলে আপনার নামের পাশে নীল verified badge দেখাবে।</span></p>
 <label class="check"><input type="checkbox" id="rh"> <span data-i18n="hidePhone">আমার ফোন নম্বর গোপন রাখুন</span></label>
 <label class="check"><input type="checkbox" id="rc"> <span><span data-i18n="consent">আমি রক্তদাতা হিসেবে তালিকায় নাম দিতে সম্মত</span> *</span></label>
 <p style="margin-top:20px"><button class="btn" id="regSubmit" type="button">🩸 <span data-i18n="register">নিবন্ধন করুন</span></button></p>
@@ -670,7 +675,7 @@ footer{background:linear-gradient(180deg,#0a2450,#060f28)}
 <footer><div class="wrap">
 <div class="footGrid">
 <div>
-<div class="footBrand"><span class="logo" style="width:42px;height:42px;flex-basis:42px"><svg width="25" height="25" viewBox="0 0 24 24"><path d="M12 2C12 2 5 10 5 15a7 7 0 0 0 14 0C19 10 12 2 12 2Z" fill="#d81f36"/><path d="M12 8v8M8.5 12h7" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg></span><span><span data-i18n="orgName">চট্টগ্রাম ব্লাড ফাউন্ডেশন</span><span class="vBadge " data-i18n-title="verifiedOrg" title="যাচাইকৃত সংগঠন" role="img" aria-label="Verified"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="#1d9bf0" d="M12 1.6l2.4 2 3.1-.3 1 3 3 1.2-1.3 2.9 1.3 2.9-3 1.2-1 3-3.1-.3-2.4 2-2.4-2-3.1.3-1-3-3-1.2L3.8 10.4 2.5 7.5l3-1.2 1-3 3.1.3z"/><path fill="#fff" d="M10.7 15.8l-3.1-3.1 1.4-1.4 1.7 1.7 4.3-4.3 1.4 1.4z"/></svg></span></span></div>
+<div class="footBrand"><span class="logo" style="width:42px;height:42px;flex-basis:42px"><svg width="25" height="25" viewBox="0 0 24 24"><path d="M12 2C12 2 5 10 5 15a7 7 0 0 0 14 0C19 10 12 2 12 2Z" fill="#d81f36"/><path d="M12 8v8M8.5 12h7" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg></span><span><span data-i18n="orgName">চট্টগ্রাম ব্লাড ফাউন্ডেশন</span></span></div>
 <p style="margin:0" data-i18n="slogan">রক্তদানে আমরা গর্বিত, মানবতায় আমরা ঐক্যবদ্ধ</p>
 <p class="small" data-i18n="orgMeta">অরাজনৈতিক ও অলাভজনক সংগঠন · প্রতিষ্ঠিত ১৩ আগস্ট ২০২৪</p>
 <p class="small" style="color:#ffb3bf;font-weight:600">⚠️ <span data-i18n="warning">রক্তের জন্য কাউকে টাকা দেবেন না। রক্ত কেনাবেচা অপরাধ।</span></p>
@@ -716,7 +721,7 @@ let S={},role=null,currentUser=null,allDonors=[],allEvents=[],allRequests=[],eve
 
 /* ================= i18n ================= */
 const T={
-bn:{verifiedOrg:"যাচাইকৃত সংগঠন",orgName:"চট্টগ্রাম ব্লাড ফাউন্ডেশন",slogan:"রক্তদানে আমরা গর্বিত, মানবতায় আমরা ঐক্যবদ্ধ",orgMeta:"অরাজনৈতিক ও অলাভজনক সংগঠন · প্রতিষ্ঠিত ১৩ আগস্ট ২০২৪",warning:"রক্তের জন্য কাউকে টাকা দেবেন না। রক্ত কেনাবেচা অপরাধ।",
+bn:{verifiedMember:"যাচাইকৃত সদস্য",committeeMember:"কমিটি সদস্য",fAddress:"পূর্ণ ঠিকানা",fNid:"NID / জন্মনিবন্ধন নম্বর",nidHint:"ঠিকানা ও NID/জন্মনিবন্ধন শুধু যাচাইয়ের জন্য — কখনো প্রকাশ হবে না। যাচাই শেষে অনুমোদন পেলে আপনার নামের পাশে নীল verified badge দেখাবে।",addressLbl:"ঠিকানা",nidLbl:"NID/জন্মনিবন্ধন",privateInfo:"যাচাইয়ের তথ্য (শুধু স্টাফ দেখতে পাবেন)",badgeType:"ব্যাজের ধরন",badgeCommittee:"সোনালি — কমিটি সদস্য",badgeMember:"নীল — যাচাইকৃত সদস্য",badgeNone:"ব্যাজ নেই",orgName:"চট্টগ্রাম ব্লাড ফাউন্ডেশন",slogan:"রক্তদানে আমরা গর্বিত, মানবতায় আমরা ঐক্যবদ্ধ",orgMeta:"অরাজনৈতিক ও অলাভজনক সংগঠন · প্রতিষ্ঠিত ১৩ আগস্ট ২০২৪",warning:"রক্তের জন্য কাউকে টাকা দেবেন না। রক্ত কেনাবেচা অপরাধ।",
 navHome:"হোম",navDonors:"রক্তদাতা খুঁজুন",navUrgent:"জরুরি আবেদন",navJoin:"রক্তদাতা হন",navAbout:"সংগঠন",navTeam:"কমিটি",navEvents:"ইভেন্ট",navContact:"যোগাযোগ",navMember:"সদস্য",
 urgentCta:"জরুরি আবেদন করুন",stDonors:"মোট অনুমোদিত রক্তদাতা",stDonations:"মোট সফল রক্তদান / উপকৃত মানুষ",stVisitors:"মোট ভিজিটর",stOnline:"এখন অনলাইন",
 qaTitle:"দ্রুত সেবা",qaSub:"এক ক্লিকেই আপনার প্রয়োজনীয় সেবায় পৌঁছে যান",qaDonors:"গ্রুপ ও এলাকা অনুযায়ী যাচাইকৃত দাতা খুঁজে সরাসরি কল করুন",qaUrgent:"জরুরি রক্ত লাগলে আবেদন করুন, চলমান আবেদন দেখুন",qaJoin:"রক্তদাতা হিসেবে নিবন্ধন করে মানবতার পাশে দাঁড়ান",qaContact:"হেল্পলাইন, অ্যাম্বুলেন্স ও ব্লাড ব্যাংকের নম্বর",
@@ -780,7 +785,7 @@ weekly:"সাপ্তাহিক",monthly:"মাসিক",yearly:"বাৎ
 last7:"গত ৭ দিন",lastMonth:"গত ১ মাস",lastYear:"গত ১ বছর",totalReqs:"মোট আবেদন ({label})",successfulDonations:"সফল রক্তদান",newDonors:"নতুন দাতা নিবন্ধন",byGroup:"রক্তের গ্রুপ অনুযায়ী সফল রক্তদান",csvDownload:"CSV ডাউনলোড",printPdf:"প্রিন্ট / PDF",
 csvDate:"তারিখ",csvGroup:"রক্তের গ্রুপ",csvArea:"এলাকা/হাসপাতাল",csvDonor:"দাতার নাম",csvSource:"উৎস",
 certTitle:"রক্তদান প্রশংসাপত্র",certLine:"মানবতার সেবায় স্বেচ্ছায় রক্তদানের জন্য আন্তরিক কৃতজ্ঞতা জানানো হচ্ছে",certGroup:"রক্তের গ্রুপ",certDate:"রক্তদানের তারিখ",certCode:"যাচাই কোড",certDefault:"রক্তদাতা"},
-en:{verifiedOrg:"Verified Organisation",orgName:"Chattogram Blood Foundation",slogan:"Proud to donate blood, united in humanity",orgMeta:"Non-political & non-profit organisation · Founded 13 August 2024",warning:"Never pay anyone for blood. Buying and selling blood is a crime.",
+en:{verifiedMember:"Verified Member",committeeMember:"Committee Member",fAddress:"Full Address",fNid:"NID / Birth Registration No.",nidHint:"Address and NID/birth registration are only for verification — never published. Once approved, a blue verified badge will appear beside your name.",addressLbl:"Address",nidLbl:"NID/Birth Reg.",privateInfo:"Verification info (staff only)",badgeType:"Badge Type",badgeCommittee:"Gold — Committee Member",badgeMember:"Blue — Verified Member",badgeNone:"No badge",orgName:"Chattogram Blood Foundation",slogan:"Proud to donate blood, united in humanity",orgMeta:"Non-political & non-profit organisation · Founded 13 August 2024",warning:"Never pay anyone for blood. Buying and selling blood is a crime.",
 navHome:"Home",navDonors:"Find Donor",navUrgent:"Urgent Requests",navJoin:"Become a Donor",navAbout:"Organisation",navTeam:"Committee",navEvents:"Events",navContact:"Contact",navMember:"Member",
 urgentCta:"Post Urgent Request",stDonors:"Total Approved Donors",stDonations:"Successful Donations / People Helped",stVisitors:"Total Visitors",stOnline:"Online Now",
 qaTitle:"Quick Services",qaSub:"Reach the service you need in one click",qaDonors:"Find verified donors by group and area and call them directly",qaUrgent:"Post an urgent request and see ongoing requests",qaJoin:"Register as a blood donor and stand with humanity",qaContact:"Helpline, ambulance and blood bank numbers",
@@ -802,7 +807,7 @@ submitReq:"Submit Request",reqNeedFields:"Hospital and contact number are requir
 joinH:"Register as a Blood Donor",joinSub:"Your name will appear in the list after verification. Female donors' numbers are never published.",
 fName:"Full Name",fPhone:"Phone Number",fGender:"Gender",male:"Male",female:"Female",fLast:"Last Donation Date",
 hidePhone:"Keep my phone number hidden",consent:"I agree to be listed as a blood donor",register:"Register",
-regNeedFields:"Name and phone number are required.",regNeedConsent:"Please tick the consent box.",regDone:"✅ Thank you! Your name will appear in the list after verification.",regFail:"Registration failed, please try again.",
+regNeedFields:"Name, phone, address and NID/birth registration number are required.",regNeedConsent:"Please tick the consent box.",regDone:"✅ Thank you! Your name will appear in the list after verification.",regFail:"Registration failed, please try again.",
 privacyT:"Your Privacy",privacy:"Female donors' numbers are never published. Male donors may also keep their number hidden — contact will then go through the organisation.",
 restRuleT:"120-Day Rest",restRule:"A minimum 120-day rest is required after each donation. Give your last donation date and the system will show your ready/resting status automatically.",
 aboutH:"About Us",aboutIntroT:"Introduction & Goals",
@@ -975,6 +980,8 @@ async function initPresence(){
  }catch(e){presenceStarted=false}
 }
 
+/* ================= Verified badges ================= */
+const vBadge=(kind,size)=>{const gold=kind==="committee";return `<span class="vBadge${gold?" gold":""}" title="${t(gold?"committeeMember":"verifiedMember")}" role="img" aria-label="${t(gold?"committeeMember":"verifiedMember")}"><svg width="${size||16}" height="${size||16}" viewBox="0 0 24 24"><path fill="${gold?"#e0a81c":"#1d9bf0"}" d="M12 1.6l2.4 2 3.1-.3 1 3 3 1.2-1.3 2.9 1.3 2.9-3 1.2-1 3-3.1-.3-2.4 2-2.4-2-3.1.3-1-3-3-1.2L3.8 10.4 2.5 7.5l3-1.2 1-3 3.1.3z"/>${gold?'<path fill="#8a5a00" d="M12 6.2l1.7 3.5 3.8.5-2.8 2.7.7 3.8-3.4-1.8-3.4 1.8.7-3.8-2.8-2.7 3.8-.5z"/>':'<path fill="#fff" d="M10.7 15.8l-3.1-3.1 1.4-1.4 1.7 1.7 4.3-4.3 1.4 1.4z"/>'}</svg></span>`};
 /* ================= Donors ================= */
 function donorReady(d){if(!d.last)return{ready:true};const days=Math.floor((Date.now()-new Date(d.last).getTime())/86400000);return{ready:days>=120,left:120-days}}
 async function loadDonors(){
@@ -997,7 +1004,7 @@ function renderDonors(){
    contact=`<span class="muted small">🔒 ${t("numberHidden")} ${S.womenContact?t("contactVia")+" "+esc(S.womenContact):t("contactOrg")}</span>`;
   }
   const area=[x.upazila,x.district?place(x.district):"",x.division?place(x.division):""].filter(Boolean).join(", ");
-  return `<div class="card hover"><h3>${esc(x.name)} <span class="badge red">${esc(x.group)}</span></h3>
+  return `<div class="card hover"><h3>${esc(x.name)}${vBadge("member",17)} <span class="badge red">${esc(x.group)}</span></h3>
   <p class="muted">📍 ${esc(area)}</p><p>${badge}</p><p style="margin-bottom:0">${contact}</p></div>`;
  }).join(""):`<div class="empty"><span class="ic">🩸</span>${t("noDonors")}</div>`;
  $("donorList").querySelectorAll("[data-phone]").forEach(b=>b.onclick=()=>{const p=b.dataset.phone;
@@ -1050,13 +1057,13 @@ $("reqSubmit").onclick=async()=>{
 
 /* ================= Registration ================= */
 $("regSubmit").onclick=async()=>{
- if(!val("rn")||!val("rp")){$("regMsg").textContent=t("regNeedFields");toast(t("regNeedFields"),true);return}
+ if(!val("rn")||!val("rp")||!val("ra")||!val("rni")){$("regMsg").textContent=t("regNeedFields");toast(t("regNeedFields"),true);return}
  if(!$("rc").checked){$("regMsg").textContent=t("regNeedConsent");toast(t("regNeedConsent"),true);return}
  $("regSubmit").disabled=true;
  try{
   const id=doc(collection(db,"donors")).id;
   await setDoc(doc(db,"donors",id),{name:val("rn"),group:val("rg"),gender:val("rx"),hide:$("rh").checked,division:val("rv"),district:val("rd"),upazila:val("ru"),last:val("rl"),verified:false,createdAt:serverTimestamp()});
-  await setDoc(doc(db,"donorPrivate",id),{phone:val("rp")});
+  await setDoc(doc(db,"donorPrivate",id),{phone:val("rp"),address:val("ra"),nid:val("rni")});
   $("regMsg").textContent=t("regDone");toast(t("regDone"));
  }catch(e){$("regMsg").textContent=t("regFail");toast(t("regFail"),true)}
  $("regSubmit").disabled=false;
@@ -1074,7 +1081,7 @@ function renderTeam(){
   const women=/নারী|women/i.test(m.role||"");
   return `<div class="card hover ${women?"hl":""}" style="text-align:center">
   ${m.photo?`<img class="avatar" src="${esc(m.photo)}" alt="${esc(m.name)}" loading="lazy">`:`<div class="avatar" style="display:grid;place-items:center;font-size:2.2rem">🩸</div>`}
-  <h3>${esc(m.name)}</h3><p><span class="badge ${women?"red":""}">${esc(m.role||"")}</span></p>
+  <h3>${esc(m.name)}${m.badge==="none"?"":vBadge(m.badge==="member"?"member":"committee",18)}</h3><p><span class="badge ${women?"red":""}">${esc(m.role||"")}</span></p>
   <p class="muted small">${esc(m.cat||"")}${m.tenure?" · "+t("tenure")+": "+esc(num(m.tenure)):""}</p>
   ${women&&S.womenContact?`<p class="small">${t("womenContactLbl")}: ${esc(S.womenContact)}</p>`:""}</div>`;
  }).join(""):`<div class="empty"><span class="ic">👥</span>${t("noTeam")}</div>`;
@@ -1184,17 +1191,18 @@ async function adminTab(k){
  if(k==="donors"){
   const sn=await getDocs(query(collection(db,"donors"),where("verified","==",false)));
   const rows=[];
-  for(const d of sn.docs){let phone="";try{const p=await getDoc(doc(db,"donorPrivate",d.id));phone=p.exists()?p.data().phone:""}catch(e){}
-   rows.push({id:d.id,...d.data(),phone})}
+  for(const d of sn.docs){let priv={};try{const p=await getDoc(doc(db,"donorPrivate",d.id));priv=p.exists()?p.data():{}}catch(e){}
+   rows.push({id:d.id,...d.data(),phone:priv.phone||"",address:priv.address||"",nid:priv.nid||""})}
   body(rows.length?rows.map(d=>`<div class="card" style="margin-bottom:12px"><b>${esc(d.name)}</b> <span class="badge red">${esc(d.group)}</span>
    ${d.gender==="f"?`<span class="badge amber">${t("femaleHidden")}</span>`:""}${d.hide?`<span class="badge grey">${t("phoneHidden")}</span>`:""}
    <div class="muted">${esc([d.upazila,d.district?place(d.district):"",d.division?place(d.division):""].filter(Boolean).join(", "))} · ${t("phone")}: ${esc(num(d.phone||"—"))} · ${t("lastDonation")}: ${esc(fmtDate(d.last)||"—")}</div>
+   <div class="muted small">🔒 ${t("privateInfo")}<br>${t("addressLbl")}: ${esc(d.address||"—")}<br>${t("nidLbl")}: ${esc(num(d.nid||"—"))}</div>
    <p class="row" style="margin-top:12px"><button type="button" class="btn green sm" data-ok="${esc(d.id)}">${t("approve")}</button>
    <button type="button" class="btn ghost sm" data-no="${esc(d.id)}">${t("reject")}</button></p></div>`).join("")
    :`<div class="empty">${t("noPendingDonors")}</div>`);
   $("adminBody").querySelectorAll("[data-ok]").forEach(b=>b.onclick=async()=>{const d=rows.find(x=>x.id===b.dataset.ok);
    await updateDoc(doc(db,"donors",d.id),{verified:true,phone:(d.gender==="m"&&!d.hide)?d.phone:""});
-   await deleteDoc(doc(db,"donorPrivate",d.id)).catch(()=>{});adminTab("donors");loadDonors();loadStats()});
+   adminTab("donors");loadDonors();loadStats()});
   $("adminBody").querySelectorAll("[data-no]").forEach(b=>b.onclick=async()=>{if(!confirm(t("confirmReject")))return;
    await deleteDoc(doc(db,"donors",b.dataset.no));await deleteDoc(doc(db,"donorPrivate",b.dataset.no)).catch(()=>{});adminTab("donors")});
  }
@@ -1233,12 +1241,13 @@ async function adminTab(k){
    <div class="field"><label>${t("mCat")}</label><input id="mc" placeholder="${t("mCatPh")}"></div>
    <div class="field"><label>${t("mOrder")}</label><input id="mo" type="number" value="99"></div>
    <div class="field"><label>${t("mTenure")}</label><input id="mt" placeholder="${num("2026")}–${num("2027")}"></div>
-   <div class="field"><label>${t("mPhoto")}</label><input id="mp" placeholder="https://…"></div></div>
+   <div class="field"><label>${t("mPhoto")}</label><input id="mp" placeholder="https://…"></div>
+   <div class="field"><label>${t("badgeType")}</label><select id="mb"><option value="committee">${t("badgeCommittee")}</option><option value="member">${t("badgeMember")}</option><option value="none">${t("badgeNone")}</option></select></div></div>
    <p style="margin-top:14px"><button type="button" class="btn sm" id="madd">${t("add")}</button></p></div>`
-   +(list.length?list.map(m=>`<div class="card" style="margin-top:12px"><b>${esc(m.name)}</b> — ${esc(m.role||"")} <span class="muted small">(${esc(m.cat||"")}, ${t("orderLbl")} ${num(m.order||99)})</span>
+   +(list.length?list.map(m=>`<div class="card" style="margin-top:12px"><b>${esc(m.name)}</b>${m.badge==="none"?"":vBadge(m.badge==="member"?"member":"committee",15)} — ${esc(m.role||"")} <span class="muted small">(${esc(m.cat||"")}, ${t("orderLbl")} ${num(m.order||99)})</span>
      <button type="button" class="btn ghost sm" data-mdel="${m.id}" style="float:right">${t("del")}</button></div>`).join(""):`<div class="empty" style="margin-top:14px">${t("noMembers")}</div>`));
   $("madd").onclick=async()=>{if(!val("mn")){toast(t("needName"),true);return}
-   await addDoc(collection(db,"committee"),{name:val("mn"),role:val("mr"),cat:val("mc"),order:+val("mo")||99,tenure:val("mt"),photo:val("mp")});
+   await addDoc(collection(db,"committee"),{name:val("mn"),role:val("mr"),cat:val("mc"),order:+val("mo")||99,tenure:val("mt"),photo:val("mp"),badge:val("mb")||"committee"});
    adminTab("team");loadTeam()};
   $("adminBody").querySelectorAll("[data-mdel]").forEach(b=>b.onclick=async()=>{if(confirm(t("confirmDelete"))){await deleteDoc(doc(db,"committee",b.dataset.mdel));adminTab("team");loadTeam()}});
  }

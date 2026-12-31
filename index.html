@@ -526,6 +526,21 @@ html.perf-lite .hero{background:linear-gradient(135deg,rgba(168,18,52,.97),rgba(
 .mobileLogoutBtn{display:none;width:100%;text-align:left;background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:14px;padding:11px 14px;font:inherit;font-size:1rem;font-weight:600;cursor:pointer;margin-bottom:8px}
 @media(max-width:1240px){.loginTopBtn{padding:6px 9px;font-size:.8rem;gap:5px}.headProfile{max-width:130px}}
 @media(max-width:1020px){.loginTopBtn,.headProfile,.headLogoutBtn{display:none!important}}
+/* ===== v20: header no-overlap fix ===== */
+.bar{max-width:1460px;gap:10px;padding:0 14px}
+.logo{width:42px;height:42px;flex:0 0 42px}
+.brand{gap:9px;flex:0 1 auto;min-width:0;overflow:hidden}
+.brandText{min-width:0;overflow:hidden}
+.brandName{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brandSub{display:block;font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+nav.mainNav{flex:1 1 auto;min-width:0;flex-wrap:nowrap;justify-content:center;gap:0;margin-left:6px}
+nav.mainNav a{font-size:13.5px;padding:6px 7px}
+.headBtns{flex:0 0 auto;margin-left:6px;gap:6px}
+.headProfile,.headLogoutBtn,.loginTopBtn{flex-shrink:0}
+@media(max-width:1280px){.brandSub{display:none}.brandName{font-size:14px}}
+@media(max-width:1180px){nav.mainNav a{font-size:12.5px;padding:6px 5px}.headProfile{max-width:110px}.pillBtn{padding:6px 9px;font-size:.82rem}}
+@media(max-width:1020px){.brandName{font-size:14px}}
+@media(max-width:768px){.logo{width:40px;height:40px;flex-basis:40px}.brandName{white-space:normal;max-width:44vw;line-height:1.2}}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js" defer></script>
 </head>
@@ -533,7 +548,7 @@ html.perf-lite .hero{background:linear-gradient(135deg,rgba(168,18,52,.97),rgba(
 <header><div class="bar">
 <a class="brand" href="#/home">
 <span class="logo"><img src="logo.jpg" alt="চট্টগ্রাম ব্লাড ফাউন্ডেশন (CBF) লোগো / Chattogram Blood Foundation logo" width="46" height="46" decoding="async"></span>
-<span><span class="brandName" data-i18n="orgName">চট্টগ্রাম ব্লাড ফাউন্ডেশন</span><br><span class="brandSub">CHATTOGRAM BLOOD FOUNDATION · CBF</span></span>
+<span class="brandText"><span class="brandName" data-i18n="orgName">চট্টগ্রাম ব্লাড ফাউন্ডেশন</span><span class="brandSub">CHATTOGRAM BLOOD FOUNDATION · CBF</span></span>
 </a>
 <nav class="mainNav" id="mainNav">
 <a href="#/home" data-route="home" data-i18n="navHome">হোম</a>

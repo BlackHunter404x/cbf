@@ -6,6 +6,10 @@
 <title>চট্টগ্রাম ব্লাড ফাউন্ডেশন (CBF) — Chattogram Blood Foundation</title>
 <meta name="description" content="রক্তদানে আমরা গর্বিত, মানবতায় আমরা ঐক্যবদ্ধ — চট্টগ্রাম ব্লাড ফাউন্ডেশন (CBF), অরাজনৈতিক ও অলাভজনক সংগঠন, প্রতিষ্ঠিত ১৩ আগস্ট ২০২৪। Find blood donors, post urgent requests, register as a donor.">
 <meta name="theme-color" content="#e0244d">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<!-- CSP also in _headers for Netlify; meta copy protects GitHub Pages hosting.
+     'unsafe-inline' is unavoidable in this single-file app; keep allowlist tight. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://apis.google.com https://www.gstatic.com https://cdn.jsdelivr.net https://www.google.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' blob:; manifest-src 'self'; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://www.google.com https://www.gstatic.com https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebasedatabase.app wss://*.firebasedatabase.app https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; frame-src https://www.google.com https://accounts.google.com https://ctg-blood-foundation.firebaseapp.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta property="og:title" content="চট্টগ্রাম ব্লাড ফাউন্ডেশন (CBF)">
 <meta property="og:image" content="logo.jpg">
 <meta property="og:description" content="রক্তদাতা খুঁজুন, জরুরি রক্তের আবেদন করুন, রক্তদাতা হিসেবে নিবন্ধন করুন।">
@@ -456,28 +460,10 @@ html[data-theme="dark"] .formSec{color:#ff9db0}
 .secTitle::after{content:"";position:absolute;left:0;bottom:0;width:64px;height:4px;border-radius:4px;background:linear-gradient(90deg,var(--red),var(--gold))}
 @media print{.donorGrid{grid-template-columns:repeat(2,1fr)}.filterGrid,.shareRow,.dActions{display:none!important}.card{break-inside:avoid}}
 
-/* ===== v12: live chat ===== */
+/* message FAB (WhatsApp/Email menu; live chat removed v43) */
 #chatFab{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:1.45rem;cursor:pointer;position:relative;border:1px solid rgba(255,255,255,.55);background:linear-gradient(180deg,#f0567a,#c21842);box-shadow:0 10px 26px rgba(194,24,66,.40)}
 #chatFab:active{transform:scale(.92)}
-#chatBadge{position:absolute;top:-4px;right:-4px;min-width:22px;height:22px;padding:0 5px;border-radius:999px;background:#fff;color:#c21842;font-size:.8rem;font-weight:800;display:none;place-items:center;border:2px solid #c21842}
-#chatPanel{position:fixed;right:16px;bottom:16px;z-index:120;width:min(370px,calc(100vw - 24px));height:min(540px,calc(100dvh - 32px));display:flex;flex-direction:column;border-radius:26px;overflow:hidden;background:var(--glassStrong);border:1px solid var(--glassBorder);box-shadow:var(--shadowLg);backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur)}
-#chatPanel[hidden]{display:none}
-.chatHead{display:flex;align-items:center;gap:10px;padding:14px 16px;color:#fff;background:linear-gradient(120deg,#f0567a,#c21842)}
-.chatHead b{flex:1;line-height:1.35}.chatHead small{display:block;font-weight:400;opacity:.92;font-size:.82rem}
-.chatClose{background:rgba(255,255,255,.22);border:0;color:#fff;width:34px;height:34px;border-radius:50%;cursor:pointer;font-size:1rem}
-#chatMsgs{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:8px}
-.chatMsg{max-width:82%;padding:9px 13px;border-radius:18px;line-height:1.5;word-break:break-word;background:var(--glassSoft);border:1px solid var(--glassBorder)}
-.chatMsg.me{align-self:flex-end;background:linear-gradient(180deg,#f0567a,#d81f4b);color:#fff;border:0}
-.chatMsg small{display:block;opacity:.75;font-size:.74rem;margin-top:3px}
-.chatEmpty{color:var(--muted);text-align:center;margin:auto 8px}
-.chatFoot{padding:10px;border-top:1px solid var(--glassBorder);display:flex;flex-direction:column;gap:8px}
-.chatRow{display:flex;gap:8px}.chatRow input{flex:1;min-width:0}
-.hpField{position:absolute!important;left:-9999px!important;width:1px;height:1px;opacity:0}
-.adminChatList{display:flex;flex-direction:column;gap:10px}
-.adminChatItem{text-align:left;cursor:pointer;width:100%}
-.adminChatMsgs{max-height:46vh;overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding:6px 2px}
-@media(max-width:640px){#chatPanel{right:12px;bottom:12px}}
-@media print{#chatPanel,#chatFab,#msgMenu{display:none!important}}
+@media print{#chatFab,#msgMenu{display:none!important}}
 /* ===== v17: message menu (WhatsApp/Email/Live chat, perf-lite solid) ===== */
 .fab{align-items:flex-end}
 #msgMenu{display:flex;flex-direction:column;gap:8px;align-items:flex-end}
@@ -577,6 +563,17 @@ body.maintenance nav.mainNav,body.maintenance footer,body.maintenance .fab,body.
 .maintCard .maintTitle{font-size:2.4rem;font-weight:800;color:var(--red);margin:14px 0 6px;line-height:1.25}
 .maintCard p{color:var(--muted);margin:8px auto 22px;max-width:480px}
 @media(max-width:640px){.maintCard{padding:32px 18px}.maintCard .maintTitle{font-size:1.9rem}.maintCard h1{font-size:1.5rem}}
+/* ===== v43 header: brand truncates, nav never overlaps ===== */
+.bar{gap:8px}
+.brand{flex:0 1 215px;max-width:215px;overflow:hidden}
+.brandText{flex:1 1 auto;min-width:0;overflow:hidden}
+.brandName,.brandSub{max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+nav.mainNav{flex:1 1 auto;min-width:0;overflow:hidden}
+nav.mainNav a{flex:0 1 auto;overflow:hidden;text-overflow:ellipsis}
+.headBtns{flex:0 0 auto}
+@media(max-width:1400px){.brand{flex-basis:175px;max-width:175px}.brandSub{display:none}nav.mainNav a{font-size:12.5px;padding:6px 5px}}
+@media(max-width:1180px){nav.mainNav{display:none}#burger{display:block}.brand{flex:0 1 auto;max-width:min(46vw,300px)}.brandName{font-size:14px}}
+@media(max-width:768px){.brand{max-width:44vw}.brandName{white-space:nowrap;font-size:13.5px}.headBtns{gap:5px}.pillBtn{padding:5px 9px}}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js" defer></script>
 </head>
@@ -584,7 +581,7 @@ body.maintenance nav.mainNav,body.maintenance footer,body.maintenance .fab,body.
 <header><div class="bar">
 <a class="brand" href="#/home">
 <span class="logo"><img src="logo.jpg" alt="চট্টগ্রাম ব্লাড ফাউন্ডেশন (CBF) লোগো / Chattogram Blood Foundation logo" width="46" height="46" decoding="async"></span>
-<span class="brandText"><span class="brandName" data-i18n="orgName">চট্টগ্রাম ব্লাড ফাউন্ডেশন</span><span class="brandSub">CHATTOGRAM BLOOD FOUNDATION · CBF</span></span>
+<span class="brandText"><span class="brandName" title="চট্টগ্রাম ব্লাড ফাউন্ডেশন (CBF) — Chattogram Blood Foundation" data-i18n="orgName">চট্টগ্রাম ব্লাড ফাউন্ডেশন</span><span class="brandSub">CHATTOGRAM BLOOD FOUNDATION · CBF</span></span>
 </a>
 <nav class="mainNav" id="mainNav">
 <a href="#/home" data-route="home" data-i18n="navHome">হোম</a>
@@ -988,7 +985,7 @@ body.maintenance nav.mainNav,body.maintenance footer,body.maintenance .fab,body.
 </div>
 <div class="footBottom">© <span id="yearNow"></span> <span data-i18n="orgName">চট্টগ্রাম ব্লাড ফাউন্ডেশন</span> (CBF) · <span data-i18n="slogan">রক্তদানে আমরা গর্বিত, মানবতায় আমরা ঐক্যবদ্ধ</span></div>
 </div></footer>
-<div class="fab"><div id="msgMenu" hidden role="menu"><a id="msgWa" target="_blank" rel="noopener" role="menuitem" style="display:none">🟢 <span data-i18n="ccWhatsApp">WhatsApp-এ কথা বলুন</span></a><a id="msgMail" role="menuitem" style="display:none">✉️ <span data-i18n="ccEmail">ইমেইল করুন</span></a></div><button id="chatFab" type="button" aria-label="Message" aria-haspopup="menu" aria-expanded="false">💬<span id="chatBadge"></span></button><a id="fw" target="_blank" rel="noopener" aria-label="WhatsApp">WA</a><a id="fm" target="_blank" rel="noopener" aria-label="Messenger">M</a></div>
+<div class="fab"><div id="msgMenu" hidden role="menu"><a id="msgWa" target="_blank" rel="noopener" role="menuitem" style="display:none">🟢 <span data-i18n="ccWhatsApp">WhatsApp-এ কথা বলুন</span></a><a id="msgMail" role="menuitem" style="display:none">✉️ <span data-i18n="ccEmail">ইমেইল করুন</span></a></div><button id="chatFab" type="button" aria-label="Message" aria-haspopup="menu" aria-expanded="false">💬</button><a id="fw" target="_blank" rel="noopener" aria-label="WhatsApp">WA</a><a id="fm" target="_blank" rel="noopener" aria-label="Messenger">M</a></div>
 <div id="loginModal" hidden>
 <div class="loginCard" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
 <button class="loginClose" id="loginClose" type="button" aria-label="Close">✕</button>
@@ -1080,21 +1077,11 @@ body.maintenance nav.mainNav,body.maintenance footer,body.maintenance .fab,body.
 <div class="loginPane"><button class="btn" id="fbSubmit" type="button" data-i18n="send">পাঠান</button></div>
 </div>
 </div>
-<div id="chatPanel" hidden role="dialog" aria-label="Live Chat">
-<div class="chatHead"><span aria-hidden="true" style="font-size:1.4rem">💬</span><b><span data-i18n="chatTitle">লাইভ চ্যাট</span><small data-i18n="chatSub">CBF টিমকে সরাসরি মেসেজ করুন</small></b><button class="chatClose" id="chatClose" type="button" aria-label="Close">✕</button></div>
-<div id="chatMsgs"></div>
-<div class="chatFoot">
-<input id="chatName" type="text" maxlength="60" data-i18n-ph="chatNamePh" placeholder="আপনার নাম (ঐচ্ছিক)" autocomplete="name">
-<input class="hpField" id="chatHp" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
-<div class="chatRow"><input id="chatInput" type="text" maxlength="1000" data-i18n-ph="chatPh" placeholder="মেসেজ লিখুন…" autocomplete="off">
-<button class="btn sm" id="chatSend" type="button" data-i18n="chatSend">পাঠান</button></div>
-<p class="msg" id="chatMsg" aria-live="polite" style="margin:0"></p>
-</div></div>
 <div id="toastBox" aria-live="polite"></div>
 
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import {getFirestore,collection,doc,getDoc,getDocs,setDoc,addDoc,updateDoc,deleteDoc,query,where,serverTimestamp,getCountFromServer,increment,onSnapshot,orderBy,limit} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import {getFirestore,collection,doc,getDoc,getDocs,setDoc,addDoc,updateDoc,deleteDoc,query,where,serverTimestamp,getCountFromServer,increment,onSnapshot,orderBy,limit,deleteField} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 import {getAuth,GoogleAuthProvider,signInWithPopup,signInWithRedirect,getRedirectResult,signOut,onAuthStateChanged,signInAnonymously} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
 const firebaseConfig={apiKey:"AIzaSyCqzjTSNZeTxgC43deO05vzD0oQzSYdsjU",authDomain:"ctg-blood-foundation.firebaseapp.com",projectId:"ctg-blood-foundation",storageBucket:"ctg-blood-foundation.firebasestorage.app",messagingSenderId:"584263330070",appId:"1:584263330070:web:61de89d12ead8006eb4837",databaseURL:"https://ctg-blood-foundation-default-rtdb.asia-southeast1.firebasedatabase.app"};
@@ -1103,7 +1090,7 @@ const ADMIN="alaminkhan46772@gmail.com";
 /* ===== Security: bot guard + reCAPTCHA (fill site key to enable) ===== */
 const RECAPTCHA_SITE_KEY="6LcmmVUuAAAAAJdzemC75QtOz0HCPuN9dTXDxD0f"; /* Google reCAPTCHA v2 site key বসালে "আমি রোবট নই" চালু হবে */
 const _formStart=Date.now();
-const safeImg=u=>/^(https:\/\/|data:image\/(png|jpe?g|gif|webp);)/i.test(String(u||""))?String(u):"";
+const safeImg=u=>{const v=String(u||"").trim();return (/^https:\/\/[^\s"'`<>\\]+$/i.test(v)||/^data:image\/(png|jpe?g|gif|webp);base64,[a-z0-9+/=]+$/i.test(v))?v:""};
 const _capWidgets={};
 function botBlocked(hpId){const hp=$(hpId);return (hp&&hp.value)||(Date.now()-_formStart<3000)}
 function captchaOk(k){if(!RECAPTCHA_SITE_KEY)return true;if(_capWidgets[k]===undefined){renderCaptcha(k);return false}try{return !!grecaptcha.getResponse(_capWidgets[k])}catch(e){return false}}
@@ -1113,7 +1100,7 @@ function isObviousBot(){
 }
 /* ক্লায়েন্ট রেট-লিমিট: একই ব্রাউজার থেকে স্প্যাম/বট জমা ঠেকাতে।
    আসল সুরক্ষা Firestore rules + reCAPTCHA; এটা অতিরিক্ত স্তর মাত্র। */
-const RATE_LIMITS={reg:{min:60000,max:3},req:{min:30000,max:5},cmp:{min:30000,max:5},fb:{min:30000,max:5},otp:{min:60000,max:5},rate:{min:30000,max:3}};
+const RATE_LIMITS={reg:{min:60000,max:3},req:{min:30000,max:5},cmp:{min:30000,max:5},fb:{min:30000,max:5},otp:{min:60000,max:5},rate:{min:30000,max:3},close:{min:5000,max:5},dash:{min:10000,max:5}};
 function rateOk(key){
  const lim=RATE_LIMITS[key];if(!lim)return true;
  const now=Date.now();let hits=[];
@@ -1225,8 +1212,8 @@ fGroup:"রক্তের গ্রুপ",fDivision:"বিভাগ",fDistric
 donorCount:"মোট {n} জন দাতা পাওয়া গেছে",ready:"🟢 রক্ত দিতে প্রস্তুত",resting:"🟡 বিশ্রামে আছেন — আরও {n} দিন",showNumber:"নম্বর দেখুন",numberHidden:"নম্বর গোপন।",contactVia:"যোগাযোগ:",contactOrg:"সংগঠনের মাধ্যমে যোগাযোগ করুন।",noDonors:"এই শর্তে কোনো অনুমোদিত দাতা পাওয়া যায়নি।",
 urgentH:"জরুরি রক্তের আবেদন",urgentSub:"চলমান আবেদনগুলো নিচে আছে। নতুন আবেদন জমা দিলে অ্যাডমিন যাচাই করে অনুমোদন দিলে বোর্ডে আসবে।",
 bagsNeeded:"{n} ব্যাগ রক্ত প্রয়োজন",ongoing:"চলমান / জরুরি",ward:"ওয়ার্ড",deadline:"সময়সীমা",callNow:"কল করুন",
-closeHint:"রক্ত পেয়ে গেছেন? আবেদনকারীর গোপন কোড দিয়ে বন্ধ করুন:",codePh:"৬ সংখ্যার কোড",closeReq:"আবেদন বন্ধ করুন",
-noRequests:"এই মুহূর্তে কোনো চলমান আবেদন নেই। আলহামদুলিল্লাহ।",badCode:"সঠিক ৬ সংখ্যার কোড দিন",closedOk:"ধন্যবাদ! আবেদন বন্ধ হয়েছে।",codeMismatch:"কোড মেলেনি। আবার চেষ্টা করুন।",
+closeHint:"রক্ত পেয়ে গেছেন? আবেদনকারীর গোপন কোড দিয়ে বন্ধ করুন:",codePh:"গোপন কোড",closeReq:"আবেদন বন্ধ করুন",
+noRequests:"এই মুহূর্তে কোনো চলমান আবেদন নেই। আলহামদুলিল্লাহ।",badCode:"সঠিক গোপন কোড দিন",closedOk:"ধন্যবাদ! আবেদন বন্ধ হয়েছে।",codeMismatch:"কোড মেলেনি। আবার চেষ্টা করুন।",
 newReq:"নতুন আবেদন করুন",fBags:"কত ব্যাগ লাগবে",fDeadline:"কখন লাগবে (সময়সীমা)",fHospital:"হাসপাতাল",phHospital:"হাসপাতালের নাম, এলাকা",fWard:"ওয়ার্ড / বেড",phWard:"ওয়ার্ড, বেড নম্বর",fContact:"যোগাযোগের নম্বর",
 secretNote:"জমা দিলে একটি ৬ সংখ্যার গোপন কোড পাবেন। রক্ত পেয়ে গেলে ওই কোড দিয়ে নিজের আবেদন বন্ধ করতে পারবেন — কোডটি যত্নে রাখুন, কাউকে দেবেন না।",
 submitReq:"আবেদন জমা দিন",reqNeedFields:"হাসপাতাল ও যোগাযোগের নম্বর অবশ্যই দিন।",reqDone:"✅ আবেদন জমা হয়েছে। আপনার গোপন কোড: {code} — এটি লিখে রাখুন। অ্যাডমিন অনুমোদন দিলে আবেদন বোর্ডে আসবে।",reqFail:"জমা হয়নি, আবার চেষ্টা করুন।",
@@ -1290,8 +1277,8 @@ fGroup:"Blood Group",fDivision:"Division",fDistrict:"District",fUpazila:"Upazila
 donorCount:"{n} donor(s) found",ready:"🟢 Ready to donate",resting:"🟡 Resting — {n} more day(s)",showNumber:"Show number",numberHidden:"Number hidden.",contactVia:"Contact:",contactOrg:"Please contact through the organisation.",noDonors:"No approved donor matches these filters.",
 urgentH:"Urgent Blood Requests",urgentSub:"Ongoing requests are listed below. New requests appear on the board after admin verification and approval.",
 bagsNeeded:"{n} bag(s) of blood needed",ongoing:"Ongoing / Urgent",ward:"Ward",deadline:"Deadline",callNow:"Call",
-closeHint:"Got the blood? Close the request with the requester's secret code:",codePh:"6-digit code",closeReq:"Close Request",
-noRequests:"No ongoing requests right now. Alhamdulillah.",badCode:"Please enter the correct 6-digit code",closedOk:"Thank you! The request is closed.",codeMismatch:"Code did not match. Please try again.",
+closeHint:"Got the blood? Close the request with the requester's secret code:",codePh:"Secret code",closeReq:"Close Request",
+noRequests:"No ongoing requests right now. Alhamdulillah.",badCode:"Please enter the correct secret code",closedOk:"Thank you! The request is closed.",codeMismatch:"Code did not match. Please try again.",
 newReq:"Post a New Request",fBags:"Bags Needed",fDeadline:"When Needed (Deadline)",fHospital:"Hospital",phHospital:"Hospital name, area",fWard:"Ward / Bed",phWard:"Ward, bed number",fContact:"Contact Number",
 secretNote:"You will receive a 6-digit secret code after submitting. Use it to close your request once you get blood — keep it safe and do not share it.",
 submitReq:"Submit Request",reqNeedFields:"Hospital and contact number are required.",reqDone:"✅ Request submitted. Your secret code: {code} — write it down. It will appear on the board after admin approval.",reqFail:"Submission failed, please try again.",
@@ -1459,7 +1446,6 @@ function applyLang(){
  $("langBtn").textContent=lang==="bn"?"EN":"বাংলা";$("yearNow").textContent=num(new Date().getFullYear());
  buildDropdowns();renderSettings();renderStats(false);renderDonors();renderRequests();renderTeam();renderEvents();renderBloodBanks();match();restCalc();
  if(role)buildAdminTabs();
- try{if(!$("chatPanel").hidden)renderChatMsgs(chatLast)}catch(e){}
  try{renderAuthUI(currentUser)}catch(e){}
  route();
 }
@@ -1475,11 +1461,14 @@ function renderSettings(){
  $("aboutText").textContent=S.about||t("aboutDefault");
  $("aboutMeta").textContent=[S.address&&t("address")+": "+S.address,S.hotline&&t("helpline")+": "+num(S.hotline)].filter(Boolean).join(" · ");
  const lines=[];
- if(S.hotline)lines.push(`${t("hotline")}: <a href="tel:${esc(S.hotline)}">${esc(num(S.hotline))}</a>`);
- if(S.email)lines.push(`Email: <a href="mailto:${esc(S.email)}">${esc(S.email)}</a>`);
+ const hotDigits=String(S.hotline||"").replace(/[^\d+]/g,"");
+ if(S.hotline)lines.push(`${t("hotline")}: <a href="tel:${esc(hotDigits)}">${esc(num(S.hotline))}</a>`);
+ const mailOk=/^[^\s@<>"']+@[^\s@<>"']+\.[^\s@<>"']+$/.test(S.email||"");
+ if(S.email)lines.push(mailOk?`Email: <a href="mailto:${esc(S.email)}">${esc(S.email)}</a>`:"Email: "+esc(S.email));
  if(S.address)lines.push(t("address")+": "+esc(S.address));
  if(S.whatsapp)lines.push(`WhatsApp: <a target="_blank" rel="noopener" href="https://wa.me/${esc(String(S.whatsapp).replace(/\D/g,""))}">${esc(num(S.whatsapp))}</a>`);
- if(S.messenger)lines.push(`Messenger: <a target="_blank" rel="noopener" href="https://m.me/${esc(S.messenger)}">${esc(S.messenger)}</a>`);
+ const msgr=/^[A-Za-z0-9._-]{1,64}$/.test(S.messenger||"")?S.messenger:"";
+ if(msgr)lines.push(`Messenger: <a target="_blank" rel="noopener" href="https://m.me/${esc(msgr)}">${esc(msgr)}</a>`);
  if(S.womenContact)lines.push(t("womenContactFull")+": "+esc(S.womenContact));
  $("contactBox").innerHTML=lines.length?lines.join("<br>"):t("contactSoon");
  $("footContact").innerHTML=lines.length?lines.join("<br>"):t("contactSoon");
@@ -1491,17 +1480,17 @@ function renderSettings(){
  if(S.whatsapp){$("fw").href="https://wa.me/"+String(S.whatsapp).replace(/\D/g,"");$("fw").style.display="grid"}else{$("fw").style.display="none";$("fw").removeAttribute("href")}
  const waDigits=S.whatsapp?String(S.whatsapp).replace(/\D/g,""):"";
  if(waDigits){$("msgWa").href="https://wa.me/"+waDigits+"?text="+encodeURIComponent(t("waGreet"));$("msgWa").style.display="flex"}else{$("msgWa").style.display="none";$("msgWa").removeAttribute("href")}
- if(S.email){$("msgMail").href="mailto:"+S.email+"?subject="+encodeURIComponent(t("mailSubject"));$("msgMail").style.display="flex"}else{$("msgMail").style.display="none";$("msgMail").removeAttribute("href")}
- $("chatFab").style.display=(waDigits||S.email)?"grid":"none";
- if(S.messenger){$("fm").href="https://m.me/"+S.messenger;$("fm").style.display="grid"}else{$("fm").style.display="none";$("fm").removeAttribute("href")}
+ if(mailOk){$("msgMail").href="mailto:"+S.email+"?subject="+encodeURIComponent(t("mailSubject"));$("msgMail").style.display="flex"}else{$("msgMail").style.display="none";$("msgMail").removeAttribute("href")}
+ $("chatFab").style.display=(waDigits||mailOk)?"grid":"none";
+ if(msgr){$("fm").href="https://m.me/"+msgr;$("fm").style.display="grid"}else{$("fm").style.display="none";$("fm").removeAttribute("href")}
 }
 function renderContactCards(){
  const wa=S.whatsapp?String(S.whatsapp).replace(/\D/g,""):"";
  const card=(ic,title,sub,val,href,extra="")=>`<a class="card hover contactCard" ${href?`href="${esc(href)}"`:""} ${extra}><div class="ic">${ic}</div><h3>${t(title)}</h3><p class="muted small" style="margin:0 0 8px">${t(sub)}</p><div class="ccVal">${val?esc(val):t("ccSoon")}</div></a>`;
  $("contactCards").innerHTML=
-  card("✉️","ccEmail","ccEmailSub",S.email||"",S.email?"mailto:"+S.email:"")+
+  card("✉️","ccEmail","ccEmailSub",S.email||"",/^[^\s@<>"']+@[^\s@<>"']+\.[^\s@<>"']+$/.test(S.email||"")?"mailto:"+S.email:"")+
   card("🟢","ccWhatsApp","ccWhatsAppSub",S.whatsapp?num(S.whatsapp):"",wa?"https://wa.me/"+wa:"",'target="_blank" rel="noopener"')+
-  card("📞","ccCall","ccCallSub",S.hotline?num(S.hotline):"",S.hotline?"tel:"+S.hotline:"")+
+  card("📞","ccCall","ccCallSub",S.hotline?num(S.hotline):"",S.hotline?"tel:"+String(S.hotline).replace(/[^\d+]/g,""):"")+
   `<a class="card hover contactCard" href="#" id="ccFeedback"><div class="ic">🐞</div><h3>${t("fbLink")}</h3><p class="muted small" style="margin:0 0 8px">${t("fbCardSub")}</p><div class="ccVal">→</div></a>`;
  const ccf=$("ccFeedback");if(ccf)ccf.onclick=e=>{e.preventDefault();openFeedback()};
 }
@@ -1509,7 +1498,7 @@ function renderContactCards(){
 /* ================= Blood banks ================= */
 let bloodBanks=[];
 async function loadBloodBanks(){
- try{const sn=await getDocs(collection(db,"bloodbanks"));bloodBanks=sn.docs.map(d=>({id:d.id,...d.data()}))
+ try{const sn=await getDocs(query(collection(db,"bloodbanks"),limit(200)));bloodBanks=sn.docs.map(d=>({id:d.id,...d.data()}))
   .sort((a,b)=>(a.order||99)-(b.order||99)||String(a.name||"").localeCompare(String(b.name||"")))}catch(e){bloodBanks=[]}
  renderBloodBanks();
 }
@@ -1574,7 +1563,7 @@ const vBadge=(kind,size)=>{const gold=kind==="committee",blue=kind==="blue";cons
 /* ================= Donors ================= */
 function donorReady(d){if(!d.last)return{ready:true};const ts=new Date(d.last).getTime();if(isNaN(ts))return{ready:true};const days=Math.max(0,Math.floor((Date.now()-ts)/86400000));return{ready:days>=120,left:Math.max(0,120-days)}}
 async function loadDonors(){
- try{const sn=await getDocs(query(collection(db,"donors"),where("verified","==",true)));allDonors=sn.docs.map(d=>({id:d.id,...d.data()}))}
+ try{const sn=await getDocs(query(collection(db,"donors"),where("verified","==",true),limit(1000)));allDonors=sn.docs.map(d=>({id:d.id,...d.data()}))}
  catch(e){allDonors=[]}
  renderDonors();
 }
@@ -1607,7 +1596,7 @@ function renderDonors(){
   <div class="dActions">${contact}<button type="button" class="btn ghost sm" data-share-donor="${esc(x.id)}">${t("share")}</button></div></div>`;
  }).join(""):`<div class="empty">${emptySvg}${t("noDonors")}</div>`;
  $("donorList").querySelectorAll("[data-phone]").forEach(b=>b.onclick=()=>{const ph=b.dataset.phone;
-  b.outerHTML=`<a class="btn sm" href="tel:${esc(ph)}">📞 ${esc(num(ph))}</a> <a class="btn green sm" target="_blank" rel="noopener" href="https://wa.me/${esc(ph.replace(/\D/g,"").replace(/^0/,"880"))}">WhatsApp</a>`});
+  b.outerHTML=`<a class="btn sm" href="tel:${esc(ph.replace(/[^\d+]/g,""))}">📞 ${esc(num(ph))}</a> <a class="btn green sm" target="_blank" rel="noopener" href="https://wa.me/${esc(ph.replace(/\D/g,"").replace(/^0/,"880"))}">WhatsApp</a>`});
  $("donorList").querySelectorAll("[data-share-donor]").forEach(b=>b.onclick=()=>{const x=allDonors.find(y=>y.id===b.dataset.shareDonor);if(!x)return;
   const area=[x.area||x.village,x.upazila,x.district?place(x.district):""].filter(Boolean).join(", ");
   shareText(t("donorShareText",{name:x.name,group:x.group,area}),"#/donors")});
@@ -1619,7 +1608,7 @@ $("clearSearch").onclick=()=>{["sg","sv","savail"].forEach(id=>$(id).value="");f
 
 /* ================= Urgent requests ================= */
 async function loadRequests(){
- try{const sn=await getDocs(query(collection(db,"requests"),where("approved","==",true),where("closed","==",false)));allRequests=sn.docs.map(d=>({id:d.id,...d.data()}))}catch(e){allRequests=[]}
+ try{const sn=await getDocs(query(collection(db,"requests"),where("approved","==",true),where("closed","==",false),limit(100)));allRequests=sn.docs.map(d=>({id:d.id,...d.data()}))}catch(e){allRequests=[]}
  renderRequests();
 }
 function reqCard(r,withClose){
@@ -1627,11 +1616,11 @@ function reqCard(r,withClose){
   <h3><span class="badge red">${esc(r.group)}</span> ${t("bagsNeeded",{n:num(r.bags||1)})}</h3>
   <p><span class="badge amber">🚨 ${t("ongoing")}</span></p>
   <p class="muted">🏥 ${esc(r.hospital||"")}${r.ward?" · "+t("ward")+": "+esc(r.ward):""}${r.deadline?"<br>⏰ "+t("deadline")+": "+esc(fmtDate(r.deadline)):""}</p>
-  ${r.contact?`<a class="btn sm" href="tel:${esc(r.contact)}">📞 ${t("callNow")} ${esc(num(r.contact))}</a>`:""}
+  ${r.contact?`<a class="btn sm" href="tel:${esc(String(r.contact).replace(/[^\d+]/g,""))}">📞 ${t("callNow")} ${esc(num(r.contact))}</a>`:""}
   <div class="shareRow"><button type="button" class="btn ghost sm" data-share-req="${esc(r.id)}">${t("share")}</button>
   <a class="btn green sm" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(t("urgentShareText",{group:r.group,bags:num(r.bags||1),hospital:r.hospital||"",contact:r.contact||""})+" "+siteLink("#/urgent"))}">${t("waShare")}</a></div>
   ${withClose?`<p class="small muted" style="margin-top:16px">${t("closeHint")}</p>
-  <div class="row"><div class="field"><input id="code-${esc(r.id)}" placeholder="${t("codePh")}" maxlength="6" inputmode="numeric"></div>
+  <div class="row"><div class="field"><input id="code-${esc(r.id)}" placeholder="${t("codePh")}" maxlength="8" inputmode="numeric" autocomplete="off"></div>
   <button type="button" class="btn ghost sm" data-close="${esc(r.id)}">${t("closeReq")}</button></div>`:""}
  </div>`;
 }
@@ -1642,10 +1631,14 @@ function renderRequests(){
  document.querySelectorAll("[data-share-req]").forEach(b=>b.onclick=()=>{const r=allRequests.find(y=>y.id===b.dataset.shareReq);if(!r)return;
   shareText(t("urgentShareText",{group:r.group,bags:num(r.bags||1),hospital:r.hospital||"",contact:r.contact||""}),"#/urgent")});
  $("reqList").querySelectorAll("[data-close]").forEach(b=>b.onclick=async()=>{
-  const code=$("code-"+b.dataset.close).value.trim();
-  if(!/^\d{6}$/.test(code)){toast(t("badCode"),true);return}
+  const code=enDigits($("code-"+b.dataset.close).value.trim());
+  if(!/^\d{6,8}$/.test(code)){toast(t("badCode"),true);return}
+  if(!rateOk("close")){toast(t("tooMany"),true);return}
   b.disabled=true;
-  try{await updateDoc(doc(db,"requests",b.dataset.close),{closed:true,status:"completed",closeCode:code});toast(t("closedOk"));loadRequests();openRate(b.dataset.close,code)}
+  try{await updateDoc(doc(db,"requests",b.dataset.close),{closed:true,status:"completed",closeCode:code});
+   /* scrub code from the public request doc (needs updated rules; ignored on old rules) */
+   updateDoc(doc(db,"requests",b.dataset.close),{closeCode:deleteField()}).catch(()=>{});
+   toast(t("closedOk"));loadRequests();openRate(b.dataset.close,code)}
   catch(e){b.disabled=false;toast(t("codeMismatch"),true)}
  });
 }
@@ -1657,7 +1650,7 @@ $("reqSubmit").onclick=async()=>{
  $("reqSubmit").disabled=true;
  try{
   const id=doc(collection(db,"requests")).id;
-  const code=String(100000+(crypto.getRandomValues(new Uint32Array(1))[0]%900000));
+  const code=String(10000000+(crypto.getRandomValues(new Uint32Array(1))[0]%90000000));
   await setDoc(doc(db,"secrets",id),{code});
   await setDoc(doc(db,"requests",id),{group:val("ug"),bags:Math.min(20,Math.max(1,parseInt(val("ub"))||1)),got:0,hospital:val("uh"),ward:val("uw"),deadline:val("ut"),contact:normPhone(val("uc")),approved:false,closed:false,status:"pending",createdAt:serverTimestamp()});
   sheetBackup("Requests",["",val("ug"),Math.min(20,Math.max(1,parseInt(val("ub"))||1)),val("uh"),"",normPhone(val("uc"))]);
@@ -1749,7 +1742,7 @@ $("regSubmit").onclick=async()=>{
 /* ================= Committee ================= */
 let allTeam=[];
 async function loadTeam(){
- try{const sn=await getDocs(collection(db,"committee"));allTeam=sn.docs.map(d=>({id:d.id,...d.data()}))}catch(e){allTeam=[]}
+ try{const sn=await getDocs(query(collection(db,"committee"),limit(100)));allTeam=sn.docs.map(d=>({id:d.id,...d.data()}))}catch(e){allTeam=[]}
  renderTeam();
 }
 function renderTeam(){
@@ -1770,7 +1763,7 @@ function renderTeam(){
 
 /* ================= Events ================= */
 async function loadEvents(){
- try{const sn=await getDocs(collection(db,"events"));allEvents=sn.docs.map(d=>({id:d.id,...d.data()}))}catch(e){allEvents=[]}
+ try{const sn=await getDocs(query(collection(db,"events"),limit(100)));allEvents=sn.docs.map(d=>({id:d.id,...d.data()}))}catch(e){allEvents=[]}
  renderEvents();
 }
 function renderEvents(){
@@ -1839,6 +1832,7 @@ function restCalc(){const v=val("restDate");if(!v){$("restResult").textContent=t
 $("restDate").onchange=restCalc;
 $("dashBtn").onclick=async()=>{
  const phone=normPhone(val("dashPhone"));if(!phone){$("dashResult").textContent=t("dashNeed");return}
+ if(!rateOk("dash")){$("dashResult").textContent=t("tooMany");return}
  $("dashResult").textContent=t("dashSearching");
  try{
   const sn=await getDocs(query(collection(db,"donors"),where("phone","==",phone),where("verified","==",true)));
@@ -1932,10 +1926,9 @@ $("googleLoginBtn").onclick=async()=>{
    emailOtps/{sha256(email)} -> plaintext code POSTed to Apps Script webhook
    (MailApp.sendEmail) -> verify hash/expiry/attempts -> delete doc ->
    signInAnonymously + cbf-member-email in localStorage.
-   UI ROLE: OTP login with the super-admin email (or an email found in
-   mods) shows the admin panel in the UI. NOTE: the session is still
-   anonymous, so Firestore rules may deny staff data/actions — full
-   staff access needs Google sign-in with the authorized Gmail.
+   UI ROLE: OTP is member-only. It never grants admin/mod (anonymous
+   session + localStorage email would be forgeable); staff access needs
+   Google sign-in with the authorized Gmail.
    NOTE: Firebase Console > Authentication > Sign-in method > Anonymous
    provider must be ENABLED, otherwise signInAnonymously fails. */
 const MEMBER_EMAIL_KEY="cbf-member-email";
@@ -1946,6 +1939,13 @@ async function sha256Hex(str){
  return [...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,"0")).join("");
 }
 const otpDocRef=async email=>doc(db,"emailOtps",await sha256Hex(email));
+/* PBKDF2 (120k rounds) so the publicly-readable hash cannot be brute-forced
+   cheaply offline; output stays 64-hex so Firestore rules are unchanged. */
+async function otpHash(email,code){
+ const key=await crypto.subtle.importKey("raw",new TextEncoder().encode(code),"PBKDF2",false,["deriveBits"]);
+ const bits=await crypto.subtle.deriveBits({name:"PBKDF2",salt:new TextEncoder().encode("cbf-otp:"+email),iterations:120000,hash:"SHA-256"},key,256);
+ return [...new Uint8Array(bits)].map(b=>b.toString(16).padStart(2,"0")).join("");
+}
 function otpStep(code){
  $("otpStepEmail").hidden=!!code;$("otpStepCode").hidden=!code;
  if(code)setTimeout(()=>$("otpCode").focus(),60);else setTimeout(()=>$("loginEmail").focus(),60);
@@ -1968,7 +1968,7 @@ async function sendEmailOtp(){
  try{
   const code=String(100000+(crypto.getRandomValues(new Uint32Array(1))[0]%900000));
   const now=Date.now();
-  await setDoc(await otpDocRef(email),{hash:await sha256Hex(email+":"+code),exp:now+10*60*1000,attempts:0,at:now});
+  await setDoc(await otpDocRef(email),{hash:await otpHash(email,code),exp:now+10*60*1000,attempts:0,at:now});
   /* Apps Script webhook sends the email (MailApp); no-cors = fire-and-forget */
   fetch(SHEET_WEBHOOK,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain"},
    body:JSON.stringify({action:"otp",email,code,lang})}).catch(()=>{});
@@ -1994,12 +1994,13 @@ async function verifyEmailOtp(){
    loginMsg(t("otpExpired"));toast(t("otpExpired"),true);
   }else if((d.attempts||0)>=5){
    loginMsg(t("otpTooMany"));toast(t("otpTooMany"),true);
-  }else if(await sha256Hex(email+":"+code)!==d.hash){
+  }else if(await otpHash(email,code)!==d.hash){
    try{await updateDoc(ref,{attempts:increment(1)})}catch(e){}
    const left=5-((d.attempts||0)+1);
    loginMsg(left>0?t("otpBad"):t("otpTooMany"));toast(left>0?t("otpBad"):t("otpTooMany"),true);
    $("otpCode").select();
   }else{
+   try{await updateDoc(ref,{attempts:5})}catch(e){}
    await deleteDoc(ref).catch(()=>{});
    try{localStorage.setItem(MEMBER_EMAIL_KEY,email)}catch(e){}
    justLoggedIn=true;
@@ -2027,11 +2028,11 @@ onAuthStateChanged(auth,async u=>{
  if(u&&!u.isAnonymous&&u.emailVerified){ /* admin/mod: Google verified email */
   if((u.email||"").toLowerCase()===ADMIN){role="admin";isSuper=true}
   else{try{const m=await getDoc(doc(db,"mods",(u.email||"").toLowerCase()));if(m.exists())role=m.data().role==="admin"?"admin":"mod"}catch(e){}}
- }else if(u&&u.isAnonymous){ /* email OTP: UI role from verified-by-code email */
-  const em=storedMemberEmail().toLowerCase();
-  if(em===ADMIN){role="admin";isSuper=true}
-  else if(em){try{const m=await getDoc(doc(db,"mods",em));if(m.exists())role=m.data().role==="admin"?"admin":"mod"}catch(e){/* rules may deny anonymous mods read */}}
  }
+ /* SECURITY: email-OTP sessions are anonymous Firebase users and the email
+    lives in localStorage, so anyone could forge it. OTP = member only,
+    never admin/mod and never maintenance bypass. Staff must use Google
+    sign-in with the authorized Gmail (rules enforce the same server-side). */
  $("loginBtn").style.display=u?"none":"inline-block";renderAuthUI(u);
  $("logoutBtn").style.display=u?"inline-block":"none";
  const wf=$("whoFoot");wf.style.display=u?"inline":"none";wf.textContent=u?(u.email||(u.isAnonymous?storedMemberEmail():"")||num(u.phoneNumber||"")):"";
@@ -2048,7 +2049,7 @@ function buildAdminTabs(){
  $("adminTabs").innerHTML=tabs.map(x=>`<button type="button" data-tab="${x[0]}" class="${x[0]===adminCurrentTab?"on":""}">${t(x[1])}</button>`).join("");
  $("adminTabs").querySelectorAll("button").forEach(b=>b.onclick=()=>{adminCurrentTab=b.dataset.tab;
   $("adminTabs").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));adminTab(adminCurrentTab)});
- adminTab(adminCurrentTab);watchAdminChatBadge();
+ adminTab(adminCurrentTab);
 }
 const body=html=>$("adminBody").innerHTML=html;
 /* ================= Manual donor add + CSV import ================= */
@@ -2149,7 +2150,6 @@ function wireManualDonor(){
 }
 async function adminTab(k){
  if(!role)return;if((k==="set"||k==="mods")&&role!=="admin"){k="donors";adminCurrentTab="donors"}
- adminChatUnsubs.forEach(u=>{try{u()}catch(e){}});adminChatUnsubs=[];
  body(`<div class="skel"></div>`);
  try{
  if(k==="donors"){
@@ -2351,45 +2351,6 @@ async function adminTab(k){
    window.scrollTo({top:0,behavior:"smooth"})});
   $("adminBody").querySelectorAll("[data-bbdel]").forEach(b=>b.onclick=async()=>{if(confirm(t("confirmDelete"))){await deleteDoc(doc(db,"bloodbanks",b.dataset.bbdel));adminTab("bloodbanks");loadBloodBanks()}});
  }
- if(k==="chat"){
-  body(`<div class="adminChatList" id="adminChatList"><div class="skel"></div></div><div id="adminChatView"></div>`);
-  const listBox=$("adminChatList"),view=$("adminChatView");
-  const openChat=async c=>{
-   view.innerHTML=`<div class="card" style="margin-top:14px"><b>${esc(c.name||t("chatVisitor"))}</b>
-    <div class="adminChatMsgs" id="acMsgs"></div>
-    <div class="chatRow" style="margin-top:10px"><input id="acInput" maxlength="1000" placeholder="${esc(t("chatReplyPh"))}">
-    <button type="button" class="btn sm" id="acSend">${t("chatReply")}</button></div></div>`;
-   updateDoc(doc(db,"chats",c.id),{unreadAdmin:false}).catch(()=>{});
-   const un=onSnapshot(query(collection(db,"chats",c.id,"messages"),orderBy("at","asc"),limit(200)),sn=>{
-    const box=$("acMsgs");if(!box)return;
-    box.innerHTML=sn.docs.map(d=>{const m=d.data();return `<div class="chatMsg${m.from==="admin"?" me":""}">${esc(m.text||"")}<small>${esc(m.from==="admin"?t("chatTeam"):(c.name||t("chatVisitor")))}${chatTime(m.at)?" · "+esc(chatTime(m.at)):""}</small></div>`}).join("");
-    box.scrollTop=box.scrollHeight;
-   },()=>{});
-   adminChatUnsubs.push(un);
-   const reply=async()=>{
-    const text=val("acInput").slice(0,1000);if(!text)return;$("acSend").disabled=true;
-    try{
-     await addDoc(collection(db,"chats",c.id,"messages"),{from:"admin",text,at:serverTimestamp()});
-     await updateDoc(doc(db,"chats",c.id),{lastMsg:text.slice(0,120),unreadVisitor:true,unreadAdmin:false,updatedAt:serverTimestamp()});
-     $("acInput").value="";
-    }catch(e){toast(t("chatFail"),true)}
-    $("acSend").disabled=false;
-   };
-   $("acSend").onclick=reply;
-   $("acInput").addEventListener("keydown",e=>{if(e.key==="Enter")reply()});
-   view.scrollIntoView({behavior:"smooth",block:"start"});
-  };
-  const unList=onSnapshot(query(collection(db,"chats"),orderBy("updatedAt","desc"),limit(50)),sn=>{
-   const list=sn.docs.map(d=>({id:d.id,...d.data()})).filter(c=>c.lastMsg);
-   listBox.innerHTML=list.length?list.map(c=>`<button type="button" class="card adminChatItem" data-chat="${esc(c.id)}">
-     <b>${esc(c.name||t("chatVisitor"))}</b>${c.unreadAdmin?` <span class="badge red">${t("chatNew")}</span>`:""}
-     <span class="muted small" style="float:right">${esc(chatTime(c.updatedAt))}</span>
-     <div class="muted">${esc(c.lastMsg||"")}</div></button>`).join("")
-    :`<div class="empty">${t("chatNone")}</div>`;
-   listBox.querySelectorAll("[data-chat]").forEach(b=>b.onclick=()=>openChat(list.find(x=>x.id===b.dataset.chat)));
-  },()=>{listBox.innerHTML=`<div class="empty">${t("loadFail")}</div>`});
-  adminChatUnsubs.push(unList);
- }
  }catch(e){body(`<div class="empty">${t("loadFail")}</div>`)}
 }
 
@@ -2461,7 +2422,7 @@ async function drawReport(){
  $("csvBtn").onclick=()=>{
   const rows=[[t("csvDate"),t("csvGroup"),t("csvArea"),t("csvDonor"),t("csvSource")],
    ...don.map(d=>[d.date||"",d.group||"",d.area||"",d.donorName||"",d.source||""])];
-  const csv="﻿"+rows.map(r=>r.map(c=>`"${String(c).replace(/"/g,'""')}"`).join(",")).join("\n");
+  const csv="﻿"+rows.map(r=>r.map(c=>{let v=String(c??"");if(/^[=+\-@\t\r]/.test(v))v="'"+v;return `"${v.replace(/"/g,'""')}"`}).join(",")).join("\n");
   const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));
   a.download=`cbf-report-${reportPeriod}.csv`;a.click();URL.revokeObjectURL(a.href);
  };
@@ -2486,85 +2447,14 @@ async function makeCertificate(){
  x.fillText(t("slogan"),600,642);
  x.fillText(t("certCode")+": "+code,600,732);
  const a=document.createElement("a");a.href=cv.toDataURL("image/png");
- a.download=`cbf-certificate-${name}.png`;a.click();
+ a.download=`cbf-certificate-${name.replace(/[^\w\u0980-\u09FF -]/g,"").slice(0,60)||"donor"}.png`;a.click();
 }
 
 
-/* ================= Live chat (visitor <-> CBF team) =================
-   chats/{id} {name,lastMsg,unreadAdmin,unreadVisitor,createdAt,updatedAt}
-   chats/{id}/messages/{mid} {from:"visitor"|"admin",text,at}
-   Visitor identity = random chat id kept in localStorage (no login needed).
-   Admin replies from the "লাইভ চ্যাট" tab; both sides update via onSnapshot. */
-let chatId=localStorage.getItem("cbf-chat-id")||"",chatUnsub=null,chatDocUnsub=null,adminChatUnsubs=[],chatLast=[];
-const chatTime=v=>{const d=v&&v.toDate?v.toDate():null;return d?num(d.toLocaleTimeString(lang==="bn"?"bn-BD":"en-GB",{hour:"numeric",minute:"2-digit"})):""};
-function chatBubble(m,mine){return `<div class="chatMsg${mine?" me":""}">${esc(m.text||"")}<small>${esc(mine?t("chatYou"):t("chatTeam"))}${chatTime(m.at)?" · "+esc(chatTime(m.at)):""}</small></div>`}
-function renderChatMsgs(list){chatLast=list;
- const box=$("chatMsgs");
- box.innerHTML=list.length?list.map(m=>chatBubble(m,m.from==="visitor")).join(""):`<div class="chatEmpty">💬<br>${esc(t("chatHello"))}</div>`;
- box.scrollTop=box.scrollHeight;
-}
-function listenChat(){
- if(!chatId||chatUnsub)return;
- chatUnsub=onSnapshot(query(collection(db,"chats",chatId,"messages"),orderBy("at","asc"),limit(200)),
-  sn=>renderChatMsgs(sn.docs.map(d=>d.data())),()=>{});
- chatDocUnsub=onSnapshot(doc(db,"chats",chatId),snap=>{
-  const d=snap.exists()?snap.data():{};const b=$("chatBadge");
-  if(d.unreadVisitor&&$("chatPanel").hidden){b.textContent="!";b.style.display="grid"}
-  else b.style.display="none";
- },()=>{});
-}
-async function ensureChat(name){
- if(chatId)return chatId;
- const ref=await addDoc(collection(db,"chats"),{name:name||"",lastMsg:"",unreadAdmin:false,unreadVisitor:false,createdAt:serverTimestamp(),updatedAt:serverTimestamp()});
- chatId=ref.id;localStorage.setItem("cbf-chat-id",chatId);
- return chatId;
-}
-let chatSends=[];
-async function sendChat(){
- const text=val("chatInput").slice(0,1000);if(!text)return;
- if($("chatHp").value)return; /* honeypot */
- const now=Date.now();chatSends=chatSends.filter(x=>now-x<60000);
- if(chatSends.length>=6||(chatSends.length&&now-chatSends[chatSends.length-1]<1500)){$("chatMsg").textContent=t("chatSlow");return}
- chatSends.push(now);$("chatSend").disabled=true;$("chatMsg").textContent="";
- try{
-  const name=val("chatName").slice(0,60);if(name)localStorage.setItem("cbf-chat-name",name);
-  await ensureChat(name);
-  await addDoc(collection(db,"chats",chatId,"messages"),{from:"visitor",text,at:serverTimestamp()});
-  const upd={lastMsg:text.slice(0,120),unreadAdmin:true,updatedAt:serverTimestamp()};if(name)upd.name=name;
-  await updateDoc(doc(db,"chats",chatId),upd).catch(()=>{});
-  $("chatInput").value="";listenChat();
- }catch(e){$("chatMsg").textContent=t("chatFail")}
- $("chatSend").disabled=false;$("chatInput").focus();
-}
-function openChatPanel(){
- const p=$("chatPanel");p.hidden=false;$("msgMenu").hidden=true;$("chatFab").setAttribute("aria-expanded","false");
- {
-  $("chatName").value=localStorage.getItem("cbf-chat-name")||"";
-  if(chatId){listenChat();updateDoc(doc(db,"chats",chatId),{unreadVisitor:false}).catch(()=>{})}
-  else renderChatMsgs([]);
-  $("chatBadge").style.display="none";$("chatInput").focus();
- }
-}
+/* live chat removed (v43): message button = WhatsApp + Email only */
 $("chatFab").onclick=()=>{const m=$("msgMenu");m.hidden=!m.hidden;$("chatFab").setAttribute("aria-expanded",String(!m.hidden))};
-/* live chat removed: message menu = WhatsApp + Email only */
 document.addEventListener("click",e=>{const m=$("msgMenu");if(!m.hidden&&!e.target.closest(".fab")){m.hidden=true;$("chatFab").setAttribute("aria-expanded","false")}});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){$("msgMenu").hidden=true;$("chatFab").setAttribute("aria-expanded","false")}});
-$("chatClose").onclick=()=>{$("chatPanel").hidden=true};
-$("chatSend").onclick=sendChat;
-$("chatInput").addEventListener("keydown",e=>{if(e.key==="Enter")sendChat()});
-document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("chatPanel").hidden)$("chatPanel").hidden=true});
-/* live chat disabled */
-
-/* Admin: unread badge on chat tab */
-let adminChatBadgeUnsub=null;
-function watchAdminChatBadge(){
- if(adminChatBadgeUnsub||!role)return;
- adminChatBadgeUnsub=onSnapshot(query(collection(db,"chats"),where("unreadAdmin","==",true)),sn=>{
-  const btn=document.querySelector('#adminTabs button[data-tab="chat"]');
-  if(btn)btn.textContent=t("tabChat")+(sn.size?" ("+num(sn.size)+")":"");
- },()=>{});
-}
-
 /* ================= Init ================= */
 applyLang();
 (async()=>{await loadSettings();loadStats();loadDonors();loadRequests();loadTeam();loadEvents();loadBloodBanks()})();

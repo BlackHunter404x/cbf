@@ -569,10 +569,18 @@ input[type=radio],input[type=checkbox]{width:auto}
 .mobileNav{max-height:calc(100dvh - 70px);overflow-y:auto}
 @media(max-width:640px){.grid,.grid2{grid-template-columns:1fr}}
 @media(max-width:380px){#cap-req,#cap-reg,#cap-cmp,#cap-fb{transform:scale(.82);transform-origin:left top;height:64px}}
+/* ===== v41 maintenance / private mode ===== */
+body.maintenance nav.mainNav,body.maintenance footer,body.maintenance .fab,body.maintenance .mobileNav a{display:none!important}
+.maintCard{max-width:640px;margin:6vh auto 0;text-align:center;padding:44px 28px}
+.maintCard .biglogo{margin:0 auto 14px}
+.maintCard h1{margin:6px 0 4px;font-size:2rem;line-height:1.3}
+.maintCard .maintTitle{font-size:2.4rem;font-weight:800;color:var(--red);margin:14px 0 6px;line-height:1.25}
+.maintCard p{color:var(--muted);margin:8px auto 22px;max-width:480px}
+@media(max-width:640px){.maintCard{padding:32px 18px}.maintCard .maintTitle{font-size:1.9rem}.maintCard h1{font-size:1.5rem}}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js" defer></script>
 </head>
-<body>
+<body class="maintenance">
 <header><div class="bar">
 <a class="brand" href="#/home">
 <span class="logo"><img src="logo.jpg" alt="চট্টগ্রাম ব্লাড ফাউন্ডেশন (CBF) লোগো / Chattogram Blood Foundation logo" width="46" height="46" decoding="async"></span>
@@ -617,7 +625,7 @@ input[type=radio],input[type=checkbox]{width:auto}
 
 <main>
 <!-- ============ HOME ============ -->
-<section class="page active" id="page-home"><div class="wrap">
+<section class="page" id="page-home"><div class="wrap">
 <div class="hero">
 <div class="biglogo"><img src="logo.jpg" alt="চট্টগ্রাম ব্লাড ফাউন্ডেশন (CBF) লোগো / Chattogram Blood Foundation logo" width="112" height="112" decoding="async"></div>
 <h1><span data-i18n="orgName">চট্টগ্রাম ব্লাড ফাউন্ডেশন</span></h1>
@@ -936,6 +944,18 @@ input[type=radio],input[type=checkbox]{width:auto}
 <p class="sub" id="who"></p></div>
 <div class="tabs" id="adminTabs"></div>
 <div id="adminBody"></div>
+</div></section>
+
+<!-- ============ MAINTENANCE / PRIVATE (v41) ============ -->
+<section class="page active" id="page-maintenance"><div class="wrap">
+<div class="card maintCard">
+<div class="biglogo"><img src="logo.jpg" alt="চট্টগ্রাম ব্লাড ফাউন্ডেশন (CBF) লোগো / Chattogram Blood Foundation logo" width="112" height="112" decoding="async"></div>
+<h1><span data-i18n="orgName">চট্টগ্রাম ব্লাড ফাউন্ডেশন</span></h1>
+<div class="slogan" data-i18n="slogan">রক্তদানে আমরা গর্বিত, মানবতায় আমরা ঐক্যবদ্ধ</div>
+<div class="maintTitle" data-i18n="maintTitle">শীঘ্রই আসছে</div>
+<p data-i18n="maintSub">ওয়েবসাইটের কাজ চলছে। খুব শীঘ্রই আমরা নতুনভাবে আসছি, ইনশাআল্লাহ।</p>
+<button class="btn" id="maintLoginBtn" type="button">🔐 <span data-i18n="maintAdmin">অ্যাডমিন লগইন</span></button>
+</div>
 </div></section>
 </main>
 
@@ -1344,6 +1364,8 @@ Object.assign(T.en,{navBloodBanks:"Blood Banks",qaBloodBanks:"Blood banks and ot
 Object.assign(T.bn,{mPhone:"ফোন / WhatsApp নম্বর (ঐচ্ছিক)",waConnect:"WhatsApp-এ যোগাযোগ",mEdit:"সম্পাদনা",mCancelEdit:"বাতিল"});
 Object.assign(T.bn,{urgentBloodKicker:"🚨 জরুরি রক্ত প্রয়োজন?",urgentBloodName:"জান্নাতুল ফেরদৌস",urgentBloodRole:"রক্ত ব্যবস্থাপনা সম্পাদক",urgentBloodSub:"জরুরি প্রয়োজনে সরাসরি কল বা WhatsApp করুন — সহজে পৌঁছানোর জন্য নম্বরটি এখানে দেওয়া হলো।",urgentBloodPhone:"০১৮৭৮-৬৩৬১৬৯"});
 Object.assign(T.en,{mPhone:"Phone / WhatsApp Number (optional)",waConnect:"Chat on WhatsApp",mEdit:"Edit",mCancelEdit:"Cancel"});
+Object.assign(T.bn,{maintTitle:"শীঘ্রই আসছে",maintSub:"ওয়েবসাইটের কাজ চলছে। খুব শীঘ্রই আমরা নতুনভাবে আসছি, ইনশাআল্লাহ।",maintAdmin:"অ্যাডমিন লগইন"});
+Object.assign(T.en,{maintTitle:"Coming Soon",maintSub:"Our website is under maintenance. We will be back very soon, In Sha Allah.",maintAdmin:"Admin Login"});
 Object.assign(T.en,{urgentBloodKicker:"🚨 Urgent Blood Needed?",urgentBloodName:"Jannatul Ferdous",urgentBloodRole:"Blood Management Secretary",urgentBloodSub:"For urgent blood, call or WhatsApp directly — her number is highlighted here so anyone can reach her easily.",urgentBloodPhone:"01878-636169"});
 let lang=localStorage.getItem("cbf-lang")==="en"?"en":"bn";
 const t=(k,v)=>{let s=(T[lang]&&T[lang][k])||T.bn[k]||k;if(v)for(const x in v)s=s.replaceAll("{"+x+"}",v[x]);return s};
@@ -1369,21 +1391,28 @@ const fmtDate=v=>{if(!v)return "";const d=new Date(v);if(isNaN(d))return num(Str
 function toast(msg,err){const d=document.createElement("div");d.className="toast"+(err?" err":"");d.textContent=msg;$("toastBox").appendChild(d);setTimeout(()=>{d.style.opacity="0";d.style.transition=".4s";setTimeout(()=>d.remove(),420)},3600)}
 
 /* ================= Router ================= */
-const ROUTES=["home","donors","urgent","join","about","team","events","contact","bloodbanks","member","admin"];
+const ROUTES=["home","donors","urgent","join","about","team","events","contact","bloodbanks","member","admin","maintenance"];
+/* v41 MAINTENANCE / PRIVATE MODE: public visitors only see Coming Soon.
+   Admin/mod (role) bypass after login so corrections can continue.
+   To reopen the site publicly, set MAINTENANCE=false and publish. */
+const MAINTENANCE=true;
 let currentRoute="home",adminCurrentTab="donors";
 function route(){
  let r=(location.hash||"").replace(/^#\/?/,"").split("?")[0];
  const legacy={search:"donors",tools:"member",dashboard:"member"};
  if(legacy[r])r=legacy[r];
  if(!ROUTES.includes(r))r="home";
+ if(MAINTENANCE&&!role)r="maintenance";
+ else if(r==="maintenance")r="home";
  if(r==="admin"&&!role)r="home";
+ document.body.classList.toggle("maintenance",MAINTENANCE&&!role);
  currentRoute=r;
  document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id==="page-"+r));
  renderVisibleCaptchas();
  document.querySelectorAll("[data-route]").forEach(a=>a.classList.toggle("active",a.dataset.route===r));
  $("mobileNav").classList.remove("open");
  window.scrollTo({top:0,behavior:"instant"});
- document.title=t("orgName")+" (CBF) — "+t({home:"navHome",donors:"navDonors",urgent:"navUrgent",join:"navJoin",about:"navAbout",team:"navTeam",events:"navEvents",contact:"navContact",bloodbanks:"navBloodBanks",member:"navMember",admin:"adminH"}[r]);
+ document.title=t("orgName")+" (CBF) — "+t({home:"navHome",donors:"navDonors",urgent:"navUrgent",join:"navJoin",about:"navAbout",team:"navTeam",events:"navEvents",contact:"navContact",bloodbanks:"navBloodBanks",member:"navMember",admin:"adminH",maintenance:"maintTitle"}[r]);
 }
 window.addEventListener("hashchange",route);
 $("burger").onclick=()=>$("mobileNav").classList.toggle("open");
@@ -1856,6 +1885,7 @@ function loginTab(email){
  if(email)setTimeout(()=>$("loginEmail").focus(),60);
 }
 $("loginBtn").onclick=openLogin;
+const _maintBtn=$("maintLoginBtn");if(_maintBtn)_maintBtn.onclick=openLogin;
 $("headLoginBtn").onclick=openLogin;
 $("mobileLoginBtn").onclick=()=>{$("mobileNav").classList.remove("open");openLogin()};
 function renderAuthUI(u){

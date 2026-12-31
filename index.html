@@ -769,8 +769,8 @@ border-radius:16px;padding:13px 15px;margin-top:14px;cursor:pointer}
 <a href="#/thalassemia" data-route="thalassemia" data-i18n="navThalassemia">থ্যালাসেমিয়া</a>
 <a href="#/volunteers" data-route="volunteers" data-i18n="navVolunteers">ভলান্টিয়ার</a>
 <a href="#/partners" data-route="partners" data-i18n="navPartners">সহযোগী সংগঠন</a>
-<a href="#/blog" data-route="blog" data-i18n="navBlog">ব্লগ</a>
-<a href="#/shop" data-route="shop" data-i18n="navShop">শপ</a>
+<a href="#/blog" data-route="blog" data-vis="showBlog" style="display:none" data-i18n="navBlog">ব্লগ</a>
+<a href="#/shop" data-route="shop" data-vis="showShop" style="display:none" data-i18n="navShop">শপ</a>
 <a href="#/admin" data-route="admin" class="adminNav" style="display:none" data-i18n="adminH">অ্যাডমিন প্যানেল</a>
 </nav>
 <div id="noticeBanner" class="noticeBanner highlight" hidden role="status" aria-live="polite"><div class="nbInner">
@@ -801,8 +801,8 @@ border-radius:16px;padding:13px 15px;margin-top:14px;cursor:pointer}
 <h3 style="margin-top:0">🔍 <span data-i18n="homeSearchT">এখান থেকেই রক্তদাতা খুঁজুন</span></h3>
 <p class="muted small" data-i18n="homeSearchSub">রক্তের গ্রুপ, বিভাগ, জেলা বা উপজেলা — যেকোনো একটা বেছে খুঁজলেই মিলে যাওয়া সবাইকে দেখাবে।</p>
 <div class="filterGrid">
-<div class="field"><label for="hsG" data-i18n="fGroup">রক্তের গ্রুপ</label><select id="hsG"><option value="" data-i18n="allGroups">সব গ্রুপ</option></select></div>
-<div class="field"><label for="hsV" data-i18n="fDivision">বিভাগ</label><select id="hsV"><option value="" data-i18n="allDivisions">সব বিভাগ</option></select></div>
+<div class="field"><label for="hsG" data-i18n="fGroup">রক্তের গ্রুপ</label><select id="hsG"><option value="" data-i18n="allGroups">সব গ্রুপ</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option><option>O+</option><option>O-</option></select></div>
+<div class="field"><label for="hsV" data-i18n="fDivision">বিভাগ</label><select id="hsV"><option value="" data-i18n="allDivisions">সব বিভাগ</option><option>চট্টগ্রাম</option><option>ঢাকা</option><option>খুলনা</option><option>রাজশাহী</option><option>বরিশাল</option><option>সিলেট</option><option>রংপুর</option><option>ময়মনসিংহ</option></select></div>
 <div class="field"><label for="hsD" data-i18n="fDistrict">জেলা</label><select id="hsD"><option value="" data-i18n="allDistricts">সব জেলা</option></select></div>
 <div class="field"><label for="hsU" data-i18n="fUpazila">উপজেলা / থানা</label><select id="hsU"><option value="" data-i18n="allUpazilas">সব উপজেলা</option></select></div>
 <button class="btn" id="homeSearchBtn" type="button">🔍 <span data-i18n="search">খুঁজুন</span></button>
@@ -840,8 +840,8 @@ border-radius:16px;padding:13px 15px;margin-top:14px;cursor:pointer}
 <a class="card hover qa" href="#/thalassemia"><div class="ic">🧬</div><h3 data-i18n="navThalassemia">থ্যালাসেমিয়া</h3><p class="muted" data-i18n="qaThalassemia">থ্যালাসেমিয়া রোগীর নিয়মিত রক্তের প্রয়োজনে পাশে দাঁড়ান</p></a>
 <a class="card hover qa" href="#/volunteers"><div class="ic">🤝</div><h3 data-i18n="navVolunteers">ভলান্টিয়ার</h3><p class="muted" data-i18n="qaVolunteers">কমিটি ও যাচাইকৃত ভলান্টিয়ারদের প্রোফাইল দেখুন</p></a>
 <a class="card hover qa" href="#/partners"><div class="ic">🏢</div><h3 data-i18n="navPartners">সহযোগী সংগঠন</h3><p class="muted" data-i18n="qaPartners">আমাদের সহযোগী সংগঠনগুলোর তালিকা</p></a>
-<a class="card hover qa" href="#/blog"><div class="ic">📰</div><h3 data-i18n="navBlog">ব্লগ</h3><p class="muted" data-i18n="qaBlog">রক্তদান ও স্বাস্থ্য সচেতনতামূলক লেখা</p></a>
-<a class="card hover qa" href="#/shop"><div class="ic">🛍️</div><h3 data-i18n="navShop">শপ</h3><p class="muted" data-i18n="qaShop">CBF-এর স্মারক পণ্য — প্রচারণা ও সহায়তায়</p></a>
+<a class="card hover qa" href="#/blog" data-vis="showBlog" style="display:none"><div class="ic">📰</div><h3 data-i18n="navBlog">ব্লগ</h3><p class="muted" data-i18n="qaBlog">রক্তদান ও স্বাস্থ্য সচেতনতামূলক লেখা</p></a>
+<a class="card hover qa" href="#/shop" data-vis="showShop" style="display:none"><div class="ic">🛍️</div><h3 data-i18n="navShop">শপ</h3><p class="muted" data-i18n="qaShop">CBF-এর স্মারক পণ্য — প্রচারণা ও সহায়তায়</p></a>
 </div>
 
 <h2 class="secTitle" data-i18n="howTitle">কীভাবে কাজ করে?</h2>
@@ -884,8 +884,8 @@ border-radius:16px;padding:13px 15px;margin-top:14px;cursor:pointer}
 <p class="sub" data-i18n="donorsSub">এক জায়গায় সবার খোঁজ — নাম, ফোন নম্বর, ভলান্টিয়ার আইডি বা রক্তের গ্রুপ দিয়ে খুঁজুন, প্রোফাইলে চাপ দিলেই বিস্তারিত দেখা যাবে। শুধু যাচাইকৃত সদস্য/দাতা ও কমিটি দেখানো হয়। নারী দাতার নম্বর নিরাপত্তার জন্য প্রকাশ করা হয় না।</p></div>
 <p id="memberEmailLine" class="muted" hidden></p>
 <div class="card"><div class="field" style="margin-bottom:14px"><label for="sq" data-i18n="oneSearchLbl">🔎 নাম / ফোন নম্বর / ভলান্টিয়ার আইডি দিয়ে খুঁজুন</label><input id="sq" type="search" data-i18n-ph="oneSearchPh" placeholder="যেমন: আল আমিন, 01XXXXXXXXX, CBF-2001" autocomplete="off"></div><div class="filterGrid">
-<div class="field"><label for="sg" data-i18n="fGroup">রক্তের গ্রুপ</label><select id="sg"><option value="" data-i18n="allGroups">সব গ্রুপ</option></select></div>
-<div class="field"><label for="sv" data-i18n="fDivision">বিভাগ</label><select id="sv"><option value="" data-i18n="allDivisions">সব বিভাগ</option></select></div>
+<div class="field"><label for="sg" data-i18n="fGroup">রক্তের গ্রুপ</label><select id="sg"><option value="" data-i18n="allGroups">সব গ্রুপ</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option><option>O+</option><option>O-</option></select></div>
+<div class="field"><label for="sv" data-i18n="fDivision">বিভাগ</label><select id="sv"><option value="" data-i18n="allDivisions">সব বিভাগ</option><option>চট্টগ্রাম</option><option>ঢাকা</option><option>খুলনা</option><option>রাজশাহী</option><option>বরিশাল</option><option>সিলেট</option><option>রংপুর</option><option>ময়মনসিংহ</option></select></div>
 <div class="field"><label for="sd" data-i18n="fDistrict">জেলা</label><select id="sd"><option value="" data-i18n="allDistricts">সব জেলা</option></select></div>
 <div class="field"><label for="su" data-i18n="fUpazila">উপজেলা / থানা</label><select id="su"><option value="" data-i18n="allUpazilas">সব উপজেলা</option></select></div>
 <div class="field"><label for="stype" data-i18n="fDonorType">দাতার ধরন</label><select id="stype"><option value="" data-i18n="typeAll">সবাই</option><option value="blood" data-i18n="typeBlood">রক্তদাতা</option><option value="platelet" data-i18n="typePlatelet">প্লেটলেট দাতা</option><option value="plateletReady" data-i18n="typePlateletReady">প্লেটলেট প্রস্তুত (৩০ দিন পার)</option></select></div>
@@ -909,7 +909,7 @@ border-radius:16px;padding:13px 15px;margin-top:14px;cursor:pointer}
 <div class="card" style="margin-top:28px">
 <h3>🚨 <span data-i18n="newReq">নতুন আবেদন করুন</span></h3>
 <div class="row">
-<div class="field"><label for="ug"><span data-i18n="fGroup">রক্তের গ্রুপ</span> *</label><select id="ug"></select></div>
+<div class="field"><label for="ug"><span data-i18n="fGroup">রক্তের গ্রুপ</span> *</label><select id="ug"><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option><option>O+</option><option>O-</option></select></div>
 <div class="field"><label for="ub"><span data-i18n="fBags">কত ব্যাগ লাগবে</span> *</label><input id="ub" type="number" min="1" max="20" value="1"></div>
 <div class="field"><label for="ut" data-i18n="fDeadline">কখন লাগবে (সময়সীমা)</label><input id="ut" type="datetime-local"></div>
 </div>
@@ -935,7 +935,7 @@ border-radius:16px;padding:13px 15px;margin-top:14px;cursor:pointer}
 <div class="row">
 <div class="field"><label for="rn"><span data-i18n="fName">পূর্ণ নাম</span> *</label><input id="rn"></div>
 <div class="field"><label for="rp"><span data-i18n="fPhone">ফোন নম্বর</span> *</label><input id="rp" type="tel" placeholder="01XXXXXXXXX"></div>
-<div class="field"><label for="rg"><span data-i18n="fGroup">রক্তের গ্রুপ</span> *</label><select id="rg"></select></div>
+<div class="field"><label for="rg"><span data-i18n="fGroup">রক্তের গ্রুপ</span> *</label><select id="rg"><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option><option>O+</option><option>O-</option></select></div>
 <div class="field"><label for="rx"><span data-i18n="fGender">লিঙ্গ</span> *</label><select id="rx"><option value="m" data-i18n="male">পুরুষ</option><option value="f" data-i18n="female">নারী</option></select></div>
 </div>
 <div class="row">
@@ -1182,7 +1182,7 @@ border-radius:16px;padding:13px 15px;margin-top:14px;cursor:pointer}
 <div class="pageHead"><span class="kicker" data-i18n="navShop">শপ</span>
 <h2 data-i18n="shopH">CBF শপ</h2>
 <p class="sub" data-i18n="shopSub">স্মারক পণ্য কিনলে সংগঠনের প্রচারণা ও মানবিক কার্যক্রমে সহায়তা হয়</p></div>
-<div class="grid">
+<div class="grid" id="shopGrid">
 <div class="card hover" style="text-align:center"><div style="font-size:3rem">⌚</div><h3 data-i18n="shop1T">সিলিকন রিস্টব্যান্ড</h3><p class="muted" data-i18n="shop1">CBF লোগোসহ রিস্টব্যান্ড — রক্তদানের বার্তা ছড়িয়ে দিন।</p><p class="shopPrice" data-i18n="shopSoon">দাম শীঘ্রই জানানো হবে</p><a class="btn sm" href="#/contact" data-i18n="shopOrder">অর্ডারের জন্য যোগাযোগ</a></div>
 <div class="card hover" style="text-align:center"><div style="font-size:3rem">🧢</div><h3 data-i18n="shop2T">ক্যাপ</h3><p class="muted" data-i18n="shop2">CBF লোগোসহ ক্যাপ — ক্যাম্পেইন ও ইভেন্টের জন্য।</p><p class="shopPrice" data-i18n="shopSoon">দাম শীঘ্রই জানানো হবে</p><a class="btn sm" href="#/contact" data-i18n="shopOrder">অর্ডারের জন্য যোগাযোগ</a></div>
 <div class="card hover" style="text-align:center"><div style="font-size:3rem">☕</div><h3 data-i18n="shop3T">মগ</h3><p class="muted" data-i18n="shop3">CBF স্লোগানসহ মগ — নিজের জন্য বা উপহার হিসেবে।</p><p class="shopPrice" data-i18n="shopSoon">দাম শীঘ্রই জানানো হবে</p><a class="btn sm" href="#/contact" data-i18n="shopOrder">অর্ডারের জন্য যোগাযোগ</a></div>
@@ -1246,7 +1246,7 @@ border-radius:16px;padding:13px 15px;margin-top:14px;cursor:pointer}
 <a href="#/bloodbanks" data-i18n="navBloodBanks">ব্লাড ব্যাংক</a>
 <a href="#/bloodcard" data-i18n="navBloodCard">ব্লাড কার্ড</a>
 <a href="#/thalassemia" data-i18n="navThalassemia">থ্যালাসেমিয়া</a>
-<a href="#/shop" data-i18n="navShop">শপ</a>
+<a href="#/shop" data-vis="showShop" style="display:none" data-i18n="navShop">শপ</a>
 </div>
 <div><h4 data-i18n="footOrg">সংগঠন</h4>
 <a href="#/about" data-i18n="navAbout">সংগঠন</a>
@@ -1255,7 +1255,7 @@ border-radius:16px;padding:13px 15px;margin-top:14px;cursor:pointer}
 <a href="#/contact" data-i18n="navContact">সাহায্য</a>
 <a href="#/volunteers" data-i18n="navVolunteers">ভলান্টিয়ার</a>
 <a href="#/partners" data-i18n="navPartners">সহযোগী সংগঠন</a>
-<a href="#/blog" data-i18n="navBlog">ব্লগ</a>
+<a href="#/blog" data-vis="showBlog" style="display:none" data-i18n="navBlog">ব্লগ</a>
 <a href="#" id="footFeedback" data-i18n="fbLink">মতামত / সমস্যা জানান</a></div>
 <div><h4 data-i18n="officialContact">অফিশিয়াল যোগাযোগ</h4>
 <div id="footContact" class="small">…</div>
@@ -1691,6 +1691,8 @@ Object.assign(T.bn,{navBloodCard:"ব্লাড কার্ড",navThalassemi
 Object.assign(T.en,{navBloodCard:"Blood Card",navThalassemia:"Thalassemia",navVolunteers:"Volunteers",navPartners:"Partner Organisations",navBlog:"Blog",navShop:"Shop",homeSearchT:"Find a donor right here",homeSearchSub:"Pick any one — blood group, division, district or upazila — and everyone matching will show.",qaBloodCard:"Make and share your digital blood card and photo card",qaThalassemia:"Stand beside thalassemia patients who need regular blood",qaVolunteers:"See committee and verified volunteer profiles",qaPartners:"Our partner organisations",qaBlog:"Blood donation and health awareness writing",qaShop:"CBF souvenir products — for promotion and support",bloodCardH:"CBF Blood Card",bloodCardSub:"Your identity, blood group and volunteer ID on one card — for quick identification and contact in an emergency.",bloodCardMockName:"Your Name",bloodCardHowT:"How do you get it?",bloodCardHow:"Register as a blood donor. After verification and approval your automatic volunteer ID (from CBF-2001) is created, and from your profile you can make, download and share your photo card / blood card.",bloodCardWhyT:"Why keep it?",bloodCardWhy1:"Your blood group can be shared quickly in an emergency",bloodCardWhy2:"You can be found easily by volunteer ID",bloodCardWhy3:"Sharing your photo card encourages others to donate",thalH:"Thalassemia & Regular Donation",thalSub:"Thalassemia patients need blood at regular intervals — one regular donor can be their lifeline.",thalWhatT:"What is thalassemia?",thalWhat:"Thalassemia is an inherited blood disorder where normal haemoglobin is not made properly. In severe cases the patient needs regular blood transfusions. A thalassemia carrier screening test before marriage reveals the risk early.",thalHelpT:"How can you help?",thalHelp1:"Register as a regular blood donor",thalHelp2:"Donate every 120 days and stand beside one patient",thalHelp3:"Encourage family and friends to take the thalassemia test",thalNote:"This is awareness information only, not medical advice. Treatment and transfusion decisions must follow a doctor's advice.",volH:"Our Volunteers",volSub:"Committee and verified members/donors — tap a profile for details. Women's numbers are never published.",volEmpty:"The volunteer list is coming soon.",partnersH:"Partner Organisations",partnersSub:"Organisations standing with us in blood donation and humanitarian service",partnersEmpty:"The partner list will be added soon.",partnersJoinT:"Want to partner with us?",partnersJoin:"If your organisation wants to work with CBF on blood donation, contact us from the Help page.",blogH:"Blog & Awareness",blogSub:"Writing on blood donation, platelets, thalassemia and health awareness",blogCatDonation:"Blood Donation",blogCatFraud:"Warning",blog1T:"Why regular donation matters",blog1:"One bag of blood can help more than one patient. A healthy person can safely donate every 120 days — with regular donors ready, blood is easier to find in an emergency.",blog2T:"Thalassemia test before marriage",blog2:"If both parents are carriers, their child may have thalassemia. A simple blood test before marriage shows carrier status — awareness is prevention.",blog3T:"About platelet donation",blog3:"Platelets may be needed in dengue and cancer treatment. If you are 18+, weigh 60 kg+ and have visible veins, you can also register as a platelet donor.",blog4T:"Never pay for blood",blog4:"Buying and selling blood is a crime. If anyone asks for money for blood, do not pay — inform the organisation helpline or the Help page.",readMore:"Read more",blogPostsT:"Recent Posts",blogEmpty:"No posts yet — new posts on the Events page will also appear here.",shopH:"CBF Shop",shopSub:"Buying souvenir products supports the organisation's promotion and humanitarian work",shop1T:"Silicone Wristband",shop1:"Wristband with the CBF logo — spread the donation message.",shop2T:"Cap",shop2:"Cap with the CBF logo — for campaigns and events.",shop3T:"Mug",shop3:"Mug with the CBF slogan — for yourself or as a gift.",shopSoon:"Price to be announced soon",shopOrder:"Contact to order",setPartners:"Partner organisations (one per line: Organisation name | Area | Mobile number)",shopNote:"Blood is never sold — the shop only has souvenir products. Ask on the Help page for order and payment details."});
 Object.assign(T.bn,{blogStoriesT:"💬 গল্প ও অভিজ্ঞতা",blogStoriesSub:"রক্তদাতা, রোগী ও ভলান্টিয়ারদের গল্প আর বাস্তব অভিজ্ঞতা সবার আগে",blogCatsT:"ক্যাটাগরি",catAll:"সব",catStory:"গল্প",catExperience:"অভিজ্ঞতা",catCampaign:"ক্যাম্পেইন",catNews:"খবর",catDonorFind:"রক্তদাতা খোঁজা",catEvent:"ইভেন্ট",catNotice:"নোটিশ",blogStoriesEmpty:"এখনো গল্প/অভিজ্ঞতার পোস্ট নেই — অ্যাডমিন প্যানেল থেকে ক্যাটাগরি ‘গল্প’ বা ‘অভিজ্ঞতা’ দিয়ে পোস্ট করলেই এখানে সবার আগে দেখাবে।",blogCatEmpty:"এই ক্যাটাগরিতে এখনো কোনো পোস্ট নেই।",blogCampaignT:"রক্তদান ক্যাম্পেইন",blogCampaign:"আমাদের রক্তদান ক্যাম্পেইন, সভা ও মানবিক কার্যক্রমের খবর ইভেন্ট পেজে পোস্ট আকারে দেওয়া হয় — ছবি, ক্যাপশনসহ।",blogNewsT:"সংগঠনের খবর ও নোটিশ",blogNews:"জরুরি নোটিশ ও ঘোষণা Announce করা হলে উপরে ব্যানারে দেখাবে এবং নোটিফিকেশন চালু থাকলে জানানো হবে।",blogDonorFindT:"দ্রুত রক্তদাতা খুঁজুন",blogDonorFind:"রক্তের গ্রুপ, বিভাগ, জেলা বা উপজেলা — যেকোনো একটা বেছে খুঁজলেই মিলে যাওয়া সদস্য ও রক্তদাতাদের প্রোফাইল দেখাবে।",blogBloodCardT:"নিজের ব্লাড কার্ড বানান",blogBloodCard:"নিবন্ধন ও যাচাইয়ের পর অটো ভলান্টিয়ার আইডিসহ প্রোফাইল থেকে ফটোকার্ড/ব্লাড কার্ড ডাউনলোড করে শেয়ার করুন।",blogStoryShareT:"আপনার গল্প শেয়ার করুন",blogStoryShare:"রক্ত দিয়ে বা রক্ত পেয়ে আপনার অভিজ্ঞতা সংগঠনকে জানান — যাচাইয়ের পর গল্প ও অভিজ্ঞতা অংশে প্রকাশ করা হবে।",blogExpT:"প্রথম রক্তদানের অভিজ্ঞতা",blogExp:"প্রথমবার রক্ত দেওয়ার আগে পানি খান, হালকা খাবার খান ও বিশ্রাম নিন। ভয় পাওয়ার কিছু নেই — কয়েক মিনিটেই শেষ, আর আপনার এক ব্যাগ রক্ত বাঁচাতে পারে একটি জীবন।",likeLbl:"লাইক",likedLbl:"লাইক দিয়েছেন",commentLbl:"কমেন্ট",commentsT:"কমেন্ট",commentPh:"কমেন্ট লিখুন…",commentSend:"পাঠান",commentNone:"এখনো কোনো কমেন্ট নেই। প্রথম কমেন্টটি করুন।",commentLogin:"লাইক ও কমেন্ট করতে লগইন করুন।",commentNeed:"কমেন্ট লিখুন।",commentDone:"কমেন্ট প্রকাশ হয়েছে।",commentFail:"কমেন্ট পাঠানো যায়নি। আবার চেষ্টা করুন।",likeFail:"লাইক দেওয়া যায়নি। আবার চেষ্টা করুন।",memberLbl:"সদস্য",evCategory:"ক্যাটাগরি",evCategoryHint:"গল্প/অভিজ্ঞতা বেছে নিলে পোস্টটি ব্লগের সবার উপরে ‘গল্প ও অভিজ্ঞতা’ অংশে দেখাবে।"});
 Object.assign(T.en,{blogStoriesT:"💬 Stories & Experience",blogStoriesSub:"Stories and real experiences of donors, patients and volunteers — first",blogCatsT:"Categories",catAll:"All",catStory:"Story",catExperience:"Experience",catCampaign:"Campaign",catNews:"News",catDonorFind:"Find a Donor",catEvent:"Event",catNotice:"Notice",blogStoriesEmpty:"No story/experience posts yet — post from the admin panel with category ‘Story’ or ‘Experience’ and it will appear here first.",blogCatEmpty:"No posts in this category yet.",blogCampaignT:"Blood Donation Campaigns",blogCampaign:"Our campaigns, meetings and humanitarian work are posted on the Events page with photos and captions.",blogNewsT:"Organisation News & Notices",blogNews:"Urgent notices announced with Announce appear in the top banner and notify users who turned notifications on.",blogDonorFindT:"Find a donor quickly",blogDonorFind:"Pick any one — blood group, division, district or upazila — and matching members and donors will show with profiles.",blogBloodCardT:"Make your blood card",blogBloodCard:"After registration and verification, download and share your photo card / blood card with your automatic volunteer ID from your profile.",blogStoryShareT:"Share your story",blogStoryShare:"Tell the organisation about giving or receiving blood — after verification it will be published in Stories & Experience.",blogExpT:"First donation experience",blogExp:"Before your first donation, drink water, eat lightly and rest. There is nothing to fear — it takes a few minutes, and one bag of your blood can save a life.",likeLbl:"Like",likedLbl:"Liked",commentLbl:"Comment",commentsT:"Comments",commentPh:"Write a comment…",commentSend:"Post",commentNone:"No comments yet. Be the first to comment.",commentLogin:"Log in to like and comment.",commentNeed:"Please write a comment.",commentDone:"Comment posted.",commentFail:"Comment could not be posted. Please try again.",likeFail:"Like could not be saved. Please try again.",memberLbl:"Member",evCategory:"Category",evCategoryHint:"Choose Story/Experience and the post will appear at the very top of the blog in ‘Stories & Experience’."});
+Object.assign(T.bn,{visShopBlogT:"🙈 শপ ও ব্লগ দেখানো / লুকানো",visShopBlogSub:"শপ ও ব্লগ এখন সাধারণ মানুষের কাছে লুকানো আছে। অ্যাডমিন/মডারেটর প্রিভিউ দেখতে ও আপলোড করতে পারবেন। তৈরি হলে এখান থেকে চালু করলেই সবার জন্য দেখাবে। ব্লগ পোস্ট আপলোড: ইভেন্ট ট্যাব থেকে ক্যাটাগরি বেছে পোস্ট করুন। শপ পণ্য আপলোড: শপ ট্যাব থেকে যোগ করুন।",shopShown:"🛍️ শপ — সবার জন্য চালু",shopHidden:"🙈 শপ — লুকানো (শুধু স্টাফ প্রিভিউ)",blogShown:"📰 ব্লগ — সবার জন্য চালু",blogHidden:"🙈 ব্লগ — লুকানো (শুধু স্টাফ প্রিভিউ)",showShopBtn:"শপ চালু করুন",hideShopBtn:"শপ লুকান",showBlogBtn:"ব্লগ চালু করুন",hideBlogBtn:"ব্লগ লুকান",visSaved:"✅ অবস্থা বদলে গেছে",tabShop:"🛍️ শপ আপলোড",shopUploadT:"শপ পণ্য আপলোড",shopUploadSub:"পণ্য যোগ করলেই শপ পেজে দেখাবে (শপ চালু থাকলে সবার জন্য, লুকানো থাকলে শুধু স্টাফ প্রিভিউতে)। ছবির https লিংক দিন।",shopName:"পণ্যের নাম",shopNameEn:"পণ্যের নাম (English, ঐচ্ছিক)",shopPriceLbl:"দাম (যেমন: ৳১৫০)",shopDesc:"বিবরণ",shopDescEn:"বিবরণ (English, ঐচ্ছিক)",shopImage:"ছবির লিংক (https://…)",shopAdd:"পণ্য যোগ করুন",shopNeedName:"পণ্যের নাম দিন।",shopAdded:"✅ পণ্য যোগ হয়েছে।",shopEmptyAdmin:"এখনো কোনো পণ্য আপলোড করা হয়নি — ডিফল্ট ৩টি পণ্য দেখাচ্ছে।"});
+Object.assign(T.en,{visShopBlogT:"🙈 Show / Hide Shop & Blog",visShopBlogSub:"Shop and Blog are currently hidden from the public. Admins/moderators can preview and upload. Turn them on here when ready and everyone will see them. Blog upload: post from the Events tab with a category. Shop upload: add products from the Shop tab.",shopShown:"🛍️ Shop — on for everyone",shopHidden:"🙈 Shop — hidden (staff preview only)",blogShown:"📰 Blog — on for everyone",blogHidden:"🙈 Blog — hidden (staff preview only)",showShopBtn:"Turn Shop On",hideShopBtn:"Hide Shop",showBlogBtn:"Turn Blog On",hideBlogBtn:"Hide Blog",visSaved:"✅ Visibility updated",tabShop:"🛍️ Shop Upload",shopUploadT:"Upload Shop Product",shopUploadSub:"Added products appear on the Shop page (for everyone when Shop is on, staff preview only while hidden). Give an https image link.",shopName:"Product name",shopNameEn:"Product name (English, optional)",shopPriceLbl:"Price (e.g. ৳150)",shopDesc:"Description",shopDescEn:"Description (English, optional)",shopImage:"Image link (https://…)",shopAdd:"Add Product",shopNeedName:"Please give the product name.",shopAdded:"✅ Product added.",shopEmptyAdmin:"No products uploaded yet — the default 3 products are showing."});
 let lang=localStorage.getItem("cbf-lang")==="en"?"en":"bn";
 const t=(k,v)=>{let s=(T[lang]&&T[lang][k])||T.bn[k]||k;if(v)for(const x in v)s=s.replaceAll("{"+x+"}",v[x]);return s};
 const loc=(o,f)=>lang==="en"?((o&&o[f+"En"])||(o&&o[f])||""):((o&&o[f])||"");
@@ -1744,6 +1746,12 @@ const ROUTES=["home","donors","urgent","join","about","team","profile","events",
 let MAINTENANCE=(()=>{try{return localStorage.getItem("cbf-maintenance")==="1"}catch(e){return false}})();
 /* v52: maintenance bypass is for BOTH staff roles — admin and moderator */
 const isStaffRole=()=>role==="admin"||role==="mod";
+/* v74: Shop & Blog hidden from public by default (settings/site
+   showShop/showBlog absent or false = hidden). Staff always preview.
+   Admin turns them on from Admin Panel > Settings. */
+const pageVisible=k=>S[k]===true||isStaffRole();
+function applyPageVisibility(){document.querySelectorAll("[data-vis]").forEach(el=>{el.style.display=pageVisible(el.dataset.vis)?"":"none"})}
+let allShopItems=[];
 let currentRoute="home",adminCurrentTab="donors",currentProfileId="";
 function route(){
  const parts=(location.hash||"").replace(/^#\/?/,"").split("?")[0].split("/");
@@ -1756,6 +1764,8 @@ function route(){
  if(MAINTENANCE&&!isStaffRole())r="maintenance";
  else if(r==="maintenance")r="home";
  if(r==="admin"&&!isStaffRole())r="home";
+ if((r==="shop"&&!pageVisible("showShop"))||(r==="blog"&&!pageVisible("showBlog")))r="home";
+ applyPageVisibility();
  document.body.classList.toggle("maintenance",MAINTENANCE&&!isStaffRole());
  try{renderNoticeBanner()}catch(e){}
  currentRoute=r;
@@ -1766,6 +1776,7 @@ function route(){
  if(r==="volunteers")renderVolunteers();
  if(r==="partners")renderPartners();
  if(r==="blog")renderBlog();
+ if(r==="shop")renderShop();
  $("mobileNav").classList.remove("open");
  window.scrollTo({top:0,behavior:"instant"});
  document.title=t("orgName")+" (CBF) — "+t({home:"navHome",donors:"navDonors",urgent:"navUrgent",join:"navJoin",about:"navAbout",team:"navTeam",profile:"navTeam",events:"navEvents",contact:"navContact",bloodbanks:"navBloodBanks",bloodcard:"navBloodCard",thalassemia:"navThalassemia",volunteers:"navVolunteers",partners:"navPartners",blog:"navBlog",shop:"navShop",admin:"adminH",maintenance:"maintTitle"}[r]);
@@ -1813,7 +1824,7 @@ function applyLang(){
  document.querySelectorAll("[data-i18n-title]").forEach(el=>el.title=t(el.dataset.i18nTitle));
  document.querySelectorAll("[data-i18n-ph]").forEach(el=>el.placeholder=t(el.dataset.i18nPh));
  $("langBtn").textContent=lang==="bn"?"EN":"বাংলা";$("yearNow").textContent=num(new Date().getFullYear());
- buildDropdowns();renderSettings();renderStats(false);renderDonors();renderRequests();renderTeam();renderProfile();renderEvents();renderBloodBanks();renderVolunteers();renderPartners();renderBlog();
+ buildDropdowns();renderSettings();renderStats(false);renderDonors();renderRequests();renderTeam();renderProfile();renderEvents();renderBloodBanks();renderVolunteers();renderPartners();renderBlog();renderShop();
  if(role){startCounterListeners();buildAdminTabs()}
  try{renderAuthUI(currentUser)}catch(e){}
  route();
@@ -1828,9 +1839,10 @@ async function loadSettings(){
   try{localStorage.setItem("cbf-maintenance",MAINTENANCE?"1":"0")}catch(e){}
  }catch(e){S={} /* settings unreachable: keep last-known visibility */}
  renderSettings();
- if(prevMaint!==MAINTENANCE)route();
+ if(prevMaint!==MAINTENANCE||/#\/(shop|blog)/.test(location.hash||""))route();
 }
 function renderSettings(){
+ applyPageVisibility();
  renderNoticeBanner();checkAnnounceNotifications();
  $("aboutText").textContent=S.about||t("aboutDefault");
  $("aboutMeta").textContent=[S.address&&t("address")+": "+S.address,S.hotline&&t("helpline")+": "+num(S.hotline)].filter(Boolean).join(" · ");
@@ -2801,6 +2813,28 @@ function renderBlog(){
   :`<div class="empty"><span class="ic">📰</span>${blogCat==="all"?t("blogEmpty"):t("blogCatEmpty")}</div>`;
  refreshSocial();if(!_socialLoaded)loadPostSocial()}
 
+
+/* ===== v74: Shop products uploaded by admin (shopItems) =====
+   Public read, staff write (rules). No uploaded product = default
+   3 static cards stay. Shop page itself is hidden until admin
+   turns showShop on; staff can preview while hidden. */
+async function loadShopItems(){
+ try{const sn=await getDocs(query(collection(db,"shopItems"),limit(100)));
+  allShopItems=sn.docs.map(d=>({id:d.id,...d.data()}))
+   .sort((a,b)=>((a.order||99)-(b.order||99))||(((a.createdAt&&a.createdAt.seconds)||0)-((b.createdAt&&b.createdAt.seconds)||0)))}
+ catch(e){allShopItems=[]}
+ renderShop();
+}
+function renderShop(){
+ const box=$("shopGrid");if(!box||!allShopItems.length)return;
+ box.innerHTML=allShopItems.map(x=>{
+  const img=safeImg(x.image||"");
+  return `<div class="card hover" style="text-align:center">${img?`<img src="${esc(img)}" alt="" loading="lazy" style="width:100%;height:180px;object-fit:cover;border-radius:16px">`:`<div style="font-size:3rem">🛍️</div>`}
+  <h3>${esc(loc(x,"name"))}</h3><p class="muted">${esc(loc(x,"desc"))}</p>
+  <p class="shopPrice">${x.price?esc(num(x.price)):t("shopSoon")}</p>
+  <a class="btn sm" href="#/contact">${t("shopOrder")}</a></div>`}).join("");
+}
+
 /* ================= Complaint ================= */
 $("complaintSubmit").onclick=async()=>{
  if(!guardForm("hp-cmp","cmp","complaintMsg"))return;
@@ -3111,7 +3145,7 @@ function wireAdminFind(){
 }
 function buildAdminTabs(){
  $("who").textContent=(currentUser.email||storedMemberEmail())+" ("+(isSuper?t("superAdmin"):role==="admin"?t("adminRole"):t("moderator"))+")";
- const tabs=[["donors","tabDonors"],["reqs","tabReqs"],["bloodbanks","tabBloodBanks"],["team","tabTeam"],["report","tabReport"],["events","tabEvents"],["complaints","tabComplaints"],["ratings","tabRatings"],["visits","tabVisits"]];
+ const tabs=[["donors","tabDonors"],["reqs","tabReqs"],["bloodbanks","tabBloodBanks"],["team","tabTeam"],["report","tabReport"],["events","tabEvents"],["shop","tabShop"],["complaints","tabComplaints"],["ratings","tabRatings"],["visits","tabVisits"]];
  if(role==="admin"){tabs.splice(5,0,["set","tabSet"]);tabs.splice(6,0,["mods","tabMods"]);tabs.splice(7,0,["bans","tabBans"])}
  $("adminTabs").innerHTML=tabs.map(x=>`<button type="button" data-tab="${x[0]}" class="${x[0]===adminCurrentTab?"on":""}">${t(x[1])}</button>`).join("");
  $("adminTabs").querySelectorAll("button").forEach(b=>b.onclick=()=>{adminCurrentTab=b.dataset.tab;
@@ -3385,6 +3419,11 @@ async function adminTab(k){
    <p><span class="badge ${MAINTENANCE?"red":"green"}" id="visBadge">${MAINTENANCE?t("sitePrivate"):t("sitePublic")}</span></p>
    <p class="row"><button type="button" class="btn green sm" id="visPublic">🌐 ${t("siteMakePublic")}</button>
    <button type="button" class="btn sm" id="visPrivate">🔒 ${t("siteMakePrivate")}</button></p></div>`
+   +`<div class="card" style="margin-bottom:16px"><h3>${t("visShopBlogT")}</h3><p class="muted small">${t("visShopBlogSub")}</p>
+   <p><span class="badge ${S.showShop===true?"green":"amber"}">${S.showShop===true?t("shopShown"):t("shopHidden")}</span>
+   <span class="badge ${S.showBlog===true?"green":"amber"}">${S.showBlog===true?t("blogShown"):t("blogHidden")}</span></p>
+   <p class="row"><button type="button" class="btn ${S.showShop===true?"ghost":"green"} sm" id="visShopToggle">${S.showShop===true?t("hideShopBtn"):t("showShopBtn")}</button>
+   <button type="button" class="btn ${S.showBlog===true?"ghost":"green"} sm" id="visBlogToggle">${S.showBlog===true?t("hideBlogBtn"):t("showBlogBtn")}</button></p></div>`
    +'<div class="card">'+fields.map(([i,l])=>`<label for="s_${i}">${t(l)}</label><textarea id="s_${i}" rows="${i==="about"?4:2}">${esc(S[i]??"")}</textarea>`).join("")
    +`<p style="margin-top:16px"><button type="button" class="btn sm" id="ssave">${t("save")}</button></p></div>`);
   const setVis=async priv=>{if(priv===MAINTENANCE)return;
@@ -3393,6 +3432,11 @@ async function adminTab(k){
    await loadSettings();
    const vb=$("visBadge");if(vb){vb.className="badge "+(MAINTENANCE?"red":"green");vb.textContent=MAINTENANCE?t("sitePrivate"):t("sitePublic")}
    toast(t("siteVisSaved"))};
+  const togglePage=async key=>{const o={};o[key]=S[key]!==true;
+   await setDoc(doc(db,"settings","site"),o,{merge:true});await loadSettings();
+   toast(t("visSaved"));adminTab("set")};
+  $("visShopToggle").onclick=()=>togglePage("showShop");
+  $("visBlogToggle").onclick=()=>togglePage("showBlog");
   $("visPublic").onclick=()=>setVis(false);
   $("visPrivate").onclick=()=>setVis(true);
   $("ssave").onclick=async()=>{const o={};fields.forEach(([i])=>o[i]=val("s_"+i));if(o.email&&isDisposableEmail(o.email)){toast(t("tempEmail"),true);return}o.baselineDonations=Number(o.baselineDonations)||0;
@@ -3476,6 +3520,33 @@ async function adminTab(k){
     createdAt:serverTimestamp()});
    adminTab("events");loadEvents()};
   $("adminBody").querySelectorAll("[data-edel]").forEach(b=>b.onclick=async()=>{if(confirm(t("confirmDelete"))){await deleteDoc(doc(db,"events",b.dataset.edel));adminTab("events");loadEvents()}});
+ }
+ if(k==="shop"){
+  const sn=await getDocs(query(collection(db,"shopItems"),limit(100))).catch(()=>({docs:[]}));
+  const list=sn.docs.map(d=>({id:d.id,...d.data()}));
+  body(`<div class="card"><h3>${t("shopUploadT")}</h3><p class="muted small">${t("shopUploadSub")}</p>
+   <div class="row"><div class="field"><label>${t("shopName")}</label><input id="spn" maxlength="120"></div>
+   <div class="field"><label>${t("shopNameEn")}</label><input id="spne" maxlength="120"></div>
+   <div class="field"><label>${t("shopPriceLbl")}</label><input id="spp" maxlength="40"></div></div>
+   <label>${t("shopDesc")}</label><textarea id="spd" maxlength="500"></textarea>
+   <label>${t("shopDescEn")}</label><textarea id="spde" maxlength="500"></textarea>
+   <label>${t("shopImage")}</label><input id="spi" placeholder="https://…">
+   <p style="margin-top:14px"><button type="button" class="btn sm" id="spadd">${t("shopAdd")}</button></p></div>`
+   +(list.length?list.map(x=>`<div class="card" style="margin-top:12px">
+     ${safeImg(x.image||"")?`<img src="${esc(safeImg(x.image))}" alt="" loading="lazy" style="width:56px;height:56px;object-fit:cover;border-radius:14px;vertical-align:middle;margin-right:10px">`:""}
+     <b>${esc(loc(x,"name"))}</b> <span class="badge">${esc(num(x.price||""))}</span>
+     <span class="muted small">${esc(loc(x,"desc"))}</span>
+     <button type="button" class="btn ghost sm" data-spdel="${esc(x.id)}" style="float:right">${t("del")}</button></div>`).join("")
+    :`<div class="empty" style="margin-top:14px">${t("shopEmptyAdmin")}</div>`));
+  $("spadd").onclick=async()=>{if(!val("spn")){toast(t("shopNeedName"),true);return}
+   const img=val("spi")?safeImg(val("spi")):"";
+   if(val("spi")&&!img){toast(t("evImageBad"),true);return}
+   await addDoc(collection(db,"shopItems"),{name:val("spn").slice(0,120),nameEn:val("spne").slice(0,120),
+    price:val("spp").slice(0,40),desc:val("spd").slice(0,500),descEn:val("spde").slice(0,500),
+    image:img,order:list.length+1,createdAt:serverTimestamp()});
+   toast(t("shopAdded"));loadShopItems();adminTab("shop")};
+  $("adminBody").querySelectorAll("[data-spdel]").forEach(b=>b.onclick=async()=>{
+   if(confirm(t("confirmDelete"))){await deleteDoc(doc(db,"shopItems",b.dataset.spdel));loadShopItems();adminTab("shop")}});
  }
  if(k==="complaints"){
   const sn=await getDocs(collection(db,"complaints"));
@@ -3687,7 +3758,7 @@ document.addEventListener("click",e=>{const m=$("msgMenu");if(!m.hidden&&!e.targ
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){$("msgMenu").hidden=true;$("chatFab").setAttribute("aria-expanded","false")}});
 /* ================= Init ================= */
 applyLang();
-(async()=>{await loadSettings();loadStats();loadDonors();loadRequests();loadTeam();loadEvents();loadBloodBanks()})();
+(async()=>{await loadSettings();loadStats();loadDonors();loadRequests();loadTeam();loadEvents();loadBloodBanks();loadShopItems()})();
 </script>
 </body>
 </html>

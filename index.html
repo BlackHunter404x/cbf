@@ -366,6 +366,7 @@ footer{background:linear-gradient(180deg,#0a2450,#060f28)}
  body::before{animation:none}
 }
 @media print{header,footer,.fab,.tabs,.mobileNav,#toastBox,button{display:none!important}body{background:#fff}body::before{display:none}.page{display:none!important}.page.active{display:block!important;animation:none}.card,.stat{backdrop-filter:none;-webkit-backdrop-filter:none;background:#fff}}
+.vBadge{display:inline-block;vertical-align:-2px;margin-left:5px;line-height:0}.vBadge svg{display:block;filter:drop-shadow(0 1px 2px rgba(29,155,240,.45))}.hero .vBadge{vertical-align:-3px}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js" defer></script>
 </head>
@@ -373,7 +374,7 @@ footer{background:linear-gradient(180deg,#0a2450,#060f28)}
 <header><div class="bar">
 <a class="brand" href="#/home">
 <span class="logo" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24"><path d="M12 2C12 2 5 10 5 15a7 7 0 0 0 14 0C19 10 12 2 12 2Z" fill="#d81f36"/><path d="M12 8v8M8.5 12h7" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg></span>
-<span><span class="brandName" data-i18n="orgName">চট্টগ্রাম ব্লাড ফাউন্ডেশন</span><br><span class="brandSub">CHATTOGRAM BLOOD FOUNDATION · CBF</span></span>
+<span><span class="brandName" data-i18n="orgName">চট্টগ্রাম ব্লাড ফাউন্ডেশন</span><span class="vBadge " data-i18n-title="verifiedOrg" title="যাচাইকৃত সংগঠন" role="img" aria-label="Verified"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="#1d9bf0" d="M12 1.6l2.4 2 3.1-.3 1 3 3 1.2-1.3 2.9 1.3 2.9-3 1.2-1 3-3.1-.3-2.4 2-2.4-2-3.1.3-1-3-3-1.2L3.8 10.4 2.5 7.5l3-1.2 1-3 3.1.3z"/><path fill="#fff" d="M10.7 15.8l-3.1-3.1 1.4-1.4 1.7 1.7 4.3-4.3 1.4 1.4z"/></svg></span><br><span class="brandSub">CHATTOGRAM BLOOD FOUNDATION · CBF</span></span>
 </a>
 <nav class="mainNav" id="mainNav">
 <a href="#/home" data-route="home" data-i18n="navHome">হোম</a>
@@ -385,6 +386,7 @@ footer{background:linear-gradient(180deg,#0a2450,#060f28)}
 <a href="#/events" data-route="events" data-i18n="navEvents">ইভেন্ট</a>
 <a href="#/contact" data-route="contact" data-i18n="navContact">যোগাযোগ</a>
 <a href="#/member" data-route="member" data-i18n="navMember">সদস্য</a>
+<a href="#/admin" data-route="admin" class="adminNav" style="display:none" data-i18n="adminH">অ্যাডমিন প্যানেল</a>
 </nav>
 <div class="headBtns">
 <button class="pillBtn" id="langBtn" type="button" aria-label="Language">EN</button>
@@ -402,6 +404,7 @@ footer{background:linear-gradient(180deg,#0a2450,#060f28)}
 <a href="#/events" data-route="events" data-i18n="navEvents">ইভেন্ট</a>
 <a href="#/contact" data-route="contact" data-i18n="navContact">যোগাযোগ</a>
 <a href="#/member" data-route="member" data-i18n="navMember">সদস্য</a>
+<a href="#/admin" data-route="admin" class="adminNav" style="display:none" data-i18n="adminH">অ্যাডমিন প্যানেল</a>
 </nav>
 
 <main>
@@ -409,7 +412,7 @@ footer{background:linear-gradient(180deg,#0a2450,#060f28)}
 <section class="page" id="page-home"><div class="wrap">
 <div class="hero">
 <div class="biglogo" aria-hidden="true"><svg width="66" height="66" viewBox="0 0 24 24"><path d="M12 2C12 2 5 10 5 15a7 7 0 0 0 14 0C19 10 12 2 12 2Z" fill="#d81f36"/><path d="M12 8v8M8.5 12h7" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg></div>
-<h1 data-i18n="orgName">চট্টগ্রাম ব্লাড ফাউন্ডেশন</h1>
+<h1><span data-i18n="orgName">চট্টগ্রাম ব্লাড ফাউন্ডেশন</span><span class="vBadge " data-i18n-title="verifiedOrg" title="যাচাইকৃত সংগঠন" role="img" aria-label="Verified"><svg width="28" height="28" viewBox="0 0 24 24"><path fill="#1d9bf0" d="M12 1.6l2.4 2 3.1-.3 1 3 3 1.2-1.3 2.9 1.3 2.9-3 1.2-1 3-3.1-.3-2.4 2-2.4-2-3.1.3-1-3-3-1.2L3.8 10.4 2.5 7.5l3-1.2 1-3 3.1.3z"/><path fill="#fff" d="M10.7 15.8l-3.1-3.1 1.4-1.4 1.7 1.7 4.3-4.3 1.4 1.4z"/></svg></span></h1>
 <div class="slogan" data-i18n="slogan">রক্তদানে আমরা গর্বিত, মানবতায় আমরা ঐক্যবদ্ধ</div>
 <p class="heroMeta" data-i18n="orgMeta">অরাজনৈতিক ও অলাভজনক সংগঠন · প্রতিষ্ঠিত ১৩ আগস্ট ২০২৪</p>
 <div><span class="warn">⚠️ <span data-i18n="warning">রক্তের জন্য কাউকে টাকা দেবেন না। রক্ত কেনাবেচা অপরাধ।</span></span></div>
@@ -667,7 +670,7 @@ footer{background:linear-gradient(180deg,#0a2450,#060f28)}
 <footer><div class="wrap">
 <div class="footGrid">
 <div>
-<div class="footBrand"><span class="logo" style="width:42px;height:42px;flex-basis:42px"><svg width="25" height="25" viewBox="0 0 24 24"><path d="M12 2C12 2 5 10 5 15a7 7 0 0 0 14 0C19 10 12 2 12 2Z" fill="#d81f36"/><path d="M12 8v8M8.5 12h7" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg></span><span data-i18n="orgName">চট্টগ্রাম ব্লাড ফাউন্ডেশন</span></div>
+<div class="footBrand"><span class="logo" style="width:42px;height:42px;flex-basis:42px"><svg width="25" height="25" viewBox="0 0 24 24"><path d="M12 2C12 2 5 10 5 15a7 7 0 0 0 14 0C19 10 12 2 12 2Z" fill="#d81f36"/><path d="M12 8v8M8.5 12h7" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg></span><span><span data-i18n="orgName">চট্টগ্রাম ব্লাড ফাউন্ডেশন</span><span class="vBadge " data-i18n-title="verifiedOrg" title="যাচাইকৃত সংগঠন" role="img" aria-label="Verified"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="#1d9bf0" d="M12 1.6l2.4 2 3.1-.3 1 3 3 1.2-1.3 2.9 1.3 2.9-3 1.2-1 3-3.1-.3-2.4 2-2.4-2-3.1.3-1-3-3-1.2L3.8 10.4 2.5 7.5l3-1.2 1-3 3.1.3z"/><path fill="#fff" d="M10.7 15.8l-3.1-3.1 1.4-1.4 1.7 1.7 4.3-4.3 1.4 1.4z"/></svg></span></span></div>
 <p style="margin:0" data-i18n="slogan">রক্তদানে আমরা গর্বিত, মানবতায় আমরা ঐক্যবদ্ধ</p>
 <p class="small" data-i18n="orgMeta">অরাজনৈতিক ও অলাভজনক সংগঠন · প্রতিষ্ঠিত ১৩ আগস্ট ২০২৪</p>
 <p class="small" style="color:#ffb3bf;font-weight:600">⚠️ <span data-i18n="warning">রক্তের জন্য কাউকে টাকা দেবেন না। রক্ত কেনাবেচা অপরাধ।</span></p>
@@ -685,7 +688,7 @@ footer{background:linear-gradient(180deg,#0a2450,#060f28)}
 <div><h4 data-i18n="officialContact">অফিশিয়াল যোগাযোগ</h4>
 <div id="footContact" class="small">…</div>
 <p style="margin-top:16px">
-<button class="pillBtn" id="loginBtn" type="button" data-i18n="adminLogin">অ্যাডমিন লগইন</button>
+<span id="whoFoot" class="small" style="display:none"></span> <button class="pillBtn" id="loginBtn" type="button" data-i18n="memberLogin">সদস্য লগইন</button>
 <button class="pillBtn" id="logoutBtn" type="button" style="display:none" data-i18n="logout">লগআউট</button>
 </p></div>
 </div>
@@ -713,7 +716,7 @@ let S={},role=null,currentUser=null,allDonors=[],allEvents=[],allRequests=[],eve
 
 /* ================= i18n ================= */
 const T={
-bn:{orgName:"চট্টগ্রাম ব্লাড ফাউন্ডেশন",slogan:"রক্তদানে আমরা গর্বিত, মানবতায় আমরা ঐক্যবদ্ধ",orgMeta:"অরাজনৈতিক ও অলাভজনক সংগঠন · প্রতিষ্ঠিত ১৩ আগস্ট ২০২৪",warning:"রক্তের জন্য কাউকে টাকা দেবেন না। রক্ত কেনাবেচা অপরাধ।",
+bn:{verifiedOrg:"যাচাইকৃত সংগঠন",orgName:"চট্টগ্রাম ব্লাড ফাউন্ডেশন",slogan:"রক্তদানে আমরা গর্বিত, মানবতায় আমরা ঐক্যবদ্ধ",orgMeta:"অরাজনৈতিক ও অলাভজনক সংগঠন · প্রতিষ্ঠিত ১৩ আগস্ট ২০২৪",warning:"রক্তের জন্য কাউকে টাকা দেবেন না। রক্ত কেনাবেচা অপরাধ।",
 navHome:"হোম",navDonors:"রক্তদাতা খুঁজুন",navUrgent:"জরুরি আবেদন",navJoin:"রক্তদাতা হন",navAbout:"সংগঠন",navTeam:"কমিটি",navEvents:"ইভেন্ট",navContact:"যোগাযোগ",navMember:"সদস্য",
 urgentCta:"জরুরি আবেদন করুন",stDonors:"মোট অনুমোদিত রক্তদাতা",stDonations:"মোট সফল রক্তদান / উপকৃত মানুষ",stVisitors:"মোট ভিজিটর",stOnline:"এখন অনলাইন",
 qaTitle:"দ্রুত সেবা",qaSub:"এক ক্লিকেই আপনার প্রয়োজনীয় সেবায় পৌঁছে যান",qaDonors:"গ্রুপ ও এলাকা অনুযায়ী যাচাইকৃত দাতা খুঁজে সরাসরি কল করুন",qaUrgent:"জরুরি রক্ত লাগলে আবেদন করুন, চলমান আবেদন দেখুন",qaJoin:"রক্তদাতা হিসেবে নিবন্ধন করে মানবতার পাশে দাঁড়ান",qaContact:"হেল্পলাইন, অ্যাম্বুলেন্স ও ব্লাড ব্যাংকের নম্বর",
@@ -759,8 +762,8 @@ dashT:"সদস্য ড্যাশবোর্ড",dashPhone:"নিবন�
 dashNeed:"ফোন নম্বর দিন।",dashSearching:"খোঁজা হচ্ছে…",dashNone:"এই নম্বরে কোনো প্রকাশ্য দাতা রেকর্ড পাওয়া যায়নি। নম্বর গোপন রাখা থাকলে বা যাচাই বাকি থাকলে রেকর্ড এখানে দেখাবে না — সংগঠনের সঙ্গে যোগাযোগ করুন।",
 dashStatus:"অবস্থা",dashReady:"🟢 রক্ত দিতে প্রস্তুত",dashResting:"🟡 বিশ্রামে আছেন",dashTotal:"মোট রেকর্ডকৃত রক্তদান",dashFail:"রেকর্ড আনা যায়নি। পরে আবার চেষ্টা করুন।",groupLbl:"গ্রুপ",
 idCardT:"সদস্য আইডি কার্ড",idRole:"পদবি / পরিচয়",phRole:"যেমন: সদস্য",idCode:"সদস্য নম্বর",idMake:"কার্ড তৈরি করুন",print:"প্রিন্ট করুন",idDefaultName:"সদস্যের নাম",idDefaultRole:"সদস্য",
-adminH:"অ্যাডমিন প্যানেল",adminLogin:"অ্যাডমিন লগইন",logout:"লগআউট",footServices:"সেবা",footOrg:"সংগঠন",
-superAdmin:"সুপার অ্যাডমিন",moderator:"মডারেটর",loginFail:"লগইন হয়নি",noPermission:"এই অ্যাকাউন্টের অ্যাডমিন অনুমতি নেই।",loading:"লোড হচ্ছে…",loadFail:"তথ্য আনা যায়নি। ইন্টারনেট বা ডেটাবেসের অনুমতি (Rules) যাচাই করুন।",
+adminH:"অ্যাডমিন প্যানেল",memberLogin:"সদস্য লগইন",adminRole:"অ্যাডমিন",modRoleLbl:"ভূমিকা",welcomeBack:"স্বাগতম",logout:"লগআউট",footServices:"সেবা",footOrg:"সংগঠন",
+superAdmin:"সুপার অ্যাডমিন",moderator:"মডারেটর",loginFail:"লগইন হয়নি",loading:"লোড হচ্ছে…",loadFail:"তথ্য আনা যায়নি। ইন্টারনেট বা ডেটাবেসের অনুমতি (Rules) যাচাই করুন।",
 tabDonors:"দাতা যাচাই",tabReqs:"আবেদন",tabTeam:"কমিটি",tabSet:"সেটিংস",tabMods:"মডারেটর",tabReport:"রিপোর্ট",tabEvents:"ইভেন্ট ও নোটিশ",tabComplaints:"প্রশ্ন/অভিযোগ",
 femaleHidden:"নারী — নম্বর প্রকাশ হবে না",phoneHidden:"নম্বর গোপন",phone:"ফোন",lastDonation:"শেষ রক্তদান",approve:"অনুমোদন দিন",reject:"বাতিল করুন",noPendingDonors:"যাচাইয়ের অপেক্ষায় কোনো দাতা নেই।",confirmReject:"বাতিল করবেন?",
 pendingReqs:"অনুমোদনের অপেক্ষায়",liveReqs:"চলমান আবেদন",noPendingReqs:"কোনো আবেদন অপেক্ষায় নেই।",noLiveReqs:"কোনো চলমান আবেদন নেই।",approveShort:"অনুমোদন",del:"মুছুন",doneBtn:"✅ রক্ত পাওয়া গেছে / সম্পন্ন",cancelBtn:"বাতিল",
@@ -768,7 +771,7 @@ contactLbl:"যোগাযোগ",confirmDelete:"মুছবেন?",confirmCa
 addMember:"নতুন সদস্য যোগ করুন",mName:"নাম",mRole:"পদবি",mRolePh:"যেমন: সভাপতি",mCat:"বিভাগ/ক্যাটাগরি",mCatPh:"যেমন: কার্যনির্বাহী কমিটি",mOrder:"ক্রম (ছোট = আগে)",mTenure:"মেয়াদ",mPhoto:"ছবির লিংক",add:"যোগ করুন",orderLbl:"ক্রম",noMembers:"কমিটিতে এখনো কেউ নেই।",needName:"নাম দিন",
 save:"সংরক্ষণ করুন",saved:"সংরক্ষিত হয়েছে",
 setAbout:"আমাদের সম্পর্কে",setAddress:"ঠিকানা",setHotline:"হেল্পলাইন",setNotice:"জরুরি নোটিশ (ফাঁকা = বন্ধ)",setWhatsapp:"WhatsApp নম্বর (880...)",setMessenger:"Messenger username",setWomen:"নারী দাতার জন্য যোগাযোগ (নারী বিষয়ক সম্পাদক)",setAmbulance:"অ্যাম্বুলেন্স হেল্পলাইন (প্রতি লাইনে: নাম — নম্বর)",setBloodBank:"ব্লাড ব্যাংক হেল্পলাইন (প্রতি লাইনে: নাম — নম্বর)",setBaseline:"আগের মোট সফল রক্তদান (ওয়েবসাইটের আগের হিসাব, সংখ্যায়)",
-modEmail:"মডারেটরের Gmail",modAdd:"মডারেটর যোগ করুন",modRemove:"সরান",
+modEmail:"Gmail ঠিকানা",modAdd:"যোগ করুন",modRemove:"সরান",
 noticeT:"জরুরি নোটিশ",noticeLbl:"হোমপেজের নোটিশ (ফাঁকা = বন্ধ)",noticeSave:"নোটিশ সংরক্ষণ",noticeSaved:"নোটিশ সংরক্ষিত হয়েছে",
 newEvent:"নতুন ইভেন্ট",evTitle:"শিরোনাম",evDate:"তারিখ",evPlace:"স্থান",evType:"ধরন",evTypePh:"ক্যাম্পেইন / সভা",evImage:"ছবির লিংক",evDesc:"বিবরণ",evPublish:"ইভেন্ট প্রকাশ করুন",needTitle:"শিরোনাম দিন",
 anonymous:"নামহীন",resolved:"সমাধান হয়েছে",unresolved:"বাকি আছে",markResolved:"সমাধান হয়েছে",noComplaints:"কোনো প্রশ্ন বা অভিযোগ আসেনি।",
@@ -777,7 +780,7 @@ weekly:"সাপ্তাহিক",monthly:"মাসিক",yearly:"বাৎ
 last7:"গত ৭ দিন",lastMonth:"গত ১ মাস",lastYear:"গত ১ বছর",totalReqs:"মোট আবেদন ({label})",successfulDonations:"সফল রক্তদান",newDonors:"নতুন দাতা নিবন্ধন",byGroup:"রক্তের গ্রুপ অনুযায়ী সফল রক্তদান",csvDownload:"CSV ডাউনলোড",printPdf:"প্রিন্ট / PDF",
 csvDate:"তারিখ",csvGroup:"রক্তের গ্রুপ",csvArea:"এলাকা/হাসপাতাল",csvDonor:"দাতার নাম",csvSource:"উৎস",
 certTitle:"রক্তদান প্রশংসাপত্র",certLine:"মানবতার সেবায় স্বেচ্ছায় রক্তদানের জন্য আন্তরিক কৃতজ্ঞতা জানানো হচ্ছে",certGroup:"রক্তের গ্রুপ",certDate:"রক্তদানের তারিখ",certCode:"যাচাই কোড",certDefault:"রক্তদাতা"},
-en:{orgName:"Chattogram Blood Foundation",slogan:"Proud to donate blood, united in humanity",orgMeta:"Non-political & non-profit organisation · Founded 13 August 2024",warning:"Never pay anyone for blood. Buying and selling blood is a crime.",
+en:{verifiedOrg:"Verified Organisation",orgName:"Chattogram Blood Foundation",slogan:"Proud to donate blood, united in humanity",orgMeta:"Non-political & non-profit organisation · Founded 13 August 2024",warning:"Never pay anyone for blood. Buying and selling blood is a crime.",
 navHome:"Home",navDonors:"Find Donor",navUrgent:"Urgent Requests",navJoin:"Become a Donor",navAbout:"Organisation",navTeam:"Committee",navEvents:"Events",navContact:"Contact",navMember:"Member",
 urgentCta:"Post Urgent Request",stDonors:"Total Approved Donors",stDonations:"Successful Donations / People Helped",stVisitors:"Total Visitors",stOnline:"Online Now",
 qaTitle:"Quick Services",qaSub:"Reach the service you need in one click",qaDonors:"Find verified donors by group and area and call them directly",qaUrgent:"Post an urgent request and see ongoing requests",qaJoin:"Register as a blood donor and stand with humanity",qaContact:"Helpline, ambulance and blood bank numbers",
@@ -823,8 +826,8 @@ dashT:"Member Dashboard",dashPhone:"Registered Phone Number",dashBtn:"View My Re
 dashNeed:"Please enter a phone number.",dashSearching:"Searching…",dashNone:"No public donor record found for this number. If your number is hidden or verification is pending, it will not show here — please contact the organisation.",
 dashStatus:"Status",dashReady:"🟢 Ready to donate",dashResting:"🟡 Resting",dashTotal:"Total recorded donations",dashFail:"Could not load the record. Please try again later.",groupLbl:"Group",
 idCardT:"Member ID Card",idRole:"Role / Title",phRole:"e.g. Member",idCode:"Member Number",idMake:"Create Card",print:"Print",idDefaultName:"Member Name",idDefaultRole:"Member",
-adminH:"Admin Panel",adminLogin:"Admin Login",logout:"Logout",footServices:"Services",footOrg:"Organisation",
-superAdmin:"Super Admin",moderator:"Moderator",loginFail:"Login failed",noPermission:"This account has no admin permission.",loading:"Loading…",loadFail:"Could not load data. Please check your internet or database rules.",
+adminH:"Admin Panel",memberLogin:"Member Login",adminRole:"Admin",modRoleLbl:"Role",welcomeBack:"Welcome",logout:"Logout",footServices:"Services",footOrg:"Organisation",
+superAdmin:"Super Admin",moderator:"Moderator",loginFail:"Login failed",loading:"Loading…",loadFail:"Could not load data. Please check your internet or database rules.",
 tabDonors:"Donor Verification",tabReqs:"Requests",tabTeam:"Committee",tabSet:"Settings",tabMods:"Moderators",tabReport:"Reports",tabEvents:"Events & Notice",tabComplaints:"Questions/Complaints",
 femaleHidden:"Female — number will not be published",phoneHidden:"Number hidden",phone:"Phone",lastDonation:"Last donation",approve:"Approve",reject:"Reject",noPendingDonors:"No donors awaiting verification.",confirmReject:"Reject this donor?",
 pendingReqs:"Awaiting Approval",liveReqs:"Ongoing Requests",noPendingReqs:"No requests awaiting approval.",noLiveReqs:"No ongoing requests.",approveShort:"Approve",del:"Delete",doneBtn:"✅ Blood Received / Completed",cancelBtn:"Cancel",
@@ -832,7 +835,7 @@ contactLbl:"Contact",confirmDelete:"Delete this?",confirmCancel:"Cancel this req
 addMember:"Add New Member",mName:"Name",mRole:"Role",mRolePh:"e.g. President",mCat:"Category",mCatPh:"e.g. Executive Committee",mOrder:"Order (smaller = first)",mTenure:"Tenure",mPhoto:"Photo Link",add:"Add",orderLbl:"Order",noMembers:"No committee members yet.",needName:"Please enter a name",
 save:"Save",saved:"Saved",
 setAbout:"About Us",setAddress:"Address",setHotline:"Helpline",setNotice:"Urgent Notice (blank = off)",setWhatsapp:"WhatsApp Number (880...)",setMessenger:"Messenger username",setWomen:"Contact for female donors (Women's Affairs Secretary)",setAmbulance:"Ambulance Helpline (one per line: Name — Number)",setBloodBank:"Blood Bank Helpline (one per line: Name — Number)",setBaseline:"Previous total successful donations (before this website, as a number)",
-modEmail:"Moderator's Gmail",modAdd:"Add Moderator",modRemove:"Remove",
+modEmail:"Gmail address",modAdd:"Add",modRemove:"Remove",
 noticeT:"Urgent Notice",noticeLbl:"Homepage notice (blank = off)",noticeSave:"Save Notice",noticeSaved:"Notice saved",
 newEvent:"New Event",evTitle:"Title",evDate:"Date",evPlace:"Place",evType:"Type",evTypePh:"Campaign / Meeting",evImage:"Image Link",evDesc:"Description",evPublish:"Publish Event",needTitle:"Please enter a title",
 anonymous:"Anonymous",resolved:"Resolved",unresolved:"Pending",markResolved:"Mark Resolved",noComplaints:"No questions or complaints yet.",
@@ -893,6 +896,7 @@ $("rv").onchange=()=>fillDistricts("rv","rd",false);
 function applyLang(){
  document.documentElement.lang=lang;
  document.querySelectorAll("[data-i18n]").forEach(el=>el.textContent=t(el.dataset.i18n));
+ document.querySelectorAll("[data-i18n-title]").forEach(el=>el.title=t(el.dataset.i18nTitle));
  document.querySelectorAll("[data-i18n-ph]").forEach(el=>el.placeholder=t(el.dataset.i18nPh));
  $("langBtn").textContent=lang==="bn"?"EN":"বাংলা";
  buildDropdowns();renderSettings();renderStats(false);renderDonors();renderRequests();renderTeam();renderEvents();match();restCalc();
@@ -1147,24 +1151,27 @@ $("idMake").onclick=async()=>{
 $("idPrint").onclick=()=>window.print();
 
 /* ================= Admin panel ================= */
-$("loginBtn").onclick=()=>signInWithPopup(auth,new GoogleAuthProvider()).then(()=>{location.hash="#/admin"}).catch(()=>toast(t("loginFail"),true));
+let isSuper=false,justLoggedIn=false;
+$("loginBtn").onclick=()=>{justLoggedIn=true;signInWithPopup(auth,new GoogleAuthProvider()).catch(()=>{justLoggedIn=false;toast(t("loginFail"),true)})};
 $("logoutBtn").onclick=()=>signOut(auth);
 onAuthStateChanged(auth,async u=>{
- currentUser=u;role=null;
- if(u){
-  if(u.email===ADMIN&&u.emailVerified)role="admin";
-  else{try{if((await getDoc(doc(db,"mods",u.email))).exists())role="mod"}catch(e){}}
+ currentUser=u;role=null;isSuper=false;
+ if(u&&u.emailVerified){
+  if(u.email===ADMIN){role="admin";isSuper=true}
+  else{try{const m=await getDoc(doc(db,"mods",u.email));if(m.exists())role=m.data().role==="admin"?"admin":"mod"}catch(e){}}
  }
  $("loginBtn").style.display=u?"none":"inline-block";
  $("logoutBtn").style.display=u?"inline-block":"none";
- if(u&&!role)toast(t("noPermission"),true);
+ const wf=$("whoFoot");wf.style.display=u?"inline":"none";wf.textContent=u?u.email:"";
+ document.querySelectorAll(".adminNav").forEach(a=>a.style.display=role?"":"none");
  if(role)buildAdminTabs();
+ if(justLoggedIn&&u){justLoggedIn=false;if(role){toast(t("welcomeBack"));location.hash="#/admin"}}
  route();
 });
 function buildAdminTabs(){
- $("who").textContent=currentUser.email+" ("+(role==="admin"?t("superAdmin"):t("moderator"))+")";
- const tabs=[["donors","tabDonors"],["reqs","tabReqs"],["team","tabTeam"],["set","tabSet"],["report","tabReport"],["events","tabEvents"],["complaints","tabComplaints"]];
- if(role==="admin")tabs.splice(4,0,["mods","tabMods"]);
+ $("who").textContent=currentUser.email+" ("+(isSuper?t("superAdmin"):role==="admin"?t("adminRole"):t("moderator"))+")";
+ const tabs=[["donors","tabDonors"],["reqs","tabReqs"],["team","tabTeam"],["report","tabReport"],["events","tabEvents"],["complaints","tabComplaints"]];
+ if(role==="admin"){tabs.splice(3,0,["set","tabSet"]);tabs.splice(4,0,["mods","tabMods"])}
  $("adminTabs").innerHTML=tabs.map(x=>`<button type="button" data-tab="${x[0]}" class="${x[0]===adminCurrentTab?"on":""}">${t(x[1])}</button>`).join("");
  $("adminTabs").querySelectorAll("button").forEach(b=>b.onclick=()=>{adminCurrentTab=b.dataset.tab;
   $("adminTabs").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));adminTab(adminCurrentTab)});
@@ -1245,9 +1252,10 @@ async function adminTab(k){
  if(k==="mods"){
   const sn=await getDocs(collection(db,"mods"));
   body(`<div class="card"><div class="row"><div class="field"><label>${t("modEmail")}</label><input id="me" placeholder="example@gmail.com"></div>
+   <div class="field"><label>${t("modRoleLbl")}</label><select id="mr2"><option value="mod">${t("moderator")}</option><option value="admin">${t("adminRole")}</option></select></div>
    <button type="button" class="btn sm" id="modAdd">${t("modAdd")}</button></div></div>`
-   +sn.docs.map(d=>`<div class="card" style="margin-top:12px">${esc(d.id)} <button type="button" class="btn ghost sm" data-moddel="${esc(d.id)}" style="float:right">${t("modRemove")}</button></div>`).join(""));
-  $("modAdd").onclick=async()=>{const e=val("me").toLowerCase();if(e){await setDoc(doc(db,"mods",e),{at:Date.now()});adminTab("mods")}};
+   +sn.docs.map(d=>`<div class="card" style="margin-top:12px">${esc(d.id)} <span class="badge ${d.data().role==="admin"?"red":""}">${d.data().role==="admin"?t("adminRole"):t("moderator")}</span> <button type="button" class="btn ghost sm" data-moddel="${esc(d.id)}" style="float:right">${t("modRemove")}</button></div>`).join(""));
+  $("modAdd").onclick=async()=>{const e=val("me").toLowerCase();if(e){await setDoc(doc(db,"mods",e),{role:val("mr2")==="admin"?"admin":"mod",at:Date.now()});adminTab("mods")}};
   $("adminBody").querySelectorAll("[data-moddel]").forEach(b=>b.onclick=async()=>{await deleteDoc(doc(db,"mods",b.dataset.moddel));adminTab("mods")});
  }
  if(k==="report")renderReport();

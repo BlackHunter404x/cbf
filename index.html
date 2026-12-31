@@ -14,7 +14,7 @@
 <script>try{if((navigator.hardwareConcurrency&&navigator.hardwareConcurrency<=4)||(navigator.deviceMemory&&navigator.deviceMemory<=2)||(navigator.connection&&navigator.connection.saveData)||innerWidth<=768)document.documentElement.classList.add("perf-lite")}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 /* ============================================================
    CBF — iOS 27 "Liquid Glass" design
@@ -59,7 +59,7 @@ html[data-theme="dark"]{
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;font-family:"Hind Siliguri","Noto Sans Bengali",Inter,system-ui,-apple-system,"Segoe UI",sans-serif;font-feature-settings:normal;font-variant-numeric:normal;text-rendering:optimizeLegibility;
+body{margin:0;font-family:"Noto Sans Bengali","Hind Siliguri",Inter,system-ui,-apple-system,"Segoe UI",sans-serif;font-feature-settings:normal;font-variant-numeric:normal;text-rendering:optimizeLegibility;
 background:var(--mesh);background-attachment:fixed;color:var(--text);line-height:1.65;
 -webkit-font-smoothing:antialiased;min-height:100vh;overflow-x:hidden}
 /* slow drifting colour blobs behind the glass (transform only — cheap) */
@@ -69,10 +69,10 @@ background:
  radial-gradient(500px 500px at 78% 68%,rgba(200,32,58,.26),transparent 65%);
 animation:drift 26s ease-in-out infinite alternate}
 @keyframes drift{from{transform:translate3d(-2.5%,-1.5%,0) scale(1)}to{transform:translate3d(2.5%,2%,0) scale(1.07)}}
-h1,h2,h3,h4,.brandName,.stat b,.btn,label,summary{font-family:"Hind Siliguri","Noto Sans Bengali",Inter,system-ui,sans-serif;letter-spacing:normal}
-html[lang="en"] body,html[lang="en"] h1,html[lang="en"] h2,html[lang="en"] h3{font-family:Inter,"Hind Siliguri","Noto Sans Bengali",system-ui,sans-serif}
-input,select,textarea,button{font-family:"Hind Siliguri","Noto Sans Bengali",Inter,system-ui,sans-serif;font-feature-settings:normal}
-.bnNum{font-family:"Hind Siliguri","Noto Sans Bengali",sans-serif}
+h1,h2,h3,h4,.brandName,.stat b,.btn,label,summary{font-family:"Noto Sans Bengali","Hind Siliguri",Inter,system-ui,sans-serif;letter-spacing:normal}
+html[lang="en"] body,html[lang="en"] h1,html[lang="en"] h2,html[lang="en"] h3{font-family:Inter,"Noto Sans Bengali","Hind Siliguri",system-ui,sans-serif}
+input,select,textarea,button{font-family:"Noto Sans Bengali","Hind Siliguri",Inter,system-ui,sans-serif;font-feature-settings:normal}
+.bnNum{font-family:"Noto Sans Bengali","Hind Siliguri",sans-serif}
 a{color:var(--red);text-decoration:none}
 img{max-width:100%}
 .wrap{max-width:1180px;margin:auto;padding:0 18px}
@@ -1303,6 +1303,8 @@ Object.assign(T.bn,{sendEmailOtp:"OTP কোড পাঠান",sendingOtp:"ক
 Object.assign(T.en,{sendEmailOtp:"Send OTP Code",sendingOtp:"Sending code…",emailOtpNote:"A 6-digit OTP code will be sent to your email. Enter it here to log in — no password needed. Never share the code with anyone.",otpCodeLbl:"6-digit code from your email",otpCodePh:"6-digit code",verifyOtp:"Log in with Code",verifying:"Verifying…",resendOtp:"Resend Code",resendWait:"You can resend in {n} seconds",changeEmail:"Change Email",otpExpiryNote:"The code is valid for 10 minutes. Check your spam folder if you don't see the email.",otpSent:"✅ OTP code sent to {email}. Please open your email (check spam too) and enter the code.",otpBad:"That code is not correct. Please check and try again.",otpExpired:"The code has expired. Please send a new code.",otpTooMany:"Too many wrong attempts. Please send a new code.",otpNeedCode:"Please enter the 6-digit code.",memberEmailIs:"Logged in as: {email}"});
 Object.assign(T.en,{tabRatings:"Ratings/Feedback",rateTitle:"Rate the Blood Donor",rateSub:"Alhamdulillah, you received blood! Tell us about the donor — this stays with the CBF team only and is never published.",rateDonor:"Who donated the blood?",rateChoose:"Please choose",rateDonorFree:"Not in the list — I'll type the name",rateDonorNameLbl:"Type the donor's name",rateDonorNamePh:"Donor's name",rateStars:"Overall rating (stars)",rateBehavior:"How was their behaviour?",behPolite:"Polite",behGood:"Good",behAverage:"Average",behBad:"Bad",rateMoney:"Did they ask for any money for donating?",rateYes:"Yes",rateNo:"No",rateFeedback:"Your feedback (optional)",rateFeedbackPh:"Write anything you want to share…",rateSubmit:"Send Rating",rateSkip:"Not now, skip",rateNeed:"Please give the donor name, star rating, behaviour, and whether money was asked.",rateDone:"✅ Thank you! Your rating has reached the CBF team.",rateFail:"Could not send the rating, please try again.",rateMoneyWarn:"⚠️ Reported to have asked for money!",rateMoneyNo:"Did not ask for money",rateNone:"No ratings yet.",rateAvgSummary:"Average rating by donor",rateCount:"ratings",rateAvg:"Average"});
 Object.assign(T.en,{navBloodBanks:"Blood Banks",qaBloodBanks:"Blood banks and other sources where blood may be available — addresses and numbers",bloodBanksH:"Blood Banks & Blood Sources",bloodBanksSub:"If blood is not available with us, try these blood banks and sources",bbEmpty:"Information will be added soon.",bbSeeAll:"See All Blood Banks",bbCall:"Call",bbWhatsApp:"WhatsApp",tabBloodBanks:"Blood Banks",bbAdd:"Add Blood Bank",bbName:"Name",bbAddress:"Address",bbArea:"Area",bbDistrict:"District",bbPhone:"Phone Number",bbNote:"Note (optional)",bbNeedName:"Please enter the blood bank name.",bbSaved:"✅ Saved.",bbEdit:"Edit",bbCancelEdit:"Cancel",setEmail:"Email Address",ccEmail:"Email Us",ccEmailSub:"Send any question or information by email",ccWhatsApp:"Chat on WhatsApp",ccWhatsAppSub:"Message us directly on WhatsApp",ccCall:"Call Us",ccCallSub:"Call the helpline directly",ccChat:"Live Chat",ccChatSub:"Message us right now from this website",ccSoon:"Coming soon"});
+Object.assign(T.bn,{mPhone:"ফোন / WhatsApp নম্বর (ঐচ্ছিক)",waConnect:"WhatsApp-এ যোগাযোগ",mEdit:"সম্পাদনা",mCancelEdit:"বাতিল"});
+Object.assign(T.en,{mPhone:"Phone / WhatsApp Number (optional)",waConnect:"Chat on WhatsApp",mEdit:"Edit",mCancelEdit:"Cancel"});
 let lang=localStorage.getItem("cbf-lang")==="en"?"en":"bn";
 const t=(k,v)=>{let s=(T[lang]&&T[lang][k])||T.bn[k]||k;if(v)for(const x in v)s=s.replaceAll("{"+x+"}",v[x]);return s};
 const loc=(o,f)=>lang==="en"?((o&&o[f+"En"])||(o&&o[f])||""):((o&&o[f])||"");
@@ -1685,11 +1687,13 @@ function renderTeam(){
  const list=[...allTeam].sort((a,b)=>(a.order||99)-(b.order||99));
  $("teamList").innerHTML=list.length?list.map(m=>{
   const women=/নারী|women/i.test(m.role||"");
+  const ph=normPhone(m.phone||"");const phOk=isBdMobile(ph);const wa=phOk?"880"+ph.slice(1):"";
   return `<div class="card hover ${women?"hl":""}" style="text-align:center">
   ${m.photo?`<img class="avatar" src="${esc(safeImg(m.photo))}" alt="${esc(loc(m,"name"))}" loading="lazy">`:`<div class="avatar" style="display:grid;place-items:center;font-size:2.2rem">🩸</div>`}
   <h3>${esc(loc(m,"name"))}${m.badge==="none"?"":vBadge(m.badge==="member"?"member":"committee",18)}</h3><p><span class="badge ${women?"red":""}">${esc(loc(m,"role"))}</span></p>
   <p class="muted small">${esc(loc(m,"cat"))}${m.tenure?" · "+t("tenure")+": "+esc(num(m.tenure)):""}</p>
-  ${women&&S.womenContact?`<p class="small">${t("womenContactLbl")}: ${esc(S.womenContact)}</p>`:""}</div>`;
+  ${women&&S.womenContact?`<p class="small">${t("womenContactLbl")}: ${esc(S.womenContact)}</p>`:""}
+  ${phOk?`<div class="bbActions" style="justify-content:center"><a class="btn green sm" target="_blank" rel="noopener" href="https://wa.me/${esc(wa)}">🟢 ${t("waConnect")}</a><a class="btn sm" href="tel:${esc(ph)}">📞 ${t("bbCall")}</a></div>`:""}</div>`;
  }).join(""):`<div class="empty"><span class="ic">👥</span>${t("noTeam")}</div>`;
 }
 
@@ -2128,7 +2132,7 @@ async function adminTab(k){
  if(k==="team"){
   const sn=await getDocs(collection(db,"committee"));
   const list=sn.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(a.order||99)-(b.order||99));
-  body(`<div class="card"><h3>${t("addMember")}</h3><div class="row">
+  body(`<div class="card"><h3 id="mFormTitle">${t("addMember")}</h3><div class="row">
    <div class="field"><label>${t("mName")}</label><input id="mn"></div>
    <div class="field"><label>${t("mNameEn")}</label><input id="mne" placeholder="${t("mNameEnPh")}"></div>
    <div class="field"><label>${t("mRole")}</label><input id="mr" placeholder="${t("mRolePh")}"></div>
@@ -2138,13 +2142,27 @@ async function adminTab(k){
    <div class="field"><label>${t("mOrder")}</label><input id="mo" type="number" value="99"></div>
    <div class="field"><label>${t("mTenure")}</label><input id="mt" placeholder="${num("2026")}–${num("2027")}"></div>
    <div class="field"><label>${t("mPhoto")}</label><input id="mp" placeholder="https://…"></div>
+   <div class="field"><label>${t("mPhone")}</label><input id="mph" inputmode="tel" placeholder="01XXXXXXXXX"></div>
    <div class="field"><label>${t("badgeType")}</label><select id="mb"><option value="committee">${t("badgeCommittee")}</option><option value="member">${t("badgeMember")}</option><option value="none">${t("badgeNone")}</option></select></div></div>
-   <p style="margin-top:14px"><button type="button" class="btn sm" id="madd">${t("add")}</button></p></div>`
-   +(list.length?list.map(m=>`<div class="card" style="margin-top:12px"><b>${esc(loc(m,"name"))}</b>${m.badge==="none"?"":vBadge(m.badge==="member"?"member":"committee",15)} — ${esc(loc(m,"role"))} <span class="muted small">(${esc(loc(m,"cat"))}, ${t("orderLbl")} ${num(m.order||99)})</span>
-     <button type="button" class="btn ghost sm" data-mdel="${esc(m.id)}" style="float:right">${t("del")}</button></div>`).join(""):`<div class="empty" style="margin-top:14px">${t("noMembers")}</div>`));
+   <p style="margin-top:14px"><button type="button" class="btn sm" id="madd">${t("add")}</button> <button type="button" class="btn ghost sm" id="mCancel" style="display:none">${t("mCancelEdit")}</button></p></div>`
+   +(list.length?list.map(m=>`<div class="card" style="margin-top:12px"><b>${esc(loc(m,"name"))}</b>${m.badge==="none"?"":vBadge(m.badge==="member"?"member":"committee",15)} — ${esc(loc(m,"role"))} <span class="muted small">(${esc(loc(m,"cat"))}, ${t("orderLbl")} ${num(m.order||99)}${m.phone?", 📞 "+esc(num(m.phone)):""})</span>
+     <span style="float:right"><button type="button" class="btn ghost sm" data-medit="${esc(m.id)}">${t("mEdit")}</button> <button type="button" class="btn ghost sm" data-mdel="${esc(m.id)}">${t("del")}</button></span></div>`).join(""):`<div class="empty" style="margin-top:14px">${t("noMembers")}</div>`));
+  let mEditId=null;
+  const mClear=()=>{mEditId=null;["mn","mne","mr","mre","mc","mce","mt","mp","mph"].forEach(id=>$(id).value="");$("mo").value=99;$("mb").value="committee";
+   $("mFormTitle").textContent=t("addMember");$("madd").textContent=t("add");$("mCancel").style.display="none"};
+  $("mCancel").onclick=mClear;
   $("madd").onclick=async()=>{if(!val("mn")){toast(t("needName"),true);return}
-   await addDoc(collection(db,"committee"),{name:val("mn"),nameEn:val("mne"),role:val("mr"),roleEn:val("mre"),cat:val("mc"),catEn:val("mce"),order:+val("mo")||99,tenure:val("mt"),photo:val("mp"),badge:val("mb")||"committee"});
-   adminTab("team");loadTeam()};
+   const mph=normPhone(val("mph"));if(mph&&!isBdMobile(mph)){toast(t("phoneBad"),true);return}
+   const data={name:val("mn"),nameEn:val("mne"),role:val("mr"),roleEn:val("mre"),cat:val("mc"),catEn:val("mce"),order:+val("mo")||99,tenure:val("mt"),photo:val("mp"),phone:mph,badge:val("mb")||"committee"};
+   if(mEditId)await updateDoc(doc(db,"committee",mEditId),data);
+   else await addDoc(collection(db,"committee"),data);
+   toast(t("saved"));adminTab("team");loadTeam()};
+  $("adminBody").querySelectorAll("[data-medit]").forEach(b=>b.onclick=()=>{const x=list.find(y=>y.id===b.dataset.medit);if(!x)return;
+   mEditId=x.id;$("mn").value=x.name||"";$("mne").value=x.nameEn||"";$("mr").value=x.role||"";$("mre").value=x.roleEn||"";
+   $("mc").value=x.cat||"";$("mce").value=x.catEn||"";$("mo").value=x.order??99;$("mt").value=x.tenure||"";
+   $("mp").value=x.photo||"";$("mph").value=x.phone||"";$("mb").value=(x.badge==="gold"?"committee":x.badge)||"committee";
+   $("mFormTitle").textContent=t("mEdit")+": "+(loc(x,"name")||"");$("madd").textContent=t("save");$("mCancel").style.display="";
+   $("mFormTitle").scrollIntoView({behavior:"smooth",block:"start"});$("mn").focus()});
   $("adminBody").querySelectorAll("[data-mdel]").forEach(b=>b.onclick=async()=>{if(confirm(t("confirmDelete"))){await deleteDoc(doc(db,"committee",b.dataset.mdel));adminTab("team");loadTeam()}});
  }
  if(k==="set"){
@@ -2359,7 +2377,7 @@ async function drawReport(){
   <button type="button" class="btn ghost sm" onclick="window.print()">${t("printPdf")}</button></p>`;
  const cv=$("chart"),ctx=cv.getContext("2d");
  const max=Math.max(1,...Object.values(byGroup));const bw=cv.width/GROUPS.length;
- ctx.font="16px sans-serif";ctx.textAlign="center";
+ ctx.font="16px \"Noto Sans Bengali\",\"Hind Siliguri\",sans-serif";ctx.textAlign="center";
  GROUPS.forEach((g,i)=>{const h=(byGroup[g]/max)*(cv.height-70);
   const grad=ctx.createLinearGradient(0,cv.height-40-h,0,cv.height-40);
   grad.addColorStop(0,"#e8405a");grad.addColorStop(1,"#a80f26");ctx.fillStyle=grad;
@@ -2385,14 +2403,14 @@ async function makeCertificate(){
  x.strokeStyle="#0b2a5b";x.lineWidth=3;x.strokeRect(52,52,1096,746);
  x.textAlign="center";x.fillStyle="#0b2a5b";
  try{const im=new Image();im.src="logo.jpg";await im.decode();x.save();x.beginPath();x.arc(600,108,46,0,Math.PI*2);x.clip();x.drawImage(im,554,62,92,92);x.restore()}catch(e){}
- x.font="bold 52px sans-serif";x.fillText(t("orgName")+" (CBF)",600,198);
- x.fillStyle="#d81f36";x.font="bold 42px sans-serif";x.fillText(t("certTitle"),600,268);
- x.fillStyle="#333";x.font="28px sans-serif";
+ x.font="bold 52px \"Noto Sans Bengali\",\"Hind Siliguri\",sans-serif";x.fillText(t("orgName")+" (CBF)",600,198);
+ x.fillStyle="#d81f36";x.font="bold 42px \"Noto Sans Bengali\",\"Hind Siliguri\",sans-serif";x.fillText(t("certTitle"),600,268);
+ x.fillStyle="#333";x.font="28px \"Noto Sans Bengali\",\"Hind Siliguri\",sans-serif";
  x.fillText(t("certLine"),600,312);
- x.fillStyle="#0b2a5b";x.font="bold 62px sans-serif";x.fillText(name,600,432);
- x.fillStyle="#333";x.font="31px sans-serif";
+ x.fillStyle="#0b2a5b";x.font="bold 62px \"Noto Sans Bengali\",\"Hind Siliguri\",sans-serif";x.fillText(name,600,432);
+ x.fillStyle="#333";x.font="31px \"Noto Sans Bengali\",\"Hind Siliguri\",sans-serif";
  x.fillText(`${t("certGroup")}: ${group}   ·   ${t("certDate")}: ${fmtDate(date)}`,600,522);
- x.font="25px sans-serif";x.fillStyle="#666";
+ x.font="25px \"Noto Sans Bengali\",\"Hind Siliguri\",sans-serif";x.fillStyle="#666";
  x.fillText(t("slogan"),600,642);
  x.fillText(t("certCode")+": "+code,600,732);
  const a=document.createElement("a");a.href=cv.toDataURL("image/png");

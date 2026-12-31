@@ -372,9 +372,9 @@ footer{background:linear-gradient(180deg,#0a2450,#060f28)}
  body::before{animation:none}
 }
 /* ---------- Member login modal (Google + Email link) ---------- */
-#loginModal,#rateModal{position:fixed;inset:0;z-index:300;display:grid;place-items:center;padding:16px;
+#loginModal,#rateModal,#fbModal{position:fixed;inset:0;z-index:300;display:grid;place-items:center;padding:16px;
 background:rgba(40,4,14,.48);backdrop-filter:blur(8px) saturate(150%);-webkit-backdrop-filter:blur(8px) saturate(150%)}
-#loginModal[hidden],#rateModal[hidden]{display:none}
+#loginModal[hidden],#rateModal[hidden],#fbModal[hidden]{display:none}
 .loginCard{position:relative;width:min(430px,100%);max-height:92vh;overflow:auto;border-radius:30px;corner-shape:squircle;
 padding:26px 24px 22px;color:var(--text);background:var(--glassStrong);border:1px solid var(--glassBorder);
 box-shadow:var(--specular),var(--shadowLg);backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur);
@@ -390,7 +390,9 @@ border:1px solid var(--glassBorder);background:var(--glassSoft);color:var(--text
 .loginPane .btn{width:100%;justify-content:center;margin-top:14px}
 .loginPane .btn.ghost{margin-top:10px}
 .loginNote{color:var(--muted);font-size:.9rem;margin:12px 0 0;text-align:center}
-@media print{header,footer,.fab,.tabs,.mobileNav,#toastBox,#loginModal,#rateModal,button{display:none!important}body{background:#fff}body::before{display:none}.page{display:none!important}.page.active{display:block!important;animation:none}.card,.stat{backdrop-filter:none;-webkit-backdrop-filter:none;background:#fff}}
+#otpCode{text-align:center;font-size:1.6rem;font-weight:800;letter-spacing:.45em;padding-left:.45em}
+#memberEmailLine{margin:0 0 18px;font-weight:700}
+@media print{header,footer,.fab,.tabs,.mobileNav,#toastBox,#loginModal,#rateModal,#fbModal,button{display:none!important}body{background:#fff}body::before{display:none}.page{display:none!important}.page.active{display:block!important;animation:none}.card,.stat{backdrop-filter:none;-webkit-backdrop-filter:none;background:#fff}}
 .starRow{display:flex;gap:6px;margin:4px 0 2px}
 .starRow button{font-size:1.9rem;line-height:1;background:none;border:none;cursor:pointer;color:#c9c9d4;padding:2px 4px}
 .starRow button.on{color:#f5a623}
@@ -487,7 +489,7 @@ html[data-theme="dark"] .formSec{color:#ff9db0}
  .page.active{animation:windowIn .28s ease both}
  .page.active>*{animation:none}
  .card.hover:hover,.stat:hover,.btn:hover{transform:none}
- #loginModal,#rateModal{background:rgba(40,4,14,.62)}
+ #loginModal,#rateModal,#fbModal{background:rgba(40,4,14,.62)}
  .skel{animation:none}
  header{background:linear-gradient(115deg,rgba(150,16,48,.96),rgba(214,36,78,.94) 52%,rgba(140,14,44,.96));box-shadow:0 8px 22px rgba(160,20,60,.28)}
  .mobileNav{background:linear-gradient(165deg,rgba(150,16,48,.97),rgba(120,12,40,.97))}
@@ -856,6 +858,7 @@ nav.mainNav a{font-size:13.5px;padding:6px 7px}
 <div class="pageHead"><span class="kicker" data-i18n="navMember">সদস্য</span>
 <h2 data-i18n="memberH">সদস্য সেবা ও স্মার্ট টুলস</h2>
 <p class="sub" data-i18n="memberSub">গ্রুপ ম্যাচিং, বিশ্রাম হিসাব, নিজের রেকর্ড ও আইডি কার্ড</p></div>
+<p id="memberEmailLine" class="muted" hidden></p>
 <div class="grid">
 <div class="card hover"><h3>🧬 <span data-i18n="matchT">রক্তের গ্রুপ ম্যাচিং</span></h3>
 <div class="row"><div class="field"><label for="cg" data-i18n="fGroup">রক্তের গ্রুপ</label><select id="cg"></select></div>
@@ -912,7 +915,8 @@ nav.mainNav a{font-size:13.5px;padding:6px 7px}
 <a href="#/about" data-i18n="navAbout">সংগঠন</a>
 <a href="#/team" data-i18n="navTeam">কমিটি</a>
 <a href="#/events" data-i18n="eventsH">ইভেন্ট ও গ্যালারি</a>
-<a href="#/contact" data-i18n="navContact">যোগাযোগ</a></div>
+<a href="#/contact" data-i18n="navContact">যোগাযোগ</a>
+<a href="#" id="footFeedback" data-i18n="fbLink">মতামত / সমস্যা জানান</a></div>
 <div><h4 data-i18n="officialContact">অফিশিয়াল যোগাযোগ</h4>
 <div id="footContact" class="small">…</div>
 <p style="margin-top:16px">
@@ -937,10 +941,20 @@ nav.mainNav a{font-size:13.5px;padding:6px 7px}
 <p class="loginNote" data-i18n="googleNote">আপনার Gmail দিয়ে এক ক্লিকেই হয়ে যাবে — আলাদা পাসওয়ার্ড লাগবে না।</p>
 </div>
 <div class="loginPane" id="paneEmail" hidden>
+<div id="otpStepEmail">
 <div class="field"><label for="loginEmail" data-i18n="emailLbl">ইমেইল ঠিকানা</label>
 <input id="loginEmail" type="email" inputmode="email" autocomplete="email" data-i18n-ph="emailPh" placeholder="you@example.com"></div>
-<button class="btn" id="sendEmailLinkBtn" type="button" data-i18n="sendEmailLink">লগইন লিংক পাঠান</button>
-<p class="loginNote" data-i18n="emailLinkNote">লগইন লিংক ইমেইলে যাবে। ইমেইল খুলে লিংকে চাপ দিলেই লগইন হয়ে যাবে — পাসওয়ার্ড লাগবে না। লিংক কারো সঙ্গে শেয়ার করবেন না।</p>
+<button class="btn" id="sendOtpBtn" type="button" data-i18n="sendEmailOtp">OTP কোড পাঠান</button>
+<p class="loginNote" data-i18n="emailOtpNote">আপনার ইমেইলে ৬ সংখ্যার OTP কোড যাবে। কোডটি এখানে বসালেই লগইন হয়ে যাবে — পাসওয়ার্ড লাগবে না। কোড কারো সঙ্গে শেয়ার করবেন না।</p>
+</div>
+<div id="otpStepCode" hidden>
+<div class="field"><label for="otpCode" data-i18n="otpCodeLbl">ইমেইলে পাওয়া ৬ সংখ্যার কোড</label>
+<input id="otpCode" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" data-i18n-ph="otpCodePh" placeholder="••••••"></div>
+<button class="btn" id="verifyOtpBtn" type="button" data-i18n="verifyOtp">কোড দিয়ে লগইন করুন</button>
+<button class="btn ghost" id="resendOtpBtn" type="button" data-i18n="resendOtp">আবার কোড পাঠান</button>
+<button class="btn ghost" id="changeEmailBtn" type="button" data-i18n="changeEmail">ইমেইল বদলান</button>
+<p class="loginNote" data-i18n="otpExpiryNote">কোডটি ১০ মিনিট পর্যন্ত চলবে। ইমেইল না পেলে স্প্যাম ফোল্ডার দেখুন।</p>
+</div>
 </div>
 <p class="msg" id="loginMsg" aria-live="polite"></p>
 </div>
@@ -981,6 +995,28 @@ nav.mainNav a{font-size:13.5px;padding:6px 7px}
 </div>
 </div>
 </div>
+<div id="fbModal" hidden>
+<div class="loginCard" role="dialog" aria-modal="true" aria-labelledby="fbTitle">
+<button class="loginClose" id="fbClose" type="button" aria-label="Close">✕</button>
+<h3 id="fbTitle">🐞 <span data-i18n="fbLink">মতামত / সমস্যা জানান</span></h3>
+<p class="sub" data-i18n="fbSub">ওয়েবসাইটে কোনো সমস্যা বা বাগ দেখলে, অথবা কোনো পরামর্শ থাকলে এখানে জানান — সরাসরি CBF টিমের কাছে যাবে।</p>
+<div class="field"><label for="fbCat" data-i18n="fbCat">ধরন</label>
+<select id="fbCat">
+<option value="bug" data-i18n="fbCatBug">ওয়েবসাইট সমস্যা / বাগ</option>
+<option value="suggestion" data-i18n="fbCatSug">পরামর্শ</option>
+<option value="other" data-i18n="fbCatOther">অন্যান্য</option>
+</select></div>
+<div class="row">
+<div class="field"><label for="fbName"><span data-i18n="yourName">আপনার নাম</span> <span class="muted small" data-i18n="fbOptional">(ঐচ্ছিক)</span></label><input id="fbName" maxlength="80"></div>
+<div class="field"><label for="fbContact"><span data-i18n="fbContact">ফোন / ইমেইল</span> <span class="muted small" data-i18n="fbOptional">(ঐচ্ছিক)</span></label><input id="fbContact" maxlength="80"></div>
+</div>
+<div class="field"><label for="fbMsg"><span data-i18n="message">বার্তা</span> *</label>
+<textarea id="fbMsg" rows="4" maxlength="2000" data-i18n-ph="fbPh" placeholder="সমস্যাটা কোথায়, কী হচ্ছে — বিস্তারিত লিখুন"></textarea></div>
+<input id="hp-fb" name="website-fb" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;top:-9999px;width:1px;height:1px;opacity:0"><div id="cap-fb" style="margin:12px 0"></div>
+<p class="msg" id="fbMsgStatus" role="status" aria-live="polite"></p>
+<div class="loginPane"><button class="btn" id="fbSubmit" type="button" data-i18n="send">পাঠান</button></div>
+</div>
+</div>
 <div id="chatPanel" hidden role="dialog" aria-label="Live Chat">
 <div class="chatHead"><span aria-hidden="true" style="font-size:1.4rem">💬</span><b><span data-i18n="chatTitle">লাইভ চ্যাট</span><small data-i18n="chatSub">CBF টিমকে সরাসরি মেসেজ করুন</small></b><button class="chatClose" id="chatClose" type="button" aria-label="Close">✕</button></div>
 <div id="chatMsgs"></div>
@@ -996,7 +1032,7 @@ nav.mainNav a{font-size:13.5px;padding:6px 7px}
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import {getFirestore,collection,doc,getDoc,getDocs,setDoc,addDoc,updateDoc,deleteDoc,query,where,serverTimestamp,getCountFromServer,increment,onSnapshot,orderBy,limit} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-import {getAuth,GoogleAuthProvider,signInWithPopup,signInWithRedirect,getRedirectResult,signOut,onAuthStateChanged,sendSignInLinkToEmail,isSignInWithEmailLink,signInWithEmailLink} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import {getAuth,GoogleAuthProvider,signInWithPopup,signInWithRedirect,getRedirectResult,signOut,onAuthStateChanged,signInAnonymously} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
 const firebaseConfig={apiKey:"AIzaSyCqzjTSNZeTxgC43deO05vzD0oQzSYdsjU",authDomain:"ctg-blood-foundation.firebaseapp.com",projectId:"ctg-blood-foundation",storageBucket:"ctg-blood-foundation.firebasestorage.app",messagingSenderId:"584263330070",appId:"1:584263330070:web:61de89d12ead8006eb4837",databaseURL:"https://ctg-blood-foundation-default-rtdb.asia-southeast1.firebasedatabase.app"};
 const ADMIN="alaminkhan46772@gmail.com";
@@ -1028,7 +1064,7 @@ function renderCaptcha(k){
 }
 function renderVisibleCaptchas(){
  if(!RECAPTCHA_SITE_KEY)return;
- requestAnimationFrame(()=>{["req","reg","cmp"].forEach(renderCaptcha)});
+ requestAnimationFrame(()=>{["req","reg","cmp","fb"].forEach(renderCaptcha)});
 }
 window.__capReady=function(){_capReady=true;_capLoading=false;renderVisibleCaptchas()};
 function loadCaptcha(){
@@ -1110,6 +1146,7 @@ faq3q:"নারী দাতার নম্বর কীভাবে পাব
 faq4q:"জরুরি রক্ত লাগলে কী করবো?",faq4a:"“জরুরি আবেদন” অংশে আবেদন করুন এবং “রক্তদাতা খুঁজুন” থেকে কাছের দাতাকে সরাসরি কল করুন।",
 complaintT:"প্রশ্ন / মতামত / অভিযোগ পাঠান",yourName:"আপনার নাম",message:"বার্তা",phMessage:"আপনার প্রশ্ন, মতামত বা অভিযোগ লিখুন",send:"পাঠান",
 msgNeed:"বার্তা লিখুন।",msgDone:"✅ বার্তা পাঠানো হয়েছে। ধন্যবাদ।",msgFail:"পাঠানো হয়নি, আবার চেষ্টা করুন।",
+fbLink:"মতামত / সমস্যা জানান",fbSub:"ওয়েবসাইটে কোনো সমস্যা বা বাগ দেখলে, অথবা কোনো পরামর্শ থাকলে এখানে জানান — সরাসরি CBF টিমের কাছে যাবে।",fbCat:"ধরন",fbCatBug:"ওয়েবসাইট সমস্যা / বাগ",fbCatSug:"পরামর্শ",fbCatOther:"অন্যান্য",fbContact:"ফোন / ইমেইল",fbOptional:"(ঐচ্ছিক)",fbPh:"সমস্যাটা কোথায়, কী হচ্ছে — বিস্তারিত লিখুন",fbCardSub:"ওয়েবসাইটের সমস্যা, বাগ বা পরামর্শ জানান",fbDone:"✅ ধন্যবাদ! আপনার মতামত CBF টিমের কাছে পৌঁছেছে।",fbBadgeFeedback:"মতামত/সমস্যা",
 memberH:"সদস্য সেবা ও স্মার্ট টুলস",memberSub:"গ্রুপ ম্যাচিং, বিশ্রাম হিসাব, নিজের রেকর্ড ও আইডি কার্ড",
 matchT:"রক্তের গ্রুপ ম্যাচিং",condition:"শর্ত",canGive:"রক্ত দিতে পারবে",canTake:"রক্ত নিতে পারবে",matchGive:"{g} রক্ত দিতে পারবে: {list}",matchTake:"{g} রক্ত নিতে পারবে: {list}",
 restT:"বিশ্রাম হিসাব",restHint:"তারিখ দিলে পরবর্তী রক্তদানের উপযোগী তারিখ (১২০ দিন পর) দেখাবে।",restReady:"✅ আপনি এখন রক্ত দিতে পারবেন। উপযোগী তারিখ ছিল {date}।",restWait:"পরবর্তী রক্তদানের উপযোগী তারিখ: {date} (আরও {n} দিন বিশ্রামে থাকুন)।",
@@ -1174,6 +1211,7 @@ faq3q:"How do I reach a female donor?",faq3a:"Female donors' numbers are not pub
 faq4q:"What should I do if I urgently need blood?",faq4a:"Post a request in the Urgent Requests section and call a nearby donor directly from Find Donor.",
 complaintT:"Send a Question / Feedback / Complaint",yourName:"Your Name",message:"Message",phMessage:"Write your question, feedback or complaint",send:"Send",
 msgNeed:"Please write a message.",msgDone:"✅ Message sent. Thank you.",msgFail:"Sending failed, please try again.",
+fbLink:"Feedback / Report a Problem",fbSub:"If you find a problem or bug on the website, or have a suggestion, tell us here — it goes straight to the CBF team.",fbCat:"Type",fbCatBug:"Website problem / Bug",fbCatSug:"Suggestion",fbCatOther:"Other",fbContact:"Phone / Email",fbOptional:"(optional)",fbPh:"Where is the problem, what happens — describe in detail",fbCardSub:"Report a website problem, bug or suggestion",fbDone:"✅ Thank you! Your feedback has reached the CBF team.",fbBadgeFeedback:"Feedback/Problem",
 memberH:"Member Services & Smart Tools",memberSub:"Group matching, rest calculator, your record and ID card",
 matchT:"Blood Group Matching",condition:"Condition",canGive:"Can donate to",canTake:"Can receive from",matchGive:"{g} can donate to: {list}",matchTake:"{g} can receive from: {list}",
 restT:"Rest Calculator",restHint:"Enter a date to see the next eligible donation date (after 120 days).",restReady:"✅ You can donate now. You became eligible on {date}.",restWait:"Next eligible donation date: {date} ({n} more day(s) of rest).",
@@ -1203,6 +1241,8 @@ certTitle:"Blood Donation Certificate of Appreciation",certLine:"With heartfelt 
 
 Object.assign(T.bn,{fVillage:"গ্রাম / এলাকা",phVillage:"গ্রাম বা এলাকার নাম",fAvail:"প্রস্তুতি",availAll:"সবাই",availReady:"শুধু প্রস্তুত (১২০ দিন পার)",availResting:"শুধু বিশ্রামে",compatLbl:"মিলিয়ে যাওয়া গ্রুপও দেখান (যারা এই গ্রুপকে রক্ত দিতে পারবেন)",clearFilters:"ফিল্টার মুছুন",personalInfo:"ব্যক্তিগত তথ্য",presentAddr:"বর্তমান ঠিকানা",permanentAddr:"স্থায়ী ঠিকানা",sameAddr:"স্থায়ী ঠিকানা বর্তমান ঠিকানার মতোই",fFullLine:"পূর্ণ ঠিকানা (বাসা/হোল্ডিং, রোড, পোস্ট অফিসসহ)",fDob:"জন্মতারিখ",fOccupation:"পেশা (ঐচ্ছিক)",emergencyInfo:"জরুরি যোগাযোগ (ঐচ্ছিক)",emName:"জরুরি যোগাযোগের নাম",emPhone:"জরুরি যোগাযোগের ফোন",share:"শেয়ার করুন",copyLink:"লিংক কপি",copied:"কপি হয়েছে",waShare:"WhatsApp-এ শেয়ার",lastDonationLbl:"শেষ রক্তদান",neverDonated:"আগে রক্ত দেননি / তারিখ দেওয়া নেই",regNeedAll:"নাম, ফোন, NID এবং বর্তমান ও স্থায়ী ঠিকানার সব ঘর পূরণ করুন।",phoneBad:"সঠিক বাংলাদেশি মোবাইল নম্বর দিন (013–019 দিয়ে শুরু, ১১ সংখ্যা)। ভার্চুয়াল/টেম্প নম্বর চলবে না।",dobLbl:"জন্মতারিখ",occupationLbl:"পেশা",emergencyLbl:"জরুরি যোগাযোগ",urgentShareText:"জরুরি রক্ত প্রয়োজন: {group}, {bags} ব্যাগ, {hospital}। যোগাযোগ: {contact} — CBF",donorShareText:"রক্তদাতা: {name} ({group}), {area} — CBF-এর মাধ্যমে যোগাযোগ করুন"});
 Object.assign(T.en,{fVillage:"Village / Area",phVillage:"Village or area name",fAvail:"Availability",availAll:"Everyone",availReady:"Only ready (120 days passed)",availResting:"Only resting",compatLbl:"Also show compatible groups (who can donate to this group)",clearFilters:"Clear filters",personalInfo:"Personal Information",presentAddr:"Present Address",permanentAddr:"Permanent Address",sameAddr:"Permanent address is the same as present address",fFullLine:"Full address (house/holding, road, post office)",fDob:"Date of Birth",fOccupation:"Occupation (optional)",emergencyInfo:"Emergency Contact (optional)",emName:"Emergency contact name",emPhone:"Emergency contact phone",share:"Share",copyLink:"Copy link",copied:"Copied",waShare:"Share on WhatsApp",lastDonationLbl:"Last donation",neverDonated:"No previous donation / date not given",regNeedAll:"Please fill name, phone, NID and every field of both present and permanent address.",phoneBad:"Please enter a valid Bangladeshi mobile number (starting 013-019, 11 digits). Virtual/temp numbers are not allowed.",dobLbl:"Date of birth",occupationLbl:"Occupation",emergencyLbl:"Emergency contact",urgentShareText:"Urgent blood needed: {group}, {bags} bag(s), {hospital}. Contact: {contact} — CBF",donorShareText:"Blood donor: {name} ({group}), {area} — contact via CBF"});
+Object.assign(T.bn,{mdTitle:"ম্যানুয়ালি দাতা যোগ করুন",mdSub:"আবেদন ছাড়াই সরাসরি দাতা যোগ করে যাচাইকৃত ব্যাজ দিয়ে দিন।",mdDistrict:"জেলা",mdUpazila:"উপজেলা / থানা",mdArea:"গ্রাম / এলাকা",mdVerified:"যাচাইকৃত (verified) হিসেবে যোগ করুন",mdAdd:"দাতা যোগ করুন",mdNeed:"নাম ও সঠিক ফোন নম্বর দিন।",mdDone:"✅ দাতা যোগ হয়েছে।",mdFail:"যোগ করা যায়নি, আবার চেষ্টা করুন।",csvTitle:"CSV থেকে দাতা ইমপোর্ট",csvSub:"কলাম: name, phone, group, gender, district, upazila, area, badge (blue/gold/none)। সবাই যাচাইকৃত হিসেবে যোগ হবে।",csvSample:"নমুনা CSV ডাউনলোড",csvImport:"ইমপোর্ট করুন",csvPreview:"{n} জন দাতা পাওয়া গেছে ({ok} জন ঠিক, {bad} জন ভুল)।",csvNoFile:"আগে CSV ফাইল বেছে নিন।",csvDone:"✅ ইমপোর্ট শেষ: {ok} জন সফল, {bad} জন ব্যর্থ।",csvWorking:"ইমপোর্ট হচ্ছে… {n}/{total}",pendingTitle:"যাচাইয়ের অপেক্ষায় আবেদন"});
+Object.assign(T.en,{mdTitle:"Add Donor Manually",mdSub:"Add a donor directly without an application and give a verified badge.",mdDistrict:"District",mdUpazila:"Upazila / Thana",mdArea:"Village / Area",mdVerified:"Add as verified",mdAdd:"Add Donor",mdNeed:"Please enter a name and valid phone number.",mdDone:"✅ Donor added.",mdFail:"Could not add, please try again.",csvTitle:"Import Donors from CSV",csvSub:"Columns: name, phone, group, gender, district, upazila, area, badge (blue/gold/none). Everyone is imported as verified.",csvSample:"Download Sample CSV",csvImport:"Import",csvPreview:"{n} donor(s) found ({ok} valid, {bad} invalid).",csvNoFile:"Please choose a CSV file first.",csvDone:"✅ Import finished: {ok} succeeded, {bad} failed.",csvWorking:"Importing… {n}/{total}",pendingTitle:"Applications Awaiting Verification"});
 Object.assign(T.bn,{loginSub:"Google অথবা ফোন নম্বর দিয়ে অ্যাকাউন্ট খুলুন / লগইন করুন",tabGoogle:"Google",tabPhone:"ফোন নম্বর",googleLogin:"Google দিয়ে অ্যাকাউন্ট খুলুন / লগইন",googleNote:"আপনার Gmail দিয়ে এক ক্লিকেই হয়ে যাবে — আলাদা পাসওয়ার্ড লাগবে না।",phoneLoginNote:"আপনার মোবাইলে SMS-এ ৬ সংখ্যার কোড যাবে। কোড কারো সঙ্গে শেয়ার করবেন না।",sendOtp:"OTP কোড পাঠান",sendingOtp:"কোড পাঠানো হচ্ছে…",otpLbl:"SMS-এ পাওয়া ৬ সংখ্যার কোড",otpPh:"৬ সংখ্যার কোড",verifyOtp:"কোড দিয়ে লগইন করুন",verifying:"যাচাই হচ্ছে…",otpSent:"✅ {phone} নম্বরে কোড পাঠানো হয়েছে। SMS দেখে কোডটি বসান।",otpBad:"কোডটি সঠিক নয়। আবার দেখে বসান।",otpExpired:"কোডের মেয়াদ শেষ। আবার কোড পাঠান।",resendOtp:"আবার কোড পাঠান",resendWait:"আবার পাঠানো যাবে {n} সেকেন্ড পর",changeNumber:"নম্বর বদলান",phoneQuota:"আজকের SMS সীমা শেষ হয়ে গেছে। পরে আবার চেষ্টা করুন অথবা Google দিয়ে লগইন করুন।",phoneNotEnabled:"ফোন লগইন এখনো চালু হয়নি। Google দিয়ে লগইন করুন।",tooMany:"অনেকবার চেষ্টা হয়েছে। কিছুক্ষণ অপেক্ষা করে আবার চেষ্টা করুন।",captchaFail:"নিরাপত্তা যাচাই হয়নি। পেজটি রিফ্রেশ করে আবার চেষ্টা করুন।",netFail:"ইন্টারনেট সংযোগ পাওয়া যাচ্ছে না। আবার চেষ্টা করুন।",loginOk:"✅ লগইন হয়েছে। স্বাগতম!"});
 Object.assign(T.en,{loginSub:"Create an account / log in with Google or your phone number",tabGoogle:"Google",tabPhone:"Phone Number",googleLogin:"Create account / log in with Google",googleNote:"One click with your Gmail — no separate password needed.",phoneLoginNote:"A 6-digit code will be sent by SMS to your mobile. Never share the code with anyone.",sendOtp:"Send OTP Code",sendingOtp:"Sending code…",otpLbl:"6-digit code from the SMS",otpPh:"6-digit code",verifyOtp:"Log in with Code",verifying:"Verifying…",otpSent:"✅ Code sent to {phone}. Please enter the code from the SMS.",otpBad:"That code is not correct. Please check and try again.",otpExpired:"The code has expired. Please send a new code.",resendOtp:"Resend Code",resendWait:"You can resend in {n} seconds",changeNumber:"Change Number",phoneQuota:"Today's SMS limit is reached. Please try later or log in with Google.",phoneNotEnabled:"Phone login is not enabled yet. Please log in with Google.",tooMany:"Too many attempts. Please wait a while and try again.",captchaFail:"Security check failed. Please refresh the page and try again.",netFail:"No internet connection. Please try again.",loginOk:"✅ Logged in. Welcome!"});
 Object.assign(T.bn,{chatTitle:"লাইভ চ্যাট",chatSub:"CBF টিমকে সরাসরি মেসেজ করুন",chatNamePh:"আপনার নাম (ঐচ্ছিক)",chatPh:"মেসেজ লিখুন…",chatSend:"পাঠান",chatHello:"আসসালামু আলাইকুম! রক্ত বা সংগঠন সম্পর্কে যেকোনো প্রশ্ন লিখুন — CBF টিম উত্তর দেবে। জরুরি রক্ত লাগলে হেল্পলাইনে কল করুন।",chatYou:"আপনি",chatTeam:"CBF টিম",chatSlow:"একটু ধীরে পাঠান, আবার চেষ্টা করুন।",chatFail:"মেসেজ পাঠানো যায়নি। ইন্টারনেট দেখে আবার চেষ্টা করুন।",tabChat:"লাইভ চ্যাট",chatNone:"এখনো কোনো চ্যাট আসেনি।",chatReplyPh:"উত্তর লিখুন…",chatReply:"উত্তর পাঠান",chatVisitor:"ভিজিটর",chatNew:"নতুন",chatBack:"সব চ্যাট",waGreet:"আসসালামু আলাইকুম! আমি CBF ওয়েবসাইট থেকে মেসেজ করছি। রক্ত/সংগঠন সম্পর্কে জানতে চাই।",mailSubject:"CBF ওয়েবসাইট থেকে মেসেজ"});
@@ -1213,6 +1253,8 @@ Object.assign(T.bn,{tabRatings:"রেটিং/ফিডব্যাক",rateTi
 Object.assign(T.en,{tempEmail:"Disposable (temp) email is not allowed. Please use a real email."});
 Object.assign(T.bn,{loginSub:"Google অথবা ইমেইল দিয়ে অ্যাকাউন্ট খুলুন / লগইন করুন",tabEmail:"ইমেইল",emailLbl:"ইমেইল ঠিকানা",emailPh:"you@example.com",sendEmailLink:"লগইন লিংক পাঠান",sendingEmailLink:"লিংক পাঠানো হচ্ছে…",emailLinkNote:"লগইন লিংক ইমেইলে যাবে। ইমেইল খুলে লিংকে চাপ দিলেই লগইন হয়ে যাবে — পাসওয়ার্ড লাগবে না। লিংক কারো সঙ্গে শেয়ার করবেন না।",emailLinkSent:"✅ {email} ঠিকানায় লগইন লিংক পাঠানো হয়েছে। ইমেইল (স্প্যাম ফোল্ডারসহ) দেখে লিংকে চাপ দিন।",emailBad:"সঠিক ইমেইল ঠিকানা দিন।",emailPrompt:"লগইন সম্পূর্ণ করতে আপনার ইমেইল ঠিকানাটি লিখুন:",emailLinkExpired:"লগইন লিংকের মেয়াদ শেষ বা লিংকটি সঠিক নয়। আবার নতুন লিংক পাঠান।",emailNotEnabled:"ইমেইল লগইন এখনো চালু হয়নি। Google দিয়ে লগইন করুন।"});
 Object.assign(T.en,{loginSub:"Create an account / log in with Google or email",tabEmail:"Email",emailLbl:"Email Address",emailPh:"you@example.com",sendEmailLink:"Send Login Link",sendingEmailLink:"Sending link…",emailLinkNote:"The login link will be sent to your email. Open the email and tap the link to log in — no password needed. Never share the link with anyone.",emailLinkSent:"✅ Login link sent to {email}. Please open your email (check spam too) and tap the link.",emailBad:"Please enter a valid email address.",emailPrompt:"Please enter your email address to complete sign-in:",emailLinkExpired:"The login link has expired or is invalid. Please send a new link.",emailNotEnabled:"Email login is not enabled yet. Please log in with Google."});
+Object.assign(T.bn,{sendEmailOtp:"OTP কোড পাঠান",sendingOtp:"কোড পাঠানো হচ্ছে…",emailOtpNote:"আপনার ইমেইলে ৬ সংখ্যার OTP কোড যাবে। কোডটি এখানে বসালেই লগইন হয়ে যাবে — পাসওয়ার্ড লাগবে না। কোড কারো সঙ্গে শেয়ার করবেন না।",otpCodeLbl:"ইমেইলে পাওয়া ৬ সংখ্যার কোড",otpCodePh:"৬ সংখ্যার কোড",verifyOtp:"কোড দিয়ে লগইন করুন",verifying:"যাচাই হচ্ছে…",resendOtp:"আবার কোড পাঠান",resendWait:"আবার পাঠানো যাবে {n} সেকেন্ড পর",changeEmail:"ইমেইল বদলান",otpExpiryNote:"কোডটি ১০ মিনিট পর্যন্ত চলবে। ইমেইল না পেলে স্প্যাম ফোল্ডার দেখুন।",otpSent:"✅ {email} ঠিকানায় OTP কোড পাঠানো হয়েছে। ইমেইল (স্প্যাম ফোল্ডারসহ) দেখে কোডটি বসান।",otpBad:"কোডটি সঠিক নয়। আবার দেখে বসান।",otpExpired:"কোডের মেয়াদ শেষ। আবার নতুন কোড পাঠান।",otpTooMany:"অনেকবার ভুল কোড দেওয়া হয়েছে। আবার নতুন কোড পাঠান।",otpNeedCode:"৬ সংখ্যার কোডটি বসান।",memberEmailIs:"লগইন করা ইমেইল: {email}"});
+Object.assign(T.en,{sendEmailOtp:"Send OTP Code",sendingOtp:"Sending code…",emailOtpNote:"A 6-digit OTP code will be sent to your email. Enter it here to log in — no password needed. Never share the code with anyone.",otpCodeLbl:"6-digit code from your email",otpCodePh:"6-digit code",verifyOtp:"Log in with Code",verifying:"Verifying…",resendOtp:"Resend Code",resendWait:"You can resend in {n} seconds",changeEmail:"Change Email",otpExpiryNote:"The code is valid for 10 minutes. Check your spam folder if you don't see the email.",otpSent:"✅ OTP code sent to {email}. Please open your email (check spam too) and enter the code.",otpBad:"That code is not correct. Please check and try again.",otpExpired:"The code has expired. Please send a new code.",otpTooMany:"Too many wrong attempts. Please send a new code.",otpNeedCode:"Please enter the 6-digit code.",memberEmailIs:"Logged in as: {email}"});
 Object.assign(T.en,{tabRatings:"Ratings/Feedback",rateTitle:"Rate the Blood Donor",rateSub:"Alhamdulillah, you received blood! Tell us about the donor — this stays with the CBF team only and is never published.",rateDonor:"Who donated the blood?",rateChoose:"Please choose",rateDonorFree:"Not in the list — I'll type the name",rateDonorNameLbl:"Type the donor's name",rateDonorNamePh:"Donor's name",rateStars:"Overall rating (stars)",rateBehavior:"How was their behaviour?",behPolite:"Polite",behGood:"Good",behAverage:"Average",behBad:"Bad",rateMoney:"Did they ask for any money for donating?",rateYes:"Yes",rateNo:"No",rateFeedback:"Your feedback (optional)",rateFeedbackPh:"Write anything you want to share…",rateSubmit:"Send Rating",rateSkip:"Not now, skip",rateNeed:"Please give the donor name, star rating, behaviour, and whether money was asked.",rateDone:"✅ Thank you! Your rating has reached the CBF team.",rateFail:"Could not send the rating, please try again.",rateMoneyWarn:"⚠️ Reported to have asked for money!",rateMoneyNo:"Did not ask for money",rateNone:"No ratings yet.",rateAvgSummary:"Average rating by donor",rateCount:"ratings",rateAvg:"Average"});
 Object.assign(T.en,{navBloodBanks:"Blood Banks",qaBloodBanks:"Blood banks and other sources where blood may be available — addresses and numbers",bloodBanksH:"Blood Banks & Blood Sources",bloodBanksSub:"If blood is not available with us, try these blood banks and sources",bbEmpty:"Information will be added soon.",bbSeeAll:"See All Blood Banks",bbCall:"Call",bbWhatsApp:"WhatsApp",tabBloodBanks:"Blood Banks",bbAdd:"Add Blood Bank",bbName:"Name",bbAddress:"Address",bbArea:"Area",bbDistrict:"District",bbPhone:"Phone Number",bbNote:"Note (optional)",bbNeedName:"Please enter the blood bank name.",bbSaved:"✅ Saved.",bbEdit:"Edit",bbCancelEdit:"Cancel",setEmail:"Email Address",ccEmail:"Email Us",ccEmailSub:"Send any question or information by email",ccWhatsApp:"Chat on WhatsApp",ccWhatsAppSub:"Message us directly on WhatsApp",ccCall:"Call Us",ccCallSub:"Call the helpline directly",ccChat:"Live Chat",ccChatSub:"Message us right now from this website",ccSoon:"Coming soon"});
 let lang=localStorage.getItem("cbf-lang")==="en"?"en":"bn";
@@ -1332,7 +1374,9 @@ function renderContactCards(){
  $("contactCards").innerHTML=
   card("✉️","ccEmail","ccEmailSub",S.email||"",S.email?"mailto:"+S.email:"")+
   card("🟢","ccWhatsApp","ccWhatsAppSub",S.whatsapp?num(S.whatsapp):"",wa?"https://wa.me/"+wa:"",'target="_blank" rel="noopener"')+
-  card("📞","ccCall","ccCallSub",S.hotline?num(S.hotline):"",S.hotline?"tel:"+S.hotline:"");
+  card("📞","ccCall","ccCallSub",S.hotline?num(S.hotline):"",S.hotline?"tel:"+S.hotline:"")+
+  `<a class="card hover contactCard" href="#" id="ccFeedback"><div class="ic">🐞</div><h3>${t("fbLink")}</h3><p class="muted small" style="margin:0 0 8px">${t("fbCardSub")}</p><div class="ccVal">→</div></a>`;
+ const ccf=$("ccFeedback");if(ccf)ccf.onclick=e=>{e.preventDefault();openFeedback()};
 }
 
 /* ================= Blood banks ================= */
@@ -1435,7 +1479,7 @@ function renderDonors(){
   const area=[x.area||x.village,x.upazila,x.district?place(x.district):"",x.division?place(x.division):""].filter(Boolean).join(", ");
   const initial=esc(String(x.name||"🩸").trim().charAt(0));
   return `<div class="card hover donorCard"><div class="donorTop"><span class="dAvatar" aria-hidden="true">${initial}</span>
-  <h3>${esc(x.name)}${vBadge("member",17)}</h3><span class="dGroup">${esc(x.group)}</span></div>
+  <h3>${esc(x.name)}${x.badge==="none"?"":vBadge((x.badge==="committee"||x.badge==="gold")?"committee":"member",17)}</h3><span class="dGroup">${esc(x.group)}</span></div>
   <p class="dMeta">📍 ${esc(area)}</p>
   <p class="dMeta">${t("lastDonationLbl")}: ${x.last?esc(fmtDate(x.last)):t("neverDonated")}</p>
   <p style="margin:2px 0">${badge}</p>
@@ -1629,6 +1673,29 @@ $("complaintSubmit").onclick=async()=>{
  $("complaintSubmit").disabled=false;
 };
 
+/* ================= Feedback / bug report ================= */
+let _fbOpenedAt=0;
+function openFeedback(){$("fbModal").hidden=false;_fbOpenedAt=Date.now();$("fbMsgStatus").textContent="";requestAnimationFrame(()=>renderCaptcha("fb"));$("fbCat").focus()}
+function closeFeedback(){$("fbModal").hidden=true}
+$("footFeedback").onclick=e=>{e.preventDefault();openFeedback()};
+$("fbClose").onclick=closeFeedback;
+$("fbModal").addEventListener("click",e=>{if(e.target===$("fbModal"))closeFeedback()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("fbModal").hidden)closeFeedback()});
+$("fbSubmit").onclick=async()=>{
+ const st=$("fbMsgStatus");
+ if($("hp-fb").value||Date.now()-_fbOpenedAt<2000){st.textContent=t("waitTry");toast(t("waitTry"),true);return}
+ if(!captchaOk("fb")){st.textContent=t("captchaNeed");toast(t("captchaNeed"),true);return}
+ if(!val("fbMsg")){st.textContent=t("msgNeed");toast(t("msgNeed"),true);return}
+ const contact=val("fbContact");
+ if(contact&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(contact)&&!isBdMobile(contact)){st.textContent=t("phoneBad");toast(t("phoneBad"),true);return}
+ $("fbSubmit").disabled=true;
+ try{await addDoc(collection(db,"complaints"),{type:"feedback",category:val("fbCat"),name:val("fbName"),phone:contact,message:val("fbMsg"),page:location.hash||"#/home",resolved:false,createdAt:serverTimestamp()});
+ sheetBackup("Complaints",[val("fbName"),contact,"["+val("fbCat")+"] "+val("fbMsg")]);
+ st.textContent=t("fbDone");toast(t("fbDone"));$("fbMsg").value="";setTimeout(closeFeedback,1400)}
+ catch(e){st.textContent=t("msgFail");toast(t("msgFail"),true)}
+ $("fbSubmit").disabled=false;
+};
+
 /* ================= Tools ================= */
 const CAN_GIVE=COMPAT;
 function match(){const g=val("cg")||"A+",mode=val("cmo");
@@ -1672,7 +1739,7 @@ $("idPrint").onclick=()=>window.print();
 
 /* ================= Admin panel ================= */
 let isSuper=false,justLoggedIn=false;
-/* ===== Member account: Google sign-in + Email link (passwordless) =====
+/* ===== Member account: Google sign-in + free Email OTP =====
    NOTE: Email-link চালু করতে Firebase Console > Authentication > Sign-in method >
    "Email/Password" provider Enable করে তার ভেতরে "Email link (passwordless
    sign-in)" অপশনটাও Enable করতে হবে (project: ctg-blood-foundation), এবং
@@ -1692,8 +1759,10 @@ $("loginBtn").onclick=openLogin;
 $("headLoginBtn").onclick=openLogin;
 $("mobileLoginBtn").onclick=()=>{$("mobileNav").classList.remove("open");openLogin()};
 function renderAuthUI(u){
- const name=u?(u.displayName||(u.email?u.email.split("@")[0]:"")||num(u.phoneNumber||"")):"";
- const sub=u?(u.email||num(u.phoneNumber||"")):"";
+ const dispEmail=u?(u.email||(u.isAnonymous?storedMemberEmail():"")):"";
+ const name=u?(u.displayName||(dispEmail?dispEmail.split("@")[0]:"")||num(u.phoneNumber||"")):"";
+ const sub=u?(dispEmail||num(u.phoneNumber||"")):"";
+ const mel=$("memberEmailLine");if(mel){mel.hidden=!dispEmail;mel.textContent=dispEmail?t("memberEmailIs",{email:dispEmail}):""}
  const photo=u&&u.photoURL&&/^https:\/\//.test(u.photoURL)?u.photoURL:"";
  const av=photo?`<img src="${esc(photo)}" alt="" referrerpolicy="no-referrer">`:esc((name||"👤").trim().charAt(0).toUpperCase()||"👤");
  $("headLoginBtn").style.display=u?"none":"";
@@ -1728,66 +1797,108 @@ $("googleLoginBtn").onclick=async()=>{
  }
  $("googleLoginBtn").disabled=false;
 };
-function emailErr(e){
- const c=(e&&e.code)||"";
- if(c==="auth/invalid-email"||c==="auth/missing-email")return t("emailBad")+errCode(e);
- if(c==="auth/operation-not-allowed")return t("emailNotEnabled")+errCode(e);
- if(c==="auth/invalid-action-code"||c==="auth/expired-action-code")return t("emailLinkExpired")+errCode(e);
- if(c==="auth/too-many-requests")return t("tooMany")+errCode(e);
- if(c==="auth/network-request-failed")return t("netFail")+errCode(e);
- if(c==="auth/quota-exceeded")return t("tooMany")+errCode(e);
- return t("loginFail")+errCode(e);
+/* ===== Free email OTP (custom, no Firebase billing) =====
+   Flow: code generated in browser -> only SHA-256 hash stored in Firestore
+   emailOtps/{sha256(email)} -> plaintext code POSTed to Apps Script webhook
+   (MailApp.sendEmail) -> verify hash/expiry/attempts -> delete doc ->
+   signInAnonymously + cbf-member-email in localStorage.
+   SECURITY: OTP login NEVER grants admin/mod. Role is granted only in
+   onAuthStateChanged for a verified Google email (u.emailVerified and
+   not anonymous); an anonymous OTP session has no email claim, so even
+   the super-admin address typed into OTP gets member access only.
+   NOTE: Firebase Console > Authentication > Sign-in method > Anonymous
+   provider must be ENABLED, otherwise signInAnonymously fails. */
+const MEMBER_EMAIL_KEY="cbf-member-email";
+const storedMemberEmail=()=>{try{return localStorage.getItem(MEMBER_EMAIL_KEY)||""}catch(e){return""}};
+let otpEmail="",otpResendTimer=null,otpResendLeft=0;
+async function sha256Hex(str){
+ const buf=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(str));
+ return [...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,"0")).join("");
 }
-const EMAIL_KEY="cbf-emailForSignIn";
-async function sendEmailLink(){
- const email=val("loginEmail").toLowerCase();
+const otpDocRef=async email=>doc(db,"emailOtps",await sha256Hex(email));
+function otpStep(code){
+ $("otpStepEmail").hidden=!!code;$("otpStepCode").hidden=!code;
+ if(code)setTimeout(()=>$("otpCode").focus(),60);else setTimeout(()=>$("loginEmail").focus(),60);
+}
+function startResendCountdown(){
+ otpResendLeft=60;const btn=$("resendOtpBtn");
+ clearInterval(otpResendTimer);
+ const tick=()=>{btn.disabled=otpResendLeft>0;
+  btn.textContent=otpResendLeft>0?t("resendWait",{n:num(otpResendLeft)}):t("resendOtp");
+  if(otpResendLeft>0)otpResendLeft--;else clearInterval(otpResendTimer)};
+ tick();otpResendTimer=setInterval(tick,1000);
+}
+async function sendEmailOtp(){
+ const email=(otpEmail||val("loginEmail")).toLowerCase();
  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){loginMsg(t("emailBad"));toast(t("emailBad"),true);$("loginEmail").focus();return}
  if(isDisposableEmail(email)){loginMsg(t("tempEmail"));toast(t("tempEmail"),true);$("loginEmail").focus();return}
- const btn=$("sendEmailLinkBtn");btn.disabled=true;btn.textContent=t("sendingEmailLink");loginMsg("");
+ const btn=$("sendOtpBtn");btn.disabled=true;btn.textContent=t("sendingOtp");loginMsg("");
  try{
-  auth.languageCode=lang==="bn"?"bn":"en";
-  await sendSignInLinkToEmail(auth,email,{url:"https://cbf-ctg.netlify.app/",handleCodeInApp:true});
-  try{localStorage.setItem(EMAIL_KEY,email)}catch(e){}
-  loginMsg(t("emailLinkSent",{email}));toast(t("emailLinkSent",{email}));
+  const code=String(100000+(crypto.getRandomValues(new Uint32Array(1))[0]%900000));
+  const now=Date.now();
+  await setDoc(await otpDocRef(email),{hash:await sha256Hex(email+":"+code),exp:now+10*60*1000,attempts:0,at:now});
+  /* Apps Script webhook sends the email (MailApp); no-cors = fire-and-forget */
+  fetch(SHEET_WEBHOOK,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain"},
+   body:JSON.stringify({action:"otp",email,code,lang})}).catch(()=>{});
+  otpEmail=email;$("otpCode").value="";otpStep(true);startResendCountdown();
+  loginMsg(t("otpSent",{email}));toast(t("otpSent",{email}));
  }catch(e){
-  console.error("Email link send failed",e);
-  loginMsg(emailErr(e));toast(emailErr(e),true);
+  console.error("Email OTP send failed",e);
+  loginMsg(loginErrText(e));toast(loginErrText(e),true);
  }
- btn.disabled=false;btn.textContent=t("sendEmailLink");
+ btn.disabled=false;btn.textContent=t("sendEmailOtp");
 }
-$("sendEmailLinkBtn").onclick=sendEmailLink;
-$("loginEmail").addEventListener("keydown",e=>{if(e.key==="Enter")sendEmailLink()});
-/* ইমেইলের লিংকে চাপ দিয়ে ফিরে এলে লগইন সম্পূর্ণ করা */
-async function completeEmailLink(){
- if(!isSignInWithEmailLink(auth,location.href))return;
- let email="";try{email=localStorage.getItem(EMAIL_KEY)||""}catch(e){}
- if(!email)email=(window.prompt(t("emailPrompt"))||"").trim().toLowerCase();
- if(!email)return;
+async function verifyEmailOtp(){
+ const email=otpEmail||val("loginEmail").toLowerCase();
+ const code=enDigits(val("otpCode")).replace(/\D/g,"");
+ if(!/^\d{6}$/.test(code)){loginMsg(t("otpNeedCode"));toast(t("otpNeedCode"),true);$("otpCode").focus();return}
  if(isDisposableEmail(email)){loginMsg(t("tempEmail"));toast(t("tempEmail"),true);return}
- justLoggedIn=true;
+ const btn=$("verifyOtpBtn");btn.disabled=true;btn.textContent=t("verifying");loginMsg("");
  try{
-  await signInWithEmailLink(auth,email,location.href);
-  try{localStorage.removeItem(EMAIL_KEY)}catch(e){}
-  try{history.replaceState(null,"",location.pathname+(location.hash||""))}catch(e){}
-  closeLogin();toast(t("loginOk"));
+  const ref=await otpDocRef(email);const snap=await getDoc(ref);
+  const d=snap.exists()?snap.data():null;
+  if(!d||Date.now()>d.exp){
+   if(d)deleteDoc(ref).catch(()=>{});
+   loginMsg(t("otpExpired"));toast(t("otpExpired"),true);
+  }else if((d.attempts||0)>=5){
+   loginMsg(t("otpTooMany"));toast(t("otpTooMany"),true);
+  }else if(await sha256Hex(email+":"+code)!==d.hash){
+   try{await updateDoc(ref,{attempts:increment(1)})}catch(e){}
+   const left=5-((d.attempts||0)+1);
+   loginMsg(left>0?t("otpBad"):t("otpTooMany"));toast(left>0?t("otpBad"):t("otpTooMany"),true);
+   $("otpCode").select();
+  }else{
+   await deleteDoc(ref).catch(()=>{});
+   try{localStorage.setItem(MEMBER_EMAIL_KEY,email)}catch(e){}
+   justLoggedIn=true;
+   await signInAnonymously(auth); /* member session only — never admin/mod */
+   closeLogin();toast(t("loginOk"));
+  }
  }catch(e){
-  justLoggedIn=false;console.error("Email link sign-in failed",e);
-  loginMsg(emailErr(e));toast(emailErr(e),true);
+  justLoggedIn=false;console.error("Email OTP verify failed",e);
+  loginMsg(loginErrText(e));toast(loginErrText(e),true);
  }
+ btn.disabled=false;btn.textContent=t("verifyOtp");
 }
-completeEmailLink();
-const doLogout=()=>{$("mobileNav").classList.remove("open");signOut(auth)};
+$("sendOtpBtn").onclick=()=>{otpEmail="";sendEmailOtp()};
+$("resendOtpBtn").onclick=()=>{if(otpResendLeft<=0)sendEmailOtp()};
+$("verifyOtpBtn").onclick=verifyEmailOtp;
+$("changeEmailBtn").onclick=()=>{otpEmail="";clearInterval(otpResendTimer);otpStep(false);loginMsg("")};
+$("loginEmail").addEventListener("keydown",e=>{if(e.key==="Enter"){$("sendOtpBtn").click()}});
+$("otpCode").addEventListener("keydown",e=>{if(e.key==="Enter")verifyEmailOtp()});
+$("otpCode").addEventListener("input",e=>{e.target.value=enDigits(e.target.value).replace(/\D/g,"").slice(0,6)});
+const doLogout=()=>{$("mobileNav").classList.remove("open");try{localStorage.removeItem(MEMBER_EMAIL_KEY)}catch(e){}signOut(auth)};
 $("logoutBtn").onclick=doLogout;$("headLogoutBtn").onclick=doLogout;$("mobileLogoutBtn").onclick=doLogout;
 onAuthStateChanged(auth,async u=>{
  if(u&&u.email&&isDisposableEmail(u.email)){justLoggedIn=false;currentUser=null;role=null;isSuper=false;try{await signOut(auth)}catch(e){}loginMsg(t("tempEmail"));toast(t("tempEmail"),true);renderAuthUI(null);route();return}
  currentUser=u;role=null;isSuper=false;
- if(u&&u.emailVerified){
+ if(u&&!u.isAnonymous&&u.emailVerified){ /* admin/mod: Google verified email only, never OTP */
   if(u.email===ADMIN){role="admin";isSuper=true}
   else{try{const m=await getDoc(doc(db,"mods",u.email));if(m.exists())role=m.data().role==="admin"?"admin":"mod"}catch(e){}}
  }
  $("loginBtn").style.display=u?"none":"inline-block";renderAuthUI(u);
  $("logoutBtn").style.display=u?"inline-block":"none";
- const wf=$("whoFoot");wf.style.display=u?"inline":"none";wf.textContent=u?(u.email||num(u.phoneNumber||"")):"";
+ const wf=$("whoFoot");wf.style.display=u?"inline":"none";wf.textContent=u?(u.email||(u.isAnonymous?storedMemberEmail():"")||num(u.phoneNumber||"")):"";
  if(u&&u.phoneNumber&&$("dashPhone")&&!$("dashPhone").value)$("dashPhone").value=u.phoneNumber.replace(/^\+880/,"0");
  document.querySelectorAll(".adminNav").forEach(a=>a.style.display=role?"":"none");
  if(role)buildAdminTabs();
@@ -1804,6 +1915,103 @@ function buildAdminTabs(){
  adminTab(adminCurrentTab);watchAdminChatBadge();
 }
 const body=html=>$("adminBody").innerHTML=html;
+/* ================= Manual donor add + CSV import ================= */
+const normPhone=v=>enDigits(String(v||"")).replace(/[\s\-()]/g,"").replace(/^\+880/,"0").replace(/^880(?=1)/,"0");
+async function saveManualDonor(d){
+ const id=doc(collection(db,"donors")).id;
+ /* create rule: verified=false + নির্দিষ্ট keys; পরে staff update-এ verified/badge/phone */
+ await setDoc(doc(db,"donors",id),{name:d.name,group:d.group,gender:d.gender,hide:false,
+  division:"",district:d.district||"",upazila:d.upazila||"",area:d.area||"",
+  last:d.last||"",verified:false,createdAt:serverTimestamp()});
+ await setDoc(doc(db,"donorPrivate",id),{phone:d.phone,
+  address:[d.area,d.upazila,d.district].filter(Boolean).join(", ")});
+ await updateDoc(doc(db,"donors",id),{verified:!!d.verified,badge:d.badge||"member",
+  phone:(d.verified&&d.gender==="m")?d.phone:""});
+ return id;
+}
+function parseCsv(text){
+ const rows=[];let row=[],cell="",q=false;
+ text=String(text||"").replace(/^\uFEFF/,"");
+ for(let i=0;i<text.length;i++){const c=text[i];
+  if(q){if(c==='"'){if(text[i+1]==='"'){cell+='"';i++}else q=false}else cell+=c}
+  else if(c==='"')q=true;
+  else if(c===","){row.push(cell);cell=""}
+  else if(c==="\n"||c==="\r"){if(c==="\r"&&text[i+1]==="\n")i++;row.push(cell);cell="";if(row.some(x=>x.trim()))rows.push(row);row=[]}
+  else cell+=c;}
+ row.push(cell);if(row.some(x=>x.trim()))rows.push(row);
+ if(!rows.length)return[];
+ const head=rows[0].map(h=>h.trim().toLowerCase());
+ return rows.slice(1).map(r=>{const o={};head.forEach((h,i)=>o[h]=(r[i]||"").trim());return o});
+}
+function csvDonor(r){
+ const gender=/^(f|female|নারী|মহিলা)$/i.test(r.gender||"")?"f":"m";
+ const b=String(r.badge||"blue").toLowerCase();
+ const badge=(b==="gold"||b==="committee")?"committee":(b==="none"?"none":"member");
+ const d={name:(r.name||"").trim(),phone:normPhone(r.phone),group:String(r.group||"").toUpperCase().replace(/\s/g,""),
+  gender,district:r.district||"",upazila:r.upazila||"",area:r.area||"",last:r.lastdonation||r.last||"",badge,verified:true};
+ d.ok=!!d.name&&isBdMobile(d.phone)&&GROUPS.includes(d.group);
+ return d;
+}
+let csvRows=[];
+function manualDonorHtml(){
+ return `<div class="card" style="margin-bottom:16px"><h3>➕ ${t("mdTitle")}</h3><p class="muted small">${t("mdSub")}</p>
+ <div class="grid2">
+  <div class="field"><label>${t("fName")}</label><input id="mdName"></div>
+  <div class="field"><label>${t("fPhone")}</label><input id="mdPhone" inputmode="tel" placeholder="01XXXXXXXXX"></div>
+  <div class="field"><label>${t("fGroup")}</label><select id="mdGroup">${GROUPS.map(g=>`<option>${g}</option>`).join("")}</select></div>
+  <div class="field"><label>${t("fGender")}</label><select id="mdGender"><option value="m">${t("male")}</option><option value="f">${t("female")}</option></select></div>
+  <div class="field"><label>${t("mdDistrict")}</label><input id="mdDistrict"></div>
+  <div class="field"><label>${t("mdUpazila")}</label><input id="mdUpazila"></div>
+  <div class="field"><label>${t("mdArea")}</label><input id="mdArea"></div>
+  <div class="field"><label>${t("fLast")}</label><input id="mdLast" type="date"></div>
+  <div class="field"><label>${t("badgeType")}</label><select id="mdBadge"><option value="member">${t("badgeMember")}</option><option value="committee">${t("badgeCommittee")}</option><option value="none">${t("badgeNone")}</option></select></div>
+  <div class="field"><label><input type="checkbox" id="mdVerified" checked style="width:auto"> ${t("mdVerified")}</label></div>
+ </div>
+ <p class="row"><button type="button" class="btn green sm" id="mdAddBtn">${t("mdAdd")}</button></p>
+ <p class="muted small" id="mdMsg" role="status"></p></div>
+ <div class="card" style="margin-bottom:16px"><h3>📥 ${t("csvTitle")}</h3><p class="muted small">${t("csvSub")}</p>
+ <p class="row"><input type="file" id="csvFile" accept=".csv,text/csv" style="max-width:100%">
+ <button type="button" class="btn ghost sm" id="csvSampleBtn">${t("csvSample")}</button>
+ <button type="button" class="btn green sm" id="csvImportBtn">${t("csvImport")}</button></p>
+ <p class="muted small" id="csvMsg" role="status"></p></div>
+ <h3>${t("pendingTitle")}</h3>`;
+}
+function wireManualDonor(){
+ $("mdAddBtn").onclick=async()=>{
+  const d={name:val("mdName"),phone:normPhone(val("mdPhone")),group:val("mdGroup"),gender:val("mdGender"),
+   district:val("mdDistrict"),upazila:val("mdUpazila"),area:val("mdArea"),last:val("mdLast"),
+   badge:val("mdBadge"),verified:$("mdVerified").checked};
+  if(!d.name||!isBdMobile(d.phone)){$("mdMsg").textContent=t("mdNeed");toast(t("mdNeed"),true);return}
+  $("mdAddBtn").disabled=true;
+  try{await saveManualDonor(d);toast(t("mdDone"));adminTab("donors");loadDonors();loadStats()}
+  catch(e){$("mdMsg").textContent=t("mdFail");toast(t("mdFail"),true);$("mdAddBtn").disabled=false}
+ };
+ $("csvSampleBtn").onclick=()=>{
+  const csv="name,phone,group,gender,district,upazila,area,badge\nউদাহরণ নাম,01700000000,B+,m,চট্টগ্রাম,হালিশহর,বড়পোল,blue\nআরেকজন,01800000000,O+,f,চট্টগ্রাম,পতেঙ্গা,কাঠগড়,gold\n";
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\uFEFF"+csv],{type:"text/csv"}));
+  a.download="cbf-donors-sample.csv";a.click();URL.revokeObjectURL(a.href);
+ };
+ $("csvFile").onchange=async()=>{
+  const f=$("csvFile").files[0];csvRows=[];
+  if(!f)return;
+  try{csvRows=parseCsv(await f.text()).map(csvDonor);
+   const ok=csvRows.filter(x=>x.ok).length;
+   $("csvMsg").textContent=t("csvPreview",{n:num(csvRows.length),ok:num(ok),bad:num(csvRows.length-ok)});
+  }catch(e){$("csvMsg").textContent=t("mdFail")}
+ };
+ $("csvImportBtn").onclick=async()=>{
+  if(!csvRows.length){$("csvMsg").textContent=t("csvNoFile");toast(t("csvNoFile"),true);return}
+  $("csvImportBtn").disabled=true;let ok=0,bad=0;
+  for(let i=0;i<csvRows.length;i++){
+   $("csvMsg").textContent=t("csvWorking",{n:num(i+1),total:num(csvRows.length)});
+   if(!csvRows[i].ok){bad++;continue}
+   try{await saveManualDonor(csvRows[i]);ok++}catch(e){bad++}
+  }
+  $("csvMsg").textContent=t("csvDone",{ok:num(ok),bad:num(bad)});
+  toast(t("csvDone",{ok:num(ok),bad:num(bad)}));csvRows=[];$("csvFile").value="";
+  $("csvImportBtn").disabled=false;loadDonors();loadStats();
+ };
+}
 async function adminTab(k){
  adminChatUnsubs.forEach(u=>{try{u()}catch(e){}});adminChatUnsubs=[];
  body(`<div class="skel"></div>`);
@@ -1813,7 +2021,7 @@ async function adminTab(k){
   const rows=[];
   for(const d of sn.docs){let priv={};try{const p=await getDoc(doc(db,"donorPrivate",d.id));priv=p.exists()?p.data():{}}catch(e){}
    rows.push({id:d.id,...d.data(),priv,phone:priv.phone||"",address:priv.address||"",nid:priv.nid||""})}
-  body(rows.length?rows.map(d=>`<div class="card" style="margin-bottom:12px"><b>${esc(d.name)}</b> <span class="badge red">${esc(d.group)}</span>
+  body(manualDonorHtml()+(rows.length?rows.map(d=>`<div class="card" style="margin-bottom:12px"><b>${esc(d.name)}</b> <span class="badge red">${esc(d.group)}</span>
    ${d.gender==="f"?`<span class="badge amber">${t("femaleHidden")}</span>`:""}${d.hide?`<span class="badge grey">${t("phoneHidden")}</span>`:""}
    <div class="muted">${esc([d.area,d.upazila,d.district?place(d.district):"",d.division?place(d.division):""].filter(Boolean).join(", "))} · ${t("phone")}: ${esc(num(d.phone||"—"))} · ${t("lastDonation")}: ${esc(fmtDate(d.last)||"—")}</div>
    <div class="muted small">🔒 ${t("privateInfo")}<br>${t("nidLbl")}: ${esc(num(d.nid||"—"))}
@@ -1823,7 +2031,8 @@ async function adminTab(k){
    ${(d.priv.emergencyName||d.priv.emergencyPhone)?`<br>${t("emergencyLbl")}: ${esc(d.priv.emergencyName||"")} ${esc(num(d.priv.emergencyPhone||""))}`:""}</div>
    <p class="row" style="margin-top:12px"><button type="button" class="btn green sm" data-ok="${esc(d.id)}">${t("approve")}</button>
    <button type="button" class="btn ghost sm" data-no="${esc(d.id)}">${t("reject")}</button></p></div>`).join("")
-   :`<div class="empty">${t("noPendingDonors")}</div>`);
+   :`<div class="empty">${t("noPendingDonors")}</div>`));
+  wireManualDonor();
   $("adminBody").querySelectorAll("[data-ok]").forEach(b=>b.onclick=async()=>{const d=rows.find(x=>x.id===b.dataset.ok);
    await updateDoc(doc(db,"donors",d.id),{verified:true,phone:(d.gender==="m"&&!d.hide)?d.phone:""});
    adminTab("donors");loadDonors();loadStats()});
@@ -1915,9 +2124,12 @@ async function adminTab(k){
  }
  if(k==="complaints"){
   const sn=await getDocs(collection(db,"complaints"));
-  const list=sn.docs.map(d=>({id:d.id,...d.data()}));
+  const list=sn.docs.map(d=>({id:d.id,...d.data()}))
+   .sort((a,b)=>((b.createdAt&&b.createdAt.seconds)||0)-((a.createdAt&&a.createdAt.seconds)||0));
+  const catLbl={bug:"fbCatBug",suggestion:"fbCatSug",other:"fbCatOther"};
   body(list.length?list.map(c=>`<div class="card" style="margin-bottom:12px">
    <b>${esc(c.name||t("anonymous"))}</b> <span class="muted small">${esc(num(c.phone||""))}</span>
+   ${c.type==="feedback"?`<span class="badge red">🐞 ${t("fbBadgeFeedback")}</span> <span class="badge amber">${t(catLbl[c.category]||"fbCatOther")}</span>${c.page?` <span class="muted small">${esc(c.page)}</span>`:""}`:""}
    ${c.resolved?`<span class="badge green">${t("resolved")}</span>`:`<span class="badge amber">${t("unresolved")}</span>`}
    <p>${esc(c.message||"")}</p><p class="row">
    ${c.resolved?"":`<button type="button" class="btn green sm" data-resolve="${c.id}">${t("markResolved")}</button>`}

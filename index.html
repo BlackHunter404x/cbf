@@ -1147,7 +1147,7 @@ header{backdrop-filter:none;-webkit-backdrop-filter:none}
 .homeSearch{margin-top:0}
 .homeSearchGrid{display:grid;grid-template-columns:repeat(4,1fr) auto;gap:10px;align-items:end}
 .homeSearchBtn{min-height:48px;white-space:nowrap}
-.homeMonthly h3{margin:0 0 10px}
+.homeMonthly h3{margin:0 0 10px}.homeMonthlyHead{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.homeMonthlyHead h3{margin:0}.homeMonthSel{max-width:170px;padding:6px 10px;border-radius:999px;font-size:.88rem}.eventMoreRow{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:16px 0}
 .homeMonthlyGrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .homeMonthly .stat{padding:14px}.homeMonthly p{margin:8px 0 0}
 .homeServices{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
@@ -1283,6 +1283,9 @@ body.authChecking header,body.authGate header,body.authRegister header,body.auth
 .helpPageMini{text-align:center;margin:2px 0 14px}
 .gateHelpMini{margin-top:16px}
 #fbModal{z-index:420!important}
+
+/* 22.8.7 rowMore dropdown readable all themes */
+@media(min-width:1024px){.rowMore{background:#fff!important}.rowMore>a{color:#33101c!important}.rowMore>a:hover{background:#c8102e!important;color:#fff!important}.rowMore>a.active{background:#c8102e!important;color:#fff!important}html[data-theme="dark"] .rowMore,html[data-theme="midnight"] .rowMore{background:#241019!important}html[data-theme="dark"] .rowMore>a,html[data-theme="midnight"] .rowMore>a{color:#fff!important}html[data-theme="dark"] .rowMore>a:hover,html[data-theme="midnight"] .rowMore>a:hover{background:#c8102e!important;color:#fff!important}}
 </style>
 </head>
 <body class="maintenance authChecking">
@@ -2461,8 +2464,8 @@ Object.assign(T.bn,{profName:"নাম",profProfession:"পেশা",profCommi
 Object.assign(T.en,{profName:"Name",profProfession:"Profession",profCommitteeStyle:"Committee Style / Badge",profId:"ID",profAddressFull:"Address",mProfession:"Profession (Bangla, public)",mProfessionEn:"Profession (English, optional)",peProfession:"Profession",badgeStyleCommittee:"Red crown badge — Committee",badgeStyleMember:"Red badge — Verified member",badgeStyleBlue:"Blue badge — Verified member",badgeStyleNone:"No badge",profVisitorsAll:"All Profile Visitors",fHospAddr:"Full hospital / place address & description",phHospAddr:"Hospital address, ward/bed, how to reach — write in detail",reqAcceptBtn:"✅ I can donate (Accept)",reqAcceptDone:"✅ Accepted — the requester and staff will see your number and contact you.",reqAcceptFail:"Could not accept. Please try again.",reqAcceptPhone:"Enter your mobile number (for contact)",matchedUrgentT:"🔔 Urgent requests matching your group & area",matchedUrgentSub:"These requests match your blood group and division/district/thana, so they were sent to you. Accept if you can donate.",urgentAcceptsT:"✅ People who responded to my request",urgentAcceptsNone:"No one has responded yet.",blogAwareT:"Awareness Writing",repAuto:"Auto (approved & fulfilled requests)",repManual:"Manual entries",repFulfilled:"Fulfilled requests",repAutoNote:"Approved requests count automatically in monthly and yearly reports once fulfilled. Manual entries remain as before.",repManaged:"Blood Managed",repNoUpdate:"No Update Received",repHistoricalNote:"Official November 2026 monthly report added: 195 total requests, 72 managed, and 30 with no update."});
 Object.assign(T.bn,{navDeveloper:"ডেভেলপার",devPageH:"ওয়েবসাইট ডেভেলপার",devPageSub:"এই ওয়েবসাইটটি যিনি তৈরি ও পরিচালনা করেন",devName:"আল আমিন হাসান অনিক",devCreditShort:"Developed by আল আমিন হাসান অনিক",devSkills:"ওয়েব ডেভেলপার ও অ্যাপ ডেভেলপার",devAbout:"চট্টগ্রাম ব্লাড ফাউন্ডেশন (CBF)-এর এই ওয়েবসাইটটি তিনি তৈরি করেছেন এবং পরিচালনা করেন — রক্তদাতা খোঁজা, জরুরি আবেদন, কমিটি ও সদস্যদের তথ্য যেন সবার কাছে সহজে পৌঁছায়।",devPhone:"০১৮৯০-২৪৯৭৭৭"});
 Object.assign(T.en,{navDeveloper:"Developer",devPageH:"Website Developer",devPageSub:"The person who built and maintains this website",devName:"Al Amin Hasan Anik",devCreditShort:"Developed by Al Amin Hasan Anik",devSkills:"Web Developer & App Developer",devAbout:"He built and maintains this Chattogram Blood Foundation (CBF) website — so donor search, urgent requests, and committee and member information reach everyone easily.",devPhone:"01890-249777"});
-Object.assign(T.bn,{homeMonthlyT:"মাসিক হিসাব",homeReqTotal:"মোট রক্তের অনুরোধ",homeReqManaged:"সফলভাবে ব্যবস্থা করা হয়েছে",homeMonthlyNote:"হিসাব মাসিক রিপোর্ট থেকে আসে",svcFindT:"রক্তদাতা ও সদস্য খুঁজুন",svcFindD:"গ্রুপ ও এলাকা দিয়ে প্রস্তুত দাতা খুঁজুন।",svcReqT:"রক্তের অনুরোধ পাঠান",svcReqD:"রোগীর জন্য জরুরি বা নির্ধারিত রক্তের আবেদন দিন।",svcJoinT:"নতুন ডোনার / সদস্য হোন",svcJoinD:"স্বেচ্ছাসেবী হিসেবে যুক্ত হোন; তথ্য Google Sheet-এও থাকবে।",svcFindBtn:"খুঁজুন",svcReqBtn:"অনুরোধ দিন",svcJoinBtn:"আবেদন করুন",urgentSeeAll:"সব দেখুন →",urgentHelpBtn:"বিস্তারিত দেখুন ও সাহায্য করুন",timeLeftH:"বাকি {n} ঘণ্টা",profEditShort:"প্রোফাইল এডিট",profShareShort:"প্রোফাইল শেয়ার",photoCardShort:"ফটোকার্ড বানান",footFbPage:"ফেসবুক পেজ",footFbGroup:"ফেসবুক গ্রুপ"});
-Object.assign(T.en,{homeMonthlyT:"Monthly Summary",homeReqTotal:"Total blood requests",homeReqManaged:"Successfully managed",homeMonthlyNote:"Figures come from the monthly report",svcFindT:"Find Donors & Members",svcFindD:"Find ready donors by group and area.",svcReqT:"Send a Blood Request",svcReqD:"Post an urgent or scheduled request for a patient.",svcJoinT:"Become a Donor / Member",svcJoinD:"Join as a volunteer; your data is also saved to Google Sheet.",svcFindBtn:"Search",svcReqBtn:"Request",svcJoinBtn:"Apply",urgentSeeAll:"See all →",urgentHelpBtn:"View details & help",timeLeftH:"{n} hours left",profEditShort:"Edit Profile",profShareShort:"Share Profile",photoCardShort:"Make Photocard",footFbPage:"Facebook Page",footFbGroup:"Facebook Group"});
+Object.assign(T.bn,{homeMonthlyT:"মাসিক হিসাব",homeReqTotal:"মোট রক্তের অনুরোধ",homeReqManaged:"সফলভাবে ব্যবস্থা করা হয়েছে",homeMonthlyNote:"হিসাব মাসিক রিপোর্ট থেকে আসে",homeMonthPick:"আগের মাসের হিসাব দেখুন",evShowMore:"আরও আগের পোস্ট দেখুন",evShowAll:"সব পোস্ট দেখুন",evShowing:"{shown}/{total}টি পোস্ট দেখানো হচ্ছে",svcFindT:"রক্তদাতা ও সদস্য খুঁজুন",svcFindD:"গ্রুপ ও এলাকা দিয়ে প্রস্তুত দাতা খুঁজুন।",svcReqT:"রক্তের অনুরোধ পাঠান",svcReqD:"রোগীর জন্য জরুরি বা নির্ধারিত রক্তের আবেদন দিন।",svcJoinT:"নতুন ডোনার / সদস্য হোন",svcJoinD:"স্বেচ্ছাসেবী হিসেবে যুক্ত হোন; তথ্য Google Sheet-এও থাকবে।",svcFindBtn:"খুঁজুন",svcReqBtn:"অনুরোধ দিন",svcJoinBtn:"আবেদন করুন",urgentSeeAll:"সব দেখুন →",urgentHelpBtn:"বিস্তারিত দেখুন ও সাহায্য করুন",timeLeftH:"বাকি {n} ঘণ্টা",profEditShort:"প্রোফাইল এডিট",profShareShort:"প্রোফাইল শেয়ার",photoCardShort:"ফটোকার্ড বানান",footFbPage:"ফেসবুক পেজ",footFbGroup:"ফেসবুক গ্রুপ"});
+Object.assign(T.en,{homeMonthlyT:"Monthly Summary",homeReqTotal:"Total blood requests",homeReqManaged:"Successfully managed",homeMonthlyNote:"Figures come from the monthly report",homeMonthPick:"View a previous month",evShowMore:"Show older posts",evShowAll:"Show all posts",evShowing:"Showing {shown} of {total} posts",svcFindT:"Find Donors & Members",svcFindD:"Find ready donors by group and area.",svcReqT:"Send a Blood Request",svcReqD:"Post an urgent or scheduled request for a patient.",svcJoinT:"Become a Donor / Member",svcJoinD:"Join as a volunteer; your data is also saved to Google Sheet.",svcFindBtn:"Search",svcReqBtn:"Request",svcJoinBtn:"Apply",urgentSeeAll:"See all →",urgentHelpBtn:"View details & help",timeLeftH:"{n} hours left",profEditShort:"Edit Profile",profShareShort:"Share Profile",photoCardShort:"Make Photocard",footFbPage:"Facebook Page",footFbGroup:"Facebook Group"});
 Object.assign(T.bn,{pcLayout:"কার্ডের ধরন বেছে নিন",pcLayoutId:"🪪 আইডি স্টাইল",pcLayoutPremium:"✨ প্রিমিয়াম শেয়ার",bcPromoNote:"প্রচার কার্ড — এটি অফিসিয়াল যাচাইকৃত সদস্য কার্ড নয়। অফিসিয়াল কার্ড শুধু যাচাই ও অনুমোদনের পর প্রোফাইল থেকে পাওয়া যায়।",bcPromoCard:"প্রচার কার্ড · অফিসিয়াল সদস্য কার্ড নয়",phoneIdxBackfill:"পুরনো সদস্যদের phoneIndex তৈরি করুন",phoneIdxDone:"{n} জনের phoneIndex তৈরি হয়েছে।",phoneIdxNone:"সব সদস্যের phoneIndex আগেই আছে।",repOther:"অন্যান্য / হিসাব বাকি"});
 Object.assign(T.en,{pcLayout:"Choose card style",pcLayoutId:"🪪 ID Style",pcLayoutPremium:"✨ Premium Share",bcPromoNote:"Promotional card — this is NOT an official verified member card. The official card is available from your profile only after verification and approval.",bcPromoCard:"Promotional card · Not an official member card",phoneIdxBackfill:"Create phoneIndex for existing members",phoneIdxDone:"phoneIndex created for {n} member(s).",phoneIdxNone:"All members already have a phoneIndex.",repOther:"Other / unaccounted"});
 Object.assign(T.bn,{gateSub:"ওয়েবসাইটে ঢুকতে প্রথমে লগইন করুন। লগইনের পর আপনার প্রোফাইল ও অনন্য আইডি তৈরি হবে।",gateEmailOtp:"ইমেইল OTP দিয়ে লগইন (আগের সদস্যদের জন্য)",gateRegH:"আপনার প্রোফাইল তৈরি করুন",gateRegSub:"তথ্যগুলো দিন ও সম্মতি দিন — প্রোফাইল ও অনন্য ভলান্টিয়ার আইডি অটো তৈরি হয়ে যাবে।",gateCreate:"প্রোফাইল ও আইডি তৈরি করুন",gateChecking:"লগইন যাচাই হচ্ছে…",gateNeedGoogle:"নতুন প্রোফাইল ও আইডি তৈরি করতে Google দিয়ে লগইন করুন।",gateCreated:"✅ প্রোফাইল তৈরি হয়েছে। আপনার আইডি: {id}",gatePending:"যাচাই বাকি — স্টাফ অনুমোদনের পর তালিকায় দেখা যাবে",gateNeedAll:"নাম, ফোন, রক্তের গ্রুপ, লিঙ্গ ও বিভাগ/জেলা/উপজেলা দিন।",gateFail:"প্রোফাইল তৈরি করা যায়নি। আবার চেষ্টা করুন।"});
@@ -2938,6 +2941,7 @@ const HISTORICAL_REPORTS=[{month:"2026-11",totalRequests:195,managed:72,noUpdate
    fulfilled (awaiting-verification/completed/via-CBF closed) in that
    month + historical managed for the same month. No manual-monthly
    donations are added here, so the November 72 cannot double-count. */
+let homeMonthSel="";
 function renderHomeMonthly(){
  const box=$("homeMonthly");if(!box)return;
  const hist=(typeof HISTORICAL_REPORTS!=="undefined"?HISTORICAL_REPORTS:[]);
@@ -2946,16 +2950,19 @@ function renderHomeMonthly(){
  (allRequests||[]).forEach(r=>{const m=monthOf(r.createdAt);if(m)months.add(m)});
  const cur=new Date().getFullYear()+"-"+String(new Date().getMonth()+1).padStart(2,"0");
  const sorted=[...months].filter(m=>m<=cur).sort();
- const month=sorted.length?sorted[sorted.length-1]:cur;
+ const month=(homeMonthSel&&sorted.includes(homeMonthSel))?homeMonthSel:(sorted.length?sorted[sorted.length-1]:cur);
  const h=hist.find(x=>x.month===month);
  const inMonth=(allRequests||[]).filter(r=>monthOf(r.createdAt)===month);
  const total=inMonth.length+(h?h.totalRequests:0);
  const managed=inMonth.filter(r=>r.status==="awaiting-verification"||r.status==="completed"||(r.closed===true&&r.viaCbf===true)).length+(h?h.managed:0);
  const label=new Date(month+"-02T00:00:00").toLocaleDateString(lang==="bn"?"bn-BD":"en-GB",{month:"long",year:"numeric"});
- box.innerHTML=`<h3>📊 ${t("homeMonthlyT")} · ${esc(num(label))}</h3>
+ const opts=sorted.slice().reverse().map(m=>`<option value="${m}"${m===month?" selected":""}>${esc(num(new Date(m+"-02T00:00:00").toLocaleDateString(lang==="bn"?"bn-BD":"en-GB",{month:"long",year:"numeric"})))}</option>`).join("");
+ box.innerHTML=`<div class="homeMonthlyHead"><h3>📊 ${t("homeMonthlyT")} · ${esc(num(label))}</h3>
+ <select id="homeMonthSel" class="homeMonthSel" aria-label="${t("homeMonthPick")}" title="${t("homeMonthPick")}">${opts}</select></div>
  <div class="homeMonthlyGrid"><div class="stat"><b>${num(total)}</b><span>${t("homeReqTotal")}</span></div>
  <div class="stat"><b>${num(managed)}</b><span>${t("homeReqManaged")}</span></div></div>
  <p class="muted small">${t("homeMonthlyNote")}</p>`;
+ const sel=$("homeMonthSel");if(sel)sel.onchange=()=>{homeMonthSel=sel.value;renderHomeMonthly()};
 }
 function renderRequests(){
  fillReqAreas();
@@ -4486,7 +4493,7 @@ function renderMemberPostForms(){
 
 /* ================= Events (Facebook-style posts) ================= */
 async function loadEvents(){
- try{const sn=await getDocs(query(collection(db,"events"),limit(100)));allEvents=sn.docs.map(d=>({id:d.id,...d.data()})).filter(e=>!e.status||e.status==="approved");_eventsLoaded=true}catch(e){allEvents=[]}
+ try{const sn=await getDocs(query(collection(db,"events"),limit(500)));allEvents=sn.docs.map(d=>({id:d.id,...d.data()})).filter(e=>!e.status||e.status==="approved");_eventsLoaded=true}catch(e){allEvents=[]}
  renderEvents();renderBlog();loadPostSocial();
  if(currentRoute==="profile")renderProfile();
 }
@@ -4495,11 +4502,13 @@ function eventImages(e){
  const list=[...arr,...(e.image?[e.image]:[])].map(safeImg).filter(Boolean);
  return [...new Set(list)].slice(0,10)}
 const captionHtml=str=>esc(str).replace(/(^|\s)#([^\s#]{1,60})/g,'$1<span class="hashTag">#$2</span>');
+let eventShown=10;
 function renderEvents(){
  const today=new Date().toISOString().slice(0,10);
  const list=visibleEvents().filter(e=>eventFilter==="all"||(eventFilter==="upcoming"?(e.date||"")>=today:(e.date||"")<today))
   .sort((a,b)=>String(b.date||"").localeCompare(String(a.date||""))||(((b.createdAt&&b.createdAt.seconds)||0)-((a.createdAt&&a.createdAt.seconds)||0)));
- $("eventList").innerHTML=list.length?list.map(e=>{
+ const shownList=list.slice(0,eventShown);
+ $("eventList").innerHTML=list.length?shownList.map(e=>{
   const imgs=eventImages(e),title=loc(e,"title"),cap=loc(e,"desc");
   const meta=[fmtDate(e.date)].filter(Boolean).join(" · ");
   const gallery=imgs.length?`<div class="fbGallery n${Math.min(imgs.length,4)}">${imgs.map((src,i)=>
@@ -4518,13 +4527,18 @@ function renderEvents(){
    ${postSocialHtml(e.id,`<button type="button" data-share-event="${esc(e.id)}">↗ ${t("share")}</button><a href="${esc(fbUrl(S.fbPage,DEFAULT_FB_PAGE))}" target="_blank" rel="noopener">f ${t("fbPageLbl")}</a>`)}
   </article>`}).join("")
  :`<div class="empty"><span class="ic">📅</span>${t("noEvents")}</div>`;
+ if(list.length>shownList.length){const row=document.createElement("div");row.className="eventMoreRow";
+  row.innerHTML=`<span class="muted small">${t("evShowing",{shown:num(shownList.length),total:num(list.length)})}</span><button type="button" class="btn ghost sm" id="evMoreBtn">${t("evShowMore")}</button><button type="button" class="btn ghost sm" id="evAllBtn">${t("evShowAll")}</button>`;
+  $("eventList").appendChild(row);
+  $("evMoreBtn").onclick=()=>{eventShown+=10;renderEvents()};
+  $("evAllBtn").onclick=()=>{eventShown=list.length;renderEvents()};}
  $("eventList").querySelectorAll("[data-share-event]").forEach(b=>b.onclick=()=>{
   const e=allEvents.find(y=>y.id===b.dataset.shareEvent);if(!e)return;
   shareText(t("evShareText",{title:loc(e,"title")})+(loc(e,"desc")?"\n"+loc(e,"desc").slice(0,300):""),"#/events")});
  refreshSocial();
  renderNoticeBanner();checkAnnounceNotifications();
 }
-$("eventTabs").querySelectorAll("button").forEach(b=>b.onclick=()=>{eventFilter=b.dataset.ev;$("eventTabs").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));renderEvents()});
+$("eventTabs").querySelectorAll("button").forEach(b=>b.onclick=()=>{eventFilter=b.dataset.ev;eventShown=10;$("eventTabs").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));renderEvents()});
 
 
 /* ===== v71: home search + blood card / thalassemia / volunteers /
